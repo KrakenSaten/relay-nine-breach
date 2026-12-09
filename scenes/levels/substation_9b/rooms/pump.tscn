@@ -1244,7 +1244,7 @@ font_size = 22
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21, 5.5, -29.81)
 script = ExtResource("43_hv4of")
 title = "PUMP LOG"
-lines = PackedStringArray("PUMP 2-B: flow loss since the relay sync fault.", "Night shift sealed the office and left through the crawlway.", "If units come in, purge steam from the valve by the east door.")
+lines = Array[String](["PUMP 2-B: flow loss since the relay sync fault.", "Night shift sealed the office and left through the crawlway.", "If units come in, purge steam from the valve by the east door."])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dynamic/StaticBody3D_2" unique_id=231478095]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

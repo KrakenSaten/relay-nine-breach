@@ -345,17 +345,17 @@ steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var prompt	"[HOLD F] STEAM PURG
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var room	"pump"
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var volume	<FogVolume at -15.000,3.500,-16.500>
 terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var _read	false
-terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var lines	PackedStringArray("PUMP 2-B: flow loss since the relay sync fault.", "Night shift sealed the office and left through the crawlway.", "If units come in, purge steam from the valve by the east door.")
+terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var lines	["PUMP 2-B: flow loss since the relay sync fault.", "Night shift sealed the office and left through the crawlway.", "If units come in, purge steam from the valve by the east door."]
 terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var title	"PUMP LOG"
 terminal.gd|StaticBody3D|1.500,0.950,-9.850|var _read	false
-terminal.gd|StaticBody3D|1.500,0.950,-9.850|var lines	PackedStringArray("SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can.")
+terminal.gd|StaticBody3D|1.500,0.950,-9.850|var lines	["SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can."]
 terminal.gd|StaticBody3D|1.500,0.950,-9.850|var title	"SEC LOG"
 terminal.gd|StaticBody3D|15.785,1.300,3.400|var _read	false
-terminal.gd|StaticBody3D|15.785,1.300,3.400|var lines	PackedStringArray("SHIFT LOG 22:07 - Relay Nine sync fault. Security units", "rejected manual override and sealed the control wing.", "Two techs missing. Do NOT approach the Tesla units.")
+terminal.gd|StaticBody3D|15.785,1.300,3.400|var lines	["SHIFT LOG 22:07 - Relay Nine sync fault. Security units", "rejected manual override and sealed the control wing.", "Two techs missing. Do NOT approach the Tesla units."]
 terminal.gd|StaticBody3D|15.785,1.300,3.400|var title	"SHIFT LOG 2207"
 terminal.gd|StaticBody3D|23.500,0.950,-32.000|var _read	false
-terminal.gd|StaticBody3D|23.500,0.950,-32.000|var lines	PackedStringArray("RELAY NINE: Sync lost 41h. Units obey the relay, not people.", "Uplink override requires 40s of uninterrupted upload.", "Expect units to converge on the console during transfer.")
+terminal.gd|StaticBody3D|23.500,0.950,-32.000|var lines	["RELAY NINE: Sync lost 41h. Units obey the relay, not people.", "Uplink override requires 40s of uninterrupted upload.", "Expect units to converge on the console during transfer."]
 terminal.gd|StaticBody3D|23.500,0.950,-32.000|var title	"RELAY 9"
 terminal.gd|StaticBody3D|32.190,1.300,-7.000|var _read	false
-terminal.gd|StaticBody3D|32.190,1.300,-7.000|var lines	PackedStringArray("Relay Nine opened both main breakers at 22:09.", "Relay control is on battery: no power, no uplink.", "Breaker A by the south wall, B up on the east gallery.")
+terminal.gd|StaticBody3D|32.190,1.300,-7.000|var lines	["Relay Nine opened both main breakers at 22:09.", "Relay control is on battery: no power, no uplink.", "Breaker A by the south wall, B up on the east gallery."]
 terminal.gd|StaticBody3D|32.190,1.300,-7.000|var title	"GRID LOG"

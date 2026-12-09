@@ -881,7 +881,7 @@ omni_range = 4.0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.5, 0.95, -32)
 script = ExtResource("57_goe7r")
 title = "RELAY 9"
-lines = PackedStringArray("RELAY NINE: Sync lost 41h. Units obey the relay, not people.", "Uplink override requires 40s of uninterrupted upload.", "Expect units to converge on the console during transfer.")
+lines = Array[String](["RELAY NINE: Sync lost 41h. Units obey the relay, not people.", "Uplink override requires 40s of uninterrupted upload.", "Expect units to converge on the console during transfer."])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dynamic/StaticBody3D" unique_id=961565421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

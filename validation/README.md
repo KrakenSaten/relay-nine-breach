@@ -11,11 +11,33 @@ is stored here. Background and measurements: `docs/REPORT_M52_STAGE0.md`.
 | `fingerprint.txt` | Every collider, mesh, material, light, door, room, probe, label, decal, audio emitter, marker, spawn, cover point and the navigation mesh of the loaded level, one line each, rounded to 1 mm | exact text match per section |
 | `golden/*.webp`, `golden/golden.json` | 18 level-only captures, one or more per room, taken in the deterministic capture profile; stored at 960x540, lossless | per image: mean difference <= 0.002 and worst 32x32 tile <= 0.5 (8-bit levels) |
 | `doors_audit.txt` | What the door and object clearance audit finds (including the one known, accepted contact) | exact text match |
+| `component_state.txt` | What every scripted node of the level holds after load: each script variable, the nodes it refers to, and what its signals are connected to (added in stage 1, recorded from the procedural level) | exact text match |
 
 The fingerprint and the door audit do not depend on the machine. The golden
 captures do: they are only comparable on the graphics adapter, driver,
 renderer and engine version recorded in `golden.json`. On anything else the
 golden runs end INVALID, which is neither a pass nor a defect.
+
+## The two level modes
+
+`tools/validate.ps1 -Level baked` runs the same set against the level loaded
+from `scenes/levels/` instead of the level built in code. The references are
+the same files. Three things differ, and all three are spelled out in the
+runner and in `docs/REPORT_M52_STAGE1.md`:
+
+* **One fingerprint line is expected to differ.** The baked level has 52 more
+  plain grouping nodes (13 rooms, each a root with three groups). The run
+  requires the census line `Level|Node3D` to differ by exactly 52 and compares
+  everything else exactly.
+* **Four golden poses are reported, not judged, against the stored set**
+  (`g05`, `g06`, `g09`, `g13`: the three large halls). There, more lights want
+  a large shadow map than the atlas has slots for, and which lights get them
+  depends on the order the renderer holds its instances in. That order is not
+  the same for a level built in code and a level loaded from scenes, and it
+  could not be reproduced. The other 14 poses are judged as usual.
+* **Three extra runs compare baked with procedural directly**, pose by pose,
+  with every light given the same-sized shadow slot (`--golden_shadows=uniform`).
+  All 18 poses are judged there, with the unchanged thresholds.
 
 ## Reading a failure
 

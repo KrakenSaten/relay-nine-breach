@@ -770,7 +770,7 @@ shape = SubResource("BoxShape3D_vs4ya")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.5, 0.95, -9.85)
 script = ExtResource("42_85sg6")
 title = "SEC LOG"
-lines = PackedStringArray("SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can.")
+lines = Array[String](["SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can."])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Dynamic/StaticBody3D" unique_id=972128041]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)

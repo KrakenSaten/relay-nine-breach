@@ -360,7 +360,7 @@ func breaker(room: String, pos: Vector3, yaw_deg: float) -> void:
 func terminal(pos: Vector3, yaw_deg: float, title: String, lines: PackedStringArray) -> void:
 	var t := preload("res://scripts/level/terminal.gd").new()
 	t.title = title
-	t.lines = lines
+	t.lines.assign(lines)
 	t.collision_layer = 1
 	dyn.add_child(t)
 	t.position = pos

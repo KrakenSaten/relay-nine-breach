@@ -162,6 +162,15 @@ Acceptance, as met:
 
 ### Stage 1: freeze the level into a scene
 
+**Done; see `docs/REPORT_M52_STAGE1.md` for results and for where the
+implementation departs from the outline below.** In short: the facility is
+`scenes/levels/substation_9b/substation_9b.tscn` plus 13 room scenes, written
+by `tools/level_baker.gd`; `--level=baked` loads it and `--level=procedural`
+(the default) builds it in code; `Level` is the shared contract, with
+`LevelBuilder` and `BakedLevel` as its two implementations. Room volumes are
+created by the bake tool, not by the builders, and spawn points, cover sources
+and markers are still data on the level root rather than nodes.
+
 Preparation (pure moves, no behaviour change):
 * Promote the inner classes in `m4_objects.gd` (`HoldStation`, `BreakerLever`,
   `CapacitorStack`, `BlastDoor`, `SteamValve`, `AmmoCache`) to their own

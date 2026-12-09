@@ -40,6 +40,13 @@
 
 .PARAMETER Exe
   Run an exported validation build instead of the editor binary.
+  The executable must come from tools/build_release.ps1 -Preset Validation:
+  the BUILD_INFO.json beside it must match the file (SHA-256) and name the
+  commit this repository is at, built from a clean tree, and this tree must
+  still be clean. Otherwise nothing is run (exit 2).
+
+.PARAMETER AllowUnverifiedExe
+  Run an executable that fails the check above. The summary says so.
 
 .EXAMPLE
   pwsh tools/validate.ps1 -Set full
@@ -50,6 +57,7 @@ param(
     [string]$Out = '',
     [int]$TimeoutSec = 600,
     [switch]$RecordBaseline,
+    [switch]$AllowUnverifiedExe,
     [ValidateSet('procedural', 'baked')] [string]$Level = 'procedural'
 )
 $ErrorActionPreference = 'Stop'
@@ -59,6 +67,32 @@ if (-not $Out) { $Out = Join-Path $root 'captures\_validate' }
 if ($Exe) {
     $bin = (Resolve-Path $Exe).Path
     $pre = @()
+    $problems = @()
+    $infoPath = Join-Path (Split-Path -Parent $bin) 'BUILD_INFO.json'
+    $exeHash = (Get-FileHash -LiteralPath $bin -Algorithm SHA256).Hash.ToLower()
+    $head = 'unknown'; $treeNow = @('git not available')
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $h = & git -C $root rev-parse HEAD 2>$null
+        if ($LASTEXITCODE -eq 0 -and $h) { $head = "$h".Trim(); $treeNow = @(& git -C $root status --porcelain | ForEach-Object { "$_" }) }
+    }
+    $info = $null
+    if (Test-Path -LiteralPath $infoPath) { $info = Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json } else { $problems += 'no BUILD_INFO.json beside the executable' }
+    if ($info) {
+        if ($info.sha256 -ne $exeHash) { $problems += 'the executable is not the file BUILD_INFO.json describes (SHA-256 differs)' }
+        if ($info.preset -ne 'Windows Validation') { $problems += "built with preset '$($info.preset)', not 'Windows Validation'" }
+        if (-not $info.tree_clean) { $problems += 'built from a tree with uncommitted changes' }
+        if ($info.commit -ne $head) { $problems += "built from commit $($info.commit), but this repository is at $head" }
+    }
+    if ($treeNow.Count -gt 0) { $problems += "this working tree has $($treeNow.Count) uncommitted change(s)" }
+    $exeIdentity = [ordered]@{ executable = (Split-Path -Leaf $bin); sha256 = $exeHash; commit = $(if ($info) { $info.commit } else { 'unknown' }); repository_head = $head; verified = ($problems.Count -eq 0); problems = $problems }
+    if ($problems.Count -gt 0) {
+        Write-Host 'The executable cannot be tied to the code being validated:'
+        $problems | ForEach-Object { Write-Host "  - $_" }
+        if (-not $AllowUnverifiedExe) { Write-Host 'Nothing was run. Rebuild with tools/build_release.ps1 -Preset Validation from a clean tree, or pass -AllowUnverifiedExe.'; exit 2 }
+        Write-Host 'Running anyway (-AllowUnverifiedExe); the results do not validate this commit.'
+    } else {
+        Write-Host "Executable verified: commit $head, SHA-256 $exeHash"
+    }
 } else {
     $bin = & (Join-Path $PSScriptRoot 'find_godot.ps1')
     if (-not $bin) { Write-Host 'Godot 4.7.2 not found (see README).'; exit 3 }
@@ -172,6 +206,7 @@ foreach ($r in $runs) {
 }
 $rows | Format-Table -AutoSize -Wrap | Out-String -Width 220 | Write-Host
 $rows | ConvertTo-Json | Set-Content (Join-Path $Out 'summary.json')
+if ($Exe) { $exeIdentity | ConvertTo-Json | Set-Content (Join-Path $Out 'executable.json') }
 if ($bad -gt 0) {
     Write-Host "VALIDATION SET '$Set' (level: $Level): $bad of $($runs.Count) run(s) did not end as expected."
     # A machine problem is reported as such, never as a pass.
