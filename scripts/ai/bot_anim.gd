@@ -15,6 +15,8 @@ const THIGH := 0.43
 const SHIN := 0.45
 const ANKLE_H := 0.10
 const HIP_H := 0.98
+const IMPULSE_OMEGA := 16.0
+const IMPULSE_ZETA := 0.55
 
 var bot: Node              # Teslabot
 var bones: Dictionary
@@ -43,6 +45,7 @@ var _fall_vel := 0.0
 var _fall_axis := Vector3.RIGHT
 var _bounced := 0
 var _death_side := 0.0
+var resets := 0            # times _sanitize() had to recover non-finite state
 
 
 func _init(b: Node) -> void:
@@ -66,16 +69,12 @@ func _init(b: Node) -> void:
 
 # ------------------------------------------------------------------ helpers
 func _spring(key: String, target: float, omega: float, dt: float) -> float:
-	# Critically damped spring (semi-implicit)
+	# Critically damped, solved exactly: stable at any dt (see SpringMath).
 	var s: Array = _sp[key]
-	var x: float = s[0]
-	var v: float = s[1]
-	var f := omega * omega * (target - x) - 2.0 * omega * v
-	v += f * dt
-	x += v * dt
-	s[0] = x
-	s[1] = v
-	return x
+	var r := SpringMath.critical(s[0], s[1], target, omega, dt)
+	s[0] = r.x
+	s[1] = r.y
+	return r.x
 
 
 func _pose(n: String, euler: Vector3, pos_offset := Vector3.ZERO) -> void:
@@ -100,15 +99,44 @@ func impulse(bone: String, ang_vel: Vector3) -> void:
 
 
 func _update_impulses(dt: float) -> void:
-	for k in _imp:
-		var a: Vector3 = _imp[k][0]
-		var v: Vector3 = _imp[k][1]
-		# Stiff mechanical spring: fast recovery, slight overshoot.
-		var w := 16.0
-		v += (-w * w * a - 2.0 * 0.55 * w * v) * dt
-		a += v * dt
-		_imp[k][0] = a
-		_imp[k][1] = v
+	# Stiff mechanical spring: fast recovery, slight overshoot. Solved exactly,
+	# so a long step settles the joint instead of throwing it.
+	var k := SpringMath.underdamped_coeffs(IMPULSE_OMEGA, IMPULSE_ZETA, dt)
+	for key in _imp:
+		var a: Vector3 = _imp[key][0]
+		var v: Vector3 = _imp[key][1]
+		_imp[key][0] = a * k.x + v * k.y
+		_imp[key][1] = a * k.z + v * k.w
+
+
+## Last line of defence: if any spring state is not a finite number (bad input
+## from outside, e.g. a non-finite aim target), drop it back to rest instead of
+## writing NaN into bone transforms, which the renderer rejects every frame and
+## which never clears on its own. Returns true if something was reset.
+func _sanitize() -> bool:
+	var bad := false
+	for key in _sp:
+		var s: Array = _sp[key]
+		if not is_finite(s[0]) or not is_finite(s[1]):
+			s[0] = 0.0
+			s[1] = 0.0
+			bad = true
+	for key in _imp:
+		if not SpringMath.is_finite_v3(_imp[key][0]) or not SpringMath.is_finite_v3(_imp[key][1]):
+			_imp[key][0] = Vector3.ZERO
+			_imp[key][1] = Vector3.ZERO
+			bad = true
+	if not is_finite(phase) or not is_finite(amp) or not is_finite(run) or not is_finite(_yaw_rate) 			or not is_finite(_acc_lean) or not SpringMath.is_finite_v3(_vel_s):
+		phase = 0.0
+		amp = 0.0
+		run = 0.0
+		_yaw_rate = 0.0
+		_acc_lean = 0.0
+		_vel_s = Vector3.ZERO
+		bad = true
+	if bad:
+		resets += 1
+	return bad
 
 
 ## Two-bone sagittal leg IK. f = forward offset of ankle from hip, d = how far
@@ -127,7 +155,16 @@ func _leg_ik(f: float, d: float, toe_pitch := 0.0) -> Array:
 
 # ------------------------------------------------------------------ main update
 func update(dt: float, crouch: float, aim_yaw: float, aim_pitch: float, aiming: bool, attacking: bool, stagger: float, limp: float) -> void:
+	if not (dt > 0.0) or not is_finite(dt):
+		return
+	if not is_finite(aim_yaw):
+		aim_yaw = 0.0
+	if not is_finite(aim_pitch):
+		aim_pitch = 0.0
+	_sanitize()
 	var gp: Vector3 = bot.global_position
+	if not SpringMath.is_finite_v3(gp):
+		return
 	var moved := gp - _prev_pos
 	moved.y = 0
 	_prev_pos = gp
@@ -300,6 +337,9 @@ func start_death(dir_local: Vector3, overload: bool) -> void:
 
 
 func update_death(dt: float) -> void:
+	if not (dt > 0.0) or not is_finite(dt):
+		return
+	_sanitize()
 	death_t += dt
 	var t := death_t
 	# 1) knees buckle and the body sags (0 - 0.4 s)

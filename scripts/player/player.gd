@@ -193,6 +193,24 @@ func set_loadout(l: Dictionary) -> void:
 
 
 # ------------------------------------------------------------------ input
+## Mouse travel for aiming, in physical screen pixels. `relative` is scaled by
+## the window's content-scale factor (this project stretches a 1920x1080 canvas
+## to the window), which made the turn rate depend on window size.
+## `screen_relative` is the unscaled motion, so the same hand movement turns
+## the same angle at any resolution.
+static func look_delta(event: InputEventMouseMotion) -> Vector2:
+	return event.screen_relative
+
+
+func apply_look(rel: Vector2, sens: float) -> void:
+	_look_accum += rel
+	rotate_y(-rel.x * sens)
+	_pitch = clampf(_pitch - rel.y * sens, deg_to_rad(-88), deg_to_rad(88))
+	# Pulling down against recoil consumes the recovery budget.
+	if rel.y > 0.0:
+		_recoil_pitch = maxf(0.0, _recoil_pitch - rel.y * sens)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not alive or not input_enabled or Game.autotest:
 		return
@@ -200,12 +218,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var sens := Settings.sensitivity
 		if _aiming:
 			sens *= Settings.ads_sens_mult * weapon().stats.get("ads_sens", 1.0) * (weapon().stats.ads_fov / 0.86)
-		_look_accum += event.relative
-		rotate_y(-event.relative.x * sens)
-		_pitch = clampf(_pitch - event.relative.y * sens, deg_to_rad(-88), deg_to_rad(88))
-		# Pulling down against recoil consumes the recovery budget.
-		if event.relative.y > 0.0:
-			_recoil_pitch = maxf(0.0, _recoil_pitch - event.relative.y * sens)
+		apply_look(look_delta(event), sens)
 	elif event.is_action_pressed("weapon_1"):
 		_request_switch(0)
 	elif event.is_action_pressed("weapon_2"):
