@@ -1,0 +1,27 @@
+[   4.00] LEVEL FINGERPRINT
+[   4.46]   2919 entries in 19 sections -> <work>/out/f_baked_exe/fingerprint-1/fingerprint.txt
+[   4.46]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 52  [reference 670.0, now 722.0]
+[   4.47]   CHECK ok: fingerprint section 'audio' matches the baseline  [9 entries]
+[   4.47]   CHECK ok: fingerprint section 'census' matches the baseline  [15 entries]
+[   4.47]   CHECK ok: fingerprint section 'colliders' matches the baseline  [340 entries]
+[   4.47]   CHECK ok: fingerprint section 'cover' matches the baseline  [327 entries]
+[   4.47]   CHECK ok: fingerprint section 'decals' matches the baseline  [31 entries]
+[   4.47]   CHECK ok: fingerprint section 'doors' matches the baseline  [12 entries]
+[   4.47]   CHECK ok: fingerprint section 'environment' matches the baseline  [98 entries]
+[   4.47]   CHECK ok: fingerprint section 'interactables' matches the baseline  [37 entries]
+[   4.47]   CHECK ok: fingerprint section 'labels' matches the baseline  [100 entries]
+[   4.47]   CHECK ok: fingerprint section 'lights' matches the baseline  [97 entries]
+[   4.47]   CHECK ok: fingerprint section 'markers' matches the baseline  [22 entries]
+[   4.47]   CHECK ok: fingerprint section 'materials' matches the baseline  [118 entries]
+[   4.47]   CHECK ok: fingerprint section 'meshes' matches the baseline  [1634 entries]
+[   4.47]   CHECK ok: fingerprint section 'mission_spawns' matches the baseline  [29 entries]
+[   4.47]   CHECK ok: fingerprint section 'multimeshes' matches the baseline  [1 entries]
+[   4.47]   CHECK ok: fingerprint section 'navigation' matches the baseline  [16 entries]
+[   4.47]   CHECK ok: fingerprint section 'particles' matches the baseline  [6 entries]
+[   4.47]   CHECK ok: fingerprint section 'probes' matches the baseline  [13 entries]
+[   4.47]   CHECK ok: fingerprint section 'rooms' matches the baseline  [13 entries]
+[   4.47]   CHECK ok: fingerprint tolerance is the documented one  [tolerance 0.0000 m]
+[   4.47] LEVEL FINGERPRINT done (tolerance 0.0000 m)
+[   4.47] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 1, "slow_share": 0.25, "avg_real_fps": 12.8, "worst_frame_ms": 217.8, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2011.1, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 797.4 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --level=baked --rv_fingerprint --fp_structural=census:Level|Node3D:52 - 21 checks held
+VALIDATION checks: 21 recorded, 0 failed
