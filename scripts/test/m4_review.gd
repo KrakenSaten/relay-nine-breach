@@ -74,6 +74,7 @@ func doors() -> void:
 	await W(1.0)
 	var items := _visual_items()
 	var problems := 0
+	var audit := PackedStringArray()   # what the audit found, for comparison with the stored result
 	for id in lv.doors:
 		var d: Door = lv.doors[id]
 		var was_locked := d.locked
@@ -97,9 +98,11 @@ func doors() -> void:
 			var side := "+%.0f" % rad_to_deg(ang) if sgn > 0 else "%.0f" % rad_to_deg(ang)
 			if hits.is_empty() and vis.is_empty():
 				L("  %s %s: clear" % [id, side])
+				audit.append("door %s %s: clear" % [id, side])
 			else:
 				problems += 1
 				L("  %s %s: colliders %s | visual %s" % [id, side, hits, vis])
+				audit.append("door %s %s: colliders %s | visual %s" % [id, side, hits, vis])
 		d.target = 0.0
 		d.open_angle = 0.0
 		d.body.rotation.y = 0.0
@@ -125,6 +128,7 @@ func doors() -> void:
 			if c is CollisionShape3D:
 				hits = _phys_hits(c.global_transform, (c.shape as BoxShape3D).size * 0.98, [n.get_rid()])
 		L("  OBJ %-14s aabb %s..%s  visual %s  colliders %s" % [o[0], aabb.position.snapped(Vector3.ONE * 0.01), aabb.end.snapped(Vector3.ONE * 0.01), vis, hits])
+		audit.append("object %s: aabb %s..%s  visual %s  colliders %s" % [o[0], aabb.position.snapped(Vector3.ONE * 0.01), aabb.end.snapped(Vector3.ONE * 0.01), vis, hits])
 	# Destroyed capacitor variants (debris reaches ~1.7 m)
 	for i in ex.capacitors.size():
 		ex.capacitors[i].destroy(true)
@@ -138,6 +142,7 @@ func doors() -> void:
 			if ia.size.x * ia.size.y * ia.size.z > 0.004:
 				vis.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
 		L("  OBJ capacitor_%d destroyed variant: visual %s" % [i, vis])
+		audit.append("object capacitor_%d destroyed: visual %s" % [i, vis])
 	# Blast door leaf parked open
 	ex.blast_door.open_now(true)
 	await main.get_tree().physics_frame
@@ -148,6 +153,49 @@ func doors() -> void:
 		if ia.size.x * ia.size.y * ia.size.z > 0.004 and not String(it[0]).begins_with("blast_door_frame"):
 			vis2.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
 	L("  OBJ blast door parked: aabb %s..%s visual %s" % [bd_aabb.position.snapped(Vector3.ONE * 0.01), bd_aabb.end.snapped(Vector3.ONE * 0.01), vis2])
+	audit.append("object blast_door parked: aabb %s..%s visual %s" % [bd_aabb.position.snapped(Vector3.ONE * 0.01), bd_aabb.end.snapped(Vector3.ONE * 0.01), vis2])
+	audit.append("doors with contacts: %d of %d" % [problems, lv.doors.size() * 2])
+	_compare_audit(audit)
+
+
+## The door audit has no pass mark of its own: 0.4.3 shipped with known,
+## accepted contacts. What must hold is that it finds exactly what it found
+## when the reference was recorded (--baseline=<file>; --write_baseline=<file>).
+func _compare_audit(audit: PackedStringArray) -> void:
+	var text := "\n".join(audit) + "\n"
+	var f := FileAccess.open(ap.out_dir.path_join("doors_audit.txt"), FileAccess.WRITE)
+	f.store_string(text)
+	f.close()
+	var write_to := ""
+	var base_path := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--write_baseline="):
+			write_to = a.get_slice("=", 1)
+		elif a.begins_with("--baseline="):
+			base_path = a.get_slice("=", 1)
+	if write_to != "":
+		DirAccess.make_dir_recursive_absolute(write_to.get_base_dir())
+		var w := FileAccess.open(write_to, FileAccess.WRITE)
+		w.store_string(text)
+		w.close()
+		L("  door audit reference written: %s (no comparison in this run)" % write_to)
+		return
+	if base_path == "":
+		return
+	if not FileAccess.file_exists(base_path):
+		ap.require("door audit reference exists", false, base_path, false)
+		return
+	var base := FileAccess.get_file_as_string(base_path).replace("\r\n", "\n").split("\n", false)
+	var differing := 0
+	var first := ""
+	for i in maxi(base.size(), audit.size()):
+		var x: String = base[i] if i < base.size() else "(absent)"
+		var y: String = audit[i] if i < audit.size() else "(absent)"
+		if x != y:
+			differing += 1
+			if first == "":
+				first = "reference '%s' / now '%s'" % [x, y]
+	ap.require("door and object audit matches the reference (%d findings)" % base.size(), differing == 0, "%d line(s) differ; first: %s" % [differing, first] if differing > 0 else "", false)
 
 
 # ------------------------------------------------------------------ visual sweep
@@ -459,6 +507,9 @@ func cp_extract() -> void:
 		L("  extraction units alive: %s (expected at most %s)" % [xs, cp.rv_expect.x])
 		L("  total units %d (expected %d), stage %s, state %s, lift panel active %s" % [main.director.bots.size(), cp.rv_expect.n, m.stage, Game.State.keys()[Game.state], m.ex.lift_panel.active])
 		var ok: bool = xs.size() <= (cp.rv_expect.x as Array).size() and main.director.bots.size() == cp.rv_expect.n and m.stage == "extract"
+		ap.require("restore: no extra extraction units", xs.size() <= (cp.rv_expect.x as Array).size(), "%s (saved %s)" % [xs, cp.rv_expect.x])
+		ap.require("restore: unit count is the saved count", main.director.bots.size() == cp.rv_expect.n, "%d (saved %d)" % [main.director.bots.size(), cp.rv_expect.n])
+		ap.require("restore: stage is 'extract'", m.stage == "extract", m.stage)
 		L("CP-EXTRACT RESTORE %s" % ("PASS" if ok else "FAIL"))
 		Game.checkpoint.erase("rv_expect")
 		return
@@ -488,6 +539,9 @@ func cp_extract() -> void:
 			xs.append(e.id)
 	Game.checkpoint["rv_expect"] = {"x": xs, "n": Game.checkpoint.get("bots", []).size()}
 	L("  checkpoint '%s' saved, units in it %d, x-units %s" % [Game.checkpoint.get("name", ""), Game.checkpoint.get("bots", []).size(), xs])
+	if not ap.require("phase A: 'extraction' checkpoint saved before the player dies", Game.checkpoint.get("name", "") == "extraction", str(Game.checkpoint.get("name", "none"))):
+		Game.checkpoint.erase("rv_expect")
+		return   # nothing to restore; end the run here instead of reloading
 	player.bot_input.god = false
 	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
 	await W(2.5)

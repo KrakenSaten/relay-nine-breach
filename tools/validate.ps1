@@ -9,11 +9,23 @@
   A run that leaves no result.json, or leaves it INCOMPLETE, is never a pass.
 
   The harness self-tests are expected to end 1, 2 and 3: they prove that the
-  harness can report failure at all.
+  harness can report failure at all. The "detect-" runs of the regression set
+  change the level on purpose and are expected to end 1 (FAIL): they prove
+  that the fingerprint and the golden captures notice a change.
 
 .PARAMETER Set
   quick   stability, mouse, licence notices, harness self-tests           (about 2 minutes)
   full    quick + forced slow-frame combat + the scripted M4 mission   (about 6 minutes)
+  regression   full + the level safety net of M5.2 stage 0          (about 20 minutes):
+               level fingerprint and golden captures against validation/baseline/
+               (each twice, to show the result repeats), seven runs with a
+               deliberate change that must be caught, and the navigation,
+               checkpoint, door and crawlway tests.
+
+.PARAMETER RecordBaseline
+  Do not validate: overwrite validation/baseline/ with the fingerprint, golden
+  captures and door audit of the current build. See validation/README.md for
+  when that is legitimate.
 
 .PARAMETER Exe
   Run an exported validation build instead of the editor binary.
@@ -22,10 +34,11 @@
   pwsh tools/validate.ps1 -Set full
 #>
 param(
-    [ValidateSet('quick', 'full')] [string]$Set = 'quick',
+    [ValidateSet('quick', 'full', 'regression')] [string]$Set = 'quick',
     [string]$Exe = '',
     [string]$Out = '',
-    [int]$TimeoutSec = 600
+    [int]$TimeoutSec = 600,
+    [switch]$RecordBaseline
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -50,9 +63,42 @@ $runs = @(
     @('selftest-env',        @('--rv_selftest=env'),          2, 'INVALID'),
     @('selftest-incomplete', @('--rv_selftest=incomplete'),   3, 'INCOMPLETE')
 )
-if ($Set -eq 'full') {
+if ($Set -in 'full', 'regression') {
     $runs += ,@('slowframes', @('--rv_slowframes'), 0, 'PASS')
     $runs += ,@('m4mission', @('--m4mission'), 0, 'PASS')
+}
+if ($Set -eq 'regression') {
+    $base = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
+    $fp = @('--rv_fingerprint', "--baseline=$base/fingerprint.txt")
+    $gold = @('--rv_golden', "--golden=$base/golden")
+    $runs += ,@('fingerprint-comparer', @('--rv_fingerprint_selftest'), 0, 'PASS')
+    $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
+    $runs += ,@('fingerprint-2', $fp, 0, 'PASS')
+    $runs += ,@('golden-1', $gold, 0, 'PASS')
+    $runs += ,@('golden-2', $gold, 0, 'PASS')
+    foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim', 'collider_shift') {
+        $runs += ,@("detect-fingerprint-$k", ($fp + "--perturb=$k"), 1, 'FAIL')
+    }
+    foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim') {
+        $runs += ,@("detect-golden-$k", ($gold + "--perturb=$k"), 1, 'FAIL')
+    }
+    $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
+    $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')
+    $runs += ,@('checkpoint-ammo', @('--rv_ammocp'), 0, 'PASS')
+    $runs += ,@('checkpoint-extraction', @('--rv_cpx'), 0, 'PASS')
+    $runs += ,@('doors', @('--rv_doors', "--baseline=$base/doors_audit.txt"), 0, 'PASS')
+    $runs += ,@('crawlway', @('--rv_crawl'), 0, 'PASS')
+}
+
+if ($RecordBaseline) {
+    # Replaces the stored references with what the current build produces.
+    # Only for an intended, reviewed change to the level; see validation/README.md.
+    $base = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
+    $runs = @(
+        @('record-fingerprint', @('--rv_fingerprint', "--write_baseline=$base/fingerprint.txt"), 0, 'NO_CHECKS'),
+        @('record-golden',      @('--rv_golden', "--write_golden=$base/golden"),                0, 'NO_CHECKS'),
+        @('record-doors',       @('--rv_doors', "--write_baseline=$base/doors_audit.txt"),      0, 'NO_CHECKS')
+    )
 }
 
 $rows = @()

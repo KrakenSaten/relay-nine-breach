@@ -11,7 +11,8 @@ extends RefCounted
 ##                  the engine reported non-finite transforms / script errors)
 ##   2  INVALID     the machine could not run the test meaningfully: frames
 ##                  were so slow that timing-dependent checks or measurements
-##                  mean nothing. Not a pass and not evidence of a defect.
+##                  mean nothing, or the test declared its reference unusable
+##                  here (invalidate()). Not a pass and not evidence of a defect.
 ##   3  INCOMPLETE  the run did not reach its end (crash, kill, watchdog).
 ##                  result.json is written as INCOMPLETE at start and only
 ##                  replaced by finish(), so a run that dies cannot look green.
@@ -76,6 +77,7 @@ static func attach(mode: String, out_dir: String):
 		"mode": mode, "out_dir": out_dir, "perf_mode": false, "checks": [],
 		"frames": 0, "slow_frames": 0, "real_s": 0.0, "worst_ms": 0.0,
 		"force_degraded": false, "tap": tap, "started_ms": Time.get_ticks_msec(),
+		"invalid": [], "metrics": {},
 	}
 	Game.set_meta(META, v.d)
 	v._write("INCOMPLETE", EXIT_INCOMPLETE, "run started; no verdict yet")
@@ -88,6 +90,18 @@ static func attach(mode: String, out_dir: String):
 func check(name: String, ok: bool, detail := "", timing_sensitive := true) -> bool:
 	d.checks.append({"name": name, "ok": ok, "detail": detail, "timing_sensitive": timing_sensitive})
 	return ok
+
+
+## Declare that this machine or setup cannot judge the test (for example a
+## reference image recorded on a different graphics adapter). The run ends
+## INVALID unless something already makes it a FAIL.
+func invalidate(reason: String) -> void:
+	d.invalid.append(reason)
+
+
+## Attach measurements to result.json (not checks; they decide nothing).
+func metric(name: String, value) -> void:
+	d.metrics[name] = value
 
 
 ## Legacy tests report by writing PASS / OK / FAIL into log lines. Any line
@@ -173,6 +187,10 @@ func finish() -> int:
 		verdict = "FAIL"
 		code = EXIT_FAIL
 		reason = "%d check(s) failed on a healthy machine" % failed.size()
+	elif not d.invalid.is_empty():
+		verdict = "INVALID"
+		code = EXIT_INVALID
+		reason = "; ".join(PackedStringArray(d.invalid))
 	elif not failed.is_empty():
 		verdict = "INVALID"
 		code = EXIT_INVALID
@@ -221,6 +239,7 @@ func _write(verdict: String, code: int, reason: String) -> void:
 		"checks": d.checks,
 		"engine_errors": {"non_finite": tap.nonfinite, "script": tap.script_errors, "other": tap.other_errors, "samples": tap.samples},
 		"environment": environment(),
+		"metrics": d.metrics,
 		"wall_seconds": snappedf((Time.get_ticks_msec() - d.started_ms) / 1000.0, 0.1),
 	}
 	d["last"] = [verdict, code, reason]

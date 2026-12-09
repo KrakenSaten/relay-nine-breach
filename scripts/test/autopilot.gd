@@ -3,6 +3,7 @@ extends Node
 ##   --autotest --shots=<dir>   scripted run: captures, AI combat log, mission flow
 ##   --bench --shots=<dir>      fly-through frame-time benchmark for all presets
 ##   --m4mission / --m4cp / --m4nav / --m4ai / --m4spots / --m4video  (see m4_tests.gd)
+##   --rv_fingerprint / --rv_golden [--perturb=<kind>]  (see m52_tests.gd)
 ##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete>  (see m51_tests.gd)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
@@ -21,6 +22,11 @@ var _ai_counts := {"attacks": 0, "states": {}, "roles": {}, "cover_moves": 0}
 var validation            # scripts/test/validation.gd
 var _timeout_s := 900.0   # real seconds for the whole process; --timeout=<s>
 var _finished := false
+## A script error can abort the test coroutine, after which nothing would ever
+## call _finish(). If errors were reported and the log has been silent this
+## long, end the run; the errors make it a FAIL.
+const STALL_AFTER_ERROR_S := 20.0
+var _last_log_ms := 0
 ## Deliberate frame-time degradation: sleep this long in every frame
 ## (--slowframes=<ms>, or set by --rv_slowframes). Reproduces a machine that
 ## cannot hold 15 FPS without needing one.
@@ -41,7 +47,7 @@ func run(m: Node) -> void:
 		elif a.begins_with("--slowframes="):
 			slow_ms = int(a.get_slice("=", 1))
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	var mode_args: Array = Array(OS.get_cmdline_user_args()).filter(func(a): return not a.begins_with("--shots=") and not a.begins_with("--timeout="))
+	var mode_args: Array = Array(OS.get_cmdline_user_args()).filter(func(a): return not (a.get_slice("=", 0) in ["--shots", "--timeout", "--baseline", "--write_baseline", "--golden", "--write_golden"]))
 	validation = load("res://scripts/test/validation.gd").attach(" ".join(mode_args), out_dir)
 	for pm in PERF_MODES:
 		if pm in OS.get_cmdline_user_args():
@@ -73,6 +79,12 @@ func run(m: Node) -> void:
 		await m4.perf()
 	elif "--m4load" in args:
 		await m4.combat_perf()
+	elif "--rv_fingerprint_selftest" in args:
+		await load("res://scripts/test/m52_tests.gd").new(self).fingerprint_selftest()
+	elif "--rv_fingerprint" in args:
+		await load("res://scripts/test/m52_tests.gd").new(self).fingerprint()
+	elif "--rv_golden" in args:
+		await load("res://scripts/test/m52_tests.gd").new(self).golden()
 	elif "--rv_stability" in args:
 		await load("res://scripts/test/m51_tests.gd").new(self).stability()
 	elif "--rv_slowframes" in args:
@@ -215,6 +227,10 @@ func _process(delta: float) -> void:
 	_last_us = now_us
 	if validation:
 		validation.frame(real_dt)
+		if not _finished and validation.d.tap.script_errors > 0 and Time.get_ticks_msec() - _last_log_ms > STALL_AFTER_ERROR_S * 1000.0:
+			L("STALLED: %d script error(s) and no progress for %.0f s; ending the run" % [validation.d.tap.script_errors, STALL_AFTER_ERROR_S])
+			_finish()
+			return
 		if not _finished and Time.get_ticks_msec() / 1000.0 > _timeout_s:
 			L("WATCHDOG: process alive for more than %.0f s; ending without a verdict" % _timeout_s)
 			_abort("watchdog: exceeded %.0f s" % _timeout_s)
@@ -231,6 +247,7 @@ func L(s: String) -> void:
 	var line := "[%7.2f] %s" % [Time.get_ticks_msec() / 1000.0, s]
 	log_lines.append(line)
 	print(line)
+	_last_log_ms = Time.get_ticks_msec()
 	if validation:
 		validation.note_log(s)
 
