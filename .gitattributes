@@ -25,3 +25,9 @@
 validation/baseline/**/*.txt text eol=lf
 validation/baseline/**/*.json text eol=lf
 *.webp binary
+
+# Scenes and text resources can hold multi-line strings (sign text); a CRLF
+# checkout would change those strings. Godot writes these files with LF.
+*.tscn text eol=lf
+*.tres text eol=lf
+*.gdshader text eol=lf

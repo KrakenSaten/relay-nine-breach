@@ -47,7 +47,8 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 	for d in [out_dir, out_dir.path_join("rooms"), mat_dir]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(d))
 	for f in DirAccess.get_files_at(mat_dir):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(mat_dir.path_join(f)))
+		if not f.ends_with(".uid"):      # keep the identifiers Godot assigned to the shader files
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(mat_dir.path_join(f)))
 	for f in DirAccess.get_files_at(out_dir.path_join("rooms")):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(out_dir.path_join("rooms").path_join(f)))
 	if DisplayServer.get_name() == "headless":
