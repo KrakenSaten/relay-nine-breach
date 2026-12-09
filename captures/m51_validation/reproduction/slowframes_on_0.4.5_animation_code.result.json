@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "detail": "82 % slow frames",
+      "name": "precondition: frames really were slower than the engine cap",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "2 wind-ups",
+      "name": "precondition: robots attacked during the slow spell (stiffest springs exercised)",
+      "ok": false,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "238 hit reactions",
+      "name": "precondition: robots took hit reactions during the slow spell",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "250576 errors",
+      "name": "renderer reported no non-finite transforms during or after the slow spell",
+      "ok": false,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "40 non-finite bones",
+      "name": "every robot bone transform is finite after pacing recovers",
+      "ok": false,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 resets",
+      "name": "no robot needed its non-finite recovery path",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 3,
+  "checks_total": 6,
+  "engine_errors": {
+    "non_finite": 250576,
+    "other": 0,
+    "samples": [
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)",
+      "Vector3 cannot be normalized, the elements must be finite. Making (0, 0, 0) as a fallback. (vector3.h:551 in normalize)"
+    ],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 2.0,
+    "degraded": true,
+    "export_build": false,
+    "frames": 339,
+    "renderer": "vulkan",
+    "slow_frames": 277,
+    "slow_share": 0.8171,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2057.4,
+    "window": "1920x1080",
+    "worst_frame_ms": 1704.2
+  },
+  "exit_code": 1,
+  "mode": "--autotest --rv_slowframes",
+  "reason": "engine reported 250576 non-finite value errors and 0 script errors",
+  "verdict": "FAIL",
+  "wall_seconds": 170.5
+}
