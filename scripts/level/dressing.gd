@@ -394,7 +394,7 @@ func _control_m3() -> void:
 	# Operator desk facing the relay console and the wall display.
 	k3(CONTROL_KIT, "control_desk_3", Vector3(27.0, 0.0, -32.8), 0, true, true)
 	for x in [25.6, 27.0, 28.4]:
-		k3(CONTROL_KIT, "office_chair", Vector3(x, 0.0, -31.9), 180 + randf_range(-25, 25))
+		k3(CONTROL_KIT, "office_chair", Vector3(x, 0.0, -31.9), 180 + b.rng.randf_range(-25, 25))
 	# Mimic board along the east wall: the room's landmark.
 	k3(CONTROL_KIT, "mimic_panel", Vector3(32.85, 2.35, -32.6), -90)
 	# Instrument racks and relay cabinets.
