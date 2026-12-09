@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cgm0i2v73cjqc"]
+
+[ext_resource type="Texture2D" uid="uid://cppck1s7rcgy2" path="res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_diff_1k.png" id="1_0wj86"]
+[ext_resource type="Texture2D" uid="uid://fjhybfc7rp7l" path="res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_arm_1k.jpg" id="2_lu5eb"]
+[ext_resource type="Texture2D" uid="uid://6h7gnfimne6a" path="res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_nor_gl_1k.jpg" id="3_80kcq"]
+
+[resource]
+resource_name = "korean_fire_extinguisher_01_glass"
+transparency = 4
+cull_mode = 2
+albedo_color = Color(1, 1, 1, 0.3)
+albedo_texture = ExtResource("1_0wj86")
+metallic = 1.0
+metallic_texture = ExtResource("2_lu5eb")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_lu5eb")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_80kcq")
+metadata/_gltf_primary_texture_coord = 0

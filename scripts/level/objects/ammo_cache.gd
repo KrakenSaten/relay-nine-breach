@@ -9,10 +9,10 @@ extends "res://scripts/level/objects/hold_station.gd"
 @export var pistol := 30
 @export var rifle_max := 60
 @export var pistol_max := 30
-@export_storage var readout: Label3D
-@export_storage var lamp: MeshInstance3D
-@export_storage var cans: Array[Node3D] = []
-@export_storage var glow: OmniLight3D
+@export var readout: Label3D
+@export var lamp: MeshInstance3D
+@export var cans: Array[Node3D] = []
+@export var glow: OmniLight3D
 
 func _ready() -> void:
 	super._ready()

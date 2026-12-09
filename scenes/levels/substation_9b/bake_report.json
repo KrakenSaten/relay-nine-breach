@@ -25,8 +25,8 @@
     },
     "control": {
       "dynamic": 5,
-      "fixtures": 44,
-      "nodes": 231,
+      "fixtures": 45,
+      "nodes": 232,
       "primitive_meshes": 24,
       "shapes": 19,
       "static": 46
@@ -57,8 +57,8 @@
     },
     "dock": {
       "dynamic": 4,
-      "fixtures": 68,
-      "nodes": 296,
+      "fixtures": 67,
+      "nodes": 295,
       "primitive_meshes": 35,
       "shapes": 38,
       "static": 92
@@ -120,6 +120,6 @@
       "static": 18
     }
   },
-  "scene_bytes": 1031462,
+  "scene_bytes": 989338,
   "seed": 9
 }

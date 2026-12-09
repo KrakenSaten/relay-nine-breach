@@ -3,3 +3,4 @@
 [resource]
 albedo_color = Color(0.05, 0.05, 0.055, 1)
 roughness = 0.9
+metadata/matlib_key = "flat_0d0d0eff_0.00_0.90_000000ff_0.00"

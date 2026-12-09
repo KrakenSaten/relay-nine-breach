@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d4jfius1okg5j"]
+
+[resource]
+resource_name = "painted_red"
+cull_mode = 2
+albedo_color = Color(0.76737565, 0.2716998, 0.22091636, 1)
+metallic = 0.2
+roughness = 0.5

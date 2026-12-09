@@ -5,7 +5,7 @@ extends StaticBody3D
 @export var room := ""
 var hp := 50.0
 var dead := false
-@export_storage var led: MeshInstance3D
+@export var led: MeshInstance3D
 
 
 func get_prompt(_p: Node) -> String:

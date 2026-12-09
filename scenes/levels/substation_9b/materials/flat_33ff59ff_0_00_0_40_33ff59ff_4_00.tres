@@ -6,3 +6,4 @@ roughness = 0.4
 emission_enabled = true
 emission = Color(0.2, 1, 0.35, 1)
 emission_energy_multiplier = 4.0
+metadata/matlib_key = "flat_33ff59ff_0.00_0.40_33ff59ff_4.00"

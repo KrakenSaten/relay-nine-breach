@@ -10,7 +10,8 @@ extends Level
 ##
 ##   rooms            RoomVolume nodes, registered in their stored order
 ##   references       nodes carrying the meta LEVEL_REFS ("level/doors/D1",
-##                    "ex/breakers/0", ...) are assigned to the named field
+##                    "level/_nav_blocks/blast", "ex/breakers/0", ...) are
+##                    assigned to the named field, in their recorded order
 ##   room lights      nodes carrying the meta ROOM_LIT are registered with
 ##                    that room's light switch
 ##   ambience         created at run time from bed_table, as in every mode
@@ -20,6 +21,14 @@ const ROOM_LIT := "room_lit"
 ## A node carrying this meta, Vector2(base yaw, +/- range) in degrees, gets a
 ## random yaw per launch in normal play, as the procedural build gives it.
 const COSMETIC_YAW := "cosmetic_yaw"
+## Meta on a saved material: the key under which MatLib caches that material.
+const MATLIB_KEY := "matlib_key"
+
+## The level's materials that MatLib also hands out at run time (door lamps,
+## beacon housings, ...). build() gives MatLib these objects, so code that asks
+## MatLib for one gets the object the level already uses instead of a second,
+## identical material.
+@export var matlib_materials: Array[Material] = []
 
 
 func build() -> void:
@@ -27,6 +36,9 @@ func build() -> void:
 		rng.seed = REFERENCE_SEED
 	else:
 		rng.randomize()
+	for m in matlib_materials:
+		if m and m.has_meta(MATLIB_KEY) and not MatLib._cache.has(m.get_meta(MATLIB_KEY)):
+			MatLib._cache[m.get_meta(MATLIB_KEY)] = m
 	nav = get_node("NavRegion")
 	dyn = get_node("Dynamic")
 	if nav_source_group != "":
@@ -42,13 +54,22 @@ func build() -> void:
 		Game.add_room(v.room_name, v.bounds)
 	# References and room lights.
 	expansion = ExpansionState.new(self)
+	# Tags are "<n>|<value>": registered in the order the builders did it, not
+	# in scene order (game code iterates these dictionaries and lists).
+	var refs: Array = []
+	var lit: Array = []
 	for n in find_children("*", "", true, false):
-		if n.has_meta(LEVEL_REFS):
-			for ref in n.get_meta(LEVEL_REFS):
-				_assign(String(ref), n)
-		if n.has_meta(ROOM_LIT):
-			for room in n.get_meta(ROOM_LIT):
-				_register_light(String(room), n)
+		for tag in n.get_meta(LEVEL_REFS, PackedStringArray()):
+			refs.append([String(tag), n])
+		for tag in n.get_meta(ROOM_LIT, PackedStringArray()):
+			lit.append([String(tag), n])
+	refs.sort_custom(func(a, b): return a[0] < b[0])
+	lit.sort_custom(func(a, b): return a[0] < b[0])
+	for r in refs:
+		_assign(r[0].get_slice("|", 1), r[1])
+	for r in lit:
+		_register_light(r[0].get_slice("|", 1), r[1])
+	for n in find_children("*", "", true, false):
 		if n.has_meta(COSMETIC_YAW) and not Game.autotest:
 			var cy: Vector2 = n.get_meta(COSMETIC_YAW)
 			var n3: Node3D = n
@@ -85,14 +106,16 @@ func _assign(ref: String, n: Node) -> void:
 	inner[j] = n
 
 
-func placed_nodes() -> Array:
+func placed_nodes(include_dynamic := true) -> Array:
 	var out: Array = []
 	for room in get_children():
 		if room is RoomVolume:
 			for group in room.get_children():
-				out.append_array(group.get_children())
+				if include_dynamic or group.name != "Dynamic":
+					out.append_array(group.get_children())
 	out.append_array(nav.get_children())
-	out.append_array(dyn.get_children())
+	if include_dynamic:
+		out.append_array(dyn.get_children())
 	for c in get_children():
 		if not (c is RoomVolume) and c != nav and c != dyn:
 			out.append(c)

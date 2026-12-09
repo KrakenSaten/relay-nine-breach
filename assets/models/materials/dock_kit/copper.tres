@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8a5oarwstd7d"]
+
+[resource]
+resource_name = "copper"
+cull_mode = 2
+albedo_color = Color(0.8962439, 0.6651851, 0.50638646, 1)
+metallic = 1.0
+roughness = 0.3

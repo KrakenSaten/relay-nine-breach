@@ -1,0 +1,17 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://4kma2ix5ur2v"]
+
+[ext_resource type="Texture2D" uid="uid://cxjgs11taq2p8" path="res://assets/models/ph/cardboard_box_01_cardboard_box_01_diff_1k.jpg" id="1_a6mju"]
+[ext_resource type="Texture2D" uid="uid://mpo3yrsp4e00" path="res://assets/models/ph/cardboard_box_01_cardboard_box_01_arm_1k.png" id="2_gl1qj"]
+[ext_resource type="Texture2D" uid="uid://dgl25icjm7guw" path="res://assets/models/ph/cardboard_box_01_cardboard_box_01_nor_gl_1k.jpg" id="3_ymalh"]
+
+[resource]
+resource_name = "cardboard_box_01"
+cull_mode = 2
+albedo_texture = ExtResource("1_a6mju")
+metallic_texture = ExtResource("2_gl1qj")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_gl1qj")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_ymalh")
+metadata/_gltf_primary_texture_coord = 0

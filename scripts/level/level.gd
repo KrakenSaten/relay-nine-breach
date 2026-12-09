@@ -308,9 +308,9 @@ func cover_sources() -> Array:
 
 ## Every object placed in the level, one entry per object (a wall box, a prop
 ## with its parts, a door, a light), whatever containers the level keeps them in.
-func placed_nodes() -> Array:
+func placed_nodes(include_dynamic := true) -> Array:
 	var out: Array = []
-	for parent in [self, nav, dyn]:
+	for parent in ([self, nav, dyn] if include_dynamic else [self, nav]):
 		for c in parent.get_children():
 			if c != nav and c != dyn:
 				out.append(c)

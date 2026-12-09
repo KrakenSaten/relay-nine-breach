@@ -2,7 +2,7 @@ extends "res://scripts/level/objects/hold_station.gd"
 ## Steam purge valve: floods a room with steam (robots' sight collapses).
 
 @export var room := ""
-@export_storage var volume: FogVolume
+@export var volume: FogVolume
 @export var center := Vector3.ZERO
 var cooldown := 0.0
 

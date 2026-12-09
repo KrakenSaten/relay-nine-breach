@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bljk46t6ic2wp"]
+
+[resource]
+resource_name = "rubber_cable"
+cull_mode = 2
+albedo_color = Color(0.11207495, 0.11207495, 0.11207495, 1)
+roughness = 0.72

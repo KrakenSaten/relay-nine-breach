@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkb6ol0faivm3"]
+
+[resource]
+resource_name = "robot_joint"
+cull_mode = 2
+albedo_color = Color(0.11207495, 0.11207495, 0.11774104, 1)
+metallic = 0.8
+roughness = 0.32

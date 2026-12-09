@@ -81,6 +81,8 @@ func run(m: Node) -> void:
 		await m4.combat_perf()
 	elif "--rv_fingerprint_selftest" in args:
 		await load("res://scripts/test/m52_tests.gd").new(self).fingerprint_selftest()
+	elif "--rv_state" in args:
+		await load("res://scripts/test/m52_tests.gd").new(self).component_state()
 	elif "--rv_fingerprint" in args:
 		await load("res://scripts/test/m52_tests.gd").new(self).fingerprint()
 	elif "--rv_golden" in args:

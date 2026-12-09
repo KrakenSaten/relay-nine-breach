@@ -1,11 +1,19 @@
 extends Node3D
 ## Sliding blast door (opens once, scripted).
 
-@export_storage var body: AnimatableBody3D
+@export var body: AnimatableBody3D
 @export var slide := Vector3.RIGHT * 2.5
 var opened := false
 var _t := -1.0
 @export_storage var _rest := Vector3.ZERO
+
+## Loaded from a scene: the body exists already. Its saved position cannot be
+## trusted (a body with sync_to_physics reads back its last physics position,
+## which was still the origin when the scene was written), so place it at rest.
+func _ready() -> void:
+	if body and not opened:
+		body.position = _rest
+
 
 func setup(leaf: Node3D, size: Vector3, offset := Vector3.ZERO) -> void:
 	body = AnimatableBody3D.new()

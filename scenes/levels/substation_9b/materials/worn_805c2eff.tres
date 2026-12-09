@@ -12,4 +12,4 @@ shader_parameter/tint = Color(0.5, 0.36, 0.18, 1)
 shader_parameter/alb = ExtResource("2_1xy8d")
 shader_parameter/arm = ExtResource("3_14bi0")
 shader_parameter/nrm = ExtResource("4_aojls")
-shader_parameter/scale = null
+metadata/matlib_key = "worn_805c2eff"

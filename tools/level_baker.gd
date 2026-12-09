@@ -1,7 +1,7 @@
 extends RefCounted
 ## Level baker: writes the procedurally built facility out as Godot scenes.
 ##
-##   godot --path . -- --bake-level
+##   godot --path . -- --bake-level        (not --headless; see bake())
 ##
 ## main.gd builds the reference level (LevelBuilder with the fixed seed, before
 ## the mission adds anything), hands it to bake(), and quits. Output, next to
@@ -19,7 +19,7 @@ extends RefCounted
 ##
 ## Rules it enforces:
 ##  * a mesh from an imported model is referenced, never copied into a scene
-##    (run tools/glb_external_meshes.gd first; the bake fails otherwise);
+##    (run tools/glb_external_resources.gd first; the bake fails otherwise);
 ##  * a material is saved once and shared by every room that uses it;
 ##  * identical primitive meshes and collision shapes share one resource
 ##    within a room scene;
@@ -34,6 +34,7 @@ var report := {}
 var problems: PackedStringArray = []
 var notes: PackedStringArray = []
 var _mat_files := {}       # material instance id -> file path
+var _shared_with_matlib: Array[Material] = []
 var _mat_names := {}       # file base name -> true
 var _shader_files := {}
 var _matlib_keys := {}     # material instance id -> MatLib cache key
@@ -49,6 +50,8 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(mat_dir.path_join(f)))
 	for f in DirAccess.get_files_at(out_dir.path_join("rooms")):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(out_dir.path_join("rooms").path_join(f)))
+	if DisplayServer.get_name() == "headless":
+		problems.append("the bake was started with --headless: data that only the renderer holds (MultiMesh instance transforms) cannot be read back and would be saved empty. Run it with a window")
 	for n in [level, level.nav, level.dyn]:
 		if not (n as Node3D).global_transform.is_equal_approx(Transform3D.IDENTITY):
 			problems.append("%s is not at the origin; the baker moves nodes between identity parents only" % n.name)
@@ -63,7 +66,7 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 			n.free()
 
 	# 2. Tag what other systems reach through fields, so BakedLevel can refill them.
-	_tag_refs(level, "level", ["nav", "dyn", "props_root", "_kit_root", "expansion", "_beds", "_nav_blocks", "rng"])
+	_tag_refs(level, "level", ["nav", "dyn", "props_root", "_kit_root", "expansion", "_beds", "rng"])
 	_tag_refs(level.expansion, "ex", ["level", "b", "kit", "env"])
 	for room in Game.rooms:
 		for l in Game.rooms[room].lights:
@@ -160,6 +163,7 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 	lv.extraction_pos = level.extraction_pos
 	lv.bed_table = level.bed_table.duplicate(true)
 	lv.nav_source_group = NAV_GROUP
+	lv.matlib_materials = _shared_with_matlib
 	var region := NavigationRegion3D.new()
 	region.name = "NavRegion"
 	lv.add_child(region)
@@ -195,7 +199,7 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 		bytes += text.length()
 		embedded += text.count("[sub_resource type=\"ArrayMesh\"")
 	if embedded != _counts.generated_meshes:
-		problems.append("%d ArrayMesh resources are embedded in the scenes but only %d generated meshes were expected: a model mesh has been copied into a scene (run tools/glb_external_meshes.gd and re-import)" % [embedded, _counts.generated_meshes])
+		problems.append("%d ArrayMesh resources are embedded in the scenes but only %d generated meshes were expected: a model mesh has been copied into a scene (run tools/glb_external_resources.gd and re-import)" % [embedded, _counts.generated_meshes])
 	report = {
 		"level": scene_path, "seed": Level.REFERENCE_SEED, "rooms": room_report,
 		"scene_bytes": bytes, "embedded_array_meshes": embedded, "references_moved_between_rooms": moved,
@@ -212,10 +216,19 @@ func bake(level: LevelBuilder, scene_path: String) -> int:
 
 
 # ------------------------------------------------------------------ references
+## Each tag carries a running number, "<n>|<value>", so that BakedLevel can
+## register things in the order the builders did: dictionaries and light lists
+## are iterated by game code, and their order must not depend on the scene tree.
+var _seq := 0
+
+
 func _add_meta(n: Node, key: String, value: String) -> void:
 	var cur: PackedStringArray = n.get_meta(key, PackedStringArray())
-	if not (value in cur):
-		cur.append(value)
+	for existing in cur:
+		if existing.get_slice("|", 1) == value:
+			return
+	cur.append("%06d|%s" % [_seq, value])
+	_seq += 1
 	n.set_meta(key, cur)
 
 
@@ -267,6 +280,8 @@ func _subtree_center(n: Node) -> Variant:
 		var a = null
 		if c is MeshInstance3D and c.mesh:
 			a = c.global_transform * c.mesh.get_aabb()
+		elif c is MultiMeshInstance3D and c.multimesh:
+			a = c.global_transform * c.multimesh.get_aabb()
 		elif c is CollisionShape3D and c.shape is BoxShape3D:
 			a = c.global_transform * AABB(-c.shape.size * 0.5, c.shape.size)
 		if a != null:
@@ -404,16 +419,51 @@ func _external_material(m: Material, user: Node) -> void:
 			_shader_files[sid] = spath
 			_counts.shaders += 1
 	var base: String = _matlib_keys.get(id, "")
+	if base != "":
+		m.set_meta(BakedLevel.MATLIB_KEY, base)
+		_shared_with_matlib.append(m)
 	if base == "":
 		base = "material_" + m.get_class().to_lower()
 	base = base.to_lower().validate_filename().replace(" ", "_").replace(".", "_").trim_prefix("_")
 	var name := _unique_name(base)
 	var file := mat_dir.path_join(name + ".tres")
+	# Which shader parameters the material leaves unset must be read before
+	# saving: saving reads every parameter, which fills in the defaults.
+	var unset := {}
+	if m is ShaderMaterial and m.shader:
+		for u in m.shader.get_shader_uniform_list():
+			if m.get_shader_parameter(u.name) == null:
+				unset["shader_parameter/%s = " % u.name] = true
 	if ResourceSaver.save(m, file) != OK:
 		problems.append("could not save material " + file)
+	if not unset.is_empty():
+		_strip_shader_params(unset, file)
+		for u in m.shader.get_shader_uniform_list():
+			if unset.has("shader_parameter/%s = " % u.name):
+				m.set_shader_parameter(u.name, null)
 	m.take_over_path(file)
 	_mat_files[id] = file
 	_counts.materials += 1
+
+
+## The saver writes every shader parameter, including those the material never
+## set (it reads back the shader's default for them). A material loaded from
+## that file would then carry explicit values where the original had none:
+## the same picture today, but no longer the same material, and it would stop
+## following the shader if a default changed. Remove the lines for parameters
+## the original leaves unset.
+func _strip_shader_params(unset: Dictionary, file: String) -> void:
+	var kept := PackedStringArray()
+	for line in FileAccess.get_file_as_string(file).split(char(10)):
+		var drop := false
+		for prefix in unset:
+			if line.begins_with(prefix):
+				drop = true
+		if not drop:
+			kept.append(line)
+	var f := FileAccess.open(file, FileAccess.WRITE)
+	f.store_string(char(10).join(kept))
+	f.close()
 
 
 func _unique_name(base: String) -> String:

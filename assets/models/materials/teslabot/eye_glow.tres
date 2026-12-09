@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bmemca5d8mjo1"]
+
+[resource]
+resource_name = "eye_glow"
+cull_mode = 2
+albedo_color = Color(0.5370987, 0.15170372, 0.061008543, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.3491902, 0.11207495, 1)
+emission_energy_multiplier = 1.8

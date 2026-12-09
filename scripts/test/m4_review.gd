@@ -32,8 +32,8 @@ func W(t: float) -> void:
 
 func _visual_items() -> Array:
 	var items := []
-	for parent in [lv, lv.nav]:
-		for c in parent.get_children():
+	for parent in [lv]:   # every placed object except doors and interactables, however the level groups them
+		for c in lv.placed_nodes(false):
 			if not (c is Node3D) or c.name == "Dynamic" or c is Light3D or c is Decal or c is NavigationRegion3D or c is StaticBody3D or c is ReflectionProbe or c is Area3D or c is FogVolume:
 				continue
 			if not (c as Node3D).visible:

@@ -4,9 +4,9 @@ extends StaticBody3D
 signal destroyed
 @export var hp := 420.0
 var dead := false
-@export_storage var intact: Node3D
-@export_storage var broken: Node3D
-@export_storage var glow: OmniLight3D
+@export var intact: Node3D
+@export var broken: Node3D
+@export var glow: OmniLight3D
 
 func _ready() -> void:
 	collision_layer = 1

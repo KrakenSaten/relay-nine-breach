@@ -1,9 +1,9 @@
 extends "res://scripts/level/objects/hold_station.gd"
 ## Main breaker: a hold station that throws a lever and lights lamps.
 
-@export_storage var lever: Node3D
-@export_storage var lamp_on: Node3D
-@export_storage var lamp_off: Node3D
+@export var lever: Node3D
+@export var lamp_on: Node3D
+@export var lamp_off: Node3D
 var thrown := false
 var _a := 0.0
 

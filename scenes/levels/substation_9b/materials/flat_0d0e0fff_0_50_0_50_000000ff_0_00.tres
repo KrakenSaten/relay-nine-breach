@@ -4,3 +4,4 @@
 albedo_color = Color(0.05, 0.055, 0.06, 1)
 metallic = 0.5
 roughness = 0.5
+metadata/matlib_key = "flat_0d0e0fff_0.50_0.50_000000ff_0.00"
