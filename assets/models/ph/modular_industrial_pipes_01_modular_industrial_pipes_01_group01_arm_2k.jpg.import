@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bahshoitj5tcm"
-path="res://.godot/imported/modular_industrial_pipes_01_modular_industrial_pipes_01_group01_arm_2k.jpg-14bd0bf00ef8af65b94d93a6cf934a85.ctex"
+path.bptc="res://.godot/imported/modular_industrial_pipes_01_modular_industrial_pipes_01_group01_arm_2k.jpg-14bd0bf00ef8af65b94d93a6cf934a85.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "36807381e1c95a55e71274bc76b17daa"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/modular_industrial_pipes_01_modular_industrial_pipes_01_group01_arm_2k.jpg"
-dest_files=["res://.godot/imported/modular_industrial_pipes_01_modular_industrial_pipes_01_group01_arm_2k.jpg-14bd0bf00ef8af65b94d93a6cf934a85.ctex"]
+dest_files=["res://.godot/imported/modular_industrial_pipes_01_modular_industrial_pipes_01_group01_arm_2k.jpg-14bd0bf00ef8af65b94d93a6cf934a85.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

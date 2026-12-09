@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2ox4puyo55q2"
-path="res://.godot/imported/worn_metal_rack_worn_metal_rack_arm_1k.jpg-5b8bcddb4ec79cc1541e35106894693a.ctex"
+path.bptc="res://.godot/imported/worn_metal_rack_worn_metal_rack_arm_1k.jpg-5b8bcddb4ec79cc1541e35106894693a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "720a7074248972552ffe288106532566"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/worn_metal_rack_worn_metal_rack_arm_1k.jpg"
-dest_files=["res://.godot/imported/worn_metal_rack_worn_metal_rack_arm_1k.jpg-5b8bcddb4ec79cc1541e35106894693a.ctex"]
+dest_files=["res://.godot/imported/worn_metal_rack_worn_metal_rack_arm_1k.jpg-5b8bcddb4ec79cc1541e35106894693a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

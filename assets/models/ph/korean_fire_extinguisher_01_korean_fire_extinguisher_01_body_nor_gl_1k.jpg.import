@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://lknmxgl5mhrb"
-path="res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg-39ac27675a55ca221e9159739f3d84b8.ctex"
+path.s3tc="res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg-39ac27675a55ca221e9159739f3d84b8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c2f33b2f7a0b8824e7dc0234f8476f8a"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg-39ac27675a55ca221e9159739f3d84b8.ctex"]
+dest_files=["res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg-39ac27675a55ca221e9159739f3d84b8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

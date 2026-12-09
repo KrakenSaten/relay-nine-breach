@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct6viner5i46d"
-path="res://.godot/imported/security_camera_02_security_camera_02_diff_1k.jpg-7f796543a3ce67e2e9b97450813d42ce.ctex"
+path.bptc="res://.godot/imported/security_camera_02_security_camera_02_diff_1k.jpg-7f796543a3ce67e2e9b97450813d42ce.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "2d599f38ac001778cbbb85a76122847a"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/security_camera_02_security_camera_02_diff_1k.jpg"
-dest_files=["res://.godot/imported/security_camera_02_security_camera_02_diff_1k.jpg-7f796543a3ce67e2e9b97450813d42ce.ctex"]
+dest_files=["res://.godot/imported/security_camera_02_security_camera_02_diff_1k.jpg-7f796543a3ce67e2e9b97450813d42ce.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
