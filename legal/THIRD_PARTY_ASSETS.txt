@@ -1,0 +1,94 @@
+RELAY NINE: BREACH - THIRD-PARTY ASSETS
+
+Third-party material in this game is limited to the public-domain (CC0 1.0)
+assets listed below. CC0 does not require attribution; the authors are
+credited here with thanks. Everything else (weapons, Teslabot, facility kit,
+decals, synthesised audio, code) was made for this project.
+
+CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/
+
+MODELS AND TEXTURES - Poly Haven (https://polyhaven.com), CC0 1.0
+
+  School Chair 01 by Ethan Place (All)  -  https://polyhaven.com/a/SchoolChair_01
+  Barrel 03 by Serhii Khromov (All)  -  https://polyhaven.com/a/barrel_03
+  Blue Metal Plate  -  https://polyhaven.com/a/blue_metal_plate
+  Book Pattern by Rob Tuytel (All)  -  https://polyhaven.com/a/book_pattern
+  Brown Leather by Rob Tuytel (All)  -  https://polyhaven.com/a/brown_leather
+  Cardboard Box 01 by Rahul Chaudhary (All)  -  https://polyhaven.com/a/cardboard_box_01
+  Concrete Floor Painted  -  https://polyhaven.com/a/concrete_floor_painted
+  Concrete Wall 004 by Dario Barresi (Processing), Charlotte Baglioni (Photography)  -  https://polyhaven.com/a/concrete_wall_004
+  Concrete Wall 008  -  https://polyhaven.com/a/concrete_wall_008
+  Concrete Wall 009 by Charlotte Baglioni (All)  -  https://polyhaven.com/a/concrete_wall_009
+  Container Side by Dimitrios Savva (All)  -  https://polyhaven.com/a/container_side
+  Corrugated Iron 02  -  https://polyhaven.com/a/corrugated_iron_02
+  Denim Fabric 05 by colormass (Photography), Rico Cilliers (Processing)  -  https://polyhaven.com/a/denim_fabric_05
+  Factory Wall  -  https://polyhaven.com/a/factory_wall
+  Fire Alarm by Slinc (All)  -  https://polyhaven.com/a/fire_alarm
+  Green Metal Rust  -  https://polyhaven.com/a/green_metal_rust
+  Hand Truck by Mutanzom3D (All)  -  https://polyhaven.com/a/hand_truck
+  Hangar Concrete Floor  -  https://polyhaven.com/a/hangar_concrete_floor
+  Hanging Industrial Lamp by Kuutti Siitonen (All)  -  https://polyhaven.com/a/hanging_industrial_lamp
+  Industrial Wall Lamp by Kuutti Siitonen (All)  -  https://polyhaven.com/a/industrial_wall_lamp
+  Korean Fire Extinguisher 01 by UM JOORIN (All)  -  https://polyhaven.com/a/korean_fire_extinguisher_01
+  Ladder Sectioned 01 by MP (All)  -  https://polyhaven.com/a/ladder_sectioned_01
+  Metal Office Desk by Ulan Cabanilla (All)  -  https://polyhaven.com/a/metal_office_desk
+  Metal Plate  -  https://polyhaven.com/a/metal_plate
+  Metal Plate 02 by Rob Tuytel (All)  -  https://polyhaven.com/a/metal_plate_02
+  Metal Tool Chest by Yann Kervran (Rigging), John Hutcheson (Modeling & Texturing)  -  https://polyhaven.com/a/metal_tool_chest
+  Modular Electric Cables by Kuutti Siitonen (All)  -  https://polyhaven.com/a/modular_electric_cables
+  Modular Industrial Pipes 01 by Jorge Camacho (All)  -  https://polyhaven.com/a/modular_industrial_pipes_01
+  Painted Concrete 02 by Rob Tuytel (All)  -  https://polyhaven.com/a/painted_concrete_02
+  Painted Metal Shutter  -  https://polyhaven.com/a/painted_metal_shutter
+  Polystyrene by Dario Barresi (Processing), Dimitrios Savva (Photography)  -  https://polyhaven.com/a/polystyrene
+  Power Box 01 by Rico Cilliers (Modeling & Texturing), Yann Kervran (Rigging)  -  https://polyhaven.com/a/power_box_01
+  Rubber Tiles by Amal Kumar (All)  -  https://polyhaven.com/a/rubber_tiles
+  Rusty Metal Grid  -  https://polyhaven.com/a/rusty_metal_grid
+  Rusty Metal Sheet by Amal Kumar (All)  -  https://polyhaven.com/a/rusty_metal_sheet
+  Rusty Painted Metal  -  https://polyhaven.com/a/rusty_painted_metal
+  Security Camera 02 by Garrison Gager (Modeling & Texturing), Yann Kervran (Rigging)  -  https://polyhaven.com/a/security_camera_02
+  Utility Box 01 by James Ray Cock (All)  -  https://polyhaven.com/a/utility_box_01
+  Utility Box 02 by James Ray Cock (All)  -  https://polyhaven.com/a/utility_box_02
+  Worn Metal Rack by Luca B (All)  -  https://polyhaven.com/a/worn_metal_rack
+
+SOUND RECORDINGS - OpenGameArt (https://opengameart.org), CC0
+
+Used as source recordings; edited, layered and mixed for this game.
+
+  (defect) motor loop by qubodup  -  https://opengameart.org/content/defect-motor-loop
+  100 CC0 metal and wood SFX by rubberduck  -  https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  100 CC0 SFX #2 by rubberduck  -  https://opengameart.org/content/100-cc0-sfx-2
+  30 CC0 SFX loops by rubberduck  -  https://opengameart.org/content/30-cc0-sfx-loops
+  50 RPG sound effects by Kenney  -  https://opengameart.org/content/50-rpg-sound-effects
+  51 UI sound effects (buttons, switches and clicks) by Kenney  -  https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks
+  68 Workshop Sounds by bart  -  https://opengameart.org/content/68-workshop-sounds
+  75 CC0 breaking / falling / hit sfx by rubberduck  -  https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  Airvent Loop by Longor  -  https://opengameart.org/content/airvent-loop
+  Chain winch sounds by bart  -  https://opengameart.org/content/chain-winch-sounds
+  Creaky Door Hinge Spooky by w.forster.1 (OpenGameArt user)  -  https://opengameart.org/content/creaky-door-hinge-spooky
+  Door Lock Sounds by Cough-E  -  https://opengameart.org/content/door-lock-sounds
+  Door Open, Door Close Set by qubodup  -  https://opengameart.org/content/door-open-door-close-set
+  Electricity Sound Effects by BMacZero  -  https://opengameart.org/content/electricity-sound-effects-0
+  Electronic device loop by qubodup  -  https://opengameart.org/content/electronic-device-loop
+  Equipment Click by LFA  -  https://opengameart.org/content/equipment-click
+  Fantozzi's Footsteps (Grass/Sand & Stone) by Fantozzi (Submitted by qubodup)  -  https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+  Footsteps Leather, Cloth, Armor by HaelDB  [CC0 (dual-licensed: OGA-BY 3.0 / CC0; used under CC0)]  -  https://opengameart.org/content/footsteps-leather-cloth-armor
+  Generator (loop) by YCbCr  -  https://opengameart.org/content/generator-loop
+  Gun Reload Sound Effects by BMacZero  -  https://opengameart.org/content/gun-reload-sound-effects
+  Handgun Reload Sound Effect by zer0_sol  -  https://opengameart.org/content/handgun-reload-sound-effect
+  Heartbeat (single sound) by Independent.nu (Submitted by qubodup)  -  https://opengameart.org/content/heartbeat-single-sound
+  Interface Sounds by Kenney  -  https://opengameart.org/content/interface-sounds
+  Mechanical Sounds by BMacZero  -  https://opengameart.org/content/mechanical-sounds
+  Metal clang sounds by bart  -  https://opengameart.org/content/metal-clang-sounds
+  Metal footsteps on concrete by Thimras  -  https://opengameart.org/content/metal-footsteps-on-concrete
+  Metal Impact Sounds by BMacZero  -  https://opengameart.org/content/metal-impact-sounds
+  Metal Interactions by qubodup  -  https://opengameart.org/content/metal-interactions
+  Sci-Fi Sounds by Kenney  -  https://opengameart.org/content/sci-fi-sounds
+  SFX - Circuit breaker by CleytonKauffman  -  https://opengameart.org/content/sfx-circuit-breaker
+  Shotgun Reload Sound effects by zer0_sol  -  https://opengameart.org/content/shotgun-reload-sound-effects
+  Steam release sounds by bart  -  https://opengameart.org/content/steam-release-sounds
+  The Free Firearm Sound Library by Ben Jaszczak, et al. (Submitted by bart)  -  https://opengameart.org/content/the-free-firearm-sound-library
+
+FONTS
+
+  The interface uses fonts installed with Windows (Bahnschrift, Segoe UI,
+  Cascadia Mono / Consolas). No font files are distributed with the game.
