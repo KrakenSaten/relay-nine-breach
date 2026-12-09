@@ -88,7 +88,9 @@ func _ready() -> void:
 	var ap_path := "res://scripts/test/autopilot.gd"
 	var ui_flow := Game.autotest and "--ui_flow" in OS.get_cmdline_user_args() and ResourceLoader.exists(ap_path)
 	if Game.autotest and not ui_flow and ResourceLoader.exists(ap_path):
-		var ap: Node = load(ap_path).new()
+		var ap: Node = _new_autopilot(ap_path)
+		if ap == null:
+			return
 		ap.name = "Autopilot"
 		add_child(ap)
 		if mission.restoring:
@@ -102,10 +104,23 @@ func _ready() -> void:
 	else:
 		menus.open("briefing")
 	if ui_flow:
-		var ap: Node = load(ap_path).new()
+		var ap: Node = _new_autopilot(ap_path)
+		if ap == null:
+			return
 		ap.name = "Autopilot"
 		add_child(ap)
 		ap.run(self)
+
+
+## A validation run whose harness does not load must end, with the INCOMPLETE
+## exit code, instead of leaving an input-less game window open for ever.
+func _new_autopilot(path: String) -> Node:
+	var script: GDScript = load(path)
+	if script == null or not script.can_instantiate():
+		push_error("Validation harness failed to load (%s); ending with exit code 3 (INCOMPLETE)." % path)
+		get_tree().quit(3)
+		return null
+	return script.new()
 
 
 func _setup_env() -> void:
