@@ -39,7 +39,73 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"meshes": {
+"metal_tool_chest_BezierCurve_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_BezierCurve_001.res",
+"save_to_file/path": "uid://bd3j7hixjuhbk"
+},
+"metal_tool_chest_BezierCurve_003": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_BezierCurve_003.res",
+"save_to_file/path": "uid://ca0gfxkvg3vyj"
+},
+"metal_tool_chest_Cube_031": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_Cube_031.res",
+"save_to_file/path": "uid://7hryfwrdhr7t"
+},
+"metal_tool_chest_Cube_035": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_Cube_035.res",
+"save_to_file/path": "uid://8qjxh07mt85m"
+},
+"metal_tool_chest_Cylinder_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_Cylinder_001.res",
+"save_to_file/path": "uid://b4lrd7g7hxk37"
+},
+"metal_tool_chest_Plane_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_Plane_001.res",
+"save_to_file/path": "uid://5qggo07qs140"
+},
+"metal_tool_chest_Plane_011": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_tool_chest/metal_tool_chest_Plane_011.res",
+"save_to_file/path": "uid://ux1owf3swabk"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

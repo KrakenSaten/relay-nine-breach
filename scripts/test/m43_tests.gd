@@ -8,7 +8,7 @@ var ap
 var main
 var player: Player
 var m: Mission
-var lv: LevelBuilder
+var lv: Level
 
 
 func _init(autopilot) -> void:

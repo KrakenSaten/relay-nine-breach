@@ -1,8 +1,8 @@
 extends StaticBody3D
 ## Readable log terminal for environmental storytelling.
 
-var title := "LOG"
-var lines: PackedStringArray = []
+@export var title := "LOG"
+@export var lines: PackedStringArray = []
 var _read := false
 
 

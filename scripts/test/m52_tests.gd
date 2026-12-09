@@ -158,7 +158,7 @@ func fingerprint() -> void:
 	var meta := {
 		"level": "substation_9b",
 		"game_version": str(ProjectSettings.get_setting("application/config/version")),
-		"level_seed": LevelBuilder.REFERENCE_SEED,
+		"level_seed": Level.REFERENCE_SEED,
 		"entries": total,
 	}
 	var text: String = fp.to_text(meta)
@@ -388,7 +388,7 @@ func golden() -> void:
 			"environment": env, "settle_frames": SETTLE_FRAMES,
 			"stored_size": "%dx%d" % [STORE_SIZE.x, STORE_SIZE.y],
 			"game_version": str(ProjectSettings.get_setting("application/config/version")),
-			"level_seed": LevelBuilder.REFERENCE_SEED,
+			"level_seed": Level.REFERENCE_SEED,
 		}
 		_store(write_dir.path_join("golden.json"), JSON.stringify(meta, "  ") + "\n")
 		L("  reference written: %s (no comparison in this run)" % write_dir)

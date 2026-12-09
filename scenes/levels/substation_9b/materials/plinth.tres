@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_009/albedo.jpg" id="1_weyiv"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_009/arm.jpg" id="2_b3fxj"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_009/normal.jpg" id="3_5ud85"]
+
+[resource]
+albedo_color = Color(0.7, 0.7, 0.68, 1)
+albedo_texture = ExtResource("1_weyiv")
+roughness_texture = ExtResource("2_b3fxj")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_5ud85")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_b3fxj")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5

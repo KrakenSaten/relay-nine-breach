@@ -11,7 +11,7 @@ var ap
 var main
 var player: Player
 var m: Mission
-var lv: LevelBuilder
+var lv: Level
 
 
 func _init(autopilot) -> void:
@@ -109,7 +109,7 @@ func doors() -> void:
 		d.locked = was_locked
 	L("DOORS with contacts: %d (of %d door/side cases)" % [problems, lv.doors.size() * 2])
 	# Interactive / dynamic objects (absent from the static audit)
-	var ex: Expansion = m.ex
+	var ex: ExpansionState = m.ex
 	var objs := [["lockdown_panel", ex.lockdown_panel], ["breaker_A", ex.breakers[0]], ["breaker_B", ex.breakers[1]], ["lift_panel", ex.lift_panel], ["steam_valve", ex.steam_valve]]
 	for i in ex.capacitors.size():
 		objs.append(["capacitor_%d" % i, ex.capacitors[i]])

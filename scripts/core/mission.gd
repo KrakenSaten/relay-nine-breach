@@ -24,8 +24,8 @@ const RESTORE_MIN_RIFLE := 90
 const RESTORE_MIN_PISTOL := 30
 
 var main: Node
-var level: LevelBuilder
-var ex: Expansion
+var level: Level
+var ex: ExpansionState
 var director: Director
 var stage := "infiltrate"
 var flags := {"lockdown": false, "power": 0, "upload": false, "complication": false, "caps": [false, false, false], "core": false, "lift": false}
@@ -41,7 +41,7 @@ var _events: Array = []  # [time_left, Callable, label]
 var _arc_t := 5.0
 
 
-func setup(m: Node, lvl: LevelBuilder) -> void:
+func setup(m: Node, lvl: Level) -> void:
 	main = m
 	level = lvl
 	ex = lvl.expansion

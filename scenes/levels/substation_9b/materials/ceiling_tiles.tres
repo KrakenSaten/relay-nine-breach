@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/polystyrene/albedo.jpg" id="1_k65ik"]
+[ext_resource type="Texture2D" path="res://assets/textures/polystyrene/arm.jpg" id="2_xkh2a"]
+[ext_resource type="Texture2D" path="res://assets/textures/polystyrene/normal.jpg" id="3_vl7l8"]
+
+[resource]
+albedo_color = Color(0.7, 0.7, 0.68, 1)
+albedo_texture = ExtResource("1_k65ik")
+roughness_texture = ExtResource("2_xkh2a")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_vl7l8")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_xkh2a")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5

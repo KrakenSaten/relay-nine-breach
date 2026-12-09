@@ -21,7 +21,7 @@ static var _plan := {}   # the facility geometry never changes, so it survives s
 
 
 ## Footprints of the static collision boxes, classified for drawing.
-static func plan(level: LevelBuilder) -> Dictionary:
+static func plan(level: Level) -> Dictionary:
 	if not _plan.is_empty():
 		return _plan
 	var walls: Array[PackedVector2Array] = []
@@ -78,9 +78,9 @@ static func xz(v: Vector3) -> Vector2:
 
 ## Everything the briefing shows about the operation, from the live mission.
 static func gather(main: Node) -> Dictionary:
-	var level: LevelBuilder = main.level
+	var level: Level = main.level
 	var mission: Mission = main.mission
-	var ex: Expansion = level.expansion
+	var ex: ExpansionState = level.expansion
 	var rooms := []
 	for id in Game.rooms:
 		var a: AABB = Game.rooms[id].aabb

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/albedo.jpg" id="1_rxys4"]
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/normal.jpg" id="2_16twy"]
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/arm.jpg" id="3_8md55"]
+
+[resource]
+albedo_color = Color(0.99, 1.008, 1.0259999, 1.8)
+metallic = 0.9
+roughness = 0.42
+roughness_texture = ExtResource("3_8md55")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2_16twy")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = ExtResource("1_rxys4")
+detail_normal = ExtResource("2_16twy")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true

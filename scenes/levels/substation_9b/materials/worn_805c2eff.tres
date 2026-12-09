@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/levels/substation_9b/materials/shader_e0d24ab8.gdshader" id="1_2fstg"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/albedo.jpg" id="2_1xy8d"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="3_14bi0"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="4_aojls"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_2fstg")
+shader_parameter/tint = Color(0.5, 0.36, 0.18, 1)
+shader_parameter/alb = ExtResource("2_1xy8d")
+shader_parameter/arm = ExtResource("3_14bi0")
+shader_parameter/nrm = ExtResource("4_aojls")
+shader_parameter/scale = null

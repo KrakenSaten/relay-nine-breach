@@ -39,7 +39,451 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"meshes": {
+"modular_electric_cables_BézierCurve_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_002.res",
+"save_to_file/path": "uid://cenwtxd1yjw1v"
+},
+"modular_electric_cables_BézierCurve_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_004.res",
+"save_to_file/path": "uid://b1su145vekbg4"
+},
+"modular_electric_cables_BézierCurve_005": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_005.res",
+"save_to_file/path": "uid://du2n3lqyib2jf"
+},
+"modular_electric_cables_BézierCurve_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_006.res",
+"save_to_file/path": "uid://cns23hvhfcnlp"
+},
+"modular_electric_cables_BézierCurve_007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_007.res",
+"save_to_file/path": "uid://b7g05suntkrty"
+},
+"modular_electric_cables_BézierCurve_008": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_008.res",
+"save_to_file/path": "uid://deyr1xaucbtmd"
+},
+"modular_electric_cables_BézierCurve_009": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_009.res",
+"save_to_file/path": "uid://cf11r72om8bb4"
+},
+"modular_electric_cables_BézierCurve_010": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_010.res",
+"save_to_file/path": "uid://bcga8h2hlvhqs"
+},
+"modular_electric_cables_BézierCurve_013": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_013.res",
+"save_to_file/path": "uid://u7x6epecqbml"
+},
+"modular_electric_cables_BézierCurve_015": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_015.res",
+"save_to_file/path": "uid://oosdjlfvht0h"
+},
+"modular_electric_cables_BézierCurve_017": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_017.res",
+"save_to_file/path": "uid://vg20336noqa4"
+},
+"modular_electric_cables_BézierCurve_018": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_018.res",
+"save_to_file/path": "uid://bdbrqpe1yo2vk"
+},
+"modular_electric_cables_BézierCurve_019": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_019.res",
+"save_to_file/path": "uid://foa2fx2vsff6"
+},
+"modular_electric_cables_BézierCurve_021": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_021.res",
+"save_to_file/path": "uid://b0f7fh4as3wvr"
+},
+"modular_electric_cables_BézierCurve_022": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_022.res",
+"save_to_file/path": "uid://bddnkowj6fxn7"
+},
+"modular_electric_cables_BézierCurve_023": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_023.res",
+"save_to_file/path": "uid://dqrkusydd3pkq"
+},
+"modular_electric_cables_BézierCurve_024": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_024.res",
+"save_to_file/path": "uid://b36kgts7hx0d5"
+},
+"modular_electric_cables_BézierCurve_026": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_026.res",
+"save_to_file/path": "uid://x45dk3dvo6dh"
+},
+"modular_electric_cables_BézierCurve_027": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_027.res",
+"save_to_file/path": "uid://b88ub7t6j0rn2"
+},
+"modular_electric_cables_BézierCurve_030": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_030.res",
+"save_to_file/path": "uid://pudj13ugjhg1"
+},
+"modular_electric_cables_BézierCurve_031": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_031.res",
+"save_to_file/path": "uid://ctd321p4c3ybs"
+},
+"modular_electric_cables_BézierCurve_033": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_033.res",
+"save_to_file/path": "uid://c3tivhttpuo2"
+},
+"modular_electric_cables_BézierCurve_035": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_035.res",
+"save_to_file/path": "uid://t1uyfenkkpje"
+},
+"modular_electric_cables_BézierCurve_036": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_036.res",
+"save_to_file/path": "uid://bn88iaqdt5dku"
+},
+"modular_electric_cables_BézierCurve_038": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_038.res",
+"save_to_file/path": "uid://cjy5t4k36crtp"
+},
+"modular_electric_cables_BézierCurve_039": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_039.res",
+"save_to_file/path": "uid://c26m3go2qof0l"
+},
+"modular_electric_cables_BézierCurve_041": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_041.res",
+"save_to_file/path": "uid://c5fui77p0ked8"
+},
+"modular_electric_cables_BézierCurve_044": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_044.res",
+"save_to_file/path": "uid://0x7malbvmc7q"
+},
+"modular_electric_cables_BézierCurve_047": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_047.res",
+"save_to_file/path": "uid://oh7xhaen1mkf"
+},
+"modular_electric_cables_BézierCurve_048": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_048.res",
+"save_to_file/path": "uid://cv1ssppy6nlab"
+},
+"modular_electric_cables_BézierCurve_050": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_050.res",
+"save_to_file/path": "uid://cbevlrxdvv7s7"
+},
+"modular_electric_cables_BézierCurve_054": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_054.res",
+"save_to_file/path": "uid://ccy0lusksvbpo"
+},
+"modular_electric_cables_BézierCurve_060": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_060.res",
+"save_to_file/path": "uid://b00cb4oy0xjib"
+},
+"modular_electric_cables_BézierCurve_063": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_063.res",
+"save_to_file/path": "uid://b6vtotfj05d22"
+},
+"modular_electric_cables_BézierCurve_064": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_064.res",
+"save_to_file/path": "uid://dj4etx3vagbgi"
+},
+"modular_electric_cables_BézierCurve_068": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_068.res",
+"save_to_file/path": "uid://c8rl66r6elwah"
+},
+"modular_electric_cables_BézierCurve_070": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_070.res",
+"save_to_file/path": "uid://cpdbkj4bqo04q"
+},
+"modular_electric_cables_BézierCurve_072": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_072.res",
+"save_to_file/path": "uid://d3lcww31wtrvi"
+},
+"modular_electric_cables_BézierCurve_074": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_074.res",
+"save_to_file/path": "uid://cthp2q3b25uaq"
+},
+"modular_electric_cables_BézierCurve_076": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_076.res",
+"save_to_file/path": "uid://b4a3xolrfpo71"
+},
+"modular_electric_cables_BézierCurve_078": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_078.res",
+"save_to_file/path": "uid://bf7ryht4147rt"
+},
+"modular_electric_cables_BézierCurve_079": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_BézierCurve_079.res",
+"save_to_file/path": "uid://crpi55by5d7gn"
+},
+"modular_electric_cables_Cube_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_004.res",
+"save_to_file/path": "uid://cfxlnau31qxl0"
+},
+"modular_electric_cables_Cube_033": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_033.res",
+"save_to_file/path": "uid://ul1cqxoe153y"
+},
+"modular_electric_cables_Cube_039": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_039.res",
+"save_to_file/path": "uid://bd6hv72kkt6pr"
+},
+"modular_electric_cables_Cube_042": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_042.res",
+"save_to_file/path": "uid://bg1yuubu624h"
+},
+"modular_electric_cables_Cube_056": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_056.res",
+"save_to_file/path": "uid://bmd5fuak463h2"
+},
+"modular_electric_cables_Cube_057": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_057.res",
+"save_to_file/path": "uid://bi1w4yhyrv8mb"
+},
+"modular_electric_cables_Cube_058": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/modular_electric_cables/modular_electric_cables_Cube_058.res",
+"save_to_file/path": "uid://bs8qn5yxw4sbr"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

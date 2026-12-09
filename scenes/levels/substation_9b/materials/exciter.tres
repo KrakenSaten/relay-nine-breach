@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate/albedo.jpg" id="1_2ssqi"]
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate/arm.jpg" id="2_8wl2e"]
+[ext_resource type="Texture2D" path="res://assets/textures/blue_metal_plate/normal.jpg" id="3_4wflg"]
+
+[resource]
+albedo_color = Color(0.5, 0.56, 0.62, 1)
+albedo_texture = ExtResource("1_2ssqi")
+metallic = 0.5
+metallic_texture = ExtResource("2_8wl2e")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_8wl2e")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_4wflg")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_8wl2e")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5
