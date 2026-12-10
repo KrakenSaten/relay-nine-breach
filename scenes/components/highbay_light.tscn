@@ -9,10 +9,10 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/env_kit/env_kit_lamp_bulb.res" id="7_ek62f"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ffd9a6ff_0_00_0_40_ffcc8cff_4_00.tres" id="8_u53sb"]
 
-[node name="HighbayLight" type="Node3D" unique_id=1934129607]
+[node name="HighbayLight" type="Node3D" unique_id=318925148]
 script = ExtResource("1_gcpg6")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=111949225 groups=["room_switched"]]
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1507128045 groups=["room_switched"]]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 light_color = Color(1, 0.8, 0.6, 1)
 light_energy = 11.0
@@ -25,10 +25,10 @@ spot_range = 10.0
 spot_angle = 60.0
 spot_angle_attenuation = 0.8
 
-[node name="Housing" type="Node3D" parent="." unique_id=1052614825]
+[node name="Housing" type="Node3D" parent="." unique_id=13982051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4699998, 0)
 
-[node name="highbay_body" type="MeshInstance3D" parent="Housing" unique_id=1194384153]
+[node name="highbay_body" type="MeshInstance3D" parent="Housing" unique_id=709882415]
 cast_shadow = 0
 mesh = ExtResource("2_v18lx")
 surface_material_override/0 = ExtResource("3_lys0k")
@@ -36,7 +36,7 @@ surface_material_override/1 = ExtResource("4_210ri")
 surface_material_override/2 = ExtResource("5_0wyg4")
 surface_material_override/3 = ExtResource("6_hgs20")
 
-[node name="lamp_bulb" type="MeshInstance3D" parent="Housing" unique_id=1625251717 groups=["room_switched"]]
+[node name="lamp_bulb" type="MeshInstance3D" parent="Housing" unique_id=1152589680 groups=["room_switched"]]
 cast_shadow = 0
 mesh = ExtResource("7_ek62f")
 surface_material_override/0 = ExtResource("8_u53sb")

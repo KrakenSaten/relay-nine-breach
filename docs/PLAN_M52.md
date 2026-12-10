@@ -212,6 +212,13 @@ Acceptance:
 
 ### Stage 2: rooms and components become the source
 
+**Done; see `docs/REPORT_M52_STAGE2.md`.** Where the implementation departs
+from the outline below: the component scenes were produced by extending the
+conversion tool, not by a separate editor script; lamps became fixture scenes
+with a small `LightFixture` script; cover sources, garrison posts, room
+ambience and named places became nodes in the level scene; and the mission
+still finds its objects through name tags on nodes (ids are stage 3).
+
 * Make `baked` the default. Move the three builders and the bake tool to
   `tools/legacy_level/`, out of the export, still runnable for comparison.
 * Replace each baked interactable subtree with an instance of a component

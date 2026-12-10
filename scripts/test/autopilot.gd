@@ -86,6 +86,8 @@ func run(m: Node) -> void:
 		if Game.get_meta("rv_reload_pending", false):
 			Game.set_meta("rv_reload_pending", false)
 			return
+	elif "--rv_scene_lint" in args:
+		await load("res://scripts/test/m52_tests.gd").new(self).scene_lint()
 	elif "--rv_state" in args:
 		await load("res://scripts/test/m52_tests.gd").new(self).component_state()
 	elif "--rv_fingerprint" in args:

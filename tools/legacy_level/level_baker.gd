@@ -767,22 +767,30 @@ func _room_for(n: Node) -> String:
 	return best
 
 
-## Auto-generated node names ("@MeshInstance3D@4711") differ from run to run.
-## Give those nodes stable, readable names; named nodes are left alone.
-func _rename_children(parent: Node) -> void:
+## Auto-generated node names ("@MeshInstance3D@4711") differ from run to run
+## and say nothing. Give those nodes stable names that tell a person in the
+## editor what they are looking at; nodes the builders named are left alone.
+## Names are for people only: no code and no check reads them.
+func _rename_children(parent: Node, top := true) -> void:
 	var used := {}
 	for c in parent.get_children():
 		if not String(c.name).contains("@"):
 			used[String(c.name)] = true
+	var prev_name := ""
+	var prev_center = null
 	for c in parent.get_children():
 		var nm := String(c.name)
 		if nm.contains("@"):
-			var base := nm.trim_prefix("@")
-			var at := base.rfind("@")
-			if at >= 0:
-				base = base.left(at)
+			var base := _describe_node(c) if top else ""
+			if top and c is StaticBody3D and c.get_script() == null and prev_center != null and (c as Node3D).global_position.distance_to(prev_center) < 0.02:
+				base = prev_name + "_Collider"       # the collision body the builder made for the object before it
 			if base == "":
-				base = c.get_class()
+				base = nm.trim_prefix("@")
+				var at := base.rfind("@")
+				if at >= 0:
+					base = base.left(at)
+				if base == "":
+					base = c.get_class()
 			var cand := base
 			var k := 2
 			while used.has(cand):
@@ -790,7 +798,75 @@ func _rename_children(parent: Node) -> void:
 				k += 1
 			used[cand] = true
 			c.name = cand
-		_rename_children(c)
+		if top and not (c is StaticBody3D and c.get_script() == null):
+			prev_name = String(c.name)
+			prev_center = _subtree_center(c)
+		_rename_children(c, false)
+
+
+## A name for a top-level object from what it is made of. "" = no better name.
+func _describe_node(n: Node) -> String:
+	var kind := _component_kind(n)
+	if kind != "":
+		return kind.to_pascal_case()
+	if n is Label3D:
+		return "Sign_" + _word(String((n as Label3D).text).replace("\n", " "), 28)
+	if n is Decal:
+		var tex: Texture2D = (n as Decal).texture_albedo
+		return "Decal_" + (tex.resource_path.get_file().get_basename() if tex and tex.resource_path != "" else "plain")
+	if n is MeshInstance3D:
+		var mi: MeshInstance3D = n
+		var shape := "Mesh"
+		if mi.mesh is BoxMesh:
+			shape = "Box"
+		elif mi.mesh is CylinderMesh:
+			shape = "Cylinder"
+		elif mi.mesh is PrimitiveMesh:
+			shape = mi.mesh.get_class().trim_suffix("Mesh")
+		var mat: Material = mi.material_override if mi.material_override else (mi.mesh.surface_get_material(0) if mi.mesh and mi.mesh.get_surface_count() > 0 else null)
+		var mname := String(_matlib_keys.get(mat.get_instance_id(), "")) if mat else ""
+		if mname == "" and mat and mat.resource_path != "" and not mat.resource_path.contains("::"):
+			mname = mat.resource_path.get_file().get_basename()
+		return shape + ("_" + _word(mname, 24) if mname != "" else "")
+	if n is StaticBody3D and n.get_script() == null:
+		return "Collider"
+	if n.get_class() == "Node3D" and n.get_script() == null and n.get_child_count() > 0:
+		# A model the builder placed: named after what its parts have in common
+		# ("server_rack_body", "server_rack_leds_green" -> "server_rack").
+		var names: Array = []
+		for c in n.get_children():
+			if not String(c.name).contains("@"):
+				names.append(String(c.name))
+		if names.is_empty():
+			return ""
+		var common: String = names[0]
+		for s in names:
+			while common != "" and not String(s).begins_with(common):
+				common = common.left(common.length() - 1)
+		if names.size() == 1:
+			for suffix in ["_body", "_scr", "_lens"]:
+				common = common.trim_suffix(suffix)
+		else:
+			for s in names:      # stop at a whole word: "emergency_l" -> "emergency"
+				if String(s).length() > common.length() and String(s)[common.length()] != "_" and not common.ends_with("_"):
+					common = common.left(maxi(0, common.rfind("_")))
+					break
+		common = common.rstrip("_")
+		return common if common.length() >= 3 else String(names[0])
+	return ""
+
+
+## A string as part of a node name: letters, digits and underscores, shortened.
+func _word(s: String, limit: int) -> String:
+	var out := ""
+	for ch in s.strip_edges():
+		if (ch >= "a" and ch <= "z") or (ch >= "A" and ch <= "Z") or (ch >= "0" and ch <= "9"):
+			out += ch
+		elif not out.ends_with("_"):
+			out += "_"
+		if out.length() >= limit:
+			break
+	return out.rstrip("_")
 
 
 # ------------------------------------------------------------------ resources

@@ -213,6 +213,10 @@ func fingerprint() -> void:
 	var tol := float(_arg("--fp_tol=")) if _arg("--fp_tol=") != "" else 0.0
 	var base: Dictionary = Fingerprint.parse(FileAccess.get_file_as_string(base_path))
 	var cand: Dictionary = Fingerprint.parse(text)
+	if "--reference_is_subset" in OS.get_cmdline_user_args():
+		# An older reference: every one of its lines must still be there.
+		_compare_text("fingerprint holds everything the reference has", FileAccess.get_file_as_string(base_path), text, "fingerprint_lineage_diff.txt")
+		return
 	_structural_lines(base, cand)
 	var diff: Dictionary = Fingerprint.compare(base, cand, tol)
 	var names := {}
@@ -568,10 +572,11 @@ func component_state() -> void:
 ## missing or changed: lines the reference does not have are counted and
 ## reported, not judged. That is for comparing with a reference recorded
 ## before variables or node kinds were added, never for a regression check.
-func _compare_text(label: String, base_text: String, text: String, diff_name: String) -> bool:
+func _compare_text(label: String, base_text: String, text: String, diff_name: String, lineage := false) -> bool:
 	var base: Dictionary = Fingerprint.parse(base_text)
 	var cand: Dictionary = Fingerprint.parse(text)
-	_structural_lines(base, cand)
+	if lineage or "--reference_is_subset" in OS.get_cmdline_user_args():
+		_structural_lines(base, cand)     # lines known to differ from an older reference
 	var diff: Dictionary = Fingerprint.compare(base, cand)
 	if diff.is_empty():
 		return req(label, true, "%d lines" % text.count("\n"))
@@ -581,8 +586,8 @@ func _compare_text(label: String, base_text: String, text: String, diff_name: St
 		missing += diff[name].missing.size()
 		extra += diff[name].extra.size()
 	_store(ap.out_dir.path_join(diff_name), Fingerprint.diff_text(diff, 100000))
-	if "--reference_is_subset" in OS.get_cmdline_user_args():
-		ap.validation.metric("lines_not_in_reference", {"what": label, "count": extra})
+	if lineage or "--reference_is_subset" in OS.get_cmdline_user_args():
+		ap.validation.metric("lines_not_in_reference_" + diff_name.get_basename(), extra)
 		return req(label + " (every reference line present; %d lines the reference does not have)" % extra, missing == 0, "%d reference lines missing or changed" % missing)
 	return req(label, false, "%d only in reference, %d only now" % [missing, extra])
 
@@ -620,6 +625,10 @@ func checkpoint_state() -> void:
 		}
 		var write_dir := _arg("--write_baseline_dir=")
 		var base_dir := _arg("--baseline_dir=")
+		# --lineage_dir=: an older reference (recorded before variables or node
+		# kinds were added). Compared as well, with "nothing of the reference
+		# missing or changed" as the rule; see _compare_text.
+		var lineage_dir := _arg("--lineage_dir=")
 		for kind in texts:
 			var fname := "checkpoint_%s_%s.txt" % [slug, kind]
 			_store(ap.out_dir.path_join(fname), texts[kind])
@@ -627,10 +636,13 @@ func checkpoint_state() -> void:
 				DirAccess.make_dir_recursive_absolute(write_dir)
 				_store(write_dir.path_join(fname), texts[kind])
 				L("  reference written: %s" % write_dir.path_join(fname))
-			elif base_dir != "":
-				if not req("checkpoint reference exists (%s)" % fname, FileAccess.file_exists(base_dir.path_join(fname)), base_dir):
-					continue
-				_compare_text("checkpoint '%s': restored %s matches the reference" % [which, kind], FileAccess.get_file_as_string(base_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_diff.txt"))
+				continue
+			if base_dir != "":
+				if req("checkpoint reference exists (%s)" % fname, FileAccess.file_exists(base_dir.path_join(fname)), base_dir):
+					_compare_text("checkpoint '%s': restored %s matches the reference" % [which, kind], FileAccess.get_file_as_string(base_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_diff.txt"))
+			if lineage_dir != "":
+				if req("0.5.1 checkpoint reference exists (%s)" % fname, FileAccess.file_exists(lineage_dir.path_join(fname)), lineage_dir):
+					_compare_text("checkpoint '%s': restored %s holds what 0.5.1 restored" % [which, kind], FileAccess.get_file_as_string(lineage_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_lineage_diff.txt"), true)
 		L("CHECKPOINT STATE done")
 		return
 	L("CHECKPOINT STATE '%s' phase A: play to the checkpoint, die, restart" % which)
@@ -771,3 +783,66 @@ func fingerprint_selftest() -> void:
 	req("stored text parses the same with Windows line endings", parsed.has("s") and parsed.s == ["k\t1.000", "k2\t"])
 	req("negative zero prints as zero", Fingerprint.num(-0.0001) == "0.000" and Fingerprint.num(-0.0006) == "-0.001")
 	L("FINGERPRINT COMPARER SELF-TEST done")
+
+
+# ------------------------------------------------------------------ scene lint
+## --rv_scene_lint: what the level's scene files store, read from the files
+## themselves (no level is needed for it):
+##   * no packed array (PackedStringArray, PackedVector3Array, ...) on a node,
+##     as a property value, as a meta, or as a stored variable of a node's
+##     script. Godot 4.7.2 drops packed-array script properties of nodes when
+##     an export converts a text scene to binary; a typed Array survives.
+##   * every scene loads.
+## Editor only: an export has no scene files to read.
+func scene_lint() -> void:
+	L("SCENE LINT")
+	var files: Array = []
+	var dirs: Array = ["res://scenes/levels", "res://scenes/components"]
+	if _arg("--lint_dir=") != "":
+		dirs = [_arg("--lint_dir=")]     # the runner points this at a scene that must fail
+	for dir in dirs:
+		_scene_files(dir, files)
+	files.sort()
+	var bad: Array = []
+	var unloadable: Array = []
+	var nodes := 0
+	var checked_scripts := {}
+	for f in files:
+		var ps := load(f) as PackedScene
+		if ps == null:
+			unloadable.append(f)
+			continue
+		var st := ps.get_state()
+		for i in st.get_node_count():
+			nodes += 1
+			for j in st.get_node_property_count(i):
+				var pname := String(st.get_node_property_name(i, j))
+				var v = st.get_node_property_value(i, j)
+				if _is_packed(typeof(v)):
+					bad.append("%s: node '%s' stores %s as a packed array" % [f.get_file(), st.get_node_name(i), pname])
+				if pname == "script" and v is Script and not checked_scripts.has(v.resource_path):
+					checked_scripts[v.resource_path] = true
+					for p in (v as Script).get_script_property_list():
+						if (p.usage & PROPERTY_USAGE_STORAGE) and (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) and _is_packed(p.type):
+							bad.append("%s: stored variable '%s' is a packed array (used in %s)" % [v.resource_path.get_file(), p.name, f.get_file()])
+	for b in bad:
+		L("  " + b)
+	req("every level and component scene loads", unloadable.is_empty(), ", ".join(PackedStringArray(unloadable)))
+	req("no packed array is stored on a node in the level and component scenes", bad.is_empty(), "%d found in %d scenes, %d nodes, %d scripts" % [bad.size(), files.size(), nodes, checked_scripts.size()])
+	ap.validation.metric("scene_lint", {"scenes": files.size(), "nodes": nodes, "scripts": checked_scripts.size(), "packed_arrays": bad.size()})
+	L("SCENE LINT done")
+
+
+func _is_packed(t: int) -> bool:
+	return t >= TYPE_PACKED_BYTE_ARRAY and t <= TYPE_PACKED_VECTOR4_ARRAY
+
+
+func _scene_files(dir: String, out: Array) -> void:
+	var d := DirAccess.open(dir)
+	if d == null:
+		return
+	for f in d.get_files():
+		if f.ends_with(".tscn"):
+			out.append(dir.path_join(f))
+	for s in d.get_directories():
+		_scene_files(dir.path_join(s), out)
