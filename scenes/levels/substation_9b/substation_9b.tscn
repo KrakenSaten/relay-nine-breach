@@ -91,579 +91,579 @@
 [ext_resource type="Script" path="res://scripts/level/components/spawn_point.gd" id="89_oc0f5"]
 [ext_resource type="Script" path="res://scripts/level/components/audio_bed.gd" id="90_m5l45"]
 
-[node name="Level" type="Node3D" unique_id=477275063]
+[node name="Level" type="Node3D" unique_id=769038164]
 script = ExtResource("1_64haa")
 matlib_materials = Array[Material]([ExtResource("2_reu8t"), ExtResource("3_11jd6"), ExtResource("4_wu3b6"), ExtResource("5_g0yg1"), ExtResource("6_gactd"), ExtResource("7_rarwh"), ExtResource("8_hdibx"), ExtResource("9_hewug"), ExtResource("10_jp34f"), ExtResource("11_fg6f5"), ExtResource("12_r403h"), ExtResource("13_nri54"), ExtResource("14_iyjk8"), ExtResource("15_ur0q8"), ExtResource("16_03fvs"), ExtResource("17_r1nqg"), ExtResource("18_r1a5c"), ExtResource("19_andw8"), ExtResource("20_kvtai"), ExtResource("21_rdv1p"), ExtResource("22_4h8dm"), ExtResource("23_msajk"), ExtResource("24_gxuqx"), ExtResource("25_qpo5r"), ExtResource("26_tfcu6"), ExtResource("27_sojrv"), ExtResource("28_ig7l3"), ExtResource("29_kpxsa"), ExtResource("30_wljgu"), ExtResource("31_14cqa"), ExtResource("32_76gff"), ExtResource("33_cjsxx"), ExtResource("34_o1x7n"), ExtResource("35_w0kpc"), ExtResource("36_0cyip"), ExtResource("37_1xdpk"), ExtResource("38_c6fp7"), ExtResource("39_44672"), ExtResource("40_hq7xy"), ExtResource("41_ti8bf"), ExtResource("42_n2xle"), ExtResource("43_qglt1"), ExtResource("44_tysi6"), ExtResource("45_e458g"), ExtResource("46_hv7my"), ExtResource("47_14ewi"), ExtResource("48_ajpox"), ExtResource("49_4q15c"), ExtResource("50_p2yuc"), ExtResource("51_pyqyr"), ExtResource("52_2trui"), ExtResource("53_btkps"), ExtResource("54_gh2fp"), ExtResource("55_qemde"), ExtResource("56_1eugf"), ExtResource("57_ub6ws"), ExtResource("58_662um"), ExtResource("59_7i0ux"), ExtResource("60_2fou1"), ExtResource("61_2rsg2"), ExtResource("62_iw0mh"), ExtResource("63_7vl52"), ExtResource("64_g34y1"), ExtResource("65_upode"), ExtResource("66_c33mq"), ExtResource("67_rs5qk"), ExtResource("68_4wsjt"), ExtResource("69_ss07y"), ExtResource("70_lgdo1"), ExtResource("71_co7r8"), ExtResource("72_fakeg"), ExtResource("73_7vjj4")])
 nav_source_group = "level_nav_source"
 
-[node name="NavRegion" type="NavigationRegion3D" parent="." unique_id=490114792]
+[node name="NavRegion" type="NavigationRegion3D" parent="." unique_id=1046641798]
 
-[node name="Dynamic" type="Node3D" parent="." unique_id=103483210]
+[node name="Dynamic" type="Node3D" parent="." unique_id=662187240]
 
-[node name="dock" parent="." unique_id=1365627029 instance=ExtResource("74_h2uyn")]
+[node name="dock" parent="." unique_id=840003520 instance=ExtResource("74_h2uyn")]
 
-[node name="corridor" parent="." unique_id=1151896999 instance=ExtResource("75_tce4v")]
+[node name="corridor" parent="." unique_id=1918029891 instance=ExtResource("75_tce4v")]
 
-[node name="office" parent="." unique_id=1800021430 instance=ExtResource("76_4veng")]
+[node name="office" parent="." unique_id=687151027 instance=ExtResource("76_4veng")]
 
-[node name="passage" parent="." unique_id=1186682455 instance=ExtResource("77_qqnxk")]
+[node name="passage" parent="." unique_id=1496204446 instance=ExtResource("77_qqnxk")]
 
-[node name="hall" parent="." unique_id=1127173645 instance=ExtResource("78_dxj2b")]
+[node name="hall" parent="." unique_id=1061320559 instance=ExtResource("78_dxj2b")]
 
-[node name="servers" parent="." unique_id=384470776 instance=ExtResource("79_m6hix")]
+[node name="servers" parent="." unique_id=1483466192 instance=ExtResource("79_m6hix")]
 
-[node name="control" parent="." unique_id=1542635874 instance=ExtResource("80_1fg6m")]
+[node name="control" parent="." unique_id=1611499614 instance=ExtResource("80_1fg6m")]
 
-[node name="pump" parent="." unique_id=1814319326 instance=ExtResource("81_5n4em")]
+[node name="pump" parent="." unique_id=973290894 instance=ExtResource("81_5n4em")]
 
-[node name="tunnel" parent="." unique_id=465908945 instance=ExtResource("82_djguo")]
+[node name="tunnel" parent="." unique_id=1146639274 instance=ExtResource("82_djguo")]
 
-[node name="crawl" parent="." unique_id=263316076 instance=ExtResource("83_7cxn7")]
+[node name="crawl" parent="." unique_id=1776387977 instance=ExtResource("83_7cxn7")]
 
-[node name="switchgear" parent="." unique_id=1815148835 instance=ExtResource("84_yxjgp")]
+[node name="switchgear" parent="." unique_id=362640327 instance=ExtResource("84_yxjgp")]
 
-[node name="antechamber" parent="." unique_id=1834963909 instance=ExtResource("85_nbtd2")]
+[node name="antechamber" parent="." unique_id=2013531607 instance=ExtResource("85_nbtd2")]
 
-[node name="core" parent="." unique_id=2035972254 instance=ExtResource("86_1tge4")]
+[node name="core" parent="." unique_id=2011756690 instance=ExtResource("86_1tge4")]
 
-[node name="Markers" type="Node3D" parent="." unique_id=698166254]
+[node name="Markers" type="Node3D" parent="." unique_id=1561555819]
 
-[node name="PlayerStart" type="Marker3D" parent="Markers" unique_id=943603682]
+[node name="PlayerStart" type="Marker3D" parent="Markers" unique_id=356566613]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11)
 script = ExtResource("87_pqkfl")
 id = "player_start"
 
-[node name="Extraction" type="Marker3D" parent="Markers" unique_id=844701845]
+[node name="Extraction" type="Marker3D" parent="Markers" unique_id=1643798230]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11.8)
 script = ExtResource("87_pqkfl")
 id = "extraction"
 
-[node name="CoreCenter" type="Marker3D" parent="Markers" unique_id=2085617133]
+[node name="CoreCenter" type="Marker3D" parent="Markers" unique_id=1713877895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52)
 script = ExtResource("87_pqkfl")
 id = "core_center"
 
-[node name="Alarm0" type="Marker3D" parent="Markers" unique_id=2111337563]
+[node name="Alarm0" type="Marker3D" parent="Markers" unique_id=1011134130]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -14)
 script = ExtResource("87_pqkfl")
 id = "alarm/0"
 
-[node name="Alarm1" type="Marker3D" parent="Markers" unique_id=1987572453]
+[node name="Alarm1" type="Marker3D" parent="Markers" unique_id=929964685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15)
 script = ExtResource("87_pqkfl")
 id = "alarm/1"
 
-[node name="Alarm2" type="Marker3D" parent="Markers" unique_id=961603270]
+[node name="Alarm2" type="Marker3D" parent="Markers" unique_id=976206904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, -32)
 script = ExtResource("87_pqkfl")
 id = "alarm/2"
 
-[node name="Alarm3" type="Marker3D" parent="Markers" unique_id=198871059]
+[node name="Alarm3" type="Marker3D" parent="Markers" unique_id=1056981124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 7, -16)
 script = ExtResource("87_pqkfl")
 id = "alarm/3"
 
-[node name="Alarm4" type="Marker3D" parent="Markers" unique_id=384586245]
+[node name="Alarm4" type="Marker3D" parent="Markers" unique_id=1698676563]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -16)
 script = ExtResource("87_pqkfl")
 id = "alarm/4"
 
-[node name="Alarm5" type="Marker3D" parent="Markers" unique_id=1703885035]
+[node name="Alarm5" type="Marker3D" parent="Markers" unique_id=128121648]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7)
 script = ExtResource("87_pqkfl")
 id = "alarm/5"
 
-[node name="Cover" type="Node3D" parent="." unique_id=1698421594]
+[node name="Cover" type="Node3D" parent="." unique_id=1587680987]
 
-[node name="Cover_000_dock" type="Node3D" parent="Cover" unique_id=1039036381]
+[node name="Cover_000_dock" type="Node3D" parent="Cover" unique_id=1657653632]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.396, 0, 4.593)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8130002)
 
-[node name="Cover_001_dock" type="Node3D" parent="Cover" unique_id=464986573]
+[node name="Cover_001_dock" type="Node3D" parent="Cover" unique_id=579513459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.093, 0, 5.396)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8129997, 0.8, 1.2080002)
 
-[node name="Cover_002_dock" type="Node3D" parent="Cover" unique_id=595406917]
+[node name="Cover_002_dock" type="Node3D" parent="Cover" unique_id=1880745370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 3.2)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.5999999)
 
-[node name="Cover_003_dock" type="Node3D" parent="Cover" unique_id=575801150]
+[node name="Cover_003_dock" type="Node3D" parent="Cover" unique_id=592599021]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.31, 0.0020000003, 1.71)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5799999, 0.87600005, 0.5799999)
 
-[node name="Cover_004_dock" type="Node3D" parent="Cover" unique_id=83209837]
+[node name="Cover_004_dock" type="Node3D" parent="Cover" unique_id=2038954724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9100001, 0.0020000003, 0.51)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5799999, 0.87600005, 0.58000004)
 
-[node name="Cover_005_dock" type="Node3D" parent="Cover" unique_id=489354343]
+[node name="Cover_005_dock" type="Node3D" parent="Cover" unique_id=1368016957]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.093, 0, 9.896)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8129997, 0.8, 1.2080002)
 
-[node name="Cover_006_corridor" type="Node3D" parent="Cover" unique_id=1850191122]
+[node name="Cover_006_corridor" type="Node3D" parent="Cover" unique_id=2117613150]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.325001, 0, -14.75)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5249996, 1.9000001, 0.5)
 
-[node name="Cover_007_corridor" type="Node3D" parent="Cover" unique_id=999430374]
+[node name="Cover_007_corridor" type="Node3D" parent="Cover" unique_id=1977496826]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.443, 0, -20.104)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8130002, 0.8, 1.2080002)
 
-[node name="Cover_008_corridor" type="Node3D" parent="Cover" unique_id=311727378]
+[node name="Cover_008_corridor" type="Node3D" parent="Cover" unique_id=2005171077]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.15, 0, -25.75)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5250001, 1.9000001, 0.5)
 
-[node name="Cover_009_office" type="Node3D" parent="Cover" unique_id=857701759]
+[node name="Cover_009_office" type="Node3D" parent="Cover" unique_id=1365301073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.304, -0.00026606786, -10.404)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.6079999, 1.200266, 0.80800056)
 
-[node name="Cover_010_office" type="Node3D" parent="Cover" unique_id=1351866634]
+[node name="Cover_010_office" type="Node3D" parent="Cover" unique_id=1025151239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.696, -0.00026606786, -10.404)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.6079999, 1.200266, 0.80800056)
 
-[node name="Cover_011_office" type="Node3D" parent="Cover" unique_id=1790374542]
+[node name="Cover_011_office" type="Node3D" parent="Cover" unique_id=2032873510]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.304, -0.00026606786, -6.404)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.6079999, 1.200266, 0.8079996)
 
-[node name="Cover_012_office" type="Node3D" parent="Cover" unique_id=365706989]
+[node name="Cover_012_office" type="Node3D" parent="Cover" unique_id=299176895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.781, 0, -12.503)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.019, 2, 0.6060009)
 
-[node name="Cover_013_hall" type="Node3D" parent="Cover" unique_id=2098883638]
+[node name="Cover_013_hall" type="Node3D" parent="Cover" unique_id=124559010]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -9.6)
 script = ExtResource("88_fxgf3")
 size = Vector3(8, 3.2, 3.2)
 
-[node name="Cover_014_hall" type="Node3D" parent="Cover" unique_id=1522390548]
+[node name="Cover_014_hall" type="Node3D" parent="Cover" unique_id=1049321351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -16.6)
 script = ExtResource("88_fxgf3")
 size = Vector3(8, 3.2, 3.2)
 
-[node name="Cover_015_hall" type="Node3D" parent="Cover" unique_id=555308677]
+[node name="Cover_015_hall" type="Node3D" parent="Cover" unique_id=541567475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -24.5)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 3.5, 4)
 
-[node name="Cover_016_hall" type="Node3D" parent="Cover" unique_id=1392289983]
+[node name="Cover_016_hall" type="Node3D" parent="Cover" unique_id=1848103869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, -5.8)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.6000004)
 
-[node name="Cover_017_hall" type="Node3D" parent="Cover" unique_id=168757065]
+[node name="Cover_017_hall" type="Node3D" parent="Cover" unique_id=1377420759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.7, 0, -6)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5999985, 1.0539999, 2)
 
-[node name="Cover_018_hall" type="Node3D" parent="Cover" unique_id=392377045]
+[node name="Cover_018_hall" type="Node3D" parent="Cover" unique_id=2113474364]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.7, 0, -20.5)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.6000004, 1.0539999, 2)
 
-[node name="Cover_019_hall" type="Node3D" parent="Cover" unique_id=1888715669]
+[node name="Cover_019_hall" type="Node3D" parent="Cover" unique_id=310676042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.896, 0, -12.407)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8129997)
 
-[node name="Cover_020_hall" type="Node3D" parent="Cover" unique_id=732190916]
+[node name="Cover_020_hall" type="Node3D" parent="Cover" unique_id=835827882]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.593, 0, -23.104)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8129997, 0.8, 1.2080002)
 
-[node name="Cover_021_hall" type="Node3D" parent="Cover" unique_id=957070109]
+[node name="Cover_021_hall" type="Node3D" parent="Cover" unique_id=815144940]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.509998, 0.0020000003, -16.29)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.58000183, 0.87600005, 0.5800009)
 
-[node name="Cover_022_servers" type="Node3D" parent="Cover" unique_id=967161435]
+[node name="Cover_022_servers" type="Node3D" parent="Cover" unique_id=733042815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, -30)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2, 1)
 
-[node name="Cover_023_servers" type="Node3D" parent="Cover" unique_id=637217291]
+[node name="Cover_023_servers" type="Node3D" parent="Cover" unique_id=1544559407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -30)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.3, 2, 1)
 
-[node name="Cover_024_servers" type="Node3D" parent="Cover" unique_id=1087416941]
+[node name="Cover_024_servers" type="Node3D" parent="Cover" unique_id=991973186]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, -33)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2, 1)
 
-[node name="Cover_025_servers" type="Node3D" parent="Cover" unique_id=655640535]
+[node name="Cover_025_servers" type="Node3D" parent="Cover" unique_id=2012325257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -33)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.3, 2, 1)
 
-[node name="Cover_026_servers" type="Node3D" parent="Cover" unique_id=752595578]
+[node name="Cover_026_servers" type="Node3D" parent="Cover" unique_id=1381957466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 0, -36)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2, 1)
 
-[node name="Cover_027_servers" type="Node3D" parent="Cover" unique_id=1955361653]
+[node name="Cover_027_servers" type="Node3D" parent="Cover" unique_id=16635310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.9, 0, -36)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.3, 2, 1)
 
-[node name="Cover_028_control" type="Node3D" parent="Cover" unique_id=62662059]
+[node name="Cover_028_control" type="Node3D" parent="Cover" unique_id=573504199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.25, 0, -37.4)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.5, 1, 0.8)
 
-[node name="Cover_029_control" type="Node3D" parent="Cover" unique_id=915544115]
+[node name="Cover_029_control" type="Node3D" parent="Cover" unique_id=890316038]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.096, -0.00026606786, -32.804)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.80799866, 1.200266, 1.6080017)
 
-[node name="Cover_030_control" type="Node3D" parent="Cover" unique_id=1748011775]
+[node name="Cover_030_control" type="Node3D" parent="Cover" unique_id=242801396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.096, -0.00026606786, -32.804)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.80799866, 1.200266, 1.6080017)
 
-[node name="Cover_031_control" type="Node3D" parent="Cover" unique_id=1951669122]
+[node name="Cover_031_control" type="Node3D" parent="Cover" unique_id=188933722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0, -29.3)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.5999985)
 
-[node name="Cover_032_pump" type="Node3D" parent="Cover" unique_id=594486014]
+[node name="Cover_032_pump" type="Node3D" parent="Cover" unique_id=959481255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.15, -0.12, -19.25261)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.4013147, 2.472, 4.622609)
 
-[node name="Cover_033_pump" type="Node3D" parent="Cover" unique_id=716826068]
+[node name="Cover_033_pump" type="Node3D" parent="Cover" unique_id=135883340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.65, -0.12, -19.25261)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.4013147, 2.472, 4.622609)
 
-[node name="Cover_034_pump" type="Node3D" parent="Cover" unique_id=1597406071]
+[node name="Cover_034_pump" type="Node3D" parent="Cover" unique_id=1421490845]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.15, -0.12, -19.25261)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.4013147, 2.472, 4.622609)
 
-[node name="Cover_035_pump" type="Node3D" parent="Cover" unique_id=502339338]
+[node name="Cover_035_pump" type="Node3D" parent="Cover" unique_id=1085779817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -5.36)
 script = ExtResource("88_fxgf3")
 size = Vector3(8, 2.87, 0.94000006)
 
-[node name="Cover_036_pump" type="Node3D" parent="Cover" unique_id=1367941581]
+[node name="Cover_036_pump" type="Node3D" parent="Cover" unique_id=1461758435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7304997, -0.1, -22.43)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5204997, 2.04, 0.8600006)
 
-[node name="Cover_037_pump" type="Node3D" parent="Cover" unique_id=482537700]
+[node name="Cover_037_pump" type="Node3D" parent="Cover" unique_id=555589656]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.554, 4.2, -29.607)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8000002, 0.8129997)
 
-[node name="Cover_038_pump" type="Node3D" parent="Cover" unique_id=847403939]
+[node name="Cover_038_pump" type="Node3D" parent="Cover" unique_id=1666073623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.188759, 0, -11.5494585)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.3772583, 0.8, 1.0979509)
 
-[node name="Cover_039_pump" type="Node3D" parent="Cover" unique_id=1709713929]
+[node name="Cover_039_pump" type="Node3D" parent="Cover" unique_id=1767694425]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 0, -24.8)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.5999985)
 
-[node name="Cover_040_pump" type="Node3D" parent="Cover" unique_id=1779916975]
+[node name="Cover_040_pump" type="Node3D" parent="Cover" unique_id=302920144]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.29, 0.0020000003, -12.79)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5799999, 0.87600005, 0.5799999)
 
-[node name="Cover_041_tunnel" type="Node3D" parent="Cover" unique_id=1863970979]
+[node name="Cover_041_tunnel" type="Node3D" parent="Cover" unique_id=119033895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.104, 0, -29.706999)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8129997)
 
-[node name="Cover_042_switchgear" type="Node3D" parent="Cover" unique_id=2081968277]
+[node name="Cover_042_switchgear" type="Node3D" parent="Cover" unique_id=155642428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.7072, -0.1, -28.509998)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.872799, 4.2999997, 2.4199982)
 
-[node name="Cover_043_switchgear" type="Node3D" parent="Cover" unique_id=359364445]
+[node name="Cover_043_switchgear" type="Node3D" parent="Cover" unique_id=1471198471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.3072, -0.1, -28.509998)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.872799, 4.2999997, 2.4199982)
 
-[node name="Cover_044_switchgear" type="Node3D" parent="Cover" unique_id=296487389]
+[node name="Cover_044_switchgear" type="Node3D" parent="Cover" unique_id=410023406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, -15.6)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2.36, 1.2320004)
 
-[node name="Cover_045_switchgear" type="Node3D" parent="Cover" unique_id=753639587]
+[node name="Cover_045_switchgear" type="Node3D" parent="Cover" unique_id=613535100]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, -10.632)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2.36, 1.2320004)
 
-[node name="Cover_046_switchgear" type="Node3D" parent="Cover" unique_id=1959287798]
+[node name="Cover_046_switchgear" type="Node3D" parent="Cover" unique_id=261064153]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, -15.6)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2.36, 1.2320004)
 
-[node name="Cover_047_switchgear" type="Node3D" parent="Cover" unique_id=176942777]
+[node name="Cover_047_switchgear" type="Node3D" parent="Cover" unique_id=1105242423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, -10.632)
 script = ExtResource("88_fxgf3")
 size = Vector3(4, 2.36, 1.2320004)
 
-[node name="Cover_048_switchgear" type="Node3D" parent="Cover" unique_id=1710817141]
+[node name="Cover_048_switchgear" type="Node3D" parent="Cover" unique_id=712532383]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 0, -20)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5999985, 1.0539999, 2)
 
-[node name="Cover_049_switchgear" type="Node3D" parent="Cover" unique_id=1403261169]
+[node name="Cover_049_switchgear" type="Node3D" parent="Cover" unique_id=1632567713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.396, 0, -5.407)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8130002)
 
-[node name="Cover_050_switchgear" type="Node3D" parent="Cover" unique_id=1484494227]
+[node name="Cover_050_switchgear" type="Node3D" parent="Cover" unique_id=301404721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.273422, 0, -7.1544724)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.4526558, 0.8, 1.3080788)
 
-[node name="Cover_051_switchgear" type="Node3D" parent="Cover" unique_id=502845080]
+[node name="Cover_051_switchgear" type="Node3D" parent="Cover" unique_id=1872534912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.692997, 4.2, -26.104)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8129997, 0.8000002, 1.2080002)
 
-[node name="Cover_052_core" type="Node3D" parent="Cover" unique_id=1480611733]
+[node name="Cover_052_core" type="Node3D" parent="Cover" unique_id=1149627408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -55)
 script = ExtResource("88_fxgf3")
 size = Vector3(6, 2, 6)
 
-[node name="Cover_053_core" type="Node3D" parent="Cover" unique_id=1265406412]
+[node name="Cover_053_core" type="Node3D" parent="Cover" unique_id=924185239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 0, -48.1)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2, 2.6, 1.2)
 
-[node name="Cover_054_core" type="Node3D" parent="Cover" unique_id=1797038521]
+[node name="Cover_054_core" type="Node3D" parent="Cover" unique_id=436006835]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.9, 0, -48.1)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2, 2.6, 1.2)
 
-[node name="Cover_055_core" type="Node3D" parent="Cover" unique_id=1783049702]
+[node name="Cover_055_core" type="Node3D" parent="Cover" unique_id=341781724]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 0, -60.1)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2, 2.6, 1.2)
 
-[node name="Cover_056_core" type="Node3D" parent="Cover" unique_id=1035017815]
+[node name="Cover_056_core" type="Node3D" parent="Cover" unique_id=754007362]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, -45.899998)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.5999985)
 
-[node name="Cover_057_core" type="Node3D" parent="Cover" unique_id=323116509]
+[node name="Cover_057_core" type="Node3D" parent="Cover" unique_id=640978822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, -45.899998)
 script = ExtResource("88_fxgf3")
 size = Vector3(2, 1.0539999, 0.5999985)
 
-[node name="Cover_058_core" type="Node3D" parent="Cover" unique_id=667935977]
+[node name="Cover_058_core" type="Node3D" parent="Cover" unique_id=1114733822]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.900001, 0, -55.5)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5999994, 1.0539999, 2)
 
-[node name="Cover_059_core" type="Node3D" parent="Cover" unique_id=1291658202]
+[node name="Cover_059_core" type="Node3D" parent="Cover" unique_id=1542787098]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, -55.5)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.5999985, 1.0539999, 2)
 
-[node name="Cover_060_core" type="Node3D" parent="Cover" unique_id=1795838929]
+[node name="Cover_060_core" type="Node3D" parent="Cover" unique_id=1559863149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.996, 0, -60.807003)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8129997)
 
-[node name="Cover_061_core" type="Node3D" parent="Cover" unique_id=170150090]
+[node name="Cover_061_core" type="Node3D" parent="Cover" unique_id=1970473423]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.993, 0, -44.204)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.8129997, 0.8, 1.2080002)
 
-[node name="Cover_062_office" type="Node3D" parent="Cover" unique_id=1707273103]
+[node name="Cover_062_office" type="Node3D" parent="Cover" unique_id=1200595869]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.096, 0, -12.806999)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8129997)
 
-[node name="Cover_063_switchgear" type="Node3D" parent="Cover" unique_id=409446276]
+[node name="Cover_063_switchgear" type="Node3D" parent="Cover" unique_id=1868619895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.596, 0, -3.0059998)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.81299996)
 
-[node name="Cover_064_control" type="Node3D" parent="Cover" unique_id=1348212408]
+[node name="Cover_064_control" type="Node3D" parent="Cover" unique_id=1729264231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.596, 0, -27.006)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.2080002, 0.8, 0.8129997)
 
-[node name="Cover_065_dock" type="Node3D" parent="Cover" unique_id=123779867]
+[node name="Cover_065_dock" type="Node3D" parent="Cover" unique_id=245272456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.483028, -1.1793933e-07, 2.2807004)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.63394356, 0.9304736, 0.63859963)
 
-[node name="Cover_066_dock" type="Node3D" parent="Cover" unique_id=1698224522]
+[node name="Cover_066_dock" type="Node3D" parent="Cover" unique_id=299764120]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2, -4.7838355e-10, 10.74)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.6000004, 1.9, 0.9154167)
 
-[node name="Cover_067_office" type="Node3D" parent="Cover" unique_id=572345125]
+[node name="Cover_067_office" type="Node3D" parent="Cover" unique_id=1669765842]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.000001, 0, -12.569111)
 script = ExtResource("88_fxgf3")
 size = Vector3(2.0000005, 0.7875, 0.9472141)
 
-[node name="Cover_068_hall" type="Node3D" parent="Cover" unique_id=1936630755]
+[node name="Cover_068_hall" type="Node3D" parent="Cover" unique_id=2051259503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.28405, 0.00080904365, -6.2097306)
 script = ExtResource("88_fxgf3")
 size = Vector3(0.68538666, 0.65183556, 0.40715313)
 
-[node name="Cover_069_dock" type="Node3D" parent="Cover" unique_id=454469626]
+[node name="Cover_069_dock" type="Node3D" parent="Cover" unique_id=1230570157]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.127501, -0.0015, 4.56)
 script = ExtResource("88_fxgf3")
 size = Vector3(2.4449997, 2.593, 6.1060004)
 
-[node name="Cover_070_dock" type="Node3D" parent="Cover" unique_id=1284946335]
+[node name="Cover_070_dock" type="Node3D" parent="Cover" unique_id=1596745149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8163137, -1.3969839e-09, 0.76303506)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.9920788, 2.16, 2.7630758)
 
-[node name="Cover_071_dock" type="Node3D" parent="Cover" unique_id=515136749]
+[node name="Cover_071_dock" type="Node3D" parent="Cover" unique_id=735387550]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.934778, 0, 12.434795)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.3256297, 0.864, 0.9455395)
 
-[node name="Cover_072_dock" type="Node3D" parent="Cover" unique_id=1652711875]
+[node name="Cover_072_dock" type="Node3D" parent="Cover" unique_id=935889861]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.84253, 0, 6.0144615)
 script = ExtResource("88_fxgf3")
 size = Vector3(1.3146095, 0.993, 0.97103024)
 
-[node name="Cover_073_control" type="Node3D" parent="Cover" unique_id=914596]
+[node name="Cover_073_control" type="Node3D" parent="Cover" unique_id=1405490422]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.138138, 0, -33.229786)
 script = ExtResource("88_fxgf3")
 size = Vector3(3.7237244, 1.22, 1.1528206)
 
-[node name="Spawns" type="Node3D" parent="." unique_id=1949269589]
+[node name="Spawns" type="Node3D" parent="." unique_id=1729968785]
 
-[node name="Post_00_office" type="Marker3D" parent="Spawns" unique_id=1028114514]
+[node name="Post_00_office" type="Marker3D" parent="Spawns" unique_id=980110027]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -8)
 script = ExtResource("89_oc0f5")
 group = "office"
 patrol = Array[Vector3]([Vector3(-3, 0, -8), Vector3(3.5, 0, -8), Vector3(3.5, 0, -11.5), Vector3(-4, 0, -11.5)])
 
-[node name="Post_01_office" type="Marker3D" parent="Spawns" unique_id=65900940]
+[node name="Post_01_office" type="Marker3D" parent="Spawns" unique_id=399130408]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.2)
 script = ExtResource("89_oc0f5")
 group = "office"
 
-[node name="Post_02_corridor" type="Marker3D" parent="Spawns" unique_id=363452099]
+[node name="Post_02_corridor" type="Marker3D" parent="Spawns" unique_id=1754780126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -22)
 script = ExtResource("89_oc0f5")
 group = "corridor"
 patrol = Array[Vector3]([Vector3(7.5, 0, -27), Vector3(7.5, 0, -12)])
 
-[node name="Post_03_hall" type="Marker3D" parent="Spawns" unique_id=727866059]
+[node name="Post_03_hall" type="Marker3D" parent="Spawns" unique_id=1339960187]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -11.5)
 script = ExtResource("89_oc0f5")
 group = "hall"
 patrol = Array[Vector3]([Vector3(13, 0, -11.5), Vector3(24.5, 0, -11.5), Vector3(24.5, 0, -4.5), Vector3(13, 0, -4.5)])
 
-[node name="Post_04_hall" type="Marker3D" parent="Spawns" unique_id=2082749508]
+[node name="Post_04_hall" type="Marker3D" parent="Spawns" unique_id=1780634691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -18)
 script = ExtResource("89_oc0f5")
 group = "hall"
 patrol = Array[Vector3]([Vector3(25, 0, -18), Vector3(12.5, 0, -18.5), Vector3(12.5, 0, -23.5), Vector3(24, 0, -23.5)])
 
-[node name="Post_05_hall" type="Marker3D" parent="Spawns" unique_id=168675418]
+[node name="Post_05_hall" type="Marker3D" parent="Spawns" unique_id=1573936829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -8)
 script = ExtResource("89_oc0f5")
 group = "hall"
 
-[node name="Post_06_hall" type="Marker3D" parent="Spawns" unique_id=148049700]
+[node name="Post_06_hall" type="Marker3D" parent="Spawns" unique_id=1365756511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -24)
 script = ExtResource("89_oc0f5")
 group = "hall"
 patrol = Array[Vector3]([Vector3(15.5, 0, -24), Vector3(22, 0, -24.5)])
 
-[node name="Post_07_servers" type="Marker3D" parent="Spawns" unique_id=766377444]
+[node name="Post_07_servers" type="Marker3D" parent="Spawns" unique_id=54077552]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0, -31)
 script = ExtResource("89_oc0f5")
 group = "servers"
 patrol = Array[Vector3]([Vector3(15.3, 0, -31), Vector3(15.3, 0, -37), Vector3(10, 0, -37), Vector3(10, 0, -27.5), Vector3(20, 0, -27.5)])
 
-[node name="Post_08_servers" type="Marker3D" parent="Spawns" unique_id=2081596684]
+[node name="Post_08_servers" type="Marker3D" parent="Spawns" unique_id=1866194468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -34)
 script = ExtResource("89_oc0f5")
 group = "servers"
 patrol = Array[Vector3]([Vector3(19.8, 0, -34), Vector3(10.2, 0, -34)])
 
-[node name="Post_09_control" type="Marker3D" parent="Spawns" unique_id=714311539]
+[node name="Post_09_control" type="Marker3D" parent="Spawns" unique_id=1616636811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -35)
 script = ExtResource("89_oc0f5")
 group = "control"
 patrol = Array[Vector3]([Vector3(29, 0, -35), Vector3(24, 0, -35), Vector3(24, 0, -28.5), Vector3(30, 0, -28.5)])
 
-[node name="Ambience" type="Node3D" parent="." unique_id=109118586]
+[node name="Ambience" type="Node3D" parent="." unique_id=1448783684]
 
-[node name="Bed_dock" type="Marker3D" parent="Ambience" unique_id=1234988336]
+[node name="Bed_dock" type="Marker3D" parent="Ambience" unique_id=2133047994]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 7)
 script = ExtResource("90_m5l45")
 room = "dock"
 stream = "ambience_dock"
 volume_db = -19.0
 
-[node name="Bed_corridor" type="Marker3D" parent="Ambience" unique_id=2060695061]
+[node name="Bed_corridor" type="Marker3D" parent="Ambience" unique_id=618829867]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 2.5, -15)
 script = ExtResource("90_m5l45")
 room = "corridor"
 stream = "ambience_facility"
 volume_db = -20.0
 
-[node name="Bed_office" type="Marker3D" parent="Ambience" unique_id=1449489291]
+[node name="Bed_office" type="Marker3D" parent="Ambience" unique_id=1122486385]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 3.2, -8)
 script = ExtResource("90_m5l45")
 room = "office"
 stream = "electric_buzz_loop"
 volume_db = -20.5
 
-[node name="Bed_hall" type="Marker3D" parent="Ambience" unique_id=709928415]
+[node name="Bed_hall" type="Marker3D" parent="Ambience" unique_id=1724890246]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4, -14)
 script = ExtResource("90_m5l45")
 room = "hall"
 stream = "ambience_hall"
 volume_db = -11.0
 
-[node name="Bed_servers" type="Marker3D" parent="Ambience" unique_id=1661126839]
+[node name="Bed_servers" type="Marker3D" parent="Ambience" unique_id=750669340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, -32)
 script = ExtResource("90_m5l45")
 room = "servers"
 stream = "ambience_servers"
 volume_db = -17.5
 
-[node name="Bed_control" type="Marker3D" parent="Ambience" unique_id=1075953027]
+[node name="Bed_control" type="Marker3D" parent="Ambience" unique_id=1764376304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 3, -33)
 script = ExtResource("90_m5l45")
 room = "control"
 stream = "ambience_control"
 volume_db = -15.5
 
-[node name="Bed_pump" type="Marker3D" parent="Ambience" unique_id=389506421]
+[node name="Bed_pump" type="Marker3D" parent="Ambience" unique_id=939243789]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 3, -16)
 script = ExtResource("90_m5l45")
 room = "pump"
 stream = "ambience_pump"
 volume_db = -8.0
 
-[node name="Bed_switchgear" type="Marker3D" parent="Ambience" unique_id=136445659]
+[node name="Bed_switchgear" type="Marker3D" parent="Ambience" unique_id=2020086907]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 4, -16)
 script = ExtResource("90_m5l45")
 room = "switchgear"
 stream = "ambience_switchgear"
 volume_db = -9.5
 
-[node name="Bed_core" type="Marker3D" parent="Ambience" unique_id=1096005997]
+[node name="Bed_core" type="Marker3D" parent="Ambience" unique_id=1968985833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5, -52)
 script = ExtResource("90_m5l45")
 room = "core"

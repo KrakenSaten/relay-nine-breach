@@ -161,295 +161,295 @@ height = 0.16
 [sub_resource type="BoxShape3D" id="BoxShape3D_bdfl7"]
 size = Vector3(20, 14, 20)
 
-[node name="core" type="Node3D" unique_id=2035972254]
+[node name="core" type="Node3D" unique_id=2011756690]
 script = ExtResource("1_aedm4")
 room_name = "core"
 bounds = AABB(12, -1, -62, 20, 14, 20)
 order = 12
 
-[node name="Static" type="Node3D" parent="." unique_id=1582439038 groups=["level_nav_source"]]
+[node name="Static" type="Node3D" parent="." unique_id=2100634358 groups=["level_nav_source"]]
 
-[node name="Box_floor" type="MeshInstance3D" parent="Static" unique_id=199160933]
+[node name="Box_floor" type="MeshInstance3D" parent="Static" unique_id=2092145396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -0.2, -52)
 material_override = ExtResource("2_3cd42")
 mesh = SubResource("BoxMesh_tk0hw")
 
-[node name="Box_floor_Collider" type="StaticBody3D" parent="Static" unique_id=750983166]
+[node name="Box_floor_Collider" type="StaticBody3D" parent="Static" unique_id=89098741]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -0.2, -52)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_floor_Collider" unique_id=1530304377]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_floor_Collider" unique_id=1896782954]
 shape = SubResource("BoxShape3D_f4j1g")
 
-[node name="Box_core_floor" type="MeshInstance3D" parent="Static" unique_id=1078977587]
+[node name="Box_core_floor" type="MeshInstance3D" parent="Static" unique_id=974896459]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.006, -52)
 material_override = ExtResource("3_wmhd0")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_vclr4")
 
-[node name="Box_wall" type="MeshInstance3D" parent="Static" unique_id=104713508]
+[node name="Box_wall" type="MeshInstance3D" parent="Static" unique_id=672243654]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.075, 6.15, -42)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_mgj33")
 
-[node name="Box_wall_Collider" type="StaticBody3D" parent="Static" unique_id=1616814505]
+[node name="Box_wall_Collider" type="StaticBody3D" parent="Static" unique_id=1336262451]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.075, 6.15, -42)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_Collider" unique_id=902232209]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_Collider" unique_id=153092300]
 shape = SubResource("BoxShape3D_whgwo")
 
-[node name="Box_wall_lower" type="MeshInstance3D" parent="Static" unique_id=840084667]
+[node name="Box_wall_lower" type="MeshInstance3D" parent="Static" unique_id=1105353784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.075, 0.575, -42)
 material_override = ExtResource("5_faedc")
 mesh = SubResource("BoxMesh_bl574")
 
-[node name="Box_flat_141617ff_0_80_0_40" type="MeshInstance3D" parent="Static" unique_id=1663449929]
+[node name="Box_flat_141617ff_0_80_0_40" type="MeshInstance3D" parent="Static" unique_id=555381671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.075, 1.1800001, -42)
 material_override = ExtResource("6_0p2eu")
 mesh = SubResource("BoxMesh_2nixh")
 
-[node name="Box_wall_2" type="MeshInstance3D" parent="Static" unique_id=28172460]
+[node name="Box_wall_2" type="MeshInstance3D" parent="Static" unique_id=2021889480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.925, 6.15, -42)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_m3xjq")
 
-[node name="Box_wall_2_Collider" type="StaticBody3D" parent="Static" unique_id=1350149909]
+[node name="Box_wall_2_Collider" type="StaticBody3D" parent="Static" unique_id=403941489]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.925, 6.15, -42)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_2_Collider" unique_id=1803019951]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_2_Collider" unique_id=1481216480]
 shape = SubResource("BoxShape3D_q6ebj")
 
-[node name="Box_wall_lower_2" type="MeshInstance3D" parent="Static" unique_id=809160182]
+[node name="Box_wall_lower_2" type="MeshInstance3D" parent="Static" unique_id=290099737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.925, 0.575, -42)
 material_override = ExtResource("5_faedc")
 mesh = SubResource("BoxMesh_v4kuh")
 
-[node name="Box_flat_141617ff_0_80_0_40_2" type="MeshInstance3D" parent="Static" unique_id=2100099001]
+[node name="Box_flat_141617ff_0_80_0_40_2" type="MeshInstance3D" parent="Static" unique_id=983050591]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.925, 1.1800001, -42)
 material_override = ExtResource("6_0p2eu")
 mesh = SubResource("BoxMesh_gw25c")
 
-[node name="Box_wall_3" type="MeshInstance3D" parent="Static" unique_id=572570162]
+[node name="Box_wall_3" type="MeshInstance3D" parent="Static" unique_id=964137803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 8.15, -42)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_or5a8")
 
-[node name="Box_wall_3_Collider" type="StaticBody3D" parent="Static" unique_id=1974695232]
+[node name="Box_wall_3_Collider" type="StaticBody3D" parent="Static" unique_id=146065056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 8.15, -42)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_3_Collider" unique_id=688540841]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_3_Collider" unique_id=609092300]
 shape = SubResource("BoxShape3D_1v1v1")
 
-[node name="Box_flat_1c1d1fff_0_85_0_42" type="MeshInstance3D" parent="Static" unique_id=621365571]
+[node name="Box_flat_1c1d1fff_0_85_0_42" type="MeshInstance3D" parent="Static" unique_id=1532191553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 4.048, -42)
 material_override = ExtResource("7_r2xgt")
 mesh = SubResource("BoxMesh_qyros")
 
-[node name="Box_hazard_stripes" type="MeshInstance3D" parent="Static" unique_id=456123353]
+[node name="Box_hazard_stripes" type="MeshInstance3D" parent="Static" unique_id=1443400340]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.00925, -42.825)
 material_override = ExtResource("8_g02sh")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_kd02i")
 
-[node name="Box_wall_4" type="MeshInstance3D" parent="Static" unique_id=965362538]
+[node name="Box_wall_4" type="MeshInstance3D" parent="Static" unique_id=1828997463]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6.15, -62)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_l4hyx")
 
-[node name="Box_wall_4_Collider" type="StaticBody3D" parent="Static" unique_id=1149515071]
+[node name="Box_wall_4_Collider" type="StaticBody3D" parent="Static" unique_id=1931049511]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6.15, -62)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_4_Collider" unique_id=60197964]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_4_Collider" unique_id=414207514]
 shape = SubResource("BoxShape3D_vqrot")
 
-[node name="Box_wall_lower_3" type="MeshInstance3D" parent="Static" unique_id=2136358269]
+[node name="Box_wall_lower_3" type="MeshInstance3D" parent="Static" unique_id=265105213]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.575, -62)
 material_override = ExtResource("5_faedc")
 mesh = SubResource("BoxMesh_4o2y4")
 
-[node name="Box_flat_141617ff_0_80_0_40_3" type="MeshInstance3D" parent="Static" unique_id=1279605042]
+[node name="Box_flat_141617ff_0_80_0_40_3" type="MeshInstance3D" parent="Static" unique_id=211441261]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.1800001, -62)
 material_override = ExtResource("6_0p2eu")
 mesh = SubResource("BoxMesh_4n1cw")
 
-[node name="Box_wall_5" type="MeshInstance3D" parent="Static" unique_id=2142399169]
+[node name="Box_wall_5" type="MeshInstance3D" parent="Static" unique_id=2036991889]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.15, -52)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_cg583")
 
-[node name="Box_wall_5_Collider" type="StaticBody3D" parent="Static" unique_id=437304132]
+[node name="Box_wall_5_Collider" type="StaticBody3D" parent="Static" unique_id=1651292211]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 6.15, -52)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_5_Collider" unique_id=2033455313]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_5_Collider" unique_id=266217187]
 shape = SubResource("BoxShape3D_nguux")
 
-[node name="Box_wall_lower_4" type="MeshInstance3D" parent="Static" unique_id=1110161902]
+[node name="Box_wall_lower_4" type="MeshInstance3D" parent="Static" unique_id=1757866231]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.575, -52)
 material_override = ExtResource("5_faedc")
 mesh = SubResource("BoxMesh_5dvrg")
 
-[node name="Box_flat_141617ff_0_80_0_40_4" type="MeshInstance3D" parent="Static" unique_id=126761555]
+[node name="Box_flat_141617ff_0_80_0_40_4" type="MeshInstance3D" parent="Static" unique_id=2110691428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.1800001, -52)
 material_override = ExtResource("6_0p2eu")
 mesh = SubResource("BoxMesh_ahna3")
 
-[node name="Box_wall_6" type="MeshInstance3D" parent="Static" unique_id=1177174206]
+[node name="Box_wall_6" type="MeshInstance3D" parent="Static" unique_id=123405249]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 6.15, -52)
 material_override = ExtResource("4_ptfgj")
 mesh = SubResource("BoxMesh_kflhv")
 
-[node name="Box_wall_6_Collider" type="StaticBody3D" parent="Static" unique_id=349500610]
+[node name="Box_wall_6_Collider" type="StaticBody3D" parent="Static" unique_id=1849652413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 6.15, -52)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_6_Collider" unique_id=480026438]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_6_Collider" unique_id=848370617]
 shape = SubResource("BoxShape3D_luljp")
 
-[node name="Box_wall_lower_5" type="MeshInstance3D" parent="Static" unique_id=1319742234]
+[node name="Box_wall_lower_5" type="MeshInstance3D" parent="Static" unique_id=1416697559]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0.575, -52)
 material_override = ExtResource("5_faedc")
 mesh = SubResource("BoxMesh_pn3r3")
 
-[node name="Box_flat_141617ff_0_80_0_40_5" type="MeshInstance3D" parent="Static" unique_id=853584889]
+[node name="Box_flat_141617ff_0_80_0_40_5" type="MeshInstance3D" parent="Static" unique_id=1612587528]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 1.1800001, -52)
 material_override = ExtResource("6_0p2eu")
 mesh = SubResource("BoxMesh_3fqkt")
 
-[node name="Box_flat_1f1f21ff_0_70_0_50" type="MeshInstance3D" parent="Static" unique_id=1977759143]
+[node name="Box_flat_1f1f21ff_0_70_0_50" type="MeshInstance3D" parent="Static" unique_id=1855368736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 12.15, -52)
 material_override = ExtResource("9_ql7wv")
 mesh = SubResource("BoxMesh_b0822")
 
-[node name="Box_flat_1f1f21ff_0_70_0_50_Collider" type="StaticBody3D" parent="Static" unique_id=2058881449]
+[node name="Box_flat_1f1f21ff_0_70_0_50_Collider" type="StaticBody3D" parent="Static" unique_id=280201967]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 12.15, -52)
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_flat_1f1f21ff_0_70_0_50_Collider" unique_id=2006567714]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_flat_1f1f21ff_0_70_0_50_Collider" unique_id=1617216285]
 shape = SubResource("BoxShape3D_uqql3")
 
-[node name="Box_flat_1f1f21ff_0_70_0_50_Collider_2" type="StaticBody3D" parent="Static" unique_id=1185634601]
+[node name="Collider" type="StaticBody3D" parent="Static" unique_id=1292871786]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0.9, -52)
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_flat_1f1f21ff_0_70_0_50_Collider_2" unique_id=1902546710]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider" unique_id=23956369]
 shape = SubResource("CylinderShape3D_n7u78")
 
-[node name="Box_flat_000000ff_0_00_0_60" type="MeshInstance3D" parent="Static" unique_id=1714088738]
+[node name="Box_flat_000000ff_0_00_0_60" type="MeshInstance3D" parent="Static" unique_id=695061707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.5, -52)
 visible = false
 material_override = ExtResource("10_4ay15")
 mesh = SubResource("BoxMesh_0jk33")
 
-[node name="Box_flat_000000ff_0_00_0_60_Collider" type="StaticBody3D" parent="Static" unique_id=1784922094]
+[node name="Box_flat_000000ff_0_00_0_60_Collider" type="StaticBody3D" parent="Static" unique_id=192478123]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 3.5, -52)
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_flat_000000ff_0_00_0_60_Collider" unique_id=1026801142]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_flat_000000ff_0_00_0_60_Collider" unique_id=1916145696]
 shape = SubResource("BoxShape3D_tpvul")
 
-[node name="CapacitorStack" parent="Static" unique_id=1564000224 instance=ExtResource("11_ewp14")]
+[node name="CapacitorStack" parent="Static" unique_id=1177193647 instance=ExtResource("11_ewp14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -47.5)
 metadata/level_refs = ["000022|ex/capacitors/0"]
 
-[node name="CapacitorStack_2" parent="Static" unique_id=870087262 instance=ExtResource("11_ewp14")]
+[node name="CapacitorStack_2" parent="Static" unique_id=1520533394 instance=ExtResource("11_ewp14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, -47.5)
 metadata/level_refs = ["000023|ex/capacitors/1"]
 
-[node name="CapacitorStack_3" parent="Static" unique_id=1857216438 instance=ExtResource("11_ewp14")]
+[node name="CapacitorStack_3" parent="Static" unique_id=56590749 instance=ExtResource("11_ewp14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -59.5)
 metadata/level_refs = ["000024|ex/capacitors/2"]
 
-[node name="barrier" type="Node3D" parent="Static" unique_id=841618997]
+[node name="barrier" type="Node3D" parent="Static" unique_id=407647726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, -45.6)
 
-[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier" unique_id=1809819074]
+[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier" unique_id=619819134]
 mesh = ExtResource("12_0xpl0")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("15_x5f2h")
 surface_material_override/3 = ExtResource("16_vfnl2")
 
-[node name="Collider" type="StaticBody3D" parent="Static" unique_id=1275956624]
+[node name="barrier_Collider" type="StaticBody3D" parent="Static" unique_id=1442376407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.52699995, -45.6)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider" unique_id=422382784]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/barrier_Collider" unique_id=44755255]
 shape = SubResource("BoxShape3D_3wnyu")
 
-[node name="barrier_2" type="Node3D" parent="Static" unique_id=2129720751]
+[node name="barrier_2" type="Node3D" parent="Static" unique_id=2070969279]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, -45.6)
 
-[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_2" unique_id=1984468977]
+[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_2" unique_id=1735803983]
 mesh = ExtResource("12_0xpl0")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("15_x5f2h")
 surface_material_override/3 = ExtResource("16_vfnl2")
 
-[node name="Collider_2" type="StaticBody3D" parent="Static" unique_id=1931538853]
+[node name="barrier_2_Collider" type="StaticBody3D" parent="Static" unique_id=1071037530]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0.52699995, -45.6)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider_2" unique_id=307028629]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/barrier_2_Collider" unique_id=1913084717]
 shape = SubResource("BoxShape3D_3wnyu")
 
-[node name="barrier_3" type="Node3D" parent="Static" unique_id=1082512384]
+[node name="barrier_3" type="Node3D" parent="Static" unique_id=595001884]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.2, 0, -54.5)
 
-[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_3" unique_id=1808674652]
+[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_3" unique_id=254679144]
 mesh = ExtResource("12_0xpl0")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("15_x5f2h")
 surface_material_override/3 = ExtResource("16_vfnl2")
 
-[node name="Collider_3" type="StaticBody3D" parent="Static" unique_id=1288188071]
+[node name="barrier_3_Collider" type="StaticBody3D" parent="Static" unique_id=866262938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 0.52699995, -54.5)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider_3" unique_id=854813668]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/barrier_3_Collider" unique_id=2041445359]
 shape = SubResource("BoxShape3D_iktsf")
 
-[node name="barrier_4" type="Node3D" parent="Static" unique_id=1680886012]
+[node name="barrier_4" type="Node3D" parent="Static" unique_id=1473614726]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 27.8, 0, -54.5)
 
-[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_4" unique_id=796804009]
+[node name="barrier_body" type="MeshInstance3D" parent="Static/barrier_4" unique_id=2118557088]
 mesh = ExtResource("12_0xpl0")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("15_x5f2h")
 surface_material_override/3 = ExtResource("16_vfnl2")
 
-[node name="Collider_4" type="StaticBody3D" parent="Static" unique_id=1781134145]
+[node name="barrier_4_Collider" type="StaticBody3D" parent="Static" unique_id=443026368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.8, 0.52699995, -54.5)
 collision_mask = 0
 metadata/surface = "concrete"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider_4" unique_id=750571312]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/barrier_4_Collider" unique_id=388998348]
 shape = SubResource("BoxShape3D_wsg58")
 
-[node name="crate" type="Node3D" parent="Static" unique_id=1112192059]
+[node name="crate" type="Node3D" parent="Static" unique_id=1142572804]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -60.4)
 
-[node name="crate_body" type="MeshInstance3D" parent="Static/crate" unique_id=316965394]
+[node name="crate_body" type="MeshInstance3D" parent="Static/crate" unique_id=962812872]
 mesh = ExtResource("17_taydv")
 surface_material_override/0 = ExtResource("18_huj8j")
 surface_material_override/1 = ExtResource("19_xvnak")
@@ -457,18 +457,18 @@ surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("14_j1egv")
 surface_material_override/4 = ExtResource("15_x5f2h")
 
-[node name="Collider_5" type="StaticBody3D" parent="Static" unique_id=2121415075]
+[node name="crate_Collider" type="StaticBody3D" parent="Static" unique_id=1146251014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0.4, -60.400505)
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider_5" unique_id=435839496]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/crate_Collider" unique_id=898872198]
 shape = SubResource("BoxShape3D_inr4h")
 
-[node name="crate_2" type="Node3D" parent="Static" unique_id=635310146]
+[node name="crate_2" type="Node3D" parent="Static" unique_id=1082059219]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 30.4, 0, -43.6)
 
-[node name="crate_body" type="MeshInstance3D" parent="Static/crate_2" unique_id=2085190054]
+[node name="crate_body" type="MeshInstance3D" parent="Static/crate_2" unique_id=524608499]
 mesh = ExtResource("17_taydv")
 surface_material_override/0 = ExtResource("18_huj8j")
 surface_material_override/1 = ExtResource("19_xvnak")
@@ -476,59 +476,59 @@ surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("14_j1egv")
 surface_material_override/4 = ExtResource("15_x5f2h")
 
-[node name="Collider_6" type="StaticBody3D" parent="Static" unique_id=1188584650]
+[node name="crate_2_Collider" type="StaticBody3D" parent="Static" unique_id=750918841]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.3995, 0.4, -43.6)
 collision_mask = 0
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Collider_6" unique_id=1257570440]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/crate_2_Collider" unique_id=1037246586]
 shape = SubResource("BoxShape3D_xvp74")
 
-[node name="Box_flat_212224ff_0_80_0_45" type="MeshInstance3D" parent="Static" unique_id=757360645]
+[node name="Box_flat_212224ff_0_80_0_45" type="MeshInstance3D" parent="Static" unique_id=636181916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.32, 3.205, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_ft6no")
 
-[node name="Box_flat_212224ff_0_80_0_45_2" type="MeshInstance3D" parent="Static" unique_id=844921112]
+[node name="Box_flat_212224ff_0_80_0_45_2" type="MeshInstance3D" parent="Static" unique_id=2132050539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.16, 3.1399999, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_iq1ov")
 
-[node name="Box_flat_212224ff_0_80_0_45_3" type="MeshInstance3D" parent="Static" unique_id=1478722030]
+[node name="Box_flat_212224ff_0_80_0_45_3" type="MeshInstance3D" parent="Static" unique_id=875912579]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.285, 3.13, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_nh7na")
 
-[node name="Box_flat_212224ff_0_80_0_45_4" type="MeshInstance3D" parent="Static" unique_id=346735186]
+[node name="Box_flat_212224ff_0_80_0_45_4" type="MeshInstance3D" parent="Static" unique_id=473115306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.68, 3.205, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_ft6no")
 
-[node name="Box_flat_212224ff_0_80_0_45_5" type="MeshInstance3D" parent="Static" unique_id=942932088]
+[node name="Box_flat_212224ff_0_80_0_45_5" type="MeshInstance3D" parent="Static" unique_id=269091067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.84, 3.1399999, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_iq1ov")
 
-[node name="Box_flat_212224ff_0_80_0_45_6" type="MeshInstance3D" parent="Static" unique_id=1366295671]
+[node name="Box_flat_212224ff_0_80_0_45_6" type="MeshInstance3D" parent="Static" unique_id=148206620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.715, 3.13, -52)
 material_override = ExtResource("21_mthyf")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_nh7na")
 
-[node name="Dynamic" type="Node3D" parent="." unique_id=1795499419]
+[node name="Dynamic" type="Node3D" parent="." unique_id=1100092277]
 
-[node name="Fixtures" type="Node3D" parent="." unique_id=82543637]
+[node name="Fixtures" type="Node3D" parent="." unique_id=341906284]
 
-[node name="relay_core_array" type="Node3D" parent="Fixtures" unique_id=516714228]
+[node name="relay_core_array" type="Node3D" parent="Fixtures" unique_id=742901747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52)
 metadata/level_refs = ["000032|ex/core_array"]
 
-[node name="relay_core_array_body" type="MeshInstance3D" parent="Fixtures/relay_core_array" unique_id=1073696055]
+[node name="relay_core_array_body" type="MeshInstance3D" parent="Fixtures/relay_core_array" unique_id=167838725]
 mesh = ExtResource("22_xu33s")
 surface_material_override/0 = ExtResource("15_x5f2h")
 surface_material_override/1 = ExtResource("23_0lsu1")
@@ -538,43 +538,43 @@ surface_material_override/5 = ExtResource("24_6nmou")
 surface_material_override/6 = ExtResource("20_2v5mo")
 surface_material_override/8 = ExtResource("25_sfbir")
 
-[node name="core_bus_bar_4" type="Node3D" parent="Fixtures" unique_id=1954850238]
+[node name="core_bus_bar_4" type="Node3D" parent="Fixtures" unique_id=496934567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 10.5, -52)
 
-[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4" unique_id=39325243]
+[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4" unique_id=1842441923]
 mesh = ExtResource("26_ab6px")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("24_6nmou")
 
-[node name="core_bus_bar_4_2" type="Node3D" parent="Fixtures" unique_id=1158789675]
+[node name="core_bus_bar_4_2" type="Node3D" parent="Fixtures" unique_id=1599516517]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 10.5, -52)
 
-[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_2" unique_id=744085119]
+[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_2" unique_id=169204252]
 mesh = ExtResource("26_ab6px")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("24_6nmou")
 
-[node name="core_bus_bar_4_3" type="Node3D" parent="Fixtures" unique_id=1600578709]
+[node name="core_bus_bar_4_3" type="Node3D" parent="Fixtures" unique_id=1123007397]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 10.5, -52)
 
-[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_3" unique_id=2068968382]
+[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_3" unique_id=666373366]
 mesh = ExtResource("26_ab6px")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("24_6nmou")
 
-[node name="core_bus_bar_4_4" type="Node3D" parent="Fixtures" unique_id=374656324]
+[node name="core_bus_bar_4_4" type="Node3D" parent="Fixtures" unique_id=1157495959]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 10.5, -52)
 
-[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_4" unique_id=722758042]
+[node name="core_bus_bar_4_body" type="MeshInstance3D" parent="Fixtures/core_bus_bar_4_4" unique_id=1295332377]
 mesh = ExtResource("26_ab6px")
 surface_material_override/1 = ExtResource("14_j1egv")
 surface_material_override/2 = ExtResource("20_2v5mo")
 surface_material_override/3 = ExtResource("24_6nmou")
 
-[node name="CoreGlow" type="OmniLight3D" parent="Fixtures" unique_id=235140636]
+[node name="CoreGlow" type="OmniLight3D" parent="Fixtures" unique_id=1232702005]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 5, -52)
 light_color = Color(0.45, 0.7, 1, 1)
 light_energy = 6.0
@@ -583,7 +583,7 @@ shadow_enabled = true
 omni_range = 16.0
 metadata/level_refs = ["000031|ex/core_glow"]
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Fixtures" unique_id=1331398654]
+[node name="SpotLight3D" type="SpotLight3D" parent="Fixtures" unique_id=1397664659]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.4, 3.2, -52)
 visible = false
 light_color = Color(1, 0.1, 0.04, 1)
@@ -595,14 +595,14 @@ spot_angle = 82.0
 spot_angle_attenuation = 0.6
 metadata/level_refs = ["000049|ex/emergency_lights/8/0"]
 
-[node name="Cylinder_flat_590d08ff_0_00_0_40" type="MeshInstance3D" parent="Fixtures" unique_id=1174937766]
+[node name="Cylinder_flat_590d08ff_0_00_0_40" type="MeshInstance3D" parent="Fixtures" unique_id=90175479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 3.3, -52)
 material_override = ExtResource("27_lf4up")
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_0o10t")
 metadata/level_refs = ["000050|ex/emergency_lights/8/1"]
 
-[node name="SpotLight3D_2" type="SpotLight3D" parent="Fixtures" unique_id=1798587381]
+[node name="SpotLight3D_2" type="SpotLight3D" parent="Fixtures" unique_id=610322653]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 31.6, 3.2, -52)
 visible = false
 light_color = Color(1, 0.1, 0.04, 1)
@@ -614,14 +614,14 @@ spot_angle = 82.0
 spot_angle_attenuation = 0.6
 metadata/level_refs = ["000051|ex/emergency_lights/9/0"]
 
-[node name="Cylinder_flat_590d08ff_0_00_0_40_2" type="MeshInstance3D" parent="Fixtures" unique_id=180566081]
+[node name="Cylinder_flat_590d08ff_0_00_0_40_2" type="MeshInstance3D" parent="Fixtures" unique_id=74032876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.6, 3.3, -52)
 material_override = ExtResource("27_lf4up")
 cast_shadow = 0
 mesh = SubResource("CylinderMesh_0o10t")
 metadata/level_refs = ["000052|ex/emergency_lights/9/1"]
 
-[node name="Sign_RELAY_NINE" type="Label3D" parent="Fixtures" unique_id=1902257877]
+[node name="Sign_RELAY_NINE" type="Label3D" parent="Fixtures" unique_id=1588118529]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 9.5, -61.83)
 pixel_size = 0.008
 shaded = true
@@ -631,10 +631,10 @@ text = "RELAY NINE"
 font_size = 160
 outline_size = 0
 
-[node name="wall_rib_9" type="Node3D" parent="Fixtures" unique_id=1901063758]
+[node name="wall_rib_9" type="Node3D" parent="Fixtures" unique_id=642362999]
 transform = Transform3D(1, 0, 0, 0, 1.3333334, 0, 0, 0, 1, 14.15, 0, -61.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9" unique_id=1644547733]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9" unique_id=669293398]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -642,10 +642,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_2" type="Node3D" parent="Fixtures" unique_id=117896010]
+[node name="wall_rib_9_2" type="Node3D" parent="Fixtures" unique_id=2021371036]
 transform = Transform3D(1, 0, 0, 0, 1.3333334, 0, 0, 0, 1, 18.15, 0, -61.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_2" unique_id=458503989]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_2" unique_id=1525067007]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -653,10 +653,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_3" type="Node3D" parent="Fixtures" unique_id=643236066]
+[node name="wall_rib_9_3" type="Node3D" parent="Fixtures" unique_id=924497839]
 transform = Transform3D(1, 0, 0, 0, 1.3333334, 0, 0, 0, 1, 26.15, 0, -61.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_3" unique_id=1288581635]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_3" unique_id=591782289]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -664,10 +664,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_4" type="Node3D" parent="Fixtures" unique_id=1301698944]
+[node name="wall_rib_9_4" type="Node3D" parent="Fixtures" unique_id=1428160125]
 transform = Transform3D(1, 0, 0, 0, 1.3333334, 0, 0, 0, 1, 30.15, 0, -61.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_4" unique_id=202176688]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_4" unique_id=219683068]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -675,10 +675,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_5" type="Node3D" parent="Fixtures" unique_id=922412306]
+[node name="wall_rib_9_5" type="Node3D" parent="Fixtures" unique_id=1619408060]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1.3333334, 0, 8.742278e-08, 0, -1, 22.15, 0, -42.15)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_5" unique_id=140455998]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_5" unique_id=20593113]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -686,10 +686,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_6" type="Node3D" parent="Fixtures" unique_id=451236868]
+[node name="wall_rib_9_6" type="Node3D" parent="Fixtures" unique_id=28486985]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1.3333334, 0, 8.742278e-08, 0, -1, 26.15, 0, -42.15)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_6" unique_id=1953089153]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_6" unique_id=1225623527]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -697,10 +697,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_7" type="Node3D" parent="Fixtures" unique_id=624169351]
+[node name="wall_rib_9_7" type="Node3D" parent="Fixtures" unique_id=1516493214]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1.3333334, 0, 8.742278e-08, 0, -1, 30.15, 0, -42.15)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_7" unique_id=1182515470]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_7" unique_id=476321089]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -708,10 +708,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_8" type="Node3D" parent="Fixtures" unique_id=137190648]
+[node name="wall_rib_9_8" type="Node3D" parent="Fixtures" unique_id=1738516370]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3333334, 0, -1, 0, -4.371139e-08, 12.15, 0, -59.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_8" unique_id=748564209]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_8" unique_id=656830352]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -719,10 +719,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_9" type="Node3D" parent="Fixtures" unique_id=1702985907]
+[node name="wall_rib_9_9" type="Node3D" parent="Fixtures" unique_id=931303014]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3333334, 0, -1, 0, -4.371139e-08, 12.15, 0, -55.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_9" unique_id=1294589780]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_9" unique_id=328576572]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -730,10 +730,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_10" type="Node3D" parent="Fixtures" unique_id=1798809168]
+[node name="wall_rib_9_10" type="Node3D" parent="Fixtures" unique_id=573991041]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3333334, 0, -1, 0, -4.371139e-08, 12.15, 0, -47.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_10" unique_id=1721732690]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_10" unique_id=2120647580]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -741,10 +741,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_11" type="Node3D" parent="Fixtures" unique_id=877918648]
+[node name="wall_rib_9_11" type="Node3D" parent="Fixtures" unique_id=289008651]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1.3333334, 0, -1, 0, -4.371139e-08, 12.15, 0, -43.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_11" unique_id=1837254885]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_11" unique_id=2121971600]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -752,10 +752,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_12" type="Node3D" parent="Fixtures" unique_id=714790197]
+[node name="wall_rib_9_12" type="Node3D" parent="Fixtures" unique_id=907257486]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.3333334, 0, 1, 0, -4.371139e-08, 31.85, 0, -59.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_12" unique_id=553295943]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_12" unique_id=957893055]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -763,10 +763,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_13" type="Node3D" parent="Fixtures" unique_id=2016150804]
+[node name="wall_rib_9_13" type="Node3D" parent="Fixtures" unique_id=1852105363]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.3333334, 0, 1, 0, -4.371139e-08, 31.85, 0, -55.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_13" unique_id=16713433]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_13" unique_id=1887247712]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -774,10 +774,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_14" type="Node3D" parent="Fixtures" unique_id=1505182929]
+[node name="wall_rib_9_14" type="Node3D" parent="Fixtures" unique_id=454787642]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.3333334, 0, 1, 0, -4.371139e-08, 31.85, 0, -47.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_14" unique_id=658065821]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_14" unique_id=1547799366]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -785,10 +785,10 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="wall_rib_9_15" type="Node3D" parent="Fixtures" unique_id=860031397]
+[node name="wall_rib_9_15" type="Node3D" parent="Fixtures" unique_id=474621636]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1.3333334, 0, 1, 0, -4.371139e-08, 31.85, 0, -43.85)
 
-[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_15" unique_id=998587737]
+[node name="wall_rib_9_body" type="MeshInstance3D" parent="Fixtures/wall_rib_9_15" unique_id=1566600889]
 mesh = ExtResource("28_l5dar")
 surface_material_override/0 = ExtResource("13_mnuk7")
 surface_material_override/1 = ExtResource("20_2v5mo")
@@ -796,97 +796,97 @@ surface_material_override/2 = ExtResource("16_vfnl2")
 surface_material_override/3 = ExtResource("15_x5f2h")
 surface_material_override/4 = ExtResource("14_j1egv")
 
-[node name="ibeam_4" type="Node3D" parent="Fixtures" unique_id=1447096284]
+[node name="ibeam_4" type="Node3D" parent="Fixtures" unique_id=63504059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.83, -48.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4" unique_id=201607812]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4" unique_id=1782744439]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_2" type="Node3D" parent="Fixtures" unique_id=1592077445]
+[node name="ibeam_4_2" type="Node3D" parent="Fixtures" unique_id=2052956257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 11.83, -48.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_2" unique_id=1450517622]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_2" unique_id=1355632510]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_3" type="Node3D" parent="Fixtures" unique_id=923607968]
+[node name="ibeam_4_3" type="Node3D" parent="Fixtures" unique_id=30155416]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 11.83, -48.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_3" unique_id=1393156270]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_3" unique_id=20885425]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_4" type="Node3D" parent="Fixtures" unique_id=771629069]
+[node name="ibeam_4_4" type="Node3D" parent="Fixtures" unique_id=249269811]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 11.83, -48.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_4" unique_id=754612221]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_4" unique_id=1010055722]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_5" type="Node3D" parent="Fixtures" unique_id=2063267503]
+[node name="ibeam_4_5" type="Node3D" parent="Fixtures" unique_id=1416722324]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 11.83, -48.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_5" unique_id=1356879998]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_5" unique_id=578847482]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_6" type="Node3D" parent="Fixtures" unique_id=1173210820]
+[node name="ibeam_4_6" type="Node3D" parent="Fixtures" unique_id=1482422952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 11.83, -55.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_6" unique_id=1053798626]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_6" unique_id=1414183410]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_7" type="Node3D" parent="Fixtures" unique_id=535848006]
+[node name="ibeam_4_7" type="Node3D" parent="Fixtures" unique_id=640314480]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 11.83, -55.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_7" unique_id=2079730511]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_7" unique_id=210206346]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_8" type="Node3D" parent="Fixtures" unique_id=1309912199]
+[node name="ibeam_4_8" type="Node3D" parent="Fixtures" unique_id=2038171244]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 11.83, -55.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_8" unique_id=39275267]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_8" unique_id=1827810227]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_9" type="Node3D" parent="Fixtures" unique_id=1997758219]
+[node name="ibeam_4_9" type="Node3D" parent="Fixtures" unique_id=1718558837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 11.83, -55.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_9" unique_id=366541038]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_9" unique_id=1239648804]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ibeam_4_10" type="Node3D" parent="Fixtures" unique_id=1952309229]
+[node name="ibeam_4_10" type="Node3D" parent="Fixtures" unique_id=978052713]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 11.83, -55.5)
 
-[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_10" unique_id=1064818297]
+[node name="ibeam_4_body" type="MeshInstance3D" parent="Fixtures/ibeam_4_10" unique_id=1294279549]
 cast_shadow = 0
 mesh = ExtResource("29_4mopk")
 surface_material_override/0 = ExtResource("30_s7b0b")
 surface_material_override/1 = ExtResource("14_j1egv")
 
-[node name="ReflectionProbe" type="ReflectionProbe" parent="Fixtures" unique_id=1562026696]
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Fixtures" unique_id=991837519]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 1.7, -52)
 max_distance = 40.0
 size = Vector3(20, 10, 20)
@@ -895,7 +895,7 @@ box_projection = true
 interior = true
 cull_mask = 1
 
-[node name="Reverb_core" type="Area3D" parent="Fixtures" unique_id=1423562260]
+[node name="Reverb_core" type="Area3D" parent="Fixtures" unique_id=1074303509]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6, -52)
 collision_layer = 32
 collision_mask = 0
@@ -905,61 +905,61 @@ reverb_bus_name = &"Rev_Hall"
 reverb_bus_amount = 1.0
 reverb_bus_uniformity = 0.6
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Fixtures/Reverb_core" unique_id=987600462]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fixtures/Reverb_core" unique_id=927201989]
 shape = SubResource("BoxShape3D_bdfl7")
 
-[node name="HighbayLight11" parent="Fixtures" unique_id=318925148 instance=ExtResource("31_jpb8v")]
+[node name="HighbayLight11" parent="Fixtures" unique_id=1254800542 instance=ExtResource("31_jpb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 11.4, -45)
 room = "core"
 
-[node name="SpotLight3D" parent="Fixtures/HighbayLight11" index="0" unique_id=1507128045]
+[node name="SpotLight3D" parent="Fixtures/HighbayLight11" index="0" unique_id=2015753473]
 light_color = Color(0.7, 0.8, 1, 1)
 light_energy = 6.0
 spot_range = 14.0
 spot_angle = 40.0
 
-[node name="Housing" parent="Fixtures/HighbayLight11" index="1" unique_id=13982051]
+[node name="Housing" parent="Fixtures/HighbayLight11" index="1" unique_id=1130714384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 
-[node name="HighbayLight12" parent="Fixtures" unique_id=1459773140 instance=ExtResource("31_jpb8v")]
+[node name="HighbayLight12" parent="Fixtures" unique_id=488683967 instance=ExtResource("31_jpb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 11.4, -45)
 room = "core"
 
-[node name="SpotLight3D" parent="Fixtures/HighbayLight12" index="0" unique_id=1507128045]
+[node name="SpotLight3D" parent="Fixtures/HighbayLight12" index="0" unique_id=2015753473]
 light_color = Color(0.7, 0.8, 1, 1)
 light_energy = 6.0
 shadow_enabled = false
 spot_range = 14.0
 spot_angle = 40.0
 
-[node name="Housing" parent="Fixtures/HighbayLight12" index="1" unique_id=13982051]
+[node name="Housing" parent="Fixtures/HighbayLight12" index="1" unique_id=1130714384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 
-[node name="HighbayLight13" parent="Fixtures" unique_id=411050962 instance=ExtResource("31_jpb8v")]
+[node name="HighbayLight13" parent="Fixtures" unique_id=1319982115 instance=ExtResource("31_jpb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 11.4, -59)
 room = "core"
 
-[node name="SpotLight3D" parent="Fixtures/HighbayLight13" index="0" unique_id=1507128045]
+[node name="SpotLight3D" parent="Fixtures/HighbayLight13" index="0" unique_id=2015753473]
 light_color = Color(0.7, 0.8, 1, 1)
 light_energy = 6.0
 spot_range = 14.0
 spot_angle = 40.0
 
-[node name="Housing" parent="Fixtures/HighbayLight13" index="1" unique_id=13982051]
+[node name="Housing" parent="Fixtures/HighbayLight13" index="1" unique_id=1130714384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 
-[node name="HighbayLight14" parent="Fixtures" unique_id=1429844900 instance=ExtResource("31_jpb8v")]
+[node name="HighbayLight14" parent="Fixtures" unique_id=237189057 instance=ExtResource("31_jpb8v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 11.4, -59)
 room = "core"
 
-[node name="SpotLight3D" parent="Fixtures/HighbayLight14" index="0" unique_id=1507128045]
+[node name="SpotLight3D" parent="Fixtures/HighbayLight14" index="0" unique_id=2015753473]
 light_color = Color(0.7, 0.8, 1, 1)
 light_energy = 6.0
 shadow_enabled = false
 spot_range = 14.0
 spot_angle = 40.0
 
-[node name="Housing" parent="Fixtures/HighbayLight14" index="1" unique_id=13982051]
+[node name="Housing" parent="Fixtures/HighbayLight14" index="1" unique_id=1130714384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 
 [editable path="Fixtures/HighbayLight11"]

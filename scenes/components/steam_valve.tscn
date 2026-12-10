@@ -12,19 +12,19 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_i5c37"]
 size = Vector3(1.6, 0.9, 0.95)
 
-[node name="SteamValve" type="StaticBody3D" unique_id=1987889495]
+[node name="SteamValve" type="StaticBody3D" unique_id=2077310619]
 collision_mask = 0
 script = ExtResource("1_gjp6t")
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2024852859]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=611847685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.47)
 shape = SubResource("BoxShape3D_i5c37")
 
-[node name="valve_wheel_station" type="Node3D" parent="." unique_id=1464953550]
+[node name="valve_wheel_station" type="Node3D" parent="." unique_id=374184908]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 
-[node name="valve_wheel_station_body" type="MeshInstance3D" parent="valve_wheel_station" unique_id=2132174031]
+[node name="valve_wheel_station_body" type="MeshInstance3D" parent="valve_wheel_station" unique_id=593327236]
 mesh = ExtResource("2_cpogf")
 surface_material_override/0 = ExtResource("3_763mv")
 surface_material_override/1 = ExtResource("4_dv5y7")

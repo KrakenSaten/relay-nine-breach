@@ -8,10 +8,10 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="6_6y4ue"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="7_y5uaw"]
 
-[node name="GlobeLamp" type="Node3D" unique_id=1518589885]
+[node name="GlobeLamp" type="Node3D" unique_id=294252877]
 script = ExtResource("1_w4iot")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1974108022 groups=["room_switched"]]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=793054927 groups=["room_switched"]]
 light_color = Color(1, 0.86, 0.7, 1)
 light_energy = 2.2
 shadow_enabled = true
@@ -21,15 +21,15 @@ distance_fade_length = 8.0
 omni_range = 6.5
 omni_attenuation = 1.4
 
-[node name="Housing" type="Node3D" parent="." unique_id=1755295014]
+[node name="Housing" type="Node3D" parent="." unique_id=1909925501]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119999886, 0)
 
-[node name="globe" type="MeshInstance3D" parent="Housing" unique_id=1613975756 groups=["room_switched"]]
+[node name="globe" type="MeshInstance3D" parent="Housing" unique_id=1071429562 groups=["room_switched"]]
 cast_shadow = 0
 mesh = ExtResource("2_4vnen")
 surface_material_override/0 = ExtResource("3_trjrq")
 
-[node name="lamp_body" type="MeshInstance3D" parent="Housing" unique_id=1318534461]
+[node name="lamp_body" type="MeshInstance3D" parent="Housing" unique_id=739013427]
 cast_shadow = 0
 mesh = ExtResource("4_dshpk")
 surface_material_override/0 = ExtResource("5_ybxho")

@@ -5,8 +5,8 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_jf4ou"]
 size = Vector3(0.9, 0.9, 1.3)
 
-[node name="ArmoryCase" type="StaticBody3D" unique_id=426467635]
+[node name="ArmoryCase" type="StaticBody3D" unique_id=253812310]
 script = ExtResource("1_n5yga")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1479232339]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=703153320]
 shape = SubResource("BoxShape3D_jf4ou")

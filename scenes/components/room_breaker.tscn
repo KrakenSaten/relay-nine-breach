@@ -14,15 +14,15 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_lyh0d"]
 size = Vector3(0.6, 0.8, 0.22)
 
-[node name="RoomBreaker" type="StaticBody3D" unique_id=1041289421 node_paths=PackedStringArray("led", "label")]
+[node name="RoomBreaker" type="StaticBody3D" unique_id=1539596353 node_paths=PackedStringArray("led", "label")]
 script = ExtResource("1_havjw")
 led = NodePath("breaker/led")
 label = NodePath("Label3D")
 metadata/surface = "metal"
 
-[node name="breaker" type="Node3D" parent="." unique_id=724812186]
+[node name="breaker" type="Node3D" parent="." unique_id=159769396]
 
-[node name="breaker_body" type="MeshInstance3D" parent="breaker" unique_id=1767474236]
+[node name="breaker_body" type="MeshInstance3D" parent="breaker" unique_id=1647100733]
 mesh = ExtResource("2_moqbo")
 surface_material_override/0 = ExtResource("3_6y0sk")
 surface_material_override/1 = ExtResource("4_lb6up")
@@ -31,14 +31,14 @@ surface_material_override/3 = ExtResource("6_3jixj")
 surface_material_override/4 = ExtResource("7_ty4u1")
 surface_material_override/5 = ExtResource("8_ix5mo")
 
-[node name="led" type="MeshInstance3D" parent="breaker" unique_id=1760030240]
+[node name="led" type="MeshInstance3D" parent="breaker" unique_id=267725720]
 mesh = ExtResource("9_0bnu5")
 surface_material_override/0 = ExtResource("10_pfsj5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=922787581]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1659681437]
 shape = SubResource("BoxShape3D_lyh0d")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1440260053]
+[node name="Label3D" type="Label3D" parent="." unique_id=2130166900]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5, -0.11)
 pixel_size = 0.0025
 shaded = true

@@ -19,13 +19,13 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_pyyhh"]
 size = Vector3(1.5, 1.6, 0.8)
 
-[node name="RelayConsole" type="Node3D" unique_id=53585053 node_paths=PackedStringArray("screen_light")]
+[node name="RelayConsole" type="Node3D" unique_id=222894971 node_paths=PackedStringArray("screen_light")]
 script = ExtResource("1_kmnfs")
 screen_light = NodePath("OmniLight3D")
 
-[node name="relay_console" type="Node3D" parent="." unique_id=379700077]
+[node name="relay_console" type="Node3D" parent="." unique_id=1856207653]
 
-[node name="relay_console_body" type="MeshInstance3D" parent="relay_console" unique_id=125091250]
+[node name="relay_console_body" type="MeshInstance3D" parent="relay_console" unique_id=1254553243]
 mesh = ExtResource("2_lygra")
 surface_material_override/0 = ExtResource("3_nqp04")
 surface_material_override/1 = ExtResource("4_1i2bs")
@@ -39,18 +39,18 @@ surface_material_override/8 = ExtResource("11_ilfm0")
 surface_material_override/9 = ExtResource("12_rso7c")
 surface_material_override/11 = ExtResource("13_ef7li")
 
-[node name="screen" type="MeshInstance3D" parent="relay_console" unique_id=1077450526]
+[node name="screen" type="MeshInstance3D" parent="relay_console" unique_id=177146936]
 mesh = ExtResource("14_e1ddf")
 surface_material_override/0 = ExtResource("15_6nlxj")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1273641095]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=830796232]
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1048047230]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=25363274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 shape = SubResource("BoxShape3D_pyyhh")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1046927879]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1265947716]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
 light_color = Color(0.35, 0.85, 0.7, 1)
 omni_range = 4.0

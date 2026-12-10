@@ -22,19 +22,19 @@ size = Vector3(0.86, 2, 0.55)
 [sub_resource type="BoxMesh" id="BoxMesh_x0ok1"]
 size = Vector3(0.46, 0.095, 0.008)
 
-[node name="LiftPanel" type="StaticBody3D" unique_id=1976977767]
+[node name="LiftPanel" type="StaticBody3D" unique_id=1839912968]
 collision_mask = 0
 script = ExtResource("1_poedk")
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2024842740]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642678736]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.28)
 shape = SubResource("BoxShape3D_78lvh")
 
-[node name="pump_control_panel" type="Node3D" parent="." unique_id=971557221]
+[node name="pump_control_panel" type="Node3D" parent="." unique_id=1382544456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.28)
 
-[node name="pump_control_panel_body" type="MeshInstance3D" parent="pump_control_panel" unique_id=2010442931]
+[node name="pump_control_panel_body" type="MeshInstance3D" parent="pump_control_panel" unique_id=473152919]
 mesh = ExtResource("2_x84qi")
 surface_material_override/0 = ExtResource("3_guyfp")
 surface_material_override/1 = ExtResource("4_ibkya")
@@ -47,18 +47,18 @@ surface_material_override/7 = ExtResource("10_kgshc")
 surface_material_override/8 = ExtResource("11_dyrrn")
 surface_material_override/9 = ExtResource("12_utsu1")
 
-[node name="screen" type="MeshInstance3D" parent="pump_control_panel" unique_id=1473908260]
+[node name="screen" type="MeshInstance3D" parent="pump_control_panel" unique_id=1735286760]
 cast_shadow = 0
 visibility_range_end = 30.0
 mesh = ExtResource("13_l3xyo")
 surface_material_override/0 = ExtResource("14_7cwcj")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1241452849]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=861520409]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.544)
 material_override = ExtResource("15_oeacm")
 mesh = SubResource("BoxMesh_x0ok1")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=664100753]
+[node name="Label3D" type="Label3D" parent="." unique_id=1727143672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.55)
 pixel_size = 0.0017
 shaded = true

@@ -14,16 +14,16 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_snqhw"]
 size = Vector3(2.4, 3.2, 0.3)
 
-[node name="BlastDoor" type="Node3D" unique_id=1011962260 node_paths=PackedStringArray("body")]
+[node name="BlastDoor" type="Node3D" unique_id=1971500591 node_paths=PackedStringArray("body")]
 script = ExtResource("1_1ijly")
 body = NodePath("AnimatableBody3D")
 
-[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=932056490]
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=1755721888]
 metadata/surface = "metal"
 
-[node name="blast_door" type="Node3D" parent="AnimatableBody3D" unique_id=1677389754]
+[node name="blast_door" type="Node3D" parent="AnimatableBody3D" unique_id=522710991]
 
-[node name="blast_door_body" type="MeshInstance3D" parent="AnimatableBody3D/blast_door" unique_id=21114272]
+[node name="blast_door_body" type="MeshInstance3D" parent="AnimatableBody3D/blast_door" unique_id=146738922]
 mesh = ExtResource("2_h0s5h")
 surface_material_override/0 = ExtResource("3_drv5n")
 surface_material_override/1 = ExtResource("4_napgs")
@@ -34,6 +34,6 @@ surface_material_override/5 = ExtResource("8_j4co4")
 surface_material_override/6 = ExtResource("9_18vug")
 surface_material_override/7 = ExtResource("10_wbyod")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=387686172]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=1250220771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 shape = SubResource("BoxShape3D_snqhw")

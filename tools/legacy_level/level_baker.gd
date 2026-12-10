@@ -782,7 +782,7 @@ func _rename_children(parent: Node, top := true) -> void:
 		var nm := String(c.name)
 		if nm.contains("@"):
 			var base := _describe_node(c) if top else ""
-			if top and c is StaticBody3D and c.get_script() == null and prev_center != null and (c as Node3D).global_position.distance_to(prev_center) < 0.02:
+			if top and c is StaticBody3D and c.get_script() == null and prev_center != null and (c as Node3D).position.distance_to(prev_center) < 0.02:
 				base = prev_name + "_Collider"       # the collision body the builder made for the object before it
 			if base == "":
 				base = nm.trim_prefix("@")
@@ -800,8 +800,29 @@ func _rename_children(parent: Node, top := true) -> void:
 			c.name = cand
 		if top and not (c is StaticBody3D and c.get_script() == null):
 			prev_name = String(c.name)
-			prev_center = _subtree_center(c)
+			prev_center = _mesh_center(c, Transform3D.IDENTITY)
 		_rename_children(c, false)
+
+
+## Centre of the meshes of an object that is not in the scene tree (so has no
+## global transform), in its container's space. null without a mesh.
+func _mesh_center(n: Node, parent_xf: Transform3D) -> Variant:
+	var boxes: Array = []
+	_mesh_boxes(n, parent_xf, boxes)
+	if boxes.is_empty():
+		return null
+	var box: AABB = boxes[0]
+	for b in boxes:
+		box = box.merge(b)
+	return box.get_center()
+
+
+func _mesh_boxes(n: Node, parent_xf: Transform3D, out: Array) -> void:
+	var xf := parent_xf * (n as Node3D).transform if n is Node3D else parent_xf
+	if n is MeshInstance3D and n.mesh:
+		out.append(xf * (n as MeshInstance3D).mesh.get_aabb())
+	for c in n.get_children():
+		_mesh_boxes(c, xf, out)
 
 
 ## A name for a top-level object from what it is made of. "" = no better name.
