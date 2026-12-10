@@ -7,13 +7,16 @@ extends Node3D
 ## Values a saved scene must carry. References to child nodes are @export so
 ## the scene stores them as node paths; @export_storage is for plain values a
 ## designer does not edit.
+##
+## In a level scene this is an instance of scenes/components/door.tscn. Set
+## `locked` and `lock_reason` on the instance; the lamp on the leaf follows.
 @export var locked := false
 @export var lock_reason := "LOCKED"
 var open_angle := 0.0      # current, radians
 var target := 0.0
 var speed := 2.2           # rad/s
 @export var body: AnimatableBody3D
-@export_storage var base_yaw := 0.0
+var base_yaw := 0.0        # the closed leaf's yaw, read from the node when it enters the level
 @export_storage var width := 1.08
 @export var led: MeshInstance3D
 var _breach_t := 0.0
@@ -23,6 +26,28 @@ var max_open := {1: deg_to_rad(100.0), -1: deg_to_rad(100.0)}
 var _push_t := -100.0   # last time a robot changed the swing (rate limit)
 
 
+func _ready() -> void:
+	base_yaw = rotation.y
+	refresh()
+
+
+## Show what the properties say (the lock lamp).
+func refresh() -> void:
+	_update_led()
+
+
+## Checkpoint state: whether the door is locked, and why. Whether the leaf
+## stood open is not kept; a restart finds every door closed.
+func save_state() -> Dictionary:
+	return {"locked": locked, "lock_reason": lock_reason}
+
+
+func load_state(s: Dictionary) -> void:
+	set_locked(s.get("locked", locked), s.get("lock_reason", lock_reason))
+
+
+## Legacy builder only: assemble the leaf in code. A door in a level scene is
+## an instance of the component scene and never calls this.
 func build(props_root: Node3D, w := 1.08) -> void:
 	width = w
 	base_yaw = rotation.y

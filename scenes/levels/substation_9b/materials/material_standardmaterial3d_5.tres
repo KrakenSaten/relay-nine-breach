@@ -1,20 +1,16 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/albedo.jpg" id="1_hau88"]
-[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/normal.jpg" id="2_mqaif"]
-[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/arm.jpg" id="3_ik0qp"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="1_lb06n"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_hau88"]
 
 [resource]
-albedo_color = Color(0.23399998, 0.252, 0.27, 1.8)
-metallic = 0.4
-roughness = 0.55
-roughness_texture = ExtResource("3_ik0qp")
+albedo_color = Color(0.6, 0.6, 0.61, 1)
+metallic = 1.0
+roughness = 0.42
+roughness_texture = ExtResource("2_hau88")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_scale = 0.6
-normal_texture = ExtResource("2_mqaif")
-detail_enabled = true
-detail_blend_mode = 3
-detail_albedo = ExtResource("1_hau88")
-detail_normal = ExtResource("2_mqaif")
+normal_scale = 0.15
+normal_texture = ExtResource("1_lb06n")
+uv1_scale = Vector3(5, 5, 5)
 uv1_triplanar = true

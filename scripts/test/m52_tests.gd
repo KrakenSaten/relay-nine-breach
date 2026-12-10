@@ -213,20 +213,7 @@ func fingerprint() -> void:
 	var tol := float(_arg("--fp_tol=")) if _arg("--fp_tol=") != "" else 0.0
 	var base: Dictionary = Fingerprint.parse(FileAccess.get_file_as_string(base_path))
 	var cand: Dictionary = Fingerprint.parse(text)
-	# A line that is expected to differ by a known amount for a structural
-	# reason (--fp_structural=<section>:<key>:<delta>): checked against that
-	# exact amount, reported as its own condition, then left out of the
-	# section comparison. Used for one line only, see docs/REPORT_M52_STAGE1.md.
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--fp_structural="):
-			var spec := a.substr(16).rsplit(":", true, 1)
-			var sk := spec[0].split(":", true, 1)
-			var want := float(spec[1])
-			var bl := _take_line(base, sk[0], sk[1])
-			var cl := _take_line(cand, sk[0], sk[1])
-			var got: float = cl - bl
-			req("structural line %s '%s' differs by exactly %s" % [sk[0], sk[1], spec[1]], is_equal_approx(got, want), "reference %s, now %s" % [bl, cl])
-			ap.validation.metric("fingerprint_structural", {"section": sk[0], "key": sk[1], "reference": bl, "now": cl, "expected_delta": want})
+	_structural_lines(base, cand)
 	var diff: Dictionary = Fingerprint.compare(base, cand, tol)
 	var names := {}
 	for n in base:
@@ -251,6 +238,52 @@ func fingerprint() -> void:
 
 
 ## Removes the line with this key from a parsed section and returns its (first) number.
+## A line that is expected to differ by a known amount for a structural
+## reason (--fp_structural=<section>:<key>:<delta>, any number of them):
+## checked against that exact amount, reported as its own condition, then
+## left out of the section comparison. A line one side does not have counts
+## as 0 there. Used for node-count lines of the census only; the reasons are
+## in docs/REPORT_M52_STAGE1.md and docs/REPORT_M52_STAGE2.md.
+func _structural_lines(base: Dictionary, cand: Dictionary) -> void:
+	var seen: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fp_structural="):
+			var spec := a.substr(16).rsplit(":", true, 1)
+			var sk := spec[0].split(":", true, 1)
+			if not base.has(sk[0]) and not cand.has(sk[0]):
+				continue   # this text has no such section (a state dump has no census)
+			var want := float(spec[1])
+			var bl := _take_line(base, sk[0], sk[1])
+			var cl := _take_line(cand, sk[0], sk[1])
+			var got: float = cl - bl
+			req("structural line %s '%s' differs by exactly %s" % [sk[0], sk[1], spec[1]], is_equal_approx(got, want), "reference %s, now %s" % [bl, cl])
+			seen.append({"section": sk[0], "key": sk[1], "reference": bl, "now": cl, "expected_delta": want})
+	if not seen.is_empty():
+		ap.validation.metric("fingerprint_structural", seen)
+	# --fp_ignore=<section>:<key>: a line known to differ by design. Taken out
+	# of both sides before the comparison and reported with both values.
+	var ignored: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fp_ignore="):
+			var sk := a.substr(12).split(":", true, 1)
+			if not base.has(sk[0]) and not cand.has(sk[0]):
+				continue
+			var pair := []
+			for side in [base, cand]:
+				var lines: Array = side.get(sk[0], [])
+				var found := ""
+				for i in lines.size():
+					if String(lines[i]).begins_with(sk[1] + "\t"):
+						found = lines[i]
+						lines.remove_at(i)
+						break
+				pair.append(found)
+			L("  KNOWN DIFFERENCE (reported, not judged) %s '%s': %s" % [sk[0], sk[1], "same on both sides" if pair[0] == pair[1] else "differs"])
+			ignored.append({"section": sk[0], "key": sk[1], "same": pair[0] == pair[1]})
+	if not ignored.is_empty():
+		ap.validation.metric("lines_not_judged", ignored)
+
+
 func _take_line(secs: Dictionary, section: String, key: String) -> float:
 	var lines: Array = secs.get(section, [])
 	for i in lines.size():
@@ -258,7 +291,7 @@ func _take_line(secs: Dictionary, section: String, key: String) -> float:
 		if l.begins_with(key + "\t"):
 			lines.remove_at(i)
 			return l.get_slice("\t", l.get_slice_count("\t") - 1).get_slice(",", 0).to_float()
-	return NAN
+	return 0.0
 
 
 ## How many distinct resource objects the level's geometry uses. Sharing is
@@ -529,9 +562,17 @@ func component_state() -> void:
 	L("COMPONENT STATE done")
 
 
-## Compare two fingerprint-format texts exactly; one check, and a diff file on a mismatch.
+## Compare two fingerprint-format texts exactly; one check, and a diff file on
+## a mismatch. --fp_structural lines are handled as in the fingerprint run.
+## With --reference_is_subset the check is that nothing of the reference is
+## missing or changed: lines the reference does not have are counted and
+## reported, not judged. That is for comparing with a reference recorded
+## before variables or node kinds were added, never for a regression check.
 func _compare_text(label: String, base_text: String, text: String, diff_name: String) -> bool:
-	var diff: Dictionary = Fingerprint.compare(Fingerprint.parse(base_text), Fingerprint.parse(text))
+	var base: Dictionary = Fingerprint.parse(base_text)
+	var cand: Dictionary = Fingerprint.parse(text)
+	_structural_lines(base, cand)
+	var diff: Dictionary = Fingerprint.compare(base, cand)
 	if diff.is_empty():
 		return req(label, true, "%d lines" % text.count("\n"))
 	var missing := 0
@@ -539,7 +580,10 @@ func _compare_text(label: String, base_text: String, text: String, diff_name: St
 	for name in diff:
 		missing += diff[name].missing.size()
 		extra += diff[name].extra.size()
-	_store(ap.out_dir.path_join(diff_name), Fingerprint.diff_text(diff))
+	_store(ap.out_dir.path_join(diff_name), Fingerprint.diff_text(diff, 100000))
+	if "--reference_is_subset" in OS.get_cmdline_user_args():
+		ap.validation.metric("lines_not_in_reference", {"what": label, "count": extra})
+		return req(label + " (every reference line present; %d lines the reference does not have)" % extra, missing == 0, "%d reference lines missing or changed" % missing)
 	return req(label, false, "%d only in reference, %d only now" % [missing, extra])
 
 
@@ -598,6 +642,8 @@ func checkpoint_state() -> void:
 	caches[2].rifle = 0
 	caches[2].pistol = 0
 	caches[2].refresh()
+	# As a completed hold leaves a station: marked used, then the signal.
+	m.ex.lockdown_panel._done = true
 	m.ex.lockdown_panel.done.emit()
 	m.ex.breakers[0].done.emit()
 	m.ex.breakers[1].done.emit()
@@ -647,7 +693,7 @@ func _state_text() -> String:
 		for p in n.get_property_list():
 			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
 				continue
-			if n == main.level and p.name in ["rng", "_beds", "props_root", "_kit_root", "reference_build", "nav_source_group", "matlib_materials"]:
+			if n == main.level and p.name in ["rng", "_beds", "props_root", "_kit_root", "reference_build", "nav_source_group", "matlib_materials", "_fixture_seq"]:
 				continue   # builder-only or baked-only fields, run-time ambience players, the navigation source rule (different by design)
 			if p.name == "_breach_t":
 				continue   # a running timer

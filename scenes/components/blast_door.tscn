@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/objects/blast_door.gd" id="1_1ijly"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_blast_door_body.res" id="2_h0s5h"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_9.tres" id="3_drv5n"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_10.tres" id="4_napgs"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="5_2hms8"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="6_qiqr7"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="7_a8ei6"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_4.tres" id="8_j4co4"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_8.tres" id="9_18vug"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="10_wbyod"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_snqhw"]
+size = Vector3(2.4, 3.2, 0.3)
+
+[node name="BlastDoor" type="Node3D" unique_id=1031165788 node_paths=PackedStringArray("body")]
+script = ExtResource("1_1ijly")
+body = NodePath("AnimatableBody3D")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="." unique_id=940480137]
+metadata/surface = "metal"
+
+[node name="blast_door" type="Node3D" parent="AnimatableBody3D" unique_id=1375839425]
+
+[node name="blast_door_body" type="MeshInstance3D" parent="AnimatableBody3D/blast_door" unique_id=851374825]
+mesh = ExtResource("2_h0s5h")
+surface_material_override/0 = ExtResource("3_drv5n")
+surface_material_override/1 = ExtResource("4_napgs")
+surface_material_override/2 = ExtResource("5_2hms8")
+surface_material_override/3 = ExtResource("6_qiqr7")
+surface_material_override/4 = ExtResource("7_a8ei6")
+surface_material_override/5 = ExtResource("8_j4co4")
+surface_material_override/6 = ExtResource("9_18vug")
+surface_material_override/7 = ExtResource("10_wbyod")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D" unique_id=67555175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("BoxShape3D_snqhw")

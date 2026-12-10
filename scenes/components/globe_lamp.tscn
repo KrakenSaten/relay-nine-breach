@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/components/light_fixture.gd" id="1_w4iot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_globe.res" id="2_4vnen"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ffd9a6ff_0_00_0_40_ffcc8cff_4_00.tres" id="3_trjrq"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_lamp_body.res" id="4_dshpk"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="5_ybxho"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="6_6y4ue"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="7_y5uaw"]
+
+[node name="GlobeLamp" type="Node3D" unique_id=753869858]
+script = ExtResource("1_w4iot")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1413999207 groups=["room_switched"]]
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 2.2
+shadow_enabled = true
+distance_fade_enabled = true
+distance_fade_begin = 35.0
+distance_fade_length = 8.0
+omni_range = 6.5
+omni_attenuation = 1.4
+
+[node name="Housing" type="Node3D" parent="." unique_id=1425880370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119999886, 0)
+
+[node name="globe" type="MeshInstance3D" parent="Housing" unique_id=1918276921 groups=["room_switched"]]
+cast_shadow = 0
+mesh = ExtResource("2_4vnen")
+surface_material_override/0 = ExtResource("3_trjrq")
+
+[node name="lamp_body" type="MeshInstance3D" parent="Housing" unique_id=692762274]
+cast_shadow = 0
+mesh = ExtResource("4_dshpk")
+surface_material_override/0 = ExtResource("5_ybxho")
+surface_material_override/1 = ExtResource("6_6y4ue")
+surface_material_override/2 = ExtResource("7_y5uaw")

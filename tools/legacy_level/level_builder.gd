@@ -26,6 +26,22 @@ var _kit_root: Node3D
 ## Set by the bake tool: build the reference (seeded) level.
 var reference_build := false
 
+## Hints for the bake tool, which turns what is built here into scenes. They
+## change nothing in the level this code builds.
+const FIXTURE_HINT := "fixture"        # "<kind>|<n>": nodes that form one lamp
+const COMPONENT_HINT := "component"    # name of the component scene a node becomes
+var _fixture_seq := 0
+
+
+## Mark the nodes added since the given child counts as one lamp of `kind`.
+func _mark_fixture(kind: String, from_self: int, from_nav: int) -> void:
+	var nodes: Array = get_children().slice(from_self) + nav.get_children().slice(from_nav)
+	if nodes.size() < 2:
+		return   # a bare light: nothing to group
+	_fixture_seq += 1
+	for n in nodes:
+		n.set_meta(FIXTURE_HINT, "%s|%d" % [kind, _fixture_seq])
+
 
 func build() -> void:
 	if Game.autotest or reference_build:
@@ -56,6 +72,10 @@ func build() -> void:
 	_signage()
 	_audio_zones()
 	_enemy_spawns()
+	# Named places, as a scene-based level reads them from its LevelMarker nodes.
+	markers = {"player_start": player_start, "extraction": Transform3D(Basis(), extraction_pos), "core_center": Transform3D(Basis(), ex.core_center)}
+	for i in ex.alarm_points.size():
+		markers["alarm/%d" % i] = Transform3D(Basis(), ex.alarm_points[i])
 	# Source scenes were only templates for duplication; free them now so
 	# nothing out-of-tree survives until engine teardown.
 	if props_root:
@@ -245,6 +265,8 @@ func make_door(id: String, hinge: Vector3, along_x: bool, locked := false) -> Do
 
 
 func light_spot(pos: Vector3, color: Color, energy: float, rng: float, angle: float, shadow: bool, room: String, dir := Vector3.DOWN, fixture := "highbay") -> SpotLight3D:
+	var c0 := get_child_count()
+	var n0 := nav.get_child_count()
 	var l := SpotLight3D.new()
 	l.light_color = color
 	l.light_energy = energy
@@ -266,6 +288,7 @@ func light_spot(pos: Vector3, color: Color, energy: float, rng: float, angle: fl
 		l.rotation = Vector3(-PI / 2, 0, 0)
 	_register_light(room, l)
 	if fixture in ["highbay", "strip"] and _kit_fixture(fixture, pos, room):
+		_mark_fixture("highbay_light" if fixture == "highbay" else "troffer_light", c0, n0)
 		return l
 	if fixture == "highbay":
 		var f := MeshInstance3D.new()
@@ -305,10 +328,13 @@ func light_spot(pos: Vector3, color: Color, energy: float, rng: float, angle: fl
 		hous.material_override = MatLib.flat(Color(0.2, 0.2, 0.2), 0.6, 0.5)
 		hous.position = pos + Vector3(0, 0.09, 0)
 		add_child(hous)
+	_mark_fixture("highbay_light" if fixture == "highbay" else "strip_light", c0, n0)
 	return l
 
 
 func light_omni(pos: Vector3, color: Color, energy: float, rng: float, shadow: bool, room: String, fixture := true) -> OmniLight3D:
+	var c0 := get_child_count()
+	var n0 := nav.get_child_count()
 	var l := OmniLight3D.new()
 	l.light_color = color
 	l.light_energy = energy
@@ -328,6 +354,7 @@ func light_omni(pos: Vector3, color: Color, energy: float, rng: float, shadow: b
 			for mi in lamp.find_children("*", "MeshInstance3D", true, false):
 				mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			_register_light(room, lamp.find_child("globe", true, false))
+	_mark_fixture("globe_lamp", c0, n0)
 	return l
 
 
@@ -355,12 +382,14 @@ func breaker(room: String, pos: Vector3, yaw_deg: float) -> void:
 	lbl.position = Vector3(0, 0.5, -0.11)
 	lbl.rotation.y = PI
 	b.add_child(lbl)
+	b.label = lbl
 
 
 func terminal(pos: Vector3, yaw_deg: float, title: String, lines: PackedStringArray) -> void:
 	var t := preload("res://scripts/level/terminal.gd").new()
 	t.title = title
 	t.lines.assign(lines)
+	t.set_meta(COMPONENT_HINT, "terminal_desk" if pos.y < 1.1 else "terminal_wall")
 	t.collision_layer = 1
 	dyn.add_child(t)
 	t.position = pos
@@ -403,6 +432,7 @@ func terminal(pos: Vector3, yaw_deg: float, title: String, lines: PackedStringAr
 	lbl.position = Vector3(0, 0.22, -0.035)
 	lbl.rotation.y = PI
 	t.add_child(lbl)
+	t.label = lbl
 
 
 func place_sign(text: String, pos: Vector3, yaw_deg: float, size := 64, color := Color(0.85, 0.84, 0.8), px := 0.004) -> Label3D:

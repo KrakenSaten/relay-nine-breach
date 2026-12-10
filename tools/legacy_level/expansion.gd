@@ -250,6 +250,8 @@ func light_room(room: String, pts: Array, color: Color, energy: float, rng: floa
 ## plate instead of floating in front of the wall. `n` points into the room.
 func wall_lamp(wall_pt: Vector3, n: Vector3, color: Color, energy: float, rng: float, room: String, shadow := false) -> void:
 	var pos := wall_pt + n * 0.24
+	var c0 := b.get_child_count()
+	var n0 := b.nav.get_child_count()
 	var lo := b.light_omni(pos, color, energy, rng, shadow, room)
 	lo.omni_shadow_mode = OmniLight3D.SHADOW_DUAL_PARABOLOID
 	var steel := MatLib.flat(Color(0.13, 0.135, 0.14), 0.8, 0.45)
@@ -257,6 +259,7 @@ func wall_lamp(wall_pt: Vector3, n: Vector3, color: Color, energy: float, rng: f
 	var top := pos.y + 0.12
 	b.box(wall_pt + Vector3(0, top, 0) - Vector3(0, pos.y, 0) - t * 0.02, pos + Vector3(0, 0.16, 0) + n * 0.03 + t * 0.02, steel, "metal", false, null, false)
 	b.box(wall_pt + Vector3(0, top - pos.y - 0.08, 0) - t * 0.06, wall_pt + Vector3(0, top - pos.y + 0.1, 0) + t * 0.06 + n * 0.02, steel, "metal", false, null, false)
+	b._mark_fixture("wall_lamp", c0, n0)
 
 
 ## A straight brace between two points (visual only).
@@ -621,6 +624,8 @@ func _breaker_station(pos: Vector3, yaw: float, label: String) -> M4Objects.Brea
 	lbl.modulate = Color(0.9, 0.85, 0.7)
 	lbl.position = Vector3(0, 2.05, 0.05)
 	s.add_child(lbl)
+	s.designation = label
+	s.plate = lbl
 	return s
 
 
@@ -770,6 +775,7 @@ func _capacitor(p: Vector3) -> M4Objects.CapacitorStack:
 func _office_panel() -> void:
 	# Control-wing lockdown panel on the security office north wall.
 	lockdown_panel = _station("[HOLD F] RELEASE CONTROL-WING LOCKDOWN", 2.5, Vector3(3.6, 0.0, -12.85), 0.0, Vector3(0.9, 0.8, 0.2), Vector3(0, 1.35, 0.1))
+	lockdown_panel.set_meta(b.COMPONENT_HINT, "lockdown_panel")
 	var dark := MatLib.flat(Color(0.12, 0.13, 0.14), 0.6, 0.45)
 	_station_box(lockdown_panel, Vector3(0.9, 0.75, 0.1), Vector3(0, 1.35, 0.05), dark)
 	lockdown_screen = _station_box(lockdown_panel, Vector3(0.62, 0.36, 0.02), Vector3(0, 1.45, 0.11), MatLib.flat(Color(0.05, 0.01, 0.01), 0.0, 0.3, Color(1.0, 0.15, 0.08), 1.6))
@@ -859,6 +865,7 @@ func _ammo_cache(cache_name: String, pos: Vector3, yaw: float, stock: Array) -> 
 func _lift_panel() -> void:
 	lift_panel = _station("[HOLD F] CALL FREIGHT LIFT 2", 2.0, Vector3(0.15, 0.0, 8.6), 90.0, Vector3(0.86, 2.0, 0.55), Vector3(0, 1.0, 0.28))
 	lift_panel.active = false
+	lift_panel.set_meta(b.COMPONENT_HINT, "lift_panel")
 	var vis := kp("pump_control_panel", Vector3(0, 0, 0.28), 0.0, false, false, lift_panel)
 	if vis == null:
 		_station_box(lift_panel, Vector3(0.6, 1.3, 0.35), Vector3(0, 0.65, 0.2), MatLib.flat(Color(0.75, 0.6, 0.1), 0.4, 0.5))

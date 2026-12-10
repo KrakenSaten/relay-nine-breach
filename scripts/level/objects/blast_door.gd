@@ -59,3 +59,13 @@ func bot_open(_bot: Node) -> void:
 
 func is_open() -> bool:
 	return opened
+
+
+## Checkpoint state: whether the door has opened. An open door comes back open.
+func save_state() -> Dictionary:
+	return {"opened": opened}
+
+
+func load_state(s: Dictionary) -> void:
+	if s.get("opened", false):
+		open_now(true)

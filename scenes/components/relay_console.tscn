@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/relay_console.gd" id="1_kmnfs"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_relay_console_body.res" id="2_lygra"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="3_nqp04"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_13.tres" id="4_1i2bs"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="5_xxeby"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="6_2k048"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="7_khv6f"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="8_6ev4r"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="9_4rmyr"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_33ff66ff_0_00_0_40_26ff59ff_4_00.tres" id="10_5klbh"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff1a0dff_0_00_0_40_ff140aff_4_00.tres" id="11_ilfm0"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff991aff_0_00_0_40_ff8c1aff_4_00.tres" id="12_rso7c"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_8.tres" id="13_ef7li"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_screen.res" id="14_e1ddf"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_080f0fff_0_00_0_15_40a68cff_0_90.tres" id="15_6nlxj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyyhh"]
+size = Vector3(1.5, 1.6, 0.8)
+
+[node name="RelayConsole" type="Node3D" unique_id=2112445070 node_paths=PackedStringArray("screen_light")]
+script = ExtResource("1_kmnfs")
+screen_light = NodePath("OmniLight3D")
+
+[node name="relay_console" type="Node3D" parent="." unique_id=1841783239]
+
+[node name="relay_console_body" type="MeshInstance3D" parent="relay_console" unique_id=1717217241]
+mesh = ExtResource("2_lygra")
+surface_material_override/0 = ExtResource("3_nqp04")
+surface_material_override/1 = ExtResource("4_1i2bs")
+surface_material_override/2 = ExtResource("5_xxeby")
+surface_material_override/3 = ExtResource("6_2k048")
+surface_material_override/4 = ExtResource("7_khv6f")
+surface_material_override/5 = ExtResource("8_6ev4r")
+surface_material_override/6 = ExtResource("9_4rmyr")
+surface_material_override/7 = ExtResource("10_5klbh")
+surface_material_override/8 = ExtResource("11_ilfm0")
+surface_material_override/9 = ExtResource("12_rso7c")
+surface_material_override/11 = ExtResource("13_ef7li")
+
+[node name="screen" type="MeshInstance3D" parent="relay_console" unique_id=1238970893]
+mesh = ExtResource("14_e1ddf")
+surface_material_override/0 = ExtResource("15_6nlxj")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1755050889]
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1692042160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_pyyhh")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1521467091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.6)
+light_color = Color(0.35, 0.85, 0.7, 1)
+omni_range = 4.0

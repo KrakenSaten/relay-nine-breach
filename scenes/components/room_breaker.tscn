@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/breaker.gd" id="1_havjw"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_breaker_body.res" id="2_moqbo"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="3_6y0sk"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="4_lb6up"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="5_5ci80"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="6_3jixj"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="7_ty4u1"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="8_ix5mo"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_led.res" id="9_0bnu5"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff991aff_0_00_0_40_ff8c1aff_4_00.tres" id="10_pfsj5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lyh0d"]
+size = Vector3(0.6, 0.8, 0.22)
+
+[node name="RoomBreaker" type="StaticBody3D" unique_id=1356918912 node_paths=PackedStringArray("led", "label")]
+script = ExtResource("1_havjw")
+led = NodePath("breaker/led")
+label = NodePath("Label3D")
+metadata/surface = "metal"
+
+[node name="breaker" type="Node3D" parent="." unique_id=1572571435]
+
+[node name="breaker_body" type="MeshInstance3D" parent="breaker" unique_id=930682106]
+mesh = ExtResource("2_moqbo")
+surface_material_override/0 = ExtResource("3_6y0sk")
+surface_material_override/1 = ExtResource("4_lb6up")
+surface_material_override/2 = ExtResource("5_5ci80")
+surface_material_override/3 = ExtResource("6_3jixj")
+surface_material_override/4 = ExtResource("7_ty4u1")
+surface_material_override/5 = ExtResource("8_ix5mo")
+
+[node name="led" type="MeshInstance3D" parent="breaker" unique_id=317080286]
+mesh = ExtResource("9_0bnu5")
+surface_material_override/0 = ExtResource("10_pfsj5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1869230961]
+shape = SubResource("BoxShape3D_lyh0d")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2144971138]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.5, -0.11)
+pixel_size = 0.0025
+shaded = true
+modulate = Color(0.85, 0.85, 0.8, 1)
+text = "BREAKER "
+font_size = 22

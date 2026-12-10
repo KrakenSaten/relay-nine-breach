@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/objects/breaker_lever.gd" id="1_snuu8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_lamp_off.res" id="2_d70pt"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff1a0dff_0_00_0_40_ff140aff_4_00.tres" id="3_0bjas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_lamp_on.res" id="4_f5c4o"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_33ff66ff_0_00_0_40_26ff59ff_4_00.tres" id="5_5tu33"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_lever.res" id="6_44d6r"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_4.tres" id="7_g27ba"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="8_6vi4p"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_main_breaker_lever_body.res" id="9_468ff"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="10_yhfs5"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="11_8lwsy"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="12_vjpsd"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="13_5a1hm"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="14_q36g4"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="15_r20hq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tgxwk"]
+size = Vector3(0.9, 1.1, 0.4)
+
+[node name="MainBreaker" type="StaticBody3D" unique_id=1871524699 node_paths=PackedStringArray("plate", "lever", "lamp_on", "lamp_off")]
+collision_mask = 0
+script = ExtResource("1_snuu8")
+plate = NodePath("Label3D")
+lever = NodePath("main_breaker_lever/lever")
+lamp_on = NodePath("main_breaker_lever/lamp_on")
+lamp_off = NodePath("main_breaker_lever/lamp_off")
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=51201433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.2)
+shape = SubResource("BoxShape3D_tgxwk")
+
+[node name="main_breaker_lever" type="Node3D" parent="." unique_id=1210876063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+
+[node name="lamp_off" type="MeshInstance3D" parent="main_breaker_lever" unique_id=854606663]
+cast_shadow = 0
+visibility_range_end = 30.0
+mesh = ExtResource("2_d70pt")
+surface_material_override/0 = ExtResource("3_0bjas")
+
+[node name="lamp_on" type="MeshInstance3D" parent="main_breaker_lever" unique_id=1757020699]
+visible = false
+cast_shadow = 0
+visibility_range_end = 30.0
+mesh = ExtResource("4_f5c4o")
+surface_material_override/0 = ExtResource("5_5tu33")
+
+[node name="lever" type="MeshInstance3D" parent="main_breaker_lever" unique_id=1293843199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3899994, 0, 0.33)
+mesh = ExtResource("6_44d6r")
+surface_material_override/0 = ExtResource("7_g27ba")
+surface_material_override/1 = ExtResource("8_6vi4p")
+
+[node name="main_breaker_lever_body" type="MeshInstance3D" parent="main_breaker_lever" unique_id=26235839]
+mesh = ExtResource("9_468ff")
+surface_material_override/0 = ExtResource("10_yhfs5")
+surface_material_override/1 = ExtResource("11_8lwsy")
+surface_material_override/2 = ExtResource("12_vjpsd")
+surface_material_override/3 = ExtResource("13_5a1hm")
+surface_material_override/4 = ExtResource("14_q36g4")
+surface_material_override/5 = ExtResource("7_g27ba")
+surface_material_override/6 = ExtResource("15_r20hq")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=209919538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.05)
+pixel_size = 0.004
+shaded = true
+modulate = Color(0.9, 0.85, 0.7, 1)
+text = "MAIN BREAKER "
+font_size = 40

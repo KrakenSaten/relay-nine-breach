@@ -23,3 +23,13 @@ func _process(dt: float) -> void:
 		volume.visible = m.density > 0.01
 	if obscured and randf() < dt * 6.0:
 		Fx.smoke(center + Vector3(randf_range(-7, 7), randf_range(0.3, 3.0), randf_range(-9, 9)))
+
+
+## Nothing about the valve is kept across a checkpoint: a restart finds it
+## ready, whatever the cooldown was.
+func save_state() -> Dictionary:
+	return {}
+
+
+func load_state(_s: Dictionary) -> void:
+	pass

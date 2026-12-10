@@ -18,6 +18,18 @@ func _ready() -> void:
 	super._ready()
 	once = false
 	done.connect(func(): take(Game.player))
+	refresh()
+
+
+## Checkpoint state: the stock left. Restarting cannot refill a cache.
+func save_state() -> Dictionary:
+	return {"rifle": rifle, "pistol": pistol}
+
+
+func load_state(s: Dictionary) -> void:
+	rifle = s.get("rifle", rifle)
+	pistol = s.get("pistol", pistol)
+	refresh()
 
 ## Rounds the player could take right now (limited by stock and carry limit).
 func wants(p: Node) -> Vector2i:

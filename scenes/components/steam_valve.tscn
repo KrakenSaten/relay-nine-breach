@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/objects/steam_valve.gd" id="1_gjp6t"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_valve_wheel_station_body.res" id="2_cpogf"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="3_763mv"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="4_dv5y7"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="5_1mbdy"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_4.tres" id="6_oystc"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="7_lxbx2"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="8_ug4ky"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_i5c37"]
+size = Vector3(1.6, 0.9, 0.95)
+
+[node name="SteamValve" type="StaticBody3D" unique_id=1247103662]
+collision_mask = 0
+script = ExtResource("1_gjp6t")
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=608132231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.47)
+shape = SubResource("BoxShape3D_i5c37")
+
+[node name="valve_wheel_station" type="Node3D" parent="." unique_id=186830871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+
+[node name="valve_wheel_station_body" type="MeshInstance3D" parent="valve_wheel_station" unique_id=301288215]
+mesh = ExtResource("2_cpogf")
+surface_material_override/0 = ExtResource("3_763mv")
+surface_material_override/1 = ExtResource("4_dv5y7")
+surface_material_override/2 = ExtResource("5_1mbdy")
+surface_material_override/3 = ExtResource("6_oystc")
+surface_material_override/4 = ExtResource("7_lxbx2")
+surface_material_override/5 = ExtResource("8_ug4ky")

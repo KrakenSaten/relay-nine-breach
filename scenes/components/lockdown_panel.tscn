@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/objects/hold_station.gd" id="1_d6mwd"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_1f2124ff_0_60_0_45_000000ff_0_00.tres" id="2_xc707"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_0d0303ff_0_00_0_30_ff2614ff_1_60.tres" id="3_uieh3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bpek3"]
+size = Vector3(0.9, 0.8, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_01ybt"]
+size = Vector3(0.9, 0.75, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fkpg8"]
+size = Vector3(0.62, 0.36, 0.02)
+
+[node name="LockdownPanel" type="StaticBody3D" unique_id=1839843331]
+collision_mask = 0
+script = ExtResource("1_d6mwd")
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1460571060]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.1)
+shape = SubResource("BoxShape3D_bpek3")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=373193048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.05)
+material_override = ExtResource("2_xc707")
+mesh = SubResource("BoxMesh_01ybt")
+
+[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=1935661274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.11)
+material_override = ExtResource("3_uieh3")
+mesh = SubResource("BoxMesh_fkpg8")
+metadata/level_refs = ["000019|ex/lockdown_screen"]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=394521251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.125)
+pixel_size = 0.0028
+modulate = Color(1, 0.75, 0.7, 1)
+text = "CONTROL WING
+LOCKDOWN ENGAGED"
+font_size = 22
+metadata/level_refs = ["000018|ex/lockdown_label"]
