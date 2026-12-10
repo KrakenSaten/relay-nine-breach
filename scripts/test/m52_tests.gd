@@ -619,11 +619,12 @@ func checkpoint_state() -> void:
 		if Game.emergency:
 			m._emergency_lighting(true)
 		# After a lighting change the mission nudges each reflection probe by
-		# 2 mm, one every 0.12 s, to make it capture again. How many have moved
-		# by now is a matter of timing; put them back where the level has them.
+		# 2 mm, one every 0.12 s, to make it capture again, and a probe can be
+		# nudged more than once. How far each has moved by now is a matter of
+		# timing; put them back on the centimetre the level has them at.
 		for rp in lv.find_children("*", "ReflectionProbe", true, false):
 			var y: float = rp.position.y
-			if absf(y - snappedf(y, 0.01)) < 0.0031:
+			if absf(y - snappedf(y, 0.01)) < 0.0049:
 				rp.position.y = snappedf(y, 0.01)
 		var fp = Fingerprint.capture(main)
 		var texts := {
