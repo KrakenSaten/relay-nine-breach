@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "detail": "got (100.0, -40.0)",
+      "name": "look input uses unscaled mouse travel (screen_relative)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "yaw 0.2000 pitch 0.0800",
+      "name": "100 px of mouse travel turns 100 x sensitivity radians",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "pitch 1.536",
+      "name": "pitch stays clamped below vertical",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 3,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 0.0,
+    "degraded": false,
+    "export_build": true,
+    "frames": 0,
+    "level_mode": "baked",
+    "level_ready_ms": 740.2,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1975.6,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2206.7,
+    "window": "1920x1080",
+    "worst_frame_ms": 0.0
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --rv_mouse",
+  "reason": "3 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.1
+}

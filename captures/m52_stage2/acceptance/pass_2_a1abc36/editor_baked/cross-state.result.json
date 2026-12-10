@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "component state matches the reference (every reference line present; 251 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 1,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 11.5,
+    "degraded": false,
+    "export_build": false,
+    "frames": 4,
+    "level_mode": "baked",
+    "level_ready_ms": 1321.5,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.25,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2034.5,
+    "window": "1920x1080",
+    "worst_frame_ms": 247.1
+  },
+  "exit_code": 0,
+  "metrics": {
+    "component_state_lines": 626,
+    "lines_not_in_reference_component_state_diff": 251,
+    "lines_not_judged": [
+      {
+        "key": "level|Node3D|0.000,0.000,0.000|var bed_table",
+        "same": false,
+        "section": "state"
+      }
+    ]
+  },
+  "mode": "--autotest --rv_state --reference_is_subset --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table",
+  "reason": "1 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.6
+}

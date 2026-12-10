@@ -1,0 +1,27 @@
+[   3.47] LEVEL FINGERPRINT
+[   4.20]   2933 entries in 20 sections -> <work>/out/s2/exe_baked/fingerprint-1/fingerprint.txt
+[   4.20]   CHECK ok: fingerprint section 'audio' matches the baseline  [9 entries]
+[   4.20]   CHECK ok: fingerprint section 'census' matches the baseline  [17 entries]
+[   4.20]   CHECK ok: fingerprint section 'colliders' matches the baseline  [340 entries]
+[   4.20]   CHECK ok: fingerprint section 'cover' matches the baseline  [327 entries]
+[   4.20]   CHECK ok: fingerprint section 'decals' matches the baseline  [31 entries]
+[   4.20]   CHECK ok: fingerprint section 'doors' matches the baseline  [12 entries]
+[   4.20]   CHECK ok: fingerprint section 'environment' matches the baseline  [98 entries]
+[   4.20]   CHECK ok: fingerprint section 'interactables' matches the baseline  [37 entries]
+[   4.20]   CHECK ok: fingerprint section 'labels' matches the baseline  [100 entries]
+[   4.20]   CHECK ok: fingerprint section 'lights' matches the baseline  [97 entries]
+[   4.20]   CHECK ok: fingerprint section 'markers' matches the baseline  [22 entries]
+[   4.20]   CHECK ok: fingerprint section 'materials' matches the baseline  [118 entries]
+[   4.20]   CHECK ok: fingerprint section 'meshes' matches the baseline  [1634 entries]
+[   4.20]   CHECK ok: fingerprint section 'mission_spawns' matches the baseline  [29 entries]
+[   4.20]   CHECK ok: fingerprint section 'multimeshes' matches the baseline  [1 entries]
+[   4.20]   CHECK ok: fingerprint section 'navigation' matches the baseline  [16 entries]
+[   4.20]   CHECK ok: fingerprint section 'particles' matches the baseline  [6 entries]
+[   4.20]   CHECK ok: fingerprint section 'probes' matches the baseline  [13 entries]
+[   4.20]   CHECK ok: fingerprint section 'reverb' matches the baseline  [13 entries]
+[   4.20]   CHECK ok: fingerprint section 'rooms' matches the baseline  [13 entries]
+[   4.20]   CHECK ok: fingerprint tolerance is the documented one  [tolerance 0.0000 m]
+[   4.20] LEVEL FINGERPRINT done (tolerance 0.0000 m)
+[   4.20] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 3, "slow_share": 0.75, "avg_real_fps": 8.0, "worst_frame_ms": 311.9, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2034.5, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 676.5 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_fingerprint - 21 checks held
+VALIDATION checks: 21 recorded, 0 failed

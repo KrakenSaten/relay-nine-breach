@@ -1,0 +1,53 @@
+{
+  "checks": [],
+  "checks_failed": 0,
+  "checks_total": 0,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 242.2,
+    "degraded": false,
+    "export_build": false,
+    "frames": 2731,
+    "level_mode": "procedural",
+    "level_ready_ms": 1821.6,
+    "renderer": "vulkan",
+    "slow_frames": 19,
+    "slow_share": 0.007,
+    "texture_mem_mb": 1409.9,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1622.8,
+    "window": "1920x1080",
+    "worst_frame_ms": 177.1
+  },
+  "exit_code": 0,
+  "metrics": {
+    "capture_environment": {
+      "adapter": "Intel(R) Arc(TM) B580 Graphics",
+      "api_version": "1.4.335",
+      "capture_size": "1920x1080",
+      "engine": "4.7.2",
+      "renderer": "vulkan",
+      "window_mode": 0
+    },
+    "golden": {},
+    "golden_worst": {
+      "mean": 0.0,
+      "tile": 0.0
+    }
+  },
+  "mode": "--autotest --level=procedural --rv_golden --golden_shadows=uniform",
+  "reason": "mode ran to the end but records no checks (capture or measurement only)",
+  "verdict": "NO_CHECKS",
+  "wall_seconds": 11.6
+}

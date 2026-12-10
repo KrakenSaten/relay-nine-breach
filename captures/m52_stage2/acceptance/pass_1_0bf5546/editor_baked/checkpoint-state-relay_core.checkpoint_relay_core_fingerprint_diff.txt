@@ -1,0 +1,3 @@
+## probes: baseline 13 entries, candidate 13; 1 only in baseline, 1 only in candidate
+- Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	7.500,1.700,-15.000,3.000,6.000,30.000,0.000,0.300,0.000,1.000,40.000
++ Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	7.500,1.702,-15.000,3.000,6.000,30.000,0.000,0.300,0.000,1.000,40.000

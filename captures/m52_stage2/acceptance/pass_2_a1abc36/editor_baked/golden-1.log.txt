@@ -1,0 +1,25 @@
+[   5.40] GOLDEN CAPTURES: 18 level-only poses, deterministic profile, 150 settle frames each
+[   5.40]   before the capture profile: 1 frames drawn, 5402 ms since start, level 'baked' ready in 1310 ms
+[   6.57]   CHECK ok: golden g01_dock matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [544, 224] (limit 0.5)]
+[   7.09]   CHECK ok: golden g02_dock_crawl_mouth matches the reference  [mean 0.00001 (limit 0.002), worst tile 0.002 at [224, 160] (limit 0.5)]
+[   7.76]   CHECK ok: golden g03_corridor matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [352, 160] (limit 0.5)]
+[   8.34]   CHECK ok: golden g04_office matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)]
+[   8.96]   CHECK ok: golden g05_passage_to_hall matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)]
+[   9.57]   CHECK ok: golden g06_hall_deep matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [224, 288] (limit 0.5)]
+[  10.23]   CHECK ok: golden g07_servers matches the reference  [mean 0.00001 (limit 0.002), worst tile 0.006 at [480, 224] (limit 0.5)]
+[  10.84]   CHECK ok: golden g08_control matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.001 at [672, 448] (limit 0.5)]
+[  11.42]   CHECK ok: golden g09_pump_from_gallery matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [800, 512] (limit 0.5)]
+[  11.97]   CHECK ok: golden g10_pump_floor matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [64, 224] (limit 0.5)]
+[  12.47]   CHECK ok: golden g11_tunnel matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [320, 96] (limit 0.5)]
+[  12.95]   CHECK ok: golden g12_crawlway matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)]
+[  13.76]   CHECK ok: golden g13_switchgear_from_gallery matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.001 at [352, 256] (limit 0.5)]
+[  14.32]   CHECK ok: golden g14_switchgear_aisle matches the reference  [mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)]
+[  14.90]   CHECK ok: golden g15_blast_door matches the reference  [mean 0.00008 (limit 0.002), worst tile 0.017 at [448, 192] (limit 0.5)]
+[  15.42]   CHECK ok: golden g16_antechamber matches the reference  [mean 0.00016 (limit 0.002), worst tile 0.006 at [96, 448] (limit 0.5)]
+[  15.96]   CHECK ok: golden g17_core_from_entry matches the reference  [mean 0.00011 (limit 0.002), worst tile 0.005 at [704, 512] (limit 0.5)]
+[  16.57]   CHECK ok: golden g18_core_corner matches the reference  [mean 0.00019 (limit 0.002), worst tile 0.004 at [416, 512] (limit 0.5)]
+[  16.57]   worst over 18 poses: mean 0.0002, tile 0.017
+[  16.57] GOLDEN CAPTURES done
+[  16.57] ENVIRONMENT { "degraded": false, "frames": 2731, "slow_frames": 19, "slow_share": 0.007, "avg_real_fps": 246.2, "worst_frame_ms": 158.8, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1409.9, "video_mem_mb": 1622.1, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 1310.0 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_golden - 18 checks held
+VALIDATION checks: 18 recorded, 0 failed

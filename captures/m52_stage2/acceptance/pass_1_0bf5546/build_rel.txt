@@ -1,0 +1,24 @@
+Building 'Windows Release' 0.5.1 -> <work>/f3\dist\BREACH_0.5.1
+colour/data maps: 93   normal maps: 46   left untouched: 46
+0 file(s) do not follow the texture import policy
+legal/THIRD_PARTY_ASSETS.txt is up to date
+export audit (preset "Windows Release")
+  project files considered: 1028   reachable by the shipped game: 967
+  exported but not reachable: 0 files, 0.0 MiB in the export
+  nothing the game can reach is excluded
+Commit 0bf554614885f604aaeac6028a689d9b6f3a7579
+
+Name                            MiB
+----                            ---
+Breach.exe                    510,7
+BUILD_INFO.json                   0
+GODOT_LICENSE.txt                 0
+GODOT_THIRD_PARTY_NOTICES.txt   0,1
+README.txt                        0
+THIRD_PARTY_ASSETS.txt            0
+
+
+
+SHA-256 Breach.exe: c817f0b42694386e6f5d315a725e6ab1815e0010adb744be3b70964ffc7140a9
+BUILD OK: <work>/f3\dist\BREACH_0.5.1
+Not code-signed. Do not publish before the open licensing decisions in docs/LICENSING.md are made.

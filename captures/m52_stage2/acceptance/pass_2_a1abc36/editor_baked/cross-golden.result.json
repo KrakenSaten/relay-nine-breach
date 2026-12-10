@@ -1,0 +1,307 @@
+{
+  "checks": [
+    {
+      "detail": "mean 0.00003 (limit 0.002), worst tile 0.002 at [640, 224] (limit 0.5)",
+      "name": "golden g01_dock matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00005 (limit 0.002), worst tile 0.001 at [32, 160] (limit 0.5)",
+      "name": "golden g02_dock_crawl_mouth matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00003 (limit 0.002), worst tile 0.002 at [672, 128] (limit 0.5)",
+      "name": "golden g03_corridor matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00002 (limit 0.002), worst tile 0.001 at [640, 64] (limit 0.5)",
+      "name": "golden g04_office matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00013 (limit 0.002), worst tile 0.007 at [64, 224] (limit 0.5)",
+      "name": "golden g05_passage_to_hall matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00002 (limit 0.002), worst tile 0.003 at [32, 384] (limit 0.5)",
+      "name": "golden g06_hall_deep matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.000 at [608, 512] (limit 0.5)",
+      "name": "golden g07_servers matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00004 (limit 0.002), worst tile 0.003 at [320, 512] (limit 0.5)",
+      "name": "golden g08_control matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00008 (limit 0.002), worst tile 0.012 at [352, 320] (limit 0.5)",
+      "name": "golden g09_pump_from_gallery matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00036 (limit 0.002), worst tile 0.053 at [448, 352] (limit 0.5)",
+      "name": "golden g10_pump_floor matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.001 at [512, 192] (limit 0.5)",
+      "name": "golden g11_tunnel matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)",
+      "name": "golden g12_crawlway matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00002 (limit 0.002), worst tile 0.001 at [576, 416] (limit 0.5)",
+      "name": "golden g13_switchgear_from_gallery matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.001 at [256, 160] (limit 0.5)",
+      "name": "golden g14_switchgear_aisle matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00007 (limit 0.002), worst tile 0.015 at [480, 192] (limit 0.5)",
+      "name": "golden g15_blast_door matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [192, 224] (limit 0.5)",
+      "name": "golden g16_antechamber matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 512] (limit 0.5)",
+      "name": "golden g17_core_from_entry matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)",
+      "name": "golden g18_core_corner matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 18,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 258.7,
+    "degraded": false,
+    "export_build": false,
+    "frames": 2731,
+    "level_mode": "baked",
+    "level_ready_ms": 1381.6,
+    "renderer": "vulkan",
+    "slow_frames": 19,
+    "slow_share": 0.007,
+    "texture_mem_mb": 1409.9,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1622.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 174.4
+  },
+  "exit_code": 0,
+  "metrics": {
+    "capture_environment": {
+      "adapter": "Intel(R) Arc(TM) B580 Graphics",
+      "api_version": "1.4.335",
+      "capture_size": "1920x1080",
+      "engine": "4.7.2",
+      "renderer": "vulkan",
+      "window_mode": 0
+    },
+    "golden": {
+      "g01_dock": {
+        "mean": 0.0000315072016460905,
+        "tile": 0.001953125,
+        "tile_at": [
+          640,
+          224
+        ]
+      },
+      "g02_dock_crawl_mouth": {
+        "mean": 0.0000488683127572016,
+        "tile": 0.00130208333333333,
+        "tile_at": [
+          32,
+          160
+        ]
+      },
+      "g03_corridor": {
+        "mean": 0.0000263631687242798,
+        "tile": 0.00162760416666667,
+        "tile_at": [
+          672,
+          128
+        ]
+      },
+      "g04_office": {
+        "mean": 0.0000199331275720165,
+        "tile": 0.00130208333333333,
+        "tile_at": [
+          640,
+          64
+        ]
+      },
+      "g05_passage_to_hall": {
+        "mean": 0.000133744855967078,
+        "tile": 0.00651041666666667,
+        "tile_at": [
+          64,
+          224
+        ]
+      },
+      "g06_hall_deep": {
+        "mean": 0.0000180041152263375,
+        "tile": 0.0029296875,
+        "tile_at": [
+          32,
+          384
+        ]
+      },
+      "g07_servers": {
+        "mean": 0.00000578703703703704,
+        "tile": 0.00037202380952381,
+        "tile_at": [
+          608,
+          512
+        ]
+      },
+      "g08_control": {
+        "mean": 0.0000417952674897119,
+        "tile": 0.00334821428571429,
+        "tile_at": [
+          320,
+          512
+        ]
+      },
+      "g09_pump_from_gallery": {
+        "mean": 0.0000765174897119342,
+        "tile": 0.0120442708333333,
+        "tile_at": [
+          352,
+          320
+        ]
+      },
+      "g10_pump_floor": {
+        "mean": 0.000355581275720165,
+        "tile": 0.052734375,
+        "tile_at": [
+          448,
+          352
+        ]
+      },
+      "g11_tunnel": {
+        "mean": 0.00000128600823045268,
+        "tile": 0.000651041666666667,
+        "tile_at": [
+          512,
+          192
+        ]
+      },
+      "g12_crawlway": {
+        "mean": 0.0,
+        "tile": 0.0,
+        "tile_at": [
+          0,
+          0
+        ]
+      },
+      "g13_switchgear_from_gallery": {
+        "mean": 0.0000237911522633745,
+        "tile": 0.00130208333333333,
+        "tile_at": [
+          576,
+          416
+        ]
+      },
+      "g14_switchgear_aisle": {
+        "mean": 0.0000147890946502058,
+        "tile": 0.000651041666666667,
+        "tile_at": [
+          256,
+          160
+        ]
+      },
+      "g15_blast_door": {
+        "mean": 0.0000675154320987654,
+        "tile": 0.0149739583333333,
+        "tile_at": [
+          480,
+          192
+        ]
+      },
+      "g16_antechamber": {
+        "mean": 0.00000128600823045268,
+        "tile": 0.000325520833333333,
+        "tile_at": [
+          192,
+          224
+        ]
+      },
+      "g17_core_from_entry": {
+        "mean": 0.00000192901234567901,
+        "tile": 0.00037202380952381,
+        "tile_at": [
+          0,
+          512
+        ]
+      },
+      "g18_core_corner": {
+        "mean": 0.0,
+        "tile": 0.0,
+        "tile_at": [
+          0,
+          0
+        ]
+      }
+    },
+    "golden_worst": {
+      "mean": 0.000355581275720165,
+      "tile": 0.052734375
+    }
+  },
+  "mode": "--autotest --rv_golden --golden_shadows=uniform",
+  "reason": "18 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 10.9
+}

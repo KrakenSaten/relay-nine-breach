@@ -1,0 +1,130 @@
+{
+  "checks": [
+    {
+      "detail": "closest 0.52 m after 9.3 s, path 33.6 m",
+      "name": "route traversed: corridor->D2->office->D8->pump",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.86 m after 5.3 s, path 20.1 m",
+      "name": "route traversed: corridor N->D9->tunnel->D9b->pump",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.88 m after 10.5 s, path 31.4 m",
+      "name": "route traversed: pump floor->stair->gallery",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.54 m after 7.3 s, path 28.5 m",
+      "name": "route traversed: gallery->stair->pump floor (over channel)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 1.10 m after 3.8 s, path 11.0 m",
+      "name": "route traversed: pump->D8->office",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 1.01 m after 6.5 s, path 24.6 m",
+      "name": "route traversed: office->D2->corridor->D1->dock",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 1.18 m after 5.3 s, path 20.0 m",
+      "name": "route traversed: hall->D10->switchgear",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.55 m after 8.8 s, path 26.8 m",
+      "name": "route traversed: switchgear floor->stair->gallery",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.70 m after 2.8 s, path 9.4 m",
+      "name": "route traversed: switchgear->D11->control",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.72 m after 4.3 s, path 16.1 m",
+      "name": "route traversed: servers->blast door->core",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.70 m after 4.0 s, path 15.0 m",
+      "name": "route traversed: core: around the dais",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "closest 0.62 m after 15.0 s, path 56.7 m",
+      "name": "route traversed: core->servers->D7->corridor->dock",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "12/12",
+      "name": "all 12 navigation routes traversed",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "robot path dock -> pump is 43.8 m",
+      "name": "crawlway is not a robot path",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 off-mesh",
+      "name": "every spawn and patrol point lies on the navmesh",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 15,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 178.0,
+    "degraded": false,
+    "export_build": false,
+    "frames": 16064,
+    "level_mode": "procedural",
+    "level_ready_ms": 1514.9,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0001,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2035.4,
+    "window": "1920x1080",
+    "worst_frame_ms": 75.9
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --level=procedural --m4nav",
+  "reason": "15 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 90.4
+}

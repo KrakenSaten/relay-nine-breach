@@ -1,0 +1,9 @@
+Level ready time in ms (from creating the level to the end of its build() call, as the game records it).
+5 runs each, alternating, one session per pass. "exe" is the exported validation build; it has no legacy builder.
+
+pass 1, 0bf5546  editor baked       runs [1381, 1316, 1343, 1315, 1323]  median 1323  min 1315  max 1381
+pass 1, 0bf5546  editor procedural  runs [1490, 1513, 1572, 1524, 1487]  median 1513  min 1487  max 1572
+pass 1, 0bf5546  exe    baked       runs [818, 712, 711, 714, 705]  median 712  min 705  max 818
+pass 2, a1abc36  editor baked       runs [1510, 1366, 1360, 1392, 1370]  median 1370  min 1360  max 1510
+pass 2, a1abc36  editor procedural  runs [1588, 1652, 1586, 1602, 1565]  median 1588  min 1565  max 1652
+pass 2, a1abc36  exe    baked       runs [719, 755, 743, 720, 749]  median 743  min 719  max 755

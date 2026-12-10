@@ -1,0 +1,23 @@
+Building 'Windows Validation' 0.5.1 -> <work>/f3\dist_validation
+colour/data maps: 93   normal maps: 46   left untouched: 46
+0 file(s) do not follow the texture import policy
+legal/THIRD_PARTY_ASSETS.txt is up to date
+export audit (preset "Windows Release")
+  project files considered: 1028   reachable by the shipped game: 967
+  exported but not reachable: 0 files, 0.0 MiB in the export
+  nothing the game can reach is excluded
+Commit a1abc366833071178cbe2c7763482da94d2b6cfc
+
+Name                            MiB
+----                            ---
+Breach_validation.exe         510,9
+BUILD_INFO.json                   0
+GODOT_LICENSE.txt                 0
+GODOT_THIRD_PARTY_NOTICES.txt   0,1
+README.txt                        0
+THIRD_PARTY_ASSETS.txt            0
+
+
+
+SHA-256 Breach_validation.exe: 5f00253bc4bee3335fe8b1356feb6013605a586f609603b9f3fe892ac4b6d802
+BUILD OK: <work>/f3\dist_validation

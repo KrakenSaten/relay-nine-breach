@@ -1,0 +1,7 @@
+[   6.05] COMPONENT STATE
+[   6.89]   375 state lines
+[   6.90]   CHECK ok: component state matches the reference (every reference line present; 17 lines the reference does not have)  [0 reference lines missing or changed]
+[   6.90] COMPONENT STATE done
+[   6.91] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 2, "slow_share": 0.5, "avg_real_fps": 5.2, "worst_frame_ms": 585.0, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2035.1, "version": "0.5.1", "export_build": false, "level_mode": "procedural", "level_ready_ms": 1769.3 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --level=procedural --rv_state --reference_is_subset - 1 checks held
+VALIDATION checks: 1 recorded, 0 failed
