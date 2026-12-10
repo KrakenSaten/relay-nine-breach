@@ -22,12 +22,17 @@ extends Level
 ##                    first, in number order, then the others in scene order.
 ##   switched extras  a node carrying the meta ROOM_LIT goes dark with that
 ##                    room (glowing screens and the like, outside any fixture)
+##   reverb zones     an Area3D carrying the meta REVERB_BUS gets that bus
 
 const LEVEL_REFS := "level_refs"
 const ROOM_LIT := "room_lit"
 ## A node carrying this meta, Vector2(base yaw, +/- range) in degrees, gets a
 ## random yaw per launch in normal play, as the procedural build gives it.
 const COSMETIC_YAW := "cosmetic_yaw"
+## Meta on a reverb zone (an Area3D): the name of its reverb bus. The buses
+## are created when the game starts (Sfx), so the editor does not know them
+## and cannot keep `reverb_bus_name` across a save; build() applies this.
+const REVERB_BUS := "reverb_bus"
 ## Meta on a saved material: the key under which MatLib caches that material.
 const MATLIB_KEY := "matlib_key"
 
@@ -81,6 +86,8 @@ func build() -> void:
 		for tag in n.get_meta(ROOM_LIT, []):
 			lit.append(_tag(String(tag), k, n))
 			k += 1
+		if n is Area3D and n.has_meta(REVERB_BUS):
+			(n as Area3D).reverb_bus_name = n.get_meta(REVERB_BUS)
 		if n is LightFixture:
 			fixtures.append(n)
 		elif n is CoverSource:

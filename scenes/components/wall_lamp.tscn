@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bedlkmepgf6u1"]
 
-[ext_resource type="Script" path="res://scripts/level/components/light_fixture.gd" id="1_1vkfj"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_globe.res" id="2_uxf38"]
+[ext_resource type="Script" uid="uid://c1u2wqw27swb7" path="res://scripts/level/components/light_fixture.gd" id="1_1vkfj"]
+[ext_resource type="ArrayMesh" uid="uid://dclil77tlokg4" path="res://assets/models/meshes/props/props_globe.res" id="2_uxf38"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ffd9a6ff_0_00_0_40_ffcc8cff_4_00.tres" id="3_osv1g"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_lamp_body.res" id="4_5e074"]
+[ext_resource type="ArrayMesh" uid="uid://bnuq5stf285m7" path="res://assets/models/meshes/props/props_lamp_body.res" id="4_5e074"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="5_12ymb"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="6_dp0ix"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="7_ancd2"]
@@ -15,10 +15,10 @@ size = Vector3(0.27000046, 0.0400002, 0.040000916)
 [sub_resource type="BoxMesh" id="BoxMesh_ot5kt"]
 size = Vector3(0.020000458, 0.18000007, 0.11999893)
 
-[node name="WallLamp" type="Node3D" unique_id=101691374]
+[node name="WallLamp" type="Node3D" unique_id=777255136]
 script = ExtResource("1_1vkfj")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1089982272 groups=["room_switched"]]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1678375534 groups=["room_switched"]]
 light_color = Color(1, 0.84, 0.62, 1)
 light_energy = 1.3
 distance_fade_enabled = true
@@ -28,28 +28,28 @@ omni_range = 7.5
 omni_attenuation = 1.4
 omni_shadow_mode = 0
 
-[node name="Housing" type="Node3D" parent="." unique_id=742595505]
+[node name="Housing" type="Node3D" parent="." unique_id=1908666612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.119999886, 0)
 
-[node name="globe" type="MeshInstance3D" parent="Housing" unique_id=245159669 groups=["room_switched"]]
+[node name="globe" type="MeshInstance3D" parent="Housing" unique_id=430223782 groups=["room_switched"]]
 cast_shadow = 0
 mesh = ExtResource("2_uxf38")
 surface_material_override/0 = ExtResource("3_osv1g")
 
-[node name="lamp_body" type="MeshInstance3D" parent="Housing" unique_id=1955392079]
+[node name="lamp_body" type="MeshInstance3D" parent="Housing" unique_id=2105810790]
 cast_shadow = 0
 mesh = ExtResource("4_5e074")
 surface_material_override/0 = ExtResource("5_12ymb")
 surface_material_override/1 = ExtResource("6_dp0ix")
 surface_material_override/2 = ExtResource("7_ancd2")
 
-[node name="Bracket" type="MeshInstance3D" parent="." unique_id=1884887710]
+[node name="Bracket" type="MeshInstance3D" parent="." unique_id=1344112887]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10499954, 0.1400001, 0)
 material_override = ExtResource("8_o2vfu")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_hcshj")
 
-[node name="Bracket_2" type="MeshInstance3D" parent="." unique_id=297220510]
+[node name="Bracket_2" type="MeshInstance3D" parent="." unique_id=1224025446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22999954, 0.12999988, 0)
 material_override = ExtResource("8_o2vfu")
 cast_shadow = 0

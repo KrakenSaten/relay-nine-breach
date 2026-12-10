@@ -2942,6 +2942,21 @@ Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	41.100,1.700,-
 Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	7.500,1.700,-15.000,3.000,6.000,30.000,0.000,0.300,0.000,1.000,40.000
 Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	8.000,1.700,7.000,16.000,8.000,14.000,0.000,1.300,0.000,1.000,40.000
 
+## reverb (13)
+Level|bus=Rev_Dock	8.000,3.000,7.000,1.000,0.600
+Level|bus=Rev_Hall	-15.000,4.500,-16.500,1.000,0.600
+Level|bus=Rev_Hall	20.500,4.500,-14.000,1.000,0.600
+Level|bus=Rev_Hall	22.000,6.000,-52.000,1.000,0.600
+Level|bus=Rev_Hall	41.100,5.000,-16.000,1.000,0.600
+Level|bus=Rev_Servers	15.000,2.000,-32.000,1.000,0.600
+Level|bus=Rev_Small	-5.600,0.500,0.100,1.000,0.600
+Level|bus=Rev_Small	0.000,1.500,-28.500,1.000,0.600
+Level|bus=Rev_Small	0.000,2.000,-8.000,1.000,0.600
+Level|bus=Rev_Small	13.250,2.000,-1.000,1.000,0.600
+Level|bus=Rev_Small	17.000,1.500,-40.000,1.000,0.600
+Level|bus=Rev_Small	27.000,2.500,-33.000,1.000,0.600
+Level|bus=Rev_Small	7.500,2.000,-15.000,1.000,0.600
+
 ## rooms (13)
 antechamber|lit=true|lights=2	14.000,-1.000,-42.000,20.000,4.000,-38.000
 control|lit=true|lights=10	21.000,-1.000,-40.000,33.000,6.000,-26.000

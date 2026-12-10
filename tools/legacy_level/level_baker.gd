@@ -180,6 +180,10 @@ func bake(level: Level, scene_path: String) -> int:
 			_rename_children(cont)
 		for n in root.find_children("*", "", true, false):
 			n.scene_file_path = ""      # an instanced model becomes plain nodes (its meshes stay external)
+			if n is Area3D and (n as Area3D).reverb_bus_enabled:
+				# The reverb buses are created when the game starts; the editor does
+				# not know them and would save the property back as empty.
+				n.set_meta(BakedLevel.REVERB_BUS, String((n as Area3D).reverb_bus_name))
 			_check_packed(n)
 		roots[r] = root
 

@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c38n6rvclx7v1"]
 
-[ext_resource type="Script" path="res://scripts/level/objects/ammo_cache.gd" id="1_teqp4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_crate_body.res" id="2_o046j"]
+[ext_resource type="Script" uid="uid://bkgl6potb7c0s" path="res://scripts/level/objects/ammo_cache.gd" id="1_teqp4"]
+[ext_resource type="ArrayMesh" uid="uid://b8uu862c2e627" path="res://assets/models/meshes/props/props_crate_body.res" id="2_o046j"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_12.tres" id="3_yvgae"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="4_258bg"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="5_v6kpo"]
@@ -23,7 +23,7 @@ size = Vector3(0.262, 0.03, 0.152)
 [sub_resource type="BoxMesh" id="BoxMesh_rdoqe"]
 size = Vector3(0.07, 0.05, 0.02)
 
-[node name="AmmoCache" type="StaticBody3D" unique_id=2119278530 node_paths=PackedStringArray("readout", "lamp", "cans", "glow")]
+[node name="AmmoCache" type="StaticBody3D" unique_id=1717543683 node_paths=PackedStringArray("readout", "lamp", "cans", "glow")]
 collision_mask = 0
 script = ExtResource("1_teqp4")
 readout = NodePath("Label3D_2")
@@ -32,9 +32,9 @@ cans = [NodePath("MeshInstance3D"), NodePath("MeshInstance3D_2"), NodePath("Mesh
 glow = NodePath("OmniLight3D")
 metadata/surface = "metal"
 
-[node name="crate" type="Node3D" parent="." unique_id=2147400259]
+[node name="crate" type="Node3D" parent="." unique_id=221012762]
 
-[node name="crate_body" type="MeshInstance3D" parent="crate" unique_id=1652365427]
+[node name="crate_body" type="MeshInstance3D" parent="crate" unique_id=1820552127]
 mesh = ExtResource("2_o046j")
 surface_material_override/0 = ExtResource("3_yvgae")
 surface_material_override/1 = ExtResource("4_258bg")
@@ -42,41 +42,41 @@ surface_material_override/2 = ExtResource("5_v6kpo")
 surface_material_override/3 = ExtResource("6_sop83")
 surface_material_override/4 = ExtResource("7_8p25y")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1511418838]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1121360299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.00049972534)
 shape = SubResource("BoxShape3D_4o3py")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2100899092]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1195286612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.885, -0.060499724)
 material_override = ExtResource("8_11eqd")
 mesh = SubResource("BoxMesh_yi1o2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1472887709]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1614375105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 material_override = ExtResource("9_ctk5u")
 mesh = SubResource("BoxMesh_8sjh4")
 
-[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=2059880439]
+[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=1752454729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.885, 0.049500275)
 material_override = ExtResource("8_11eqd")
 mesh = SubResource("BoxMesh_yi1o2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D_2" unique_id=1668654085]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D_2" unique_id=1128578183]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 material_override = ExtResource("9_ctk5u")
 mesh = SubResource("BoxMesh_8sjh4")
 
-[node name="MeshInstance3D_3" type="MeshInstance3D" parent="." unique_id=619559214]
+[node name="MeshInstance3D_3" type="MeshInstance3D" parent="." unique_id=2143216108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.885, -0.060499724)
 material_override = ExtResource("8_11eqd")
 mesh = SubResource("BoxMesh_yi1o2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D_3" unique_id=1655267315]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D_3" unique_id=99715165]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 material_override = ExtResource("9_ctk5u")
 mesh = SubResource("BoxMesh_8sjh4")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1994060434]
+[node name="Label3D" type="Label3D" parent="." unique_id=787650189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0.41800013)
 pixel_size = 0.0022
 shaded = true
@@ -85,12 +85,12 @@ modulate = Color(0.95, 0.8, 0.2, 1)
 text = "AMMUNITION"
 font_size = 44
 
-[node name="MeshInstance3D_4" type="MeshInstance3D" parent="." unique_id=1096864816]
+[node name="MeshInstance3D_4" type="MeshInstance3D" parent="." unique_id=383759479]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43488008, 0.624, 0.41600013)
 material_override = ExtResource("10_kl376")
 mesh = SubResource("BoxMesh_rdoqe")
 
-[node name="Label3D_2" type="Label3D" parent="." unique_id=1520897041]
+[node name="Label3D_2" type="Label3D" parent="." unique_id=1343035667]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, -0.00049972534)
 pixel_size = 0.0015
 billboard = 2
@@ -98,7 +98,7 @@ modulate = Color(0.85, 0.9, 0.85, 1)
 text = "RIFLE 60  |  PISTOL 30"
 font_size = 30
 
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=736864352]
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=9470771]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.65600014)
 light_color = Color(0.45, 1, 0.55, 1)
 light_energy = 0.3

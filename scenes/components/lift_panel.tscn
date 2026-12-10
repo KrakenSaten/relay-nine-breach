@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bdhaviee811t0"]
 
-[ext_resource type="Script" path="res://scripts/level/objects/hold_station.gd" id="1_poedk"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_pump_control_panel_body.res" id="2_x84qi"]
+[ext_resource type="Script" uid="uid://bd86p7k20atx2" path="res://scripts/level/objects/hold_station.gd" id="1_poedk"]
+[ext_resource type="ArrayMesh" uid="uid://cd2nep0kki2x4" path="res://assets/models/meshes/m4_kit/m4_kit_pump_control_panel_body.res" id="2_x84qi"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d.tres" id="3_guyfp"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="4_ibkya"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="5_hmpg5"]
@@ -12,7 +12,7 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff991aff_0_00_0_40_ff8c1aff_4_00.tres" id="10_kgshc"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff1a0dff_0_00_0_40_ff140aff_4_00.tres" id="11_dyrrn"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="12_utsu1"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/m4_kit/m4_kit_screen.res" id="13_l3xyo"]
+[ext_resource type="ArrayMesh" uid="uid://chtxj7u7jijc0" path="res://assets/models/meshes/m4_kit/m4_kit_screen.res" id="13_l3xyo"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_080f0fff_0_00_0_15_40a68cff_0_90.tres" id="14_7cwcj"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_dbdedbff_0_00_0_40_000000ff_0_00.tres" id="15_oeacm"]
 
@@ -22,19 +22,19 @@ size = Vector3(0.86, 2, 0.55)
 [sub_resource type="BoxMesh" id="BoxMesh_x0ok1"]
 size = Vector3(0.46, 0.095, 0.008)
 
-[node name="LiftPanel" type="StaticBody3D" unique_id=1839912968]
+[node name="LiftPanel" type="StaticBody3D" unique_id=982869137]
 collision_mask = 0
 script = ExtResource("1_poedk")
 metadata/surface = "metal"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1642678736]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=75509688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0.28)
 shape = SubResource("BoxShape3D_78lvh")
 
-[node name="pump_control_panel" type="Node3D" parent="." unique_id=1382544456]
+[node name="pump_control_panel" type="Node3D" parent="." unique_id=1761930298]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.28)
 
-[node name="pump_control_panel_body" type="MeshInstance3D" parent="pump_control_panel" unique_id=473152919]
+[node name="pump_control_panel_body" type="MeshInstance3D" parent="pump_control_panel" unique_id=608814287]
 mesh = ExtResource("2_x84qi")
 surface_material_override/0 = ExtResource("3_guyfp")
 surface_material_override/1 = ExtResource("4_ibkya")
@@ -47,18 +47,18 @@ surface_material_override/7 = ExtResource("10_kgshc")
 surface_material_override/8 = ExtResource("11_dyrrn")
 surface_material_override/9 = ExtResource("12_utsu1")
 
-[node name="screen" type="MeshInstance3D" parent="pump_control_panel" unique_id=1735286760]
+[node name="screen" type="MeshInstance3D" parent="pump_control_panel" unique_id=1818144287]
 cast_shadow = 0
 visibility_range_end = 30.0
 mesh = ExtResource("13_l3xyo")
 surface_material_override/0 = ExtResource("14_7cwcj")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=861520409]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1424057562]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.544)
 material_override = ExtResource("15_oeacm")
 mesh = SubResource("BoxMesh_x0ok1")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1727143672]
+[node name="Label3D" type="Label3D" parent="." unique_id=112076490]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0.55)
 pixel_size = 0.0017
 shaded = true

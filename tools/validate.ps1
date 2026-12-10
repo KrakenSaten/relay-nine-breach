@@ -159,6 +159,8 @@ if ($Set -eq 'regression') {
             $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden"), 0, 'PASS')
             $runs += ,@('cross-procedural-state', @('--level=procedural', '--rv_state', "--write_baseline=$xdir/component_state.txt"), 0, 'NO_CHECKS')
             $runs += ,@('cross-state', (@('--rv_state', "--baseline=$xdir/component_state.txt") + $lineage), 0, 'PASS')
+            $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS')
+            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2]), 0, 'PASS')
         }
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
             $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..3]), 0, 'PASS')
@@ -167,7 +169,9 @@ if ($Set -eq 'regression') {
         # The level built in code (legacy tooling, editor only), against the
         # frozen references it was recorded from. Variables added to scripts
         # since then appear as extra lines, which the lineage rule reports.
-        $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt")
+        # The fingerprint gained a section (reverb zones) in stage 2, so the
+        # stage 0 file is compared as "nothing of it missing or changed".
+        $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt", '--reference_is_subset')
         $gold = @('--rv_golden', "--golden=$ref0/golden")
         $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt") + '--reference_is_subset'), 0, 'PASS')
         $runs += ,@('fingerprint-1', $fp, 0, 'PASS')

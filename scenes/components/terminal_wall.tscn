@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://5iyvaiee807j"]
 
-[ext_resource type="Script" path="res://scripts/level/terminal.gd" id="1_4v2up"]
+[ext_resource type="Script" uid="uid://bdhph2llola5n" path="res://scripts/level/terminal.gd" id="1_4v2up"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_050d0dff_0_00_0_20_4dbf99ff_1_80.tres" id="2_e8rx6"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_0d0d0eff_0_30_0_50_000000ff_0_00.tres" id="3_b48gc"]
 
@@ -13,25 +13,25 @@ size = Vector3(0.55, 0.36, 0.06)
 [sub_resource type="BoxMesh" id="BoxMesh_oujx2"]
 size = Vector3(0.62, 0.42, 0.085)
 
-[node name="TerminalWall" type="StaticBody3D" unique_id=287566174 node_paths=PackedStringArray("label")]
+[node name="TerminalWall" type="StaticBody3D" unique_id=71653686 node_paths=PackedStringArray("label")]
 script = ExtResource("1_4v2up")
 label = NodePath("Label3D")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965332058]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=357247748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 shape = SubResource("BoxShape3D_cgyng")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1357338679]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1909199798]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
 material_override = ExtResource("2_e8rx6")
 mesh = SubResource("BoxMesh_clxif")
 
-[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=120707015]
+[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=2082927714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.0175)
 material_override = ExtResource("3_b48gc")
 mesh = SubResource("BoxMesh_oujx2")
 
-[node name="Label3D" type="Label3D" parent="." unique_id=1031001020]
+[node name="Label3D" type="Label3D" parent="." unique_id=1096948842]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.22, -0.035)
 pixel_size = 0.0022
 modulate = Color(0.55, 1, 0.8, 1)
