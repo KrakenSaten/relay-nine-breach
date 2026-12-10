@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/painted_concrete_02/albedo.jpg" id="1_rn6pa"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_concrete_02/arm.jpg" id="2_fr67i"]
+[ext_resource type="Texture2D" path="res://assets/textures/painted_concrete_02/normal.jpg" id="3_8huq1"]
+
+[resource]
+albedo_color = Color(0.6, 0.63, 0.66, 1)
+albedo_texture = ExtResource("1_rn6pa")
+roughness_texture = ExtResource("2_fr67i")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_8huq1")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_fr67i")
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5
+metadata/matlib_key = "floor_epoxy"

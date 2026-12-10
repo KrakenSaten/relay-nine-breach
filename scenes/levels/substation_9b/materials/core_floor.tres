@@ -1,0 +1,26 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/albedo.jpg" id="1_lydmt"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/arm.jpg" id="2_wxkuc"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/normal.jpg" id="3_542c8"]
+
+[resource]
+albedo_color = Color(0.5, 0.52, 0.55, 1)
+albedo_texture = ExtResource("1_lydmt")
+metallic = 0.35
+metallic_texture = ExtResource("2_wxkuc")
+metallic_texture_channel = 2
+roughness = 1.1
+roughness_texture = ExtResource("2_wxkuc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_542c8")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_wxkuc")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5
+metadata/matlib_key = "core_floor"

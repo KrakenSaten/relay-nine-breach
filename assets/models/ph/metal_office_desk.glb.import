@@ -36,10 +36,94 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/metal_office_desk"
+_subresources={
+"meshes": {
+"metal_office_desk_Cube_002": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_002.res",
+"save_to_file/path": "uid://c0s5hso5xfpoo"
+},
+"metal_office_desk_Cube_004": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_004.res",
+"save_to_file/path": "uid://d4cc75a6qs26m"
+},
+"metal_office_desk_Cube_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_006.res",
+"save_to_file/path": "uid://cwbl3y3ugekqa"
+},
+"metal_office_desk_Cube_008": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_008.res",
+"save_to_file/path": "uid://dsm71e8ktadmf"
+},
+"metal_office_desk_Cube_009": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_009.res",
+"save_to_file/path": "uid://gadc11evs171"
+},
+"metal_office_desk_Cube_011": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_011.res",
+"save_to_file/path": "uid://b4fts82q52ifa"
+},
+"metal_office_desk_Cube_012": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_012.res",
+"save_to_file/path": "uid://da3ook47fbipg"
+},
+"metal_office_desk_Cube_014": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Cube_014.res",
+"save_to_file/path": "uid://cu780k576nkh6"
+},
+"metal_office_desk_Plane_006": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/metal_office_desk/metal_office_desk_Plane_006.res",
+"save_to_file/path": "uid://bd6nknsisv55p"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

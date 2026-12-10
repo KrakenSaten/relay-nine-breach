@@ -45,6 +45,17 @@ if ($Preset -eq 'Release') {
 }
 Write-Host "Building '$presetName' $version -> $outDir"
 
+# What is being built: the commit, and whether the working tree differs from it.
+$buildStart = Get-Date
+$commit = 'unknown'; $dirty = @('git not available')
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    $c = & git -C $root rev-parse HEAD 2>$null
+    if ($LASTEXITCODE -eq 0 -and $c) {
+        $commit = "$c".Trim()
+        $dirty = @(& git -C $root status --porcelain | ForEach-Object { "$_" })
+    }
+}
+
 # 1. Source checks
 $python = Get-Command python -ErrorAction SilentlyContinue
 if ($python) {
@@ -58,12 +69,27 @@ if ($python) {
 
 # 2. Import and export
 New-Item -ItemType Directory -Force $outDir | Out-Null
+# Engine messages on stderr must not abort the build here: whether the import and
+# the export worked is decided below, by the executable existing.
+$ErrorActionPreference = 'Continue'
 if (-not $SkipImport) {
     & $godot --headless --path $root --import *> (Join-Path $outDir 'import.log')
 }
 if (Test-Path -LiteralPath $exe) { Remove-Item -LiteralPath $exe -Force }
 & $godot --headless --path $root --export-release $presetName $exe *> (Join-Path $outDir 'export.log')
+$exportExit = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
 if (-not (Test-Path -LiteralPath $exe)) { Fail "export produced no executable (see $outDir\export.log; are the 4.7.2 export templates installed?)." }
+if ($exportExit -ne 0) { Fail "the export ended with exit code $exportExit (see $outDir\export.log)." }
+if ((Get-Item -LiteralPath $exe).LastWriteTime -lt $buildStart) { Fail 'the executable is older than this build; the export did not write it.' }
+$exportErrors = @(Select-String -LiteralPath (Join-Path $outDir 'export.log') -Pattern '^\s*(ERROR|SCRIPT ERROR):' | ForEach-Object { $_.Line })
+if ($exportErrors.Count -gt 0) {
+    $exportErrors | Select-Object -First 10 | ForEach-Object { Write-Host "  $_" }
+    Fail "the export logged $($exportErrors.Count) error(s) (see $outDir\export.log)."
+}
+# The executable carries the whole game: it must end with a readable pack.
+& $exe --headless --quit *> (Join-Path $outDir 'smoke.log')
+if ($LASTEXITCODE -ne 0) { Fail "the built executable does not start (exit $LASTEXITCODE; see $outDir\smoke.log)." }
 
 # 3. Notices
 & $godot --headless --path $root --script res://tools/dump_licences.gd -- ($outDir -replace '\\', '/') *> (Join-Path $outDir 'licences.log')
@@ -82,8 +108,22 @@ foreach ($name in $required.Keys) {
     if (-not (Test-Path -LiteralPath $p)) { Fail "$name is missing from the build folder." }
     if (-not (Select-String -LiteralPath $p -SimpleMatch $required[$name] -Quiet)) { Fail "$name does not contain the expected notice text." }
 }
-Remove-Item -LiteralPath (Join-Path $outDir 'import.log'), (Join-Path $outDir 'export.log'), (Join-Path $outDir 'licences.log') -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path $outDir 'import.log'), (Join-Path $outDir 'export.log'), (Join-Path $outDir 'licences.log'), (Join-Path $outDir 'smoke.log') -Force -ErrorAction SilentlyContinue
 $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLower()
+# Provenance: which commit this executable is, so a validation run can refuse
+# an executable that is not the code it claims to validate.
+[ordered]@{
+    preset      = $presetName
+    version     = $version
+    commit      = $commit
+    tree_clean  = ($dirty.Count -eq 0)
+    tree_changes = $dirty
+    built_utc   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
+    executable  = (Split-Path -Leaf $exe)
+    bytes       = (Get-Item -LiteralPath $exe).Length
+    sha256      = $hash
+} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $outDir 'BUILD_INFO.json') -Encoding UTF8
+Write-Host "Commit $commit$(if ($dirty.Count) { " + $($dirty.Count) uncommitted change(s)" })"
 Get-ChildItem -LiteralPath $outDir -File | Select-Object Name, @{n = 'MiB'; e = { [math]::Round($_.Length / 1MB, 1) } } | Format-Table -AutoSize | Out-String | Write-Host
 Write-Host "SHA-256 $(Split-Path -Leaf $exe): $hash"
 Write-Host "BUILD OK: $outDir"

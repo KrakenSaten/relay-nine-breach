@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c47new380lx0l"]
+
+[resource]
+resource_name = "hazard"
+cull_mode = 2
+albedo_color = Color(0.8962439, 0.7735731, 0.24780053, 1)
+metallic = 0.1
+roughness = 0.55

@@ -163,6 +163,8 @@ func environment() -> Dictionary:
 		"video_mem_mb": snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0, 0.1),
 		"version": str(ProjectSettings.get_setting("application/config/version")),
 		"export_build": OS.has_feature("template"),
+		"level_mode": str(Game.get_meta("level_mode", "")),
+		"level_ready_ms": snappedf(float(Game.get_meta("level_build_ms", 0.0)), 0.1),
 	}
 
 

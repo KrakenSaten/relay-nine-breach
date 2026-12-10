@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/albedo.jpg" id="1_hau88"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/normal.jpg" id="2_mqaif"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/arm.jpg" id="3_ik0qp"]
+
+[resource]
+albedo_color = Color(0.23399998, 0.252, 0.27, 1.8)
+metallic = 0.4
+roughness = 0.55
+roughness_texture = ExtResource("3_ik0qp")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("2_mqaif")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = ExtResource("1_hau88")
+detail_normal = ExtResource("2_mqaif")
+uv1_triplanar = true

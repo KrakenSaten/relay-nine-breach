@@ -25,3 +25,13 @@
 validation/baseline/**/*.txt text eol=lf
 validation/baseline/**/*.json text eol=lf
 *.webp binary
+
+# Scenes and text resources can hold multi-line strings (sign text); a CRLF
+# checkout would change those strings. Godot writes these files with LF.
+*.tscn text eol=lf
+*.tres text eol=lf
+# Shader files written by the level baker hold the shader source exactly as
+# the material library builds it at run time (CRLF, because matlib.gd is a
+# CRLF file). The level fingerprint identifies a shader by that exact text, so
+# these files must not be converted.
+*.gdshader -text

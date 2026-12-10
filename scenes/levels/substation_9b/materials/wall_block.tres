@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_004/albedo.jpg" id="1_jww1l"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_004/arm.jpg" id="2_b0tru"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_004/normal.jpg" id="3_dvfmr"]
+
+[resource]
+albedo_color = Color(0.72, 0.74, 0.76, 1)
+albedo_texture = ExtResource("1_jww1l")
+roughness_texture = ExtResource("2_b0tru")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_dvfmr")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_b0tru")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5
+metadata/matlib_key = "wall_block"

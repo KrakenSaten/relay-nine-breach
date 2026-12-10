@@ -1,0 +1,148 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "start: control wing sealed (D5, D6, D11 locked, no path to the console)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "objective 01: lockdown released (flag set, D5/D6/D11 unlocked)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "gap 0.40 m",
+      "name": "objective 01: navmesh opens a path dock -> console",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "power=1",
+      "name": "objective 02: breaker A closed",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "power=2 stage=upload",
+      "name": "objective 02: main power restored, console powered, stage 'upload'",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "objectives",
+      "name": "checkpoint 'objectives' saved",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "HACK",
+      "name": "objective 03: upload started (state HACK)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "stage=core state=CORE",
+      "name": "objective 03: upload complete -> complication (stage 'core', state CORE, emergency on)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "complication: D3 sealed and blast door open",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "gap 0.40 m",
+      "name": "complication: navmesh opens a path servers -> core",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "core: capacitor stack 0 destroyed by gunfire",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "core: capacitor stack 1 destroyed by gunfire",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "core: capacitor stack 2 destroyed by gunfire",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "stage=extract state=EXTRACT",
+      "name": "core down: stage 'extract', state EXTRACT, lift panel active",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "relay core",
+      "name": "checkpoint 'relay core' saved",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "stage=lift lift_t=24.2",
+      "name": "objective 04: lift called (stage 'lift', countdown running)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "stage=board",
+      "name": "objective 04: lift arrived (stage 'board')",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "state=COMPLETE stage=done",
+      "name": "mission complete: state COMPLETE, stage 'done', checkpoint cleared",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 18,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 161.9,
+    "degraded": false,
+    "export_build": true,
+    "frames": 10522,
+    "level_mode": "baked",
+    "level_ready_ms": 702.2,
+    "renderer": "vulkan",
+    "slow_frames": 9,
+    "slow_share": 0.0009,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2040.6,
+    "window": "1920x1080",
+    "worst_frame_ms": 702.5
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --level=baked --m4mission",
+  "reason": "18 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 65.6
+}

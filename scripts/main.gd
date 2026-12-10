@@ -2,7 +2,7 @@ extends Node3D
 ## Bootstraps the mission: environment, level, navigation, player, Teslabots,
 ## HUD/menus. The objective flow, encounters and checkpoints live in Mission.
 
-var level: LevelBuilder
+var level: Level
 var player: Player
 var director: Director
 var hud: CanvasLayer
@@ -13,12 +13,43 @@ var _flicker := []
 var _end_t := -1.0
 
 
+## The facility as scenes (written by tools/level_baker.gd). `--level=baked`
+## loads it; the default, `--level=procedural`, builds it in code.
+const BAKED_LEVEL := "res://scenes/levels/substation_9b/substation_9b.tscn"
+const LEVEL_BAKER := "res://tools/level_baker.gd"
+
+
 func _ready() -> void:
 	_setup_env()
-	level = LevelBuilder.new()
+	var args := OS.get_cmdline_user_args()
+	var baking := "--bake-level" in args and ResourceLoader.exists(LEVEL_BAKER)
+	var mode := "procedural"
+	for a in args:
+		if a.begins_with("--level="):
+			mode = a.get_slice("=", 1)
+	var t0 := Time.get_ticks_usec()
+	if mode == "baked" and not baking:
+		if not ResourceLoader.exists(BAKED_LEVEL):
+			push_error("--level=baked: %s does not exist" % BAKED_LEVEL)
+			get_tree().quit(3)
+			return
+		level = (load(BAKED_LEVEL) as PackedScene).instantiate()
+	else:
+		mode = "procedural"
+		var builder := LevelBuilder.new()
+		builder.reference_build = baking
+		level = builder
 	level.name = "Level"
 	add_child(level)
 	level.build()
+	Game.set_meta("level_mode", mode)
+	Game.set_meta("level_build_ms", (Time.get_ticks_usec() - t0) / 1000.0)
+	if baking:
+		# Developer tool, not part of play: write the level out as scenes and quit.
+		var baker = load(LEVEL_BAKER).new()
+		var code: int = baker.bake(level as LevelBuilder, BAKED_LEVEL)
+		get_tree().quit(code)
+		return
 	mission = Mission.new()
 	mission.name = "Mission"
 	add_child(mission)

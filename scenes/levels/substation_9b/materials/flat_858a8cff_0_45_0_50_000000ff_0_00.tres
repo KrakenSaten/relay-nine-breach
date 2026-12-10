@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+albedo_color = Color(0.52, 0.54, 0.55, 1)
+metallic = 0.45
+roughness = 0.5
+metadata/matlib_key = "flat_858a8cff_0.45_0.50_000000ff_0.00"

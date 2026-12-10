@@ -36,10 +36,796 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/teslabot"
+_subresources={
+"meshes": {
+"teslabot_ankle_L_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_ankle_L_body.res",
+"save_to_file/path": "uid://beap72om03ebd"
+},
+"teslabot_ankle_R_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_ankle_R_body.res",
+"save_to_file/path": "uid://xm17v5umeb7x"
+},
+"teslabot_arc_tip": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arc_tip.res",
+"save_to_file/path": "uid://dsdviton4nj5q"
+},
+"teslabot_arm_L_claw_f1_seg1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f1_seg1.res",
+"save_to_file/path": "uid://bp5bobecc6eih"
+},
+"teslabot_arm_L_claw_f1_seg2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f1_seg2.res",
+"save_to_file/path": "uid://ddi6isy56dr1u"
+},
+"teslabot_arm_L_claw_f1_seg3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f1_seg3.res",
+"save_to_file/path": "uid://djuc8ufdlagcu"
+},
+"teslabot_arm_L_claw_f2_seg1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f2_seg1.res",
+"save_to_file/path": "uid://bn02pns0jvdgx"
+},
+"teslabot_arm_L_claw_f2_seg2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f2_seg2.res",
+"save_to_file/path": "uid://divaqp6sanoin"
+},
+"teslabot_arm_L_claw_f2_seg3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f2_seg3.res",
+"save_to_file/path": "uid://dddbhrttc7enu"
+},
+"teslabot_arm_L_claw_f3_seg1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f3_seg1.res",
+"save_to_file/path": "uid://do0ys1qivpchp"
+},
+"teslabot_arm_L_claw_f3_seg2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f3_seg2.res",
+"save_to_file/path": "uid://dvu6feo8vje8v"
+},
+"teslabot_arm_L_claw_f3_seg3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_claw_f3_seg3.res",
+"save_to_file/path": "uid://b3uuaet6vffjg"
+},
+"teslabot_arm_L_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_ram_cyl.res",
+"save_to_file/path": "uid://b2dwepqny23qn"
+},
+"teslabot_arm_L_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_L_ram_rod.res",
+"save_to_file/path": "uid://dxlx56waqx4e"
+},
+"teslabot_arm_R_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_R_ram_cyl.res",
+"save_to_file/path": "uid://bdjjm38o2nquv"
+},
+"teslabot_arm_R_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_arm_R_ram_rod.res",
+"save_to_file/path": "uid://y0klqwfq4q4t"
+},
+"teslabot_armor_arm_L_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_L_1.res",
+"save_to_file/path": "uid://ccckwec6ox2qa"
+},
+"teslabot_armor_arm_L_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_L_2.res",
+"save_to_file/path": "uid://b0mwahxyy2ua3"
+},
+"teslabot_armor_arm_L_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_L_3.res",
+"save_to_file/path": "uid://bq5ikciamm8pg"
+},
+"teslabot_armor_arm_L_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_L_4.res",
+"save_to_file/path": "uid://bwmmy50rs0b4i"
+},
+"teslabot_armor_arm_R_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_R_1.res",
+"save_to_file/path": "uid://cqxwc86mroa46"
+},
+"teslabot_armor_arm_R_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_R_2.res",
+"save_to_file/path": "uid://birrr03vhn5kw"
+},
+"teslabot_armor_arm_R_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_R_3.res",
+"save_to_file/path": "uid://cglalsyot3ojy"
+},
+"teslabot_armor_arm_R_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_arm_R_4.res",
+"save_to_file/path": "uid://bsf1fsmt2bcnx"
+},
+"teslabot_armor_core_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_core_1.res",
+"save_to_file/path": "uid://cp42xuff81iqt"
+},
+"teslabot_armor_core_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_core_2.res",
+"save_to_file/path": "uid://bsnhqsomfl6p7"
+},
+"teslabot_armor_core_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_core_3.res",
+"save_to_file/path": "uid://dhegnv1is321n"
+},
+"teslabot_armor_core_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_core_4.res",
+"save_to_file/path": "uid://c2jenxfed0ur8"
+},
+"teslabot_armor_head_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_head_1.res",
+"save_to_file/path": "uid://br7qvg8oqgl7e"
+},
+"teslabot_armor_head_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_head_2.res",
+"save_to_file/path": "uid://b7c1064f2js0k"
+},
+"teslabot_armor_head_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_head_3.res",
+"save_to_file/path": "uid://cs5dfkt2p6liw"
+},
+"teslabot_armor_head_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_head_4.res",
+"save_to_file/path": "uid://c12yp70egxtd"
+},
+"teslabot_armor_leg_L_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_L_1.res",
+"save_to_file/path": "uid://bnsi13k18scb8"
+},
+"teslabot_armor_leg_L_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_L_2.res",
+"save_to_file/path": "uid://d4cwbirtkx86u"
+},
+"teslabot_armor_leg_L_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_L_3.res",
+"save_to_file/path": "uid://c7l6qme2gm8tt"
+},
+"teslabot_armor_leg_L_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_L_4.res",
+"save_to_file/path": "uid://btouqagrmm85d"
+},
+"teslabot_armor_leg_R_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_R_1.res",
+"save_to_file/path": "uid://bttfqkbc0y7xh"
+},
+"teslabot_armor_leg_R_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_R_2.res",
+"save_to_file/path": "uid://vli2carjv7sx"
+},
+"teslabot_armor_leg_R_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_R_3.res",
+"save_to_file/path": "uid://djx0hcd2f6nnq"
+},
+"teslabot_armor_leg_R_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_leg_R_4.res",
+"save_to_file/path": "uid://k5pse41n7blc"
+},
+"teslabot_armor_torso_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_1.res",
+"save_to_file/path": "uid://iu72dmcmyjux"
+},
+"teslabot_armor_torso_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_2.res",
+"save_to_file/path": "uid://b7h3qhoo01jjl"
+},
+"teslabot_armor_torso_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_3.res",
+"save_to_file/path": "uid://cy4lkbxs58cf6"
+},
+"teslabot_armor_torso_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_4.res",
+"save_to_file/path": "uid://udsa2o3o7wy7"
+},
+"teslabot_armor_torso_5": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_5.res",
+"save_to_file/path": "uid://cm1j0jcksdint"
+},
+"teslabot_armor_torso_6": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_armor_torso_6.res",
+"save_to_file/path": "uid://bjntt4swi16p7"
+},
+"teslabot_core_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_core_body.res",
+"save_to_file/path": "uid://dpvd2k3ec2i3u"
+},
+"teslabot_core_glow": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_core_glow.res",
+"save_to_file/path": "uid://cin1sjtmqdccg"
+},
+"teslabot_core_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_core_leds.res",
+"save_to_file/path": "uid://ddx0md4wcrod2"
+},
+"teslabot_elbow_L_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_elbow_L_body.res",
+"save_to_file/path": "uid://4c1kc1ojevpq"
+},
+"teslabot_elbow_R_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_elbow_R_body.res",
+"save_to_file/path": "uid://bfn5seej6cvpq"
+},
+"teslabot_elbow_R_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_elbow_R_leds.res",
+"save_to_file/path": "uid://qmb8qjs4frj"
+},
+"teslabot_eye_aux_lower": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_eye_aux_lower.res",
+"save_to_file/path": "uid://cdh0pl3gtbj3y"
+},
+"teslabot_eye_aux_upper": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_eye_aux_upper.res",
+"save_to_file/path": "uid://ddwbn7j67fwfy"
+},
+"teslabot_eye_main": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_eye_main.res",
+"save_to_file/path": "uid://dsdg1wl5l7fuf"
+},
+"teslabot_head_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_head_body.res",
+"save_to_file/path": "uid://bdtldo3h0jr6c"
+},
+"teslabot_head_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_head_leds.res",
+"save_to_file/path": "uid://0g3u0wlppjy3"
+},
+"teslabot_hip_L_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_hip_L_body.res",
+"save_to_file/path": "uid://c2h4w624nsea0"
+},
+"teslabot_hip_R_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_hip_R_body.res",
+"save_to_file/path": "uid://mr0jfpl4q615"
+},
+"teslabot_internal_arm_L": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_arm_L.res",
+"save_to_file/path": "uid://bje3duw2w8v8m"
+},
+"teslabot_internal_arm_L_forearm": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_arm_L_forearm.res",
+"save_to_file/path": "uid://uhlrsx3li56f"
+},
+"teslabot_internal_arm_R": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_arm_R.res",
+"save_to_file/path": "uid://d60ns6741cbs"
+},
+"teslabot_internal_arm_R_forearm": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_arm_R_forearm.res",
+"save_to_file/path": "uid://3krii5eurnqa"
+},
+"teslabot_internal_core": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_core.res",
+"save_to_file/path": "uid://muv6d5jyqhx0"
+},
+"teslabot_internal_head": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_head.res",
+"save_to_file/path": "uid://bufuh41vf4nsw"
+},
+"teslabot_internal_leg_L": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_leg_L.res",
+"save_to_file/path": "uid://c6dfsg77syp0o"
+},
+"teslabot_internal_leg_L_shin_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_leg_L_shin_001.res",
+"save_to_file/path": "uid://dnjitgooibpmw"
+},
+"teslabot_internal_leg_R": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_leg_R.res",
+"save_to_file/path": "uid://dou7pynn8a426"
+},
+"teslabot_internal_leg_R_shin_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_leg_R_shin_001.res",
+"save_to_file/path": "uid://dg3i6ojbgxnib"
+},
+"teslabot_internal_torso": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_internal_torso.res",
+"save_to_file/path": "uid://lwtrtbpntnv6"
+},
+"teslabot_knee_L_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_knee_L_body.res",
+"save_to_file/path": "uid://b2u3qrqunf3ij"
+},
+"teslabot_knee_R_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_knee_R_body.res",
+"save_to_file/path": "uid://lia2oorpyrn7"
+},
+"teslabot_leg_L_ankle_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_L_ankle_ram_cyl.res",
+"save_to_file/path": "uid://bwme6vtp7mrix"
+},
+"teslabot_leg_L_ankle_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_L_ankle_ram_rod.res",
+"save_to_file/path": "uid://ckleane5et7e3"
+},
+"teslabot_leg_L_knee_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_L_knee_ram_cyl.res",
+"save_to_file/path": "uid://cur4tuw0qah8g"
+},
+"teslabot_leg_L_knee_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_L_knee_ram_rod.res",
+"save_to_file/path": "uid://bxiby7sgyeltw"
+},
+"teslabot_leg_R_ankle_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_R_ankle_ram_cyl.res",
+"save_to_file/path": "uid://bd2dmvei10cmo"
+},
+"teslabot_leg_R_ankle_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_R_ankle_ram_rod.res",
+"save_to_file/path": "uid://c4jtem72lyfbo"
+},
+"teslabot_leg_R_knee_ram_cyl": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_R_knee_ram_cyl.res",
+"save_to_file/path": "uid://babx32hrj7i8e"
+},
+"teslabot_leg_R_knee_ram_rod": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_leg_R_knee_ram_rod.res",
+"save_to_file/path": "uid://c0psekhq3dwna"
+},
+"teslabot_pelvis_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_pelvis_body.res",
+"save_to_file/path": "uid://bsbt437h4ls4k"
+},
+"teslabot_shoulder_L_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_shoulder_L_body.res",
+"save_to_file/path": "uid://dfx7gihfi6k1n"
+},
+"teslabot_shoulder_L_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_shoulder_L_leds.res",
+"save_to_file/path": "uid://uy2b4c5ivmso"
+},
+"teslabot_shoulder_R_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_shoulder_R_body.res",
+"save_to_file/path": "uid://dfulkt8sd00gk"
+},
+"teslabot_shoulder_R_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_shoulder_R_leds.res",
+"save_to_file/path": "uid://bq3hsw7qteirp"
+},
+"teslabot_torso_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_torso_body.res",
+"save_to_file/path": "uid://477yc40ssyd4"
+},
+"teslabot_torso_leds": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/teslabot/teslabot_torso_leds.res",
+"save_to_file/path": "uid://cdc81jwd13osg"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

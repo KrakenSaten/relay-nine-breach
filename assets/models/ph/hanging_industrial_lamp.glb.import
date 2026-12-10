@@ -36,10 +36,22 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/hanging_industrial_lamp"
+_subresources={
+"meshes": {
+"hanging_industrial_lamp_Cylinder": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/hanging_industrial_lamp/hanging_industrial_lamp_Cylinder.res",
+"save_to_file/path": "uid://cd2utql0w2jwu"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

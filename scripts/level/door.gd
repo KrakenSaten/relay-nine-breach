@@ -4,15 +4,18 @@ extends Node3D
 ## (breach): fast, loud, and it slams robots standing behind it.
 ## The node origin is the hinge; the slab extends along local +X.
 
-var locked := false
-var lock_reason := "LOCKED"
+## Values a saved scene must carry. References to child nodes are @export so
+## the scene stores them as node paths; @export_storage is for plain values a
+## designer does not edit.
+@export var locked := false
+@export var lock_reason := "LOCKED"
 var open_angle := 0.0      # current, radians
 var target := 0.0
 var speed := 2.2           # rad/s
-var body: AnimatableBody3D
-var base_yaw := 0.0
-var width := 1.08
-var led: MeshInstance3D
+@export var body: AnimatableBody3D
+@export_storage var base_yaw := 0.0
+@export_storage var width := 1.08
+@export var led: MeshInstance3D
 var _breach_t := 0.0
 ## Widest clear swing per side (+1 / -1), fitted against the level at load so
 ## a leaf never swings into a wall or a prop (fit_swing).

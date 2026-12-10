@@ -8,7 +8,7 @@ var ap
 var main
 var player: Player
 var m: Mission
-var lv: LevelBuilder
+var lv: Level
 
 
 func _init(autopilot) -> void:
@@ -268,8 +268,8 @@ func _cell(p: Vector3) -> Vector3i:
 func _index_solids() -> void:
 	_solids.clear()
 	_grid.clear()
-	for parent in [lv, lv.nav]:
-		for c in parent.get_children():
+	for parent in [lv]:
+		for c in lv.placed_nodes(false):
 			if c is MeshInstance3D and (c as MeshInstance3D).mesh is BoxMesh and (c as MeshInstance3D).visible:
 				var a: AABB = (c as MeshInstance3D).global_transform * (c as MeshInstance3D).get_aabb()
 				if minf(a.size.x, minf(a.size.y, a.size.z)) < 0.1:
@@ -296,8 +296,8 @@ func _depth_in(a: AABB, p: Vector3) -> float:
 
 func _items() -> Array:
 	var out := []
-	for parent in [lv, lv.nav, lv.dyn]:
-		for c in parent.get_children():
+	for parent in [lv]:
+		for c in lv.placed_nodes():
 			if not (c is Node3D) or c is Light3D or c is Decal or c is NavigationRegion3D or c is ReflectionProbe or c is Area3D or c is FogVolume or c is GPUParticles3D:
 				continue
 			if c.name == "Dynamic" or c.name == "NavRegion":
@@ -488,8 +488,8 @@ func geo() -> void:
 	# --- E. coplanar visible faces with different materials (z-fighting)
 	var faces := {}
 	var boxes := []
-	for parent in [lv, lv.nav]:
-		for c in parent.get_children():
+	for parent in [lv]:
+		for c in lv.placed_nodes(false):
 			if c is MeshInstance3D and (c as MeshInstance3D).mesh is BoxMesh and (c as MeshInstance3D).visible:
 				boxes.append(c)
 	for bi in boxes.size():

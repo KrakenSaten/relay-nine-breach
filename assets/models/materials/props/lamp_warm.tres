@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://uf3wd1555w4b"]
+
+[resource]
+resource_name = "lamp_warm"
+cull_mode = 2
+albedo_color = Color(1, 0.91627353, 0.7977378, 1)
+roughness = 0.4
+emission_enabled = true
+emission = Color(1, 0.86504203, 0.6799757, 1)
+emission_energy_multiplier = 6.0

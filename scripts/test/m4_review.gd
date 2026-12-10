@@ -11,7 +11,7 @@ var ap
 var main
 var player: Player
 var m: Mission
-var lv: LevelBuilder
+var lv: Level
 
 
 func _init(autopilot) -> void:
@@ -32,8 +32,8 @@ func W(t: float) -> void:
 
 func _visual_items() -> Array:
 	var items := []
-	for parent in [lv, lv.nav]:
-		for c in parent.get_children():
+	for parent in [lv]:   # every placed object except doors and interactables, however the level groups them
+		for c in lv.placed_nodes(false):
 			if not (c is Node3D) or c.name == "Dynamic" or c is Light3D or c is Decal or c is NavigationRegion3D or c is StaticBody3D or c is ReflectionProbe or c is Area3D or c is FogVolume:
 				continue
 			if not (c as Node3D).visible:
@@ -109,7 +109,7 @@ func doors() -> void:
 		d.locked = was_locked
 	L("DOORS with contacts: %d (of %d door/side cases)" % [problems, lv.doors.size() * 2])
 	# Interactive / dynamic objects (absent from the static audit)
-	var ex: Expansion = m.ex
+	var ex: ExpansionState = m.ex
 	var objs := [["lockdown_panel", ex.lockdown_panel], ["breaker_A", ex.breakers[0]], ["breaker_B", ex.breakers[1]], ["lift_panel", ex.lift_panel], ["steam_valve", ex.steam_valve]]
 	for i in ex.capacitors.size():
 		objs.append(["capacitor_%d" % i, ex.capacitors[i]])

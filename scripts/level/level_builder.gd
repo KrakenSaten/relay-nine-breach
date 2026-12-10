@@ -1,5 +1,5 @@
 class_name LevelBuilder
-extends Node3D
+extends Level
 ## Builds "Substation 9-B" — the single indoor mission of the vertical slice.
 ## Geometry is authored in code as boxes with triplanar PBR materials plus
 ## Blender-built props. Static geometry sits under a NavigationRegion3D that is
@@ -19,33 +19,16 @@ extends Node3D
 const T := 0.3   # wall thickness
 const DOOR_W := 1.42  # industrial leaf in a 1.5 m opening (robots need the width to path)
 
-var nav: NavigationRegion3D
-var dyn: Node3D
 var props_root: Node3D
-var doors := {}
-var cover_props: Array = []   # AABBs for cover generation
-var spawns: Array = []        # {pos, yaw, patrol, group}
-var console: Node3D
-var player_start := Transform3D(Basis(), Vector3(8, 0.05, 11))
-var extraction_pos := Vector3(3.0, 0, 11.8)
-var extraction_area: Area3D
-var beacon: OmniLight3D
-var room_lights := {}
-var expansion: Expansion
-var _nav_blocks := {}
-## Randomness used while building (cosmetic prop variation only). A validation
-## run fixes the seed so the level it measures is the same level every time;
-## normal play keeps a fresh seed per launch, as before.
-const REFERENCE_SEED := 9
-var rng := RandomNumberGenerator.new()
+var _kit_root: Node3D
 
-## Nav-only blockers live on this physics layer: the navmesh bake sees them,
-## the player, the robots and every gameplay ray ignore them.
-const NAV_BLOCK_LAYER := 1 << 11
+
+## Set by the bake tool: build the reference (seeded) level.
+var reference_build := false
 
 
 func build() -> void:
-	if Game.autotest:
+	if Game.autotest or reference_build:
 		rng.seed = REFERENCE_SEED
 	else:
 		rng.randomize()
@@ -65,8 +48,9 @@ func build() -> void:
 	_hall()
 	_servers()
 	_control()
-	expansion = Expansion.new(self)
-	expansion.build()
+	var ex := Expansion.new(self)
+	expansion = ex
+	ex.build()
 	Dressing.new(self).dress()
 	_lights()
 	_signage()
@@ -80,98 +64,6 @@ func build() -> void:
 	if _kit_root:
 		_kit_root.free()
 		_kit_root = null
-
-
-func bake_nav() -> void:
-	var nm := NavigationMesh.new()
-	nm.agent_radius = 0.4
-	nm.agent_height = 2.0
-	nm.agent_max_climb = 0.2
-	nm.agent_max_slope = 40.0
-	nm.cell_size = 0.2
-	nm.cell_height = 0.2
-	nm.geometry_parsed_geometry_type = NavigationMesh.PARSED_GEOMETRY_STATIC_COLLIDERS
-	nm.geometry_collision_mask = 1 | NAV_BLOCK_LAYER
-	nm.region_min_size = 4.0
-	NavigationServer3D.map_set_cell_size(get_world_3d().navigation_map, 0.2)
-	NavigationServer3D.map_set_cell_height(get_world_3d().navigation_map, 0.2)
-	nav.navigation_mesh = nm
-	nav.bake_navigation_mesh(false)
-
-
-## Block (or unblock) a doorway for navigation only; call rebake() after.
-func nav_block(id: String, center: Vector3, size: Vector3) -> void:
-	if _nav_blocks.has(id):
-		return
-	var sb := StaticBody3D.new()
-	sb.name = "NavBlock_" + id
-	sb.collision_layer = NAV_BLOCK_LAYER
-	sb.collision_mask = 0
-	var cs := CollisionShape3D.new()
-	var bs := BoxShape3D.new()
-	bs.size = size
-	cs.shape = bs
-	sb.add_child(cs)
-	nav.add_child(sb)
-	sb.global_position = center
-	_nav_blocks[id] = sb
-
-
-func nav_unblock(id: String) -> void:
-	if _nav_blocks.has(id):
-		_nav_blocks[id].free()
-		_nav_blocks.erase(id)
-
-
-## Block a door's opening (hinge-based door node) for navigation.
-func nav_block_door(id: String) -> void:
-	var d: Door = doors[id]
-	var center: Vector3 = d.global_position + d.global_transform.basis.x * (d.width * 0.5)
-	var along_x := absf(d.global_transform.basis.x.x) > 0.5
-	nav_block("door_" + id, center + Vector3(0, 1.1, 0), Vector3(1.7, 2.2, 0.5) if along_x else Vector3(0.5, 2.2, 1.7))
-
-
-func nav_unblock_door(id: String) -> void:
-	nav_unblock("door_" + id)
-
-
-## Re-bake the navmesh in the background; the old mesh stays live until done.
-func rebake() -> void:
-	if nav.is_baking():
-		nav.bake_finished.connect(rebake, CONNECT_ONE_SHOT)
-		return
-	nav.bake_navigation_mesh(true)
-
-
-# ------------------------------------------------------------------ helpers
-func box(a: Vector3, b: Vector3, mat: Material, surface := "concrete", collide := true, parent: Node3D = null, shadows := true) -> MeshInstance3D:
-	var lo := Vector3(minf(a.x, b.x), minf(a.y, b.y), minf(a.z, b.z))
-	var hi := Vector3(maxf(a.x, b.x), maxf(a.y, b.y), maxf(a.z, b.z))
-	var size := hi - lo
-	var center := (lo + hi) / 2.0
-	var p := parent if parent else nav
-	var mi := MeshInstance3D.new()
-	var bm := BoxMesh.new()
-	bm.size = size
-	mi.mesh = bm
-	mi.material_override = mat
-	mi.position = center
-	if not shadows:
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	p.add_child(mi)
-	if collide:
-		var sb := StaticBody3D.new()
-		sb.collision_layer = 1
-		sb.collision_mask = 0
-		sb.set_meta("surface", surface)
-		var cs := CollisionShape3D.new()
-		var bs := BoxShape3D.new()
-		bs.size = size
-		cs.shape = bs
-		sb.add_child(cs)
-		sb.position = center
-		p.add_child(sb)
-	return mi
 
 
 func prop(name: String, pos: Vector3, yaw_deg := 0.0, cover := false, surface := "metal", collide := true, parent: Node3D = null) -> Node3D:
@@ -202,19 +94,6 @@ func prop(name: String, pos: Vector3, yaw_deg := 0.0, cover := false, surface :=
 	if cover:
 		cover_props.append(aabb)
 	return inst
-
-
-func _world_aabb(n: Node3D) -> AABB:
-	var out := AABB()
-	var first := true
-	for mi in n.find_children("*", "MeshInstance3D", true, false):
-		var a: AABB = mi.global_transform * mi.get_aabb()
-		if first:
-			out = a
-			first = false
-		else:
-			out = out.merge(a)
-	return out
 
 
 ## Wall along X at fixed z, from x0 to x1, with door/arch openings [[a, b, top]].
@@ -452,13 +331,6 @@ func light_omni(pos: Vector3, color: Color, energy: float, rng: float, shadow: b
 	return l
 
 
-func _register_light(room: String, n: Node) -> void:
-	if room == "" or n == null:
-		return
-	if Game.rooms.has(room):
-		Game.rooms[room].lights.append(n)
-
-
 func breaker(room: String, pos: Vector3, yaw_deg: float) -> void:
 	var b := preload("res://scripts/level/breaker.gd").new()
 	b.room = room
@@ -488,7 +360,7 @@ func breaker(room: String, pos: Vector3, yaw_deg: float) -> void:
 func terminal(pos: Vector3, yaw_deg: float, title: String, lines: PackedStringArray) -> void:
 	var t := preload("res://scripts/level/terminal.gd").new()
 	t.title = title
-	t.lines = lines
+	t.lines.assign(lines)
 	t.collision_layer = 1
 	dyn.add_child(t)
 	t.position = pos
@@ -924,41 +796,6 @@ func _enemy_spawns() -> void:
 	]
 
 
-## Cover points: around each cover AABB, one per face side, offset outward.
-func build_cover_points() -> Array:
-	var pts := []
-	for aabb in cover_props:
-		var c: Vector3 = aabb.get_center()
-		var hx: float = aabb.size.x / 2.0
-		var hz: float = aabb.size.z / 2.0
-		var faces := [[Vector3(1, 0, 0), hx, hz], [Vector3(-1, 0, 0), hx, hz], [Vector3(0, 0, 1), hz, hx], [Vector3(0, 0, -1), hz, hx]]
-		for f in faces:
-			var n: Vector3 = f[0]
-			var t := Vector3(-n.z, 0, n.x)
-			var along: float = f[2]
-			var steps := maxi(1, int(along * 2.0 / 1.6))
-			for i in steps:
-				var off := (float(i) + 0.5) / steps * 2.0 - 1.0
-				var pos: Vector3 = c + n * (f[1] + 0.75) + t * off * along * 0.8
-				pos.y = 0
-				var side := 1.0 if off >= 0.0 else -1.0
-				var peek: Vector3 = c + n * (f[1] + 0.6) + t * side * (along + 0.9)
-				peek.y = 0
-				var peek2: Vector3 = c + n * (f[1] + 0.6) - t * side * (along + 0.9)
-				peek2.y = 0
-				var sp := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, pos)
-				var spk := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, peek)
-				if sp.distance_to(pos) > 0.6 or spk.distance_to(peek) > 0.8:
-					continue
-				var spk2 := NavigationServer3D.map_get_closest_point(get_world_3d().navigation_map, peek2)
-				var e := {"pos": sp, "normal": n, "peek": spk, "owner": null}
-				if spk2.distance_to(peek2) < 0.8:
-					e["peek2"] = spk2
-				pts.append(e)
-	return pts
-
-
-
 # ------------------------------------------------------------------ audio zones
 ## Room bed volumes were rebalanced in M4.4 when the beds started playing dry
 ## (same per-room loudness as v0.4.3, measured K-weighted at the listening spots).
@@ -979,15 +816,8 @@ const ROOM_AUDIO := {
 }
 
 
-const BED_PANNING := 0.35
-const BED_CUTOFF := 9000.0
-const BED_OUTSIDE_DB := -6.0        # a bed heard from another room
-const BED_OUTSIDE_CUTOFF := 500.0   # ... through a wall: the machinery thump, not the air
-const BED_XFADE := 0.6
-var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset)]
-
-
 func _audio_zones() -> void:
+	bed_table = ROOM_AUDIO
 	for room in ROOM_AUDIO:
 		if not Game.rooms.has(room):
 			continue
@@ -1009,47 +839,7 @@ func _audio_zones() -> void:
 		a.add_child(cs)
 		add_child(a)
 		a.global_position = aabb.get_center()
-		if cfg[1] != "" and ResourceLoader.exists("res://assets/audio/%s.wav" % cfg[1]):
-			var holder := Node3D.new()
-			add_child(holder)
-			holder.global_position = cfg[2]
-			var p := Sfx.loop_3d(cfg[1], holder, cfg[3], 14.0)
-			if p:
-				p.max_distance = maxf(aabb.size.x, aabb.size.z) * 0.9
-				p.attenuation_filter_cutoff_hz = BED_CUTOFF
-				# A bed inside a reverb zone was heard only through the reverb bus (an Area3D
-				# reverb that does not override the bus sends no dry signal, and the reverb
-				# buses run dry = 0): a thin, comb-coloured tail without body - the hollow
-				# ambience. The beds carry their own room acoustics, so they skip the zones.
-				p.area_mask = 0
-				# A room bed surrounds the listener; it must not swing from ear to ear.
-				p.panning_strength = BED_PANNING
-				if cfg[1] == "ambience_facility":   # same loop as the global 2D bed: run half a loop apart
-					p.play(p.stream.get_length() * 0.5)
-				_beds.append([p, room, float(cfg[3]), -1.0])
-
-
-## Room beds of other rooms are heard through the walls: quieter and muffled.
-func _process(delta: float) -> void:
-	if _beds.is_empty():
-		return
-	var cam := get_viewport().get_camera_3d()
-	if cam == null:
-		return
-	var here := Game.room_at(cam.global_position)
-	for b in _beds:
-		var tgt := 0.0 if b[1] == here else 1.0
-		var k: float = tgt if b[3] < 0.0 else move_toward(b[3], tgt, delta / BED_XFADE)
-		if k == b[3]:
-			continue
-		b[3] = k
-		var p: AudioStreamPlayer3D = b[0]
-		p.volume_db = b[2] + BED_OUTSIDE_DB * k
-		p.attenuation_filter_cutoff_hz = BED_CUTOFF * pow(BED_OUTSIDE_CUTOFF / BED_CUTOFF, k)
-
-
-
-var _kit_root: Node3D
+	_spawn_beds()
 
 
 ## M2 light fixtures from env_kit.glb; their emissive parts follow room power.
@@ -1073,7 +863,6 @@ func _kit_fixture(kind: String, pos: Vector3, room: String) -> bool:
 		if e:
 			_register_light(room, e)
 	return true
-
 
 
 ## Horizontal generator set: concrete plinth, ribbed cylindrical stator housing
@@ -1127,7 +916,6 @@ func _cyl(center: Vector3, r: float, length: float, mat: Material, segs := 32) -
 	mi.rotation = Vector3(0, 0, PI / 2)   # axis along X
 	nav.add_child(mi)
 	mi.position = center
-
 
 
 ## One interior reflection probe per room (updated once): metal weapons,

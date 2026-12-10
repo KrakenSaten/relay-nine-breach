@@ -36,10 +36,256 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/m4_kit"
+_subresources={
+"meshes": {
+"m4_kit_blast_door_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_blast_door_body.res",
+"save_to_file/path": "uid://dx1oe4ff8mn7"
+},
+"m4_kit_blast_door_frame_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_blast_door_frame_body.res",
+"save_to_file/path": "uid://jehjcmfqlusg"
+},
+"m4_kit_capacitor_stack_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_capacitor_stack_body.res",
+"save_to_file/path": "uid://c8le6tmuqaiyi"
+},
+"m4_kit_capacitor_stack_destroyed_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_capacitor_stack_destroyed_body.res",
+"save_to_file/path": "uid://cmc1dn6kmjhk4"
+},
+"m4_kit_catwalk_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_catwalk_4_body.res",
+"save_to_file/path": "uid://b71vqudjfle3q"
+},
+"m4_kit_catwalk_rail_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_catwalk_rail_4_body.res",
+"save_to_file/path": "uid://dxj685xmonjun"
+},
+"m4_kit_cells": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_cells.res",
+"save_to_file/path": "uid://btps4svahnehj"
+},
+"m4_kit_cooling_pump_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_cooling_pump_body.res",
+"save_to_file/path": "uid://b0e8gcxp8l8fw"
+},
+"m4_kit_core_bus_bar_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_core_bus_bar_4_body.res",
+"save_to_file/path": "uid://buktdh3gvbqhg"
+},
+"m4_kit_crawl_duct_2_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_crawl_duct_2_body.res",
+"save_to_file/path": "uid://ctymk57m681f1"
+},
+"m4_kit_globe": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_globe.res",
+"save_to_file/path": "uid://dlc8kvupvvxp2"
+},
+"m4_kit_grate_floor_2_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_grate_floor_2_body.res",
+"save_to_file/path": "uid://mwfsc3x2kw6r"
+},
+"m4_kit_hv_cage_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_hv_cage_4_body.res",
+"save_to_file/path": "uid://b42dj13imj0n4"
+},
+"m4_kit_lamp_off": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_lamp_off.res",
+"save_to_file/path": "uid://ddr1evdvk5ghx"
+},
+"m4_kit_lamp_on": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_lamp_on.res",
+"save_to_file/path": "uid://bgole53dxc11q"
+},
+"m4_kit_lever": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_lever.res",
+"save_to_file/path": "uid://crigaeu8g5yk1"
+},
+"m4_kit_main_breaker_lever_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_main_breaker_lever_body.res",
+"save_to_file/path": "uid://clqfhgfb7lcrm"
+},
+"m4_kit_pipe_manifold_8_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_pipe_manifold_8_body.res",
+"save_to_file/path": "uid://c6hqdp8v5lhhv"
+},
+"m4_kit_pump_control_panel_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_pump_control_panel_body.res",
+"save_to_file/path": "uid://cd2nep0kki2x4"
+},
+"m4_kit_relay_core_array_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_relay_core_array_body.res",
+"save_to_file/path": "uid://bot4yrib8i0sg"
+},
+"m4_kit_screen": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_screen.res",
+"save_to_file/path": "uid://chtxj7u7jijc0"
+},
+"m4_kit_screen_001": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_screen_001.res",
+"save_to_file/path": "uid://cdswsucsircfl"
+},
+"m4_kit_stair_flight_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_stair_flight_body.res",
+"save_to_file/path": "uid://cddvjnldgqdc8"
+},
+"m4_kit_switchgear_lineup_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_switchgear_lineup_4_body.res",
+"save_to_file/path": "uid://bxwo0wq4i8afv"
+},
+"m4_kit_transformer_unit_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_transformer_unit_body.res",
+"save_to_file/path": "uid://bq1lfamnfeawh"
+},
+"m4_kit_valve_wheel_station_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_valve_wheel_station_body.res",
+"save_to_file/path": "uid://d0fmy5rlmbvm0"
+},
+"m4_kit_water_channel_4_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/m4_kit/m4_kit_water_channel_4_body.res",
+"save_to_file/path": "uid://dfg0bkq65brfv"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

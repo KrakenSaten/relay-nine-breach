@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://utx4jr6qpeye"]
+
+[resource]
+resource_name = "crate_green"
+cull_mode = 2
+albedo_color = Color(0.39588127, 0.4492039, 0.38109186, 1)
+metallic = 0.3
+roughness = 0.6

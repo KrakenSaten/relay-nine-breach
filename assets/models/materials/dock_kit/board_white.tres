@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c1wnvb8i2h3op"]
+
+[resource]
+resource_name = "board_white"
+cull_mode = 2
+albedo_color = Color(0.9309246, 0.935741, 0.9309246, 1)
+roughness = 0.3

@@ -13,9 +13,9 @@ var uploading := false
 var done := false
 var progress := 0.0
 var jammed := false
-var screen_light: OmniLight3D
-var powered := true                 # M4: needs main power (switchgear breakers)
-var unpowered_text := "CONSOLE UNPOWERED"
+@export var screen_light: OmniLight3D
+@export var powered := true                 # M4: needs main power (switchgear breakers)
+@export var unpowered_text := "CONSOLE UNPOWERED"
 var _tick := 0.0
 
 

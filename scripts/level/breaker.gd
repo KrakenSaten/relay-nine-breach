@@ -2,10 +2,10 @@ extends StaticBody3D
 ## Wall breaker panel. Shoot it or switch it off to black out its room:
 ## robots' sight range drops sharply in the dark (room-clearing opportunity).
 
-var room := ""
+@export var room := ""
 var hp := 50.0
 var dead := false
-var led: MeshInstance3D
+@export var led: MeshInstance3D
 
 
 func get_prompt(_p: Node) -> String:

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpq1l2sdfgf3p"]
+
+[resource]
+resource_name = "robot_bone"
+cull_mode = 2
+albedo_color = Color(0.54685426, 0.5370987, 0.5010346, 1)
+metallic = 0.05
+roughness = 0.62

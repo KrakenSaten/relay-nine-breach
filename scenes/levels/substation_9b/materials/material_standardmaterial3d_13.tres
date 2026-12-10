@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="1_nxs1u"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_q8hd2"]
+
+[resource]
+albedo_color = Color(0.55, 0.43, 0.29, 1)
+roughness = 1.26
+roughness_texture = ExtResource("2_q8hd2")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.3
+normal_texture = ExtResource("1_nxs1u")
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true

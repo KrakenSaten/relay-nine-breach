@@ -1,0 +1,13 @@
+{
+    "preset":  "Windows Validation",
+    "version":  "0.5.1",
+    "commit":  "86efb54919c92957691004bbf908252fa95e0b1c",
+    "tree_clean":  true,
+    "tree_changes":  [
+
+                     ],
+    "built_utc":  "2026-12-09T21:07:58Z",
+    "executable":  "Breach_validation.exe",
+    "bytes":  565986344,
+    "sha256":  "9ee6689dea5fa7026ed59be6f75cd079ab0009d121fd32f8b5dd13210c980cdd"
+}

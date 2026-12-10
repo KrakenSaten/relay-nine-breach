@@ -9,10 +9,15 @@ extends RefCounted
 ##       --golden=<dir>            compare with stored reference images (checks)
 ##       --write_golden=<dir>      store them as the new reference (no checks)
 ##   --rv_fingerprint_selftest   the comparison itself, on hand-made input
+##       --golden_shadows=uniform  equal shadow-map slots for every light (see
+##                                 _enter_deterministic); for comparing two
+##                                 builds with each other, not with the stored set
 ##   --perturb=<kind>   deliberately change the loaded level before either mode,
 ##                      to prove the comparison notices: prop_shift (one prop
 ##                      moved 10 cm), light_dim (one light at 80 %), collider_shift
-##                      (one invisible collider moved 5 cm), mesh_hide (one prop hidden)
+##                      (one invisible collider moved 5 cm), mesh_hide (one prop hidden).
+##                      Two more change nothing in the level, only the order in
+##                      which the renderer receives it: light_order, mesh_reenter
 ##
 ## Every check here is timing-independent: captures wait for frame counts, not
 ## seconds, and the fingerprint is pure data. A mismatch is a FAIL on any
@@ -132,6 +137,30 @@ func perturb() -> void:
 			var l := _nearest("Light3D", Vector3(8.0, 4.0, 5.0), func(n): return n.visible and not n.has_meta("flicker"))
 			l.light_energy *= 0.8
 			L("PERTURB light_dim: %s at %s set to 80 %% energy" % [l.get_class(), l.global_position.snapped(Vector3.ONE * 0.01)])
+		"light_order":
+			# Not a change to the level: every shadow-casting light leaves the
+			# scene and re-enters it in reverse order. Shows how much of a golden
+			# difference can come from the order lights are handed to the renderer.
+			var lights: Array = main.level.find_children("*", "Light3D", true, false).filter(func(n): return n.shadow_enabled)
+			lights.reverse()
+			for l in lights:
+				var par: Node = l.get_parent()
+				par.remove_child(l)
+				par.add_child(l)
+			L("PERTURB light_order: %d shadow-casting lights re-entered the scene in reverse order" % lights.size())
+		"mesh_reenter":
+			# Diagnostic: every shadow-casting mesh instance leaves and re-enters.
+			var ms: Array = main.level.find_children("*", "MeshInstance3D", true, false)
+			var mh: Array = []
+			for m in ms:
+				mh.append([m.get_parent(), m.get_index()])
+			for m in ms:
+				m.get_parent().remove_child(m)
+			for i in ms.size():
+				mh[i][0].add_child(ms[i])
+			for i in ms.size():
+				mh[i][0].move_child(ms[i], mini(mh[i][1], mh[i][0].get_child_count() - 1))
+			L("PERTURB mesh_reenter: %d mesh instances re-entered the scene in tree order" % ms.size())
 		"collider_shift":
 			var cs := _nearest("CollisionShape3D", focus, func(n): return n.get_parent() is StaticBody3D and n.get_parent().collision_layer == 1)
 			cs.global_position += Vector3(0.05, 0.0, 0.0)
@@ -158,13 +187,14 @@ func fingerprint() -> void:
 	var meta := {
 		"level": "substation_9b",
 		"game_version": str(ProjectSettings.get_setting("application/config/version")),
-		"level_seed": LevelBuilder.REFERENCE_SEED,
+		"level_seed": Level.REFERENCE_SEED,
 		"entries": total,
 	}
 	var text: String = fp.to_text(meta)
 	var out_path: String = ap.out_dir.path_join("fingerprint.txt")
 	_store(out_path, text)
 	ap.validation.metric("fingerprint_sha256", text.sha256_text())
+	ap.validation.metric("resource_sharing", _resource_sharing())
 	ap.validation.metric("fingerprint_sections", counts)
 	L("  %d entries in %d sections -> %s" % [total, counts.size(), out_path])
 	var write_to := _arg("--write_baseline=")
@@ -183,6 +213,20 @@ func fingerprint() -> void:
 	var tol := float(_arg("--fp_tol=")) if _arg("--fp_tol=") != "" else 0.0
 	var base: Dictionary = Fingerprint.parse(FileAccess.get_file_as_string(base_path))
 	var cand: Dictionary = Fingerprint.parse(text)
+	# A line that is expected to differ by a known amount for a structural
+	# reason (--fp_structural=<section>:<key>:<delta>): checked against that
+	# exact amount, reported as its own condition, then left out of the
+	# section comparison. Used for one line only, see docs/REPORT_M52_STAGE1.md.
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fp_structural="):
+			var spec := a.substr(16).rsplit(":", true, 1)
+			var sk := spec[0].split(":", true, 1)
+			var want := float(spec[1])
+			var bl := _take_line(base, sk[0], sk[1])
+			var cl := _take_line(cand, sk[0], sk[1])
+			var got: float = cl - bl
+			req("structural line %s '%s' differs by exactly %s" % [sk[0], sk[1], spec[1]], is_equal_approx(got, want), "reference %s, now %s" % [bl, cl])
+			ap.validation.metric("fingerprint_structural", {"section": sk[0], "key": sk[1], "reference": bl, "now": cl, "expected_delta": want})
 	var diff: Dictionary = Fingerprint.compare(base, cand, tol)
 	var names := {}
 	for n in base:
@@ -204,6 +248,50 @@ func fingerprint() -> void:
 		L("  differences written to %s" % diff_path)
 	req("fingerprint tolerance is the documented one", tol == 0.0 or _arg("--fp_tol=") != "", "tolerance %.4f m" % tol)
 	L("LEVEL FINGERPRINT done (tolerance %.4f m)" % tol)
+
+
+## Removes the line with this key from a parsed section and returns its (first) number.
+func _take_line(secs: Dictionary, section: String, key: String) -> float:
+	var lines: Array = secs.get(section, [])
+	for i in lines.size():
+		var l: String = lines[i]
+		if l.begins_with(key + "\t"):
+			lines.remove_at(i)
+			return l.get_slice("\t", l.get_slice_count("\t") - 1).get_slice(",", 0).to_float()
+	return NAN
+
+
+## How many distinct resource objects the level's geometry uses. Sharing is
+## what keeps memory and draw-call state down; a count that is higher in one
+## level mode than the other means something was duplicated.
+func _resource_sharing() -> Dictionary:
+	var meshes := {}
+	var mats := {}
+	var shapes := {}
+	var uses := 0
+	var fp = Fingerprint.new()
+	var mat_sigs := {}
+	var model_mats := {}
+	var model_sigs := {}
+	for mi in main.level.find_children("*", "MeshInstance3D", true, false):
+		if mi.mesh == null:
+			continue
+		uses += 1
+		meshes[mi.mesh.get_instance_id()] = true
+		for i in mi.mesh.get_surface_count():
+			var m: Material = mi.get_active_material(i)
+			if m:
+				mats[m.get_instance_id()] = true
+				var sig: String = fp._material_sig(m)
+				mat_sigs[sig] = true
+				if m.resource_path.contains("assets/models/meshes/"):
+					model_mats[m.get_instance_id()] = true
+					model_sigs[sig] = true
+	for cs in main.level.find_children("*", "CollisionShape3D", true, false):
+		if cs.shape:
+			shapes[cs.shape.get_instance_id()] = true
+	return {"mesh_instances": uses, "distinct_meshes": meshes.size(), "distinct_materials": mats.size(), "distinct_material_contents": mat_sigs.size(),
+		"materials_inside_model_mesh_files": model_mats.size(), "their_distinct_contents": model_sigs.size(), "distinct_shapes": shapes.size()}
 
 
 func _store(path: String, text: String) -> void:
@@ -229,6 +317,13 @@ func _enter_deterministic() -> Camera3D:
 	vp.scaling_3d_scale = 1.0
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 	main.env.volumetric_fog_temporal_reprojection_enabled = false
+	if "--golden_shadows=uniform" in OS.get_cmdline_user_args():
+		# Every shadow gets the same-sized slot (64 of them), so no light can be
+		# given a smaller map than another because of the order the renderer
+		# happens to hold them in. Used to compare two builds of the level with
+		# each other; the stored references were recorded without it.
+		for q in 4:
+			vp.set_positional_shadow_atlas_quadrant_subdiv(q, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16)
 	# SDFGI off. It is the one feature that could not be made repeatable: with
 	# identical level state, whole surfaces came out lit or unlit from run to run
 	# (mean difference up to 10.8, worst tile up to 140 of 255). Its inputs are
@@ -331,6 +426,7 @@ func golden() -> void:
 	L("GOLDEN CAPTURES: %d level-only poses, deterministic profile, %d settle frames each" % [POSES.size(), SETTLE_FRAMES])
 	var write_dir := _arg("--write_golden=")
 	var base_dir := _arg("--golden=")
+	L("  before the capture profile: %d frames drawn, %d ms since start, level '%s' ready in %.0f ms" % [Engine.get_frames_drawn(), Time.get_ticks_msec(), str(Game.get_meta("level_mode", "?")), float(Game.get_meta("level_build_ms", 0.0))])
 	var cam := await _enter_deterministic()
 	await _frames(30)
 	perturb()
@@ -351,6 +447,11 @@ func golden() -> void:
 			if str(base_meta.environment.get(k, "")) != str(env[k]):
 				ap.validation.invalidate("golden reference was recorded with %s '%s'; this run has '%s'. Reference images are only comparable on the same graphics adapter, driver, renderer, engine and size" % [k, base_meta.environment.get(k, ""), env[k]])
 	var comparable: bool = sized and ap.validation.d.invalid.is_empty()
+	# Poses whose difference from the stored reference is known and explained
+	# (--golden_known=a,b,...): measured and reported, not judged. Every other
+	# pose is judged as usual. See docs/REPORT_M52_STAGE1.md before using this.
+	var known: PackedStringArray = _arg("--golden_known=").split(",", false)
+	var known_seen := 0
 	var results := {}
 	var worst_mean := 0.0
 	var worst_tile := 0.0
@@ -376,11 +477,17 @@ func golden() -> void:
 			worst_mean = maxf(worst_mean, d.mean)
 			worst_tile = maxf(worst_tile, d.tile)
 			var detail := "mean %.5f (limit %.3f), worst tile %.3f at %s (limit %.1f)" % [d.mean, GOLDEN_MAX_MEAN, d.tile, d.tile_at, GOLDEN_MAX_TILE]
-			if comparable:
+			if comparable and name in known:
+				known_seen += 1
+				L("  KNOWN DIFFERENCE (reported, not judged) %s: %s" % [name, detail])
+			elif comparable:
 				req("golden %s matches the reference" % name, d.mean <= GOLDEN_MAX_MEAN and d.tile <= GOLDEN_MAX_TILE, detail)
 			else:
 				L("  (not judged) %s: %s" % [name, detail])
 	ap.validation.metric("golden", results)
+	if not known.is_empty():
+		ap.validation.metric("golden_not_judged", Array(known))
+		req("every pose named in --golden_known exists (%d named)" % known.size(), known_seen == known.size() or base_dir == "", "%d found" % known_seen)
 	ap.validation.metric("golden_worst", {"mean": worst_mean, "tile": worst_tile})
 	if write_dir != "":
 		var meta := {
@@ -388,13 +495,105 @@ func golden() -> void:
 			"environment": env, "settle_frames": SETTLE_FRAMES,
 			"stored_size": "%dx%d" % [STORE_SIZE.x, STORE_SIZE.y],
 			"game_version": str(ProjectSettings.get_setting("application/config/version")),
-			"level_seed": LevelBuilder.REFERENCE_SEED,
+			"level_seed": Level.REFERENCE_SEED,
 		}
 		_store(write_dir.path_join("golden.json"), JSON.stringify(meta, "  ") + "\n")
 		L("  reference written: %s (no comparison in this run)" % write_dir)
 	elif base_dir != "":
 		L("  worst over %d poses: mean %.4f, tile %.3f" % [results.size(), worst_mean, worst_tile])
 	L("GOLDEN CAPTURES done")
+
+
+# ------------------------------------------------------------------ component state
+## --rv_state: what every scripted node of the level holds right after load:
+## its script, each script variable, and what its signals are connected to.
+## Written to <shots>/component_state.txt and compared like the fingerprint
+## (--baseline=, --write_baseline=). This is how a level loaded from scenes is
+## shown to have restored the state the builders set up in code.
+func component_state() -> void:
+	L("COMPONENT STATE")
+	Settings.set_quality(2, false)
+	await _frames(4)
+	var lines: Array = []
+	var nodes: Array = main.level.find_children("*", "", true, false)
+	nodes.push_front(main.level)
+	for n in nodes:
+		var sc: Script = n.get_script()
+		if sc == null or n is RoomVolume:   # room volumes exist only in a baked level; the rooms are in the fingerprint
+			continue
+		var where := "-"
+		if n is Node3D:
+			where = Fingerprint.nums(Fingerprint.v3((n as Node3D).global_position))
+		var head := "%s|%s|%s" % ["level" if n == main.level else sc.resource_path.get_file(), n.get_class(), where]
+		for p in n.get_property_list():
+			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
+				continue
+			if n == main.level and p.name in ["rng", "_beds", "props_root", "_kit_root", "reference_build", "nav_source_group", "matlib_materials"]:
+				continue   # builder-only or baked-only fields, run-time ambience players, the navigation source rule (different by design)
+			if p.name == "_breach_t":
+				continue   # a running timer
+			lines.append("%s|var %s\t%s" % [head, p.name, _describe(n.get(p.name))])
+		for sig in sc.get_script_signal_list():
+			var targets := PackedStringArray()
+			for c in n.get_signal_connection_list(sig.name):
+				var cb: Callable = c.callable
+				var obj := cb.get_object()
+				targets.append("%s.%s" % [obj.get_class() if obj else "null", String(cb.get_method())])
+			targets.sort()
+			lines.append("%s|signal %s\t%s" % [head, sig.name, ",".join(targets)])
+	var ex = main.level.expansion
+	for p in ex.get_property_list():
+		if (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) and not (p.name in ["level", "b", "kit", "env"]):
+			lines.append("expansion|var %s\t%s" % [p.name, _describe(ex.get(p.name))])
+	lines.sort()
+	var text := "# Relay Nine: BREACH component state (scripted level nodes after load)\n\n## state (%d)\n%s\n" % [lines.size(), "\n".join(PackedStringArray(lines))]
+	_store(ap.out_dir.path_join("component_state.txt"), text)
+	ap.validation.metric("component_state_lines", lines.size())
+	L("  %d lines" % lines.size())
+	var write_to := _arg("--write_baseline=")
+	if write_to != "":
+		_store(write_to, text)
+		L("  reference written: %s (no comparison in this run)" % write_to)
+		return
+	var base_path := _arg("--baseline=")
+	if base_path == "" or not FileAccess.file_exists(base_path):
+		req("component state reference exists", base_path == "", base_path)
+		return
+	var diff: Dictionary = Fingerprint.compare(Fingerprint.parse(FileAccess.get_file_as_string(base_path)), Fingerprint.parse(text))
+	if diff.is_empty():
+		req("component state matches the reference", true, "%d lines" % lines.size())
+	else:
+		var d: Dictionary = diff["state"]
+		req("component state matches the reference", false, "%d only in reference, %d only now" % [d.missing.size(), d.extra.size()])
+		_store(ap.out_dir.path_join("component_state_diff.txt"), Fingerprint.diff_text(diff))
+	L("COMPONENT STATE done")
+
+
+## A value as text that does not depend on node names or resource files.
+func _describe(v) -> String:
+	if v is Node:
+		return "<%s at %s>" % [v.get_class(), Fingerprint.nums(Fingerprint.v3((v as Node3D).global_position)) if v is Node3D else "-"]
+	if v is Resource:
+		return "<%s>" % v.get_class()
+	if v is Object:
+		return "<object %s>" % v.get_class()
+	if v is float:
+		return Fingerprint.num(v)
+	if v is Vector3:
+		return "(" + Fingerprint.nums(Fingerprint.v3(v)) + ")"
+	if v is Array:
+		var parts := PackedStringArray()
+		for e in v:
+			parts.append(_describe(e))
+		return "[" + ", ".join(parts) + "]"
+	if v is Dictionary:
+		var parts := PackedStringArray()
+		var keys: Array = v.keys()
+		keys.sort()
+		for k in keys:
+			parts.append("%s: %s" % [str(k), _describe(v[k])])
+		return "{" + ", ".join(parts) + "}"
+	return var_to_str(v).replace("\n", " ")
 
 
 # ------------------------------------------------------------------ comparer self-test

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://i4fipx2c5saf"]
+
+[ext_resource type="Texture2D" uid="uid://bjjewodkspntf" path="res://assets/models/ph/hanging_industrial_lamp_hanging_industrial_lamp_glass_nor_gl_1k.jpg" id="1_mikqa"]
+
+[resource]
+resource_name = "hanging_industrial_lamp_glass"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+roughness = 0.1
+normal_enabled = true
+normal_texture = ExtResource("1_mikqa")

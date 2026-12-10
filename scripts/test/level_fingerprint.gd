@@ -324,7 +324,7 @@ func _doors() -> void:
 
 
 func _markers() -> void:
-	var lv: LevelBuilder = main.level
+	var lv: Level = main.level
 	_add("markers", "player_start", v3(lv.player_start.origin) + quat4(lv.player_start.basis))
 	_add("markers", "extraction", v3(lv.extraction_pos))
 	if lv.extraction_area:
@@ -333,7 +333,7 @@ func _markers() -> void:
 		_add("markers", "console", v3(lv.console.global_position))
 	for s in lv.spawns:
 		_add("markers", "level_spawn|group=%s|patrol=%d" % [str(s.get("group", "")), (s.get("patrol", []) as Array).size()], v3(s.pos) + [float(s.get("yaw", 0.0))])
-	var ex: Expansion = lv.expansion
+	var ex: ExpansionState = lv.expansion
 	if ex:
 		_add("markers", "core_center", v3(ex.core_center))
 		for i in ex.alarm_points.size():

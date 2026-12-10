@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cedlkcguiuh7q"]
+
+[resource]
+resource_name = "painted_grey"
+cull_mode = 2
+albedo_color = Color(0.6651851, 0.672633, 0.672633, 1)
+metallic = 0.25
+roughness = 0.55

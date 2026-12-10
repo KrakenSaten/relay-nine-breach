@@ -1,0 +1,7 @@
+Level ready time in ms (from creating the level to the end of its build() call, as the game records it).
+5 runs each, alternating modes, same session, commit 86efb54. "exe" is the exported validation build.
+
+exe    procedural  runs [748, 739, 757, 749, 750]  median 749  min 739  max 757
+exe    baked       runs [676, 683, 690, 682, 675]  median 682  min 675  max 690
+editor procedural  runs [1153, 1145, 1181, 1150, 1133]  median 1150  min 1133  max 1181
+editor baked       runs [1216, 1211, 1196, 1197, 1198]  median 1198  min 1196  max 1216

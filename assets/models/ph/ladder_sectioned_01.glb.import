@@ -36,10 +36,49 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/ladder_sectioned_01"
+_subresources={
+"meshes": {
+"ladder_sectioned_01_Cube_011": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/ladder_sectioned_01/ladder_sectioned_01_Cube_011.res",
+"save_to_file/path": "uid://d2g2458siay1y"
+},
+"ladder_sectioned_01_Cube_024": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/ladder_sectioned_01/ladder_sectioned_01_Cube_024.res",
+"save_to_file/path": "uid://c8nm06tly38te"
+},
+"ladder_sectioned_01_Cube_040": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/ladder_sectioned_01/ladder_sectioned_01_Cube_040.res",
+"save_to_file/path": "uid://byp03dbnwgw31"
+},
+"ladder_sectioned_01_Plane_038": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/ladder_sectioned_01/ladder_sectioned_01_Plane_038.res",
+"save_to_file/path": "uid://c6xfirs3cj54a"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

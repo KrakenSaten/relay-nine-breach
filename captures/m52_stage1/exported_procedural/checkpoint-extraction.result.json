@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "detail": "extraction",
+      "name": "phase A: 'extraction' checkpoint saved before the player dies",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "[\"x1\", \"x2\", \"x3\"] (saved [\"x1\", \"x2\", \"x3\"])",
+      "name": "restore: no extra extraction units",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "23 (saved 23)",
+      "name": "restore: unit count is the saved count",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "extract",
+      "name": "restore: stage is 'extract'",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 4,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 118.6,
+    "degraded": false,
+    "export_build": true,
+    "frames": 3702,
+    "level_mode": "procedural",
+    "level_ready_ms": 829.0,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0003,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2052.0,
+    "window": "1920x1080",
+    "worst_frame_ms": 73.1
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --rv_cpx",
+  "reason": "4 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 32.8
+}

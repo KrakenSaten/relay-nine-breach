@@ -1,0 +1,25 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/albedo.jpg" id="1_q1vom"]
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/arm.jpg" id="2_nouds"]
+[ext_resource type="Texture2D" path="res://assets/textures/rusty_metal_sheet/normal.jpg" id="3_2wgdc"]
+
+[resource]
+albedo_color = Color(0.6, 0.62, 0.64, 1)
+albedo_texture = ExtResource("1_q1vom")
+metallic = 0.8
+metallic_texture = ExtResource("2_nouds")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_nouds")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_2wgdc")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2_nouds")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+uv1_world_triplanar = true
+texture_filter = 5
+metadata/matlib_key = "duct_steel"

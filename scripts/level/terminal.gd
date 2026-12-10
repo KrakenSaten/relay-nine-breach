@@ -1,8 +1,10 @@
 extends StaticBody3D
 ## Readable log terminal for environmental storytelling.
 
-var title := "LOG"
-var lines: PackedStringArray = []
+@export var title := "LOG"
+## Array[String], not PackedStringArray: Godot 4.7.2 drops packed-array node
+## properties when an export converts a text scene to binary.
+@export var lines: Array[String] = []
 var _read := false
 
 

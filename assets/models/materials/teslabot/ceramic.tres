@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dxy76slln2o1x"]
+
+[resource]
+resource_name = "ceramic"
+cull_mode = 2
+albedo_color = Color(0.80946815, 0.7917869, 0.7483791, 1)
+roughness = 0.25

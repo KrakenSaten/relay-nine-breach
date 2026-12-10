@@ -1,0 +1,125 @@
+{
+  "counts": {
+    "generated_meshes": 0,
+    "materials": 92,
+    "model_mesh_references": 989,
+    "primitive_meshes_after": 400,
+    "primitive_meshes_before": 619,
+    "shaders": 2,
+    "shapes_after": 263,
+    "shapes_before": 337
+  },
+  "embedded_array_meshes": 0,
+  "level": "res://scenes/levels/substation_9b/substation_9b.tscn",
+  "notes": [],
+  "problems": [],
+  "references_moved_between_rooms": 0,
+  "rooms": {
+    "antechamber": {
+      "dynamic": 1,
+      "fixtures": 6,
+      "nodes": 41,
+      "primitive_meshes": 11,
+      "shapes": 5,
+      "static": 19
+    },
+    "control": {
+      "dynamic": 5,
+      "fixtures": 45,
+      "nodes": 232,
+      "primitive_meshes": 24,
+      "shapes": 19,
+      "static": 46
+    },
+    "core": {
+      "dynamic": 0,
+      "fixtures": 46,
+      "nodes": 184,
+      "primitive_meshes": 26,
+      "shapes": 17,
+      "static": 53
+    },
+    "corridor": {
+      "dynamic": 4,
+      "fixtures": 68,
+      "nodes": 254,
+      "primitive_meshes": 36,
+      "shapes": 19,
+      "static": 59
+    },
+    "crawl": {
+      "dynamic": 0,
+      "fixtures": 11,
+      "nodes": 66,
+      "primitive_meshes": 19,
+      "shapes": 11,
+      "static": 29
+    },
+    "dock": {
+      "dynamic": 4,
+      "fixtures": 67,
+      "nodes": 295,
+      "primitive_meshes": 35,
+      "shapes": 38,
+      "static": 92
+    },
+    "hall": {
+      "dynamic": 3,
+      "fixtures": 151,
+      "nodes": 737,
+      "primitive_meshes": 69,
+      "shapes": 39,
+      "static": 201
+    },
+    "office": {
+      "dynamic": 4,
+      "fixtures": 19,
+      "nodes": 181,
+      "primitive_meshes": 28,
+      "shapes": 22,
+      "static": 52
+    },
+    "passage": {
+      "dynamic": 0,
+      "fixtures": 5,
+      "nodes": 32,
+      "primitive_meshes": 9,
+      "shapes": 4,
+      "static": 17
+    },
+    "pump": {
+      "dynamic": 2,
+      "fixtures": 89,
+      "nodes": 345,
+      "primitive_meshes": 65,
+      "shapes": 35,
+      "static": 113
+    },
+    "servers": {
+      "dynamic": 3,
+      "fixtures": 38,
+      "nodes": 347,
+      "primitive_meshes": 25,
+      "shapes": 20,
+      "static": 104
+    },
+    "switchgear": {
+      "dynamic": 5,
+      "fixtures": 130,
+      "nodes": 430,
+      "primitive_meshes": 42,
+      "shapes": 29,
+      "static": 132
+    },
+    "tunnel": {
+      "dynamic": 1,
+      "fixtures": 17,
+      "nodes": 69,
+      "primitive_meshes": 11,
+      "shapes": 5,
+      "static": 18
+    }
+  },
+  "scene_bytes": 989338,
+  "seed": 9
+}

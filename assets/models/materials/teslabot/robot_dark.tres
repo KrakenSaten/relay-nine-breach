@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cewnfh5lig00o"]
+
+[resource]
+resource_name = "robot_dark"
+cull_mode = 2
+albedo_color = Color(0.19641912, 0.20285092, 0.21209751, 1)
+metallic = 0.85
+roughness = 0.42

@@ -36,10 +36,184 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-materials/extract=0
+materials/extract=1
 materials/extract_format=0
-materials/extract_path=""
-_subresources={}
+materials/extract_path="res://assets/models/materials/control_kit"
+_subresources={
+"meshes": {
+"control_kit_cable_trench_cover_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_cable_trench_cover_body.res",
+"save_to_file/path": "uid://bdclamlasv0iw"
+},
+"control_kit_ceiling_grid_tile_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_ceiling_grid_tile_body.res",
+"save_to_file/path": "uid://bhcmk2gmi2lnp"
+},
+"control_kit_ceiling_grid_tile_light_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_ceiling_grid_tile_light_body.res",
+"save_to_file/path": "uid://biqlyupakhhjr"
+},
+"control_kit_control_desk_3_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_control_desk_3_body.res",
+"save_to_file/path": "uid://cwxryjmeq27tg"
+},
+"control_kit_emergency_stop_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_emergency_stop_body.res",
+"save_to_file/path": "uid://cc1hkxm5qvm63"
+},
+"control_kit_instrument_rack_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_instrument_rack_body.res",
+"save_to_file/path": "uid://bccv63x87whn5"
+},
+"control_kit_light_panel": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_light_panel.res",
+"save_to_file/path": "uid://c7s4cijuuhikd"
+},
+"control_kit_mimic_panel_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_mimic_panel_body.res",
+"save_to_file/path": "uid://b6tm07dany23"
+},
+"control_kit_office_chair_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_office_chair_body.res",
+"save_to_file/path": "uid://bu46xpaicjqj2"
+},
+"control_kit_relay_cabinet_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_relay_cabinet_body.res",
+"save_to_file/path": "uid://cq6jtsfdc62qt"
+},
+"control_kit_screen_1": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_1.res",
+"save_to_file/path": "uid://dif2ramo4diou"
+},
+"control_kit_screen_2": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_2.res",
+"save_to_file/path": "uid://c5588v5q5bswn"
+},
+"control_kit_screen_3": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_3.res",
+"save_to_file/path": "uid://bslq116rcumk7"
+},
+"control_kit_screen_4": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_4.res",
+"save_to_file/path": "uid://ckrfwibcs730c"
+},
+"control_kit_screen_5": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_5.res",
+"save_to_file/path": "uid://fb60l50q8uo7"
+},
+"control_kit_screen_6": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_6.res",
+"save_to_file/path": "uid://cpjmmlniy7o4l"
+},
+"control_kit_screen_7": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_screen_7.res",
+"save_to_file/path": "uid://cc54ojud41tfn"
+},
+"control_kit_wall_clock_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_wall_clock_body.res",
+"save_to_file/path": "uid://ekvnbwipc0e1"
+},
+"control_kit_whiteboard_body": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/models/meshes/control_kit/control_kit_whiteboard_body.res",
+"save_to_file/path": "uid://c8nwxakn05mni"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1
