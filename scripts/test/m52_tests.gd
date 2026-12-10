@@ -618,6 +618,13 @@ func checkpoint_state() -> void:
 		m.set_process(false)
 		if Game.emergency:
 			m._emergency_lighting(true)
+		# After a lighting change the mission nudges each reflection probe by
+		# 2 mm, one every 0.12 s, to make it capture again. How many have moved
+		# by now is a matter of timing; put them back where the level has them.
+		for rp in lv.find_children("*", "ReflectionProbe", true, false):
+			var y: float = rp.position.y
+			if absf(y - snappedf(y, 0.01)) < 0.0031:
+				rp.position.y = snappedf(y, 0.01)
 		var fp = Fingerprint.capture(main)
 		var texts := {
 			"fingerprint": fp.to_text({"level": "substation_9b", "checkpoint": which}),
