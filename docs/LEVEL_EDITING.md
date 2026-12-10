@@ -81,6 +81,7 @@ replace these tags with ids.
 | `Cover/*` | `CoverSource` | An axis-aligned box: the node's position is its low corner, `size` its extent. Drawn in the editor only. Cover points are generated around it at load. A cover box does not follow the prop it was made for: move both. |
 | `Spawns/*` | `SpawnPoint` | The post's position, its `patrol` corners and its `group`. The mission of 0.5.1 places its units from its own table; these nodes are what stage 3 will read. |
 | `Ambience/*` | `AudioBed` | Position, `room`, `stream` (a file name in `assets/audio/` without `.wav`) and `volume_db`. |
+| `<room>/Fixtures/Reverb_<room>` | `Area3D` | The room's reverb zone. Its bus is in the node's metadata `reverb_bus` (`Rev_Small`, `Rev_Hall`, `Rev_Dock`, `Rev_Servers`), not in the *Reverb Bus > Name* property: those buses are created when the game starts, the editor does not know them, and it empties the property on every save. |
 
 The order of the children of `Cover` and `Spawns` is the order the game uses.
 
@@ -111,6 +112,11 @@ references for the scene-based level and commit them with the edit:
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -RecordBaseline
 ```
+
+Expect the captures of the three large halls to move a little after any
+change to a light, also one in another room: which lights get the large
+shadow-map slots depends on the whole set of lights
+(`docs/REPORT_M52_STAGE2.md`, section 5).
 
 This writes `validation/baseline/substation_9b/scene_level/`. The stage 0
 references next to it are frozen and are never written; after an intended
