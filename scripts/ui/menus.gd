@@ -81,6 +81,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				open("pause")
 		elif screen == "briefing_review":
 			open("pause")
+		elif screen == "licences":
+			open("settings")
 		elif screen in ["pause", "settings", "loadout"] and Game.state != Game.State.BRIEFING:
 			if screen == "pause":
 				hide_all()
@@ -112,6 +114,7 @@ func open(s: String) -> void:
 		"pause": _pause()
 		"settings": _settings()
 		"loadout": _loadout()
+		"licences": _licences()
 		"complete": _end(true)
 		"failed": _end(false)
 
@@ -220,7 +223,25 @@ func _settings() -> void:
 	_button("VSYNC: " + ("ON" if Settings.vsync else "OFF"), func(): Settings.vsync = not Settings.vsync; Settings.apply(); open("settings"), row2)
 	_button("FPS COUNTER: " + ("ON" if Settings.show_fps else "OFF"), func(): Settings.show_fps = not Settings.show_fps; open("settings"), row2)
 	_spacer()
+	_button("LICENCES AND CREDITS", func(): Settings.save_settings(); open("licences"))
 	_button("BACK", func(): Settings.save_settings(); _back())
+
+
+## Godot Engine and third-party notices. Distributed builds must carry them;
+## the same texts are written next to the executable by the release script.
+func _licences() -> void:
+	_title("LICENCES AND CREDITS", 36)
+	var box := RichTextLabel.new()
+	box.bbcode_enabled = false
+	box.selection_enabled = true
+	box.custom_minimum_size = Vector2(980, 560)
+	box.add_theme_font_override("normal_font", font)
+	box.add_theme_font_size_override("normal_font_size", 14)
+	box.add_theme_color_override("default_color", Color(0.78, 0.79, 0.77))
+	box.text = Legal.full_text()
+	content.add_child(box)
+	_spacer()
+	_button("BACK", func(): open("settings"))
 
 
 func _slider(label: String, mn: float, mx: float, val: float, step: float, cb: Callable) -> void:

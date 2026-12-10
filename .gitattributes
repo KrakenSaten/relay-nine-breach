@@ -16,3 +16,7 @@
 # Windows batch files need CRLF.
 *.cmd text eol=crlf
 *.bat text eol=crlf
+
+# Godot writes .import sidecars with LF on every platform; keep them LF so an
+# import run does not leave the working tree looking modified.
+*.import text eol=lf

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b5srp5qhp3rwi"
-path="res://.godot/imported/metal_tool_chest_metal_tool_chest_nor_gl_1k.jpg-b6ebb828c6846f3fa4d37a1e8c995bbd.ctex"
+path.s3tc="res://.godot/imported/metal_tool_chest_metal_tool_chest_nor_gl_1k.jpg-b6ebb828c6846f3fa4d37a1e8c995bbd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "62a5b92ad6d4e26c842b87e75c5edb85"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/metal_tool_chest_metal_tool_chest_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/metal_tool_chest_metal_tool_chest_nor_gl_1k.jpg-b6ebb828c6846f3fa4d37a1e8c995bbd.ctex"]
+dest_files=["res://.godot/imported/metal_tool_chest_metal_tool_chest_nor_gl_1k.jpg-b6ebb828c6846f3fa4d37a1e8c995bbd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

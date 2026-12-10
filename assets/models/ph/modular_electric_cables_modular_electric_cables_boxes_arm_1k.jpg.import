@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vydaqhflt55o"
-path="res://.godot/imported/modular_electric_cables_modular_electric_cables_boxes_arm_1k.jpg-f7a270ad5fd4b061c4b6355d67494948.ctex"
+path.bptc="res://.godot/imported/modular_electric_cables_modular_electric_cables_boxes_arm_1k.jpg-f7a270ad5fd4b061c4b6355d67494948.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "54ceb0342ccd72f9706f33648d1de5ad"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/modular_electric_cables_modular_electric_cables_boxes_arm_1k.jpg"
-dest_files=["res://.godot/imported/modular_electric_cables_modular_electric_cables_boxes_arm_1k.jpg-f7a270ad5fd4b061c4b6355d67494948.ctex"]
+dest_files=["res://.godot/imported/modular_electric_cables_modular_electric_cables_boxes_arm_1k.jpg-f7a270ad5fd4b061c4b6355d67494948.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

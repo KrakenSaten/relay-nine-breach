@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d06i3cbkhs81h"
-path="res://.godot/imported/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg-8d94a9b05f5f9f1e4f66b66b258d5e51.ctex"
+path.s3tc="res://.godot/imported/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg-8d94a9b05f5f9f1e4f66b66b258d5e51.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "72621d216bffcc396682347b9cc9fe8f"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg-8d94a9b05f5f9f1e4f66b66b258d5e51.ctex"]
+dest_files=["res://.godot/imported/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg-8d94a9b05f5f9f1e4f66b66b258d5e51.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

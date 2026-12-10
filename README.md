@@ -1,8 +1,8 @@
 # Relay Nine: BREACH
 
 Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built in
-Godot 4.7.2 (Forward+). Current version: 0.4.5 (M4 mission, quality pass, ambience
-polish, Operation DEADBAND briefing).
+Godot 4.7.2 (Forward+). Current version: 0.5.1 (M4 mission; M5.1 foundation and
+stability: animation fix, failing validation, compressed textures, licence notices).
 
 ## Requirements
 
@@ -66,12 +66,26 @@ Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low) through `3`
 Install the official Godot 4.7.2 export templates, then:
 
 ```powershell
-$godot = .\Play_BREACH.cmd --find-godot
-& $godot --headless --path . --export-release "Windows Release" dist/BREACH_0.4.5/Breach.exe | Out-Host
+powershell -ExecutionPolicy Bypass -File toolsuild_release.ps1
 ```
 
-Presets are in `export_presets.cfg` ("Windows Release", "Windows Validation").
-Builds in `dist/` are not stored in Git. See [docs/RELEASE.md](docs/RELEASE.md).
+This exports `dist/BREACH_<version>/Breach.exe` and writes the licence notices
+that must accompany it into the same folder; it fails if any is missing. Use
+this script, not the bare Godot export command, for anything that leaves your
+machine. Builds in `dist/` are not stored in Git. See [docs/RELEASE.md](docs/RELEASE.md)
+and [docs/LICENSING.md](docs/LICENSING.md).
+
+## Validate
+
+```powershell
+powershell -ExecutionPolicy Bypass -File toolsalidate.ps1 -Set full
+```
+
+Runs the targeted checks (animation stability, forced slow frames, mouse look,
+licence notices, the scripted M4 mission, and self-tests of the harness) and
+exits non-zero unless every run ends as expected. Each run reports PASS, FAIL
+(application), INVALID (machine too slow to judge) or INCOMPLETE; only PASS
+counts. Add `-Exe <path>` to check an exported validation build.
 
 ## Controls
 
@@ -89,10 +103,13 @@ Builds in `dist/` are not stored in Git. See [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Docs
 
-* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design
+* [docs/AUDIT_0.4.5.md](docs/AUDIT_0.4.5.md): independent audit of 0.4.5
+* [docs/REPORT_M51.md](docs/REPORT_M51.md): M5.1 foundation and stability; [docs/PLAN_M52.md](docs/PLAN_M52.md): scene and mission-data migration plan
+* [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
+* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design as of the first vertical slice (partly out of date, see its header)
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes
 * [docs/REPORT_M3.md](docs/REPORT_M3.md): M3 animation, environment, effects, performance, v0.3.0
 * [docs/REPORT_M2.md](docs/REPORT_M2.md): M2 visual overhaul, AI refinement, performance, regression results
 * [docs/REPORT.md](docs/REPORT.md): M1 report
-* [ASSETS.md](ASSETS.md): every asset source and license
+* [ASSETS.md](ASSETS.md) and `docs/SOURCES_*.md`: asset sources and licences
 * `captures/`: screenshots and a gameplay clip from the running build

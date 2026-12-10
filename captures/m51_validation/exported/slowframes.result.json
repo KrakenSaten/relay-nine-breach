@@ -1,0 +1,73 @@
+{
+  "checks": [
+    {
+      "detail": "100 % of spell frames",
+      "name": "precondition: frames really were slower than the engine cap",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "27 wind-ups",
+      "name": "precondition: robots attacked during the slow spell (stiffest springs exercised)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "238 hit reactions",
+      "name": "precondition: robots took hit reactions during the slow spell",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "0 errors",
+      "name": "renderer reported no non-finite transforms during or after the slow spell",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 non-finite bones",
+      "name": "every robot bone transform is finite after pacing recovers",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 resets",
+      "name": "no robot needed its non-finite recovery path",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 6,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 10.2,
+    "degraded": true,
+    "export_build": true,
+    "frames": 750,
+    "renderer": "vulkan",
+    "slow_frames": 402,
+    "slow_share": 0.536,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2051.9,
+    "window": "1920x1080",
+    "worst_frame_ms": 188.0
+  },
+  "exit_code": 0,
+  "mode": "--autotest --rv_slowframes",
+  "reason": "6 checks held; machine was degraded (54 % of frames slower than 68 ms, 10.2 real FPS), timing-related observations are not representative",
+  "verdict": "PASS",
+  "wall_seconds": 73.5
+}

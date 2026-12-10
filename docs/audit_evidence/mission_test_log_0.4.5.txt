@@ -1,0 +1,48 @@
+[  12.44] M4 MISSION TEST: scripted run with real interactions, god mode. Teleports between objectives are logged.
+[  13.23] start: stage=infiltrate D5=true D6=true D11=true bots=17 (dormant 2)
+[  13.23] console prompt before power: 'CONSOLE UNPOWERED - CLOSE BOTH MAIN BREAKERS (SWITCHGEAR HALL)'
+[  13.23] nav dock->console while sealed: gap=6.9 (blocked as intended)
+[  18.31] TELEPORT player -> (3.6, 0.05, -11.75)
+[  22.41] LOCKDOWN: flag=false D5=true D6=true D11=true objective='RELEASE LOCKDOWN: SECURITY OFFICE   |   MAIN POWER 0/2: SWITCHGEAR HALL'
+[  23.15]   navmesh rebake finished (waited 0.0 s)
+[  23.15] nav dock->console after release: len=54.4 gap=6.88 BLOCKED
+[  23.95] capture <out>/m4_01_lockdown_released.png
+[  23.95] TELEPORT player -> (41.0, 0.05, -3.35)
+[  26.55] BREAKER A: power=0 thrown=false
+[  27.43] capture <out>/m4_02_breaker_a.png
+[  27.43] TELEPORT player -> (48.75, 4.25, -20.0)
+[  30.04] BREAKER B: power=0 stage=infiltrate console powered=false objective='RELEASE LOCKDOWN: SECURITY OFFICE   |   MAIN POWER 0/2: SWITCHGEAR HALL'
+[  31.60] checkpoint: none
+[  31.60] TELEPORT player -> (27.0, 0.05, -35.6)
+[  35.05] UPLOAD: uploading=false state=INFILTRATE
+[  39.95] capture <out>/m4_03_upload_defend.png
+[  39.95] TIME SKIP: console progress forced to 0.98 to reach the complication
+[  40.70] COMPLICATION: stage=infiltrate state=INFILTRATE emergency=false alarms=0
+[  41.61] capture <out>/m4_04_complication_control.png
+[  42.22]   D3 locked=false reason='LOCKED'  d1 dormant=true d2 dormant=true  core defenders=[false, false, false]
+[  42.93]   navmesh rebake finished (waited 0.0 s)
+[  42.93] TELEPORT player -> (15.5, 0.05, -33.2)
+[  45.13]   blast door opened=false
+[  46.01] capture <out>/m4_05_blast_door_open.png
+[  46.01] nav servers->core: len=9.6 gap=8.76 BLOCKED
+[  46.01] nav corridor->hall with D3 sealed: len=14.4 (detour expected, direct ~13 m)
+[  48.26] checkpoint: none
+[  48.26] TELEPORT player -> (16.3, 0.05, -41.2)
+[  51.40]   capacitor 0 dead=true caps=[true, false, false]
+[  51.40] TELEPORT player -> (24.0, 0.05, -44.3)
+[  54.39]   capacitor 1 dead=true caps=[true, true, false]
+[  54.39] TELEPORT player -> (26.6, 0.05, -58.2)
+[  69.03]   capacitor 2 dead=true caps=[true, true, true]
+[  70.73] capture <out>/m4_06_core_overload.png
+[  76.83] CORE DOWN: stage=extract state=INFILTRATE hall lit=true dock lit=true lift panel active=false objective='RELAY NINE OVERLOADING - GET CLEAR'
+[  77.62] capture <out>/m4_07_core_dead.png
+[  81.45] checkpoint: none  alive units: ["c1", "d1", "d2", "g1", "g2", "g3", "h1", "h2", "h3", "h4", "k1", "o1", "o2", "p1", "p2", "s1", "s2"]
+[  81.45] TELEPORT player -> (1.25, 0.05, 8.6)
+[  87.01] LIFT CALLED: stage=extract lift_t=-1.0
+[  93.90] capture <out>/m4_08_hold_the_dock.png
+[  93.90] TIME SKIP: lift countdown forced to 1 s
+[  95.03] LIFT ARRIVED: stage=extract objective='RELAY NINE OVERLOADING - GET CLEAR'
+[  95.04] TELEPORT player -> (3.0, 0.1, 11.8)
+[  98.68] BOARDED: state=INFILTRATE stage=extract checkpoint cleared=true
+[  99.44] capture <out>/m4_09_extracted.png
+[  99.44] M4 MISSION TEST done. stats { "shots": 42, "hits": 0, "kills": 0, "head_hits": 0, "core_hits": 0, "core_kills": 0, "damage_taken": 0, "time": 0.0, "god_absorbed": 150.773102907385 }, elapsed 87 s (includes time skips)

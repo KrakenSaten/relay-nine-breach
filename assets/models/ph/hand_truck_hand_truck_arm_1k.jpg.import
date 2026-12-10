@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://mf0h8x83p4pp"
-path="res://.godot/imported/hand_truck_hand_truck_arm_1k.jpg-9f0e4b51020fe133cdbb70191155fca9.ctex"
+path.bptc="res://.godot/imported/hand_truck_hand_truck_arm_1k.jpg-9f0e4b51020fe133cdbb70191155fca9.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "94068aeef57d5d31a725d620c3790e2c"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/hand_truck_hand_truck_arm_1k.jpg"
-dest_files=["res://.godot/imported/hand_truck_hand_truck_arm_1k.jpg-9f0e4b51020fe133cdbb70191155fca9.ctex"]
+dest_files=["res://.godot/imported/hand_truck_hand_truck_arm_1k.jpg-9f0e4b51020fe133cdbb70191155fca9.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

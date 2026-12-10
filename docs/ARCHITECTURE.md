@@ -1,5 +1,10 @@
 # BREACH — technical architecture (Vertical Slice 0.1)
 
+> **Out of date in places.** This describes the first vertical slice. The room
+> list, mission flow, some AI numbers and the file list have changed since; the
+> 0.4.5 audit (`docs/AUDIT_0.4.5.md`, section 2) lists the differences. It will be
+> rewritten at the end of the M5.2 migration (`docs/PLAN_M52.md`, stage 5).
+
 ## Engine decision
 
 The brief preferred Unreal Engine 5. The machine has no Unreal install, no

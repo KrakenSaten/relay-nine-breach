@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg5bapof1h3oh"
-path="res://.godot/imported/metal_office_desk_metal_office_desk_arm_1k.jpg-ac33d64cc45ce4a77474c3d66115c82e.ctex"
+path.bptc="res://.godot/imported/metal_office_desk_metal_office_desk_arm_1k.jpg-ac33d64cc45ce4a77474c3d66115c82e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "053d43079bd31cd61c38d88c296db665"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/metal_office_desk_metal_office_desk_arm_1k.jpg"
-dest_files=["res://.godot/imported/metal_office_desk_metal_office_desk_arm_1k.jpg-ac33d64cc45ce4a77474c3d66115c82e.ctex"]
+dest_files=["res://.godot/imported/metal_office_desk_metal_office_desk_arm_1k.jpg-ac33d64cc45ce4a77474c3d66115c82e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

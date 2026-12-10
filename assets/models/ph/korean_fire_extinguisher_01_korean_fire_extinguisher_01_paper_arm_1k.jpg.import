@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cm4bhrhgsj5mo"
-path="res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg-fac8a6f6d9669f156ec9ca51c0d5fb48.ctex"
+path.bptc="res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg-fac8a6f6d9669f156ec9ca51c0d5fb48.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c99b03f4bb09a08f5b521e7991d98b26"
@@ -14,12 +15,12 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg"
-dest_files=["res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg-fac8a6f6d9669f156ec9ca51c0d5fb48.ctex"]
+dest_files=["res://.godot/imported/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg-fac8a6f6d9669f156ec9ca51c0d5fb48.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

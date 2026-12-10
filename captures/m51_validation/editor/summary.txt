@@ -1,0 +1,16 @@
+
+Run                 Exit Verdict    Expected     Machine  Result      Reason
+---                 ---- -------    --------     -------  ------      ------
+stability              0 PASS       0 PASS       healthy  as expected 12 checks held
+mouse                  0 PASS       0 PASS       healthy  as expected 3 checks held
+legal                  0 PASS       0 PASS       healthy  as expected 4 checks held
+selftest-pass          0 PASS       0 PASS       healthy  as expected 1 checks held
+selftest-fail          1 FAIL       1 FAIL       healthy  as expected 1 timing-independent check(s) failed
+selftest-env           2 INVALID    2 INVALID    degraded as expected 1 timing-dependent check(s) failed while the machine was degraded (forced by the harness self-test); rerun on a healthy machine
+selftest-incomplete    3 INCOMPLETE 3 INCOMPLETE healthy  as expected run started; no verdict yet
+slowframes             0 PASS       0 PASS       degraded as expected 6 checks held; machine was degraded (57 % of frames slower than 68 ms, 9.5 real FPS), timing-related observations are not representative
+m4mission              0 PASS       0 PASS       healthy  as expected 18 checks held
+
+
+
+VALIDATION SET 'full': all 9 runs ended as expected.

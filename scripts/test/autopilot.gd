@@ -3,8 +3,13 @@ extends Node
 ##   --autotest --shots=<dir>   scripted run: captures, AI combat log, mission flow
 ##   --bench --shots=<dir>      fly-through frame-time benchmark for all presets
 ##   --m4mission / --m4cp / --m4nav / --m4ai / --m4spots / --m4video  (see m4_tests.gd)
+##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete>  (see m51_tests.gd)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
+##
+## Every run ends with a verdict in <shots>/result.json and a matching process
+## exit code: 0 PASS, 1 FAIL (application), 2 INVALID (machine too slow for the
+## result to mean anything), 3 INCOMPLETE. See validation.gd.
 
 var main: Node
 var player: Player
@@ -13,6 +18,15 @@ var log_lines: PackedStringArray = []
 var _frame_times: Array = []
 var _recording := false
 var _ai_counts := {"attacks": 0, "states": {}, "roles": {}, "cover_moves": 0}
+var validation            # scripts/test/validation.gd
+var _timeout_s := 900.0   # real seconds for the whole process; --timeout=<s>
+var _finished := false
+## Deliberate frame-time degradation: sleep this long in every frame
+## (--slowframes=<ms>, or set by --rv_slowframes). Reproduces a machine that
+## cannot hold 15 FPS without needing one.
+var slow_ms := 0
+
+const PERF_MODES := ["--bench", "--m4perf", "--m4load"]
 
 
 func run(m: Node) -> void:
@@ -22,7 +36,16 @@ func run(m: Node) -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shots="):
 			out_dir = a.get_slice("=", 1)
+		elif a.begins_with("--timeout="):
+			_timeout_s = float(a.get_slice("=", 1))
+		elif a.begins_with("--slowframes="):
+			slow_ms = int(a.get_slice("=", 1))
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	var mode_args: Array = Array(OS.get_cmdline_user_args()).filter(func(a): return not a.begins_with("--shots=") and not a.begins_with("--timeout="))
+	validation = load("res://scripts/test/validation.gd").attach(" ".join(mode_args), out_dir)
+	for pm in PERF_MODES:
+		if pm in OS.get_cmdline_user_args():
+			validation.d.perf_mode = true
 	player.bot_input = {"god": true}
 	var ui_flow := "--ui_flow" in OS.get_cmdline_user_args()
 	if not main.mission.restoring and not ui_flow:
@@ -50,6 +73,17 @@ func run(m: Node) -> void:
 		await m4.perf()
 	elif "--m4load" in args:
 		await m4.combat_perf()
+	elif "--rv_stability" in args:
+		await load("res://scripts/test/m51_tests.gd").new(self).stability()
+	elif "--rv_slowframes" in args:
+		await load("res://scripts/test/m51_tests.gd").new(self).slowframes()
+	elif "--rv_mouse" in args:
+		await load("res://scripts/test/m51_tests.gd").new(self).mouse()
+	elif "--rv_legal" in args:
+		await load("res://scripts/test/m51_tests.gd").new(self).legal()
+	elif Array(args).any(func(a): return a.begins_with("--rv_selftest=")):
+		if await load("res://scripts/test/m51_tests.gd").new(self).selftest():
+			return   # deliberately ended without a verdict
 	elif "--rv_cpx" in args:
 		await load("res://scripts/test/m4_review.gd").new(self).cp_extract()
 		if Game.get_meta("rv_reload_pending", false):
@@ -122,8 +156,43 @@ func run(m: Node) -> void:
 		await _video()
 	else:
 		await _autotest()
+	_finish()
+
+
+## Record a required condition of the current test (see validation.gd).
+func require(name: String, ok: bool, detail := "", timing_sensitive := true) -> bool:
+	validation.check(name, ok, detail, timing_sensitive)
+	L("  CHECK %s: %s%s" % ["ok" if ok else "NOT MET", name, ("  [" + detail + "]") if detail != "" else ""])
+	return ok
+
+
+func _finish() -> void:
+	if _finished:
+		return
+	_finished = true
+	var code: int = validation.finish()
+	_emit_verdict()
 	_write_log()
-	get_tree().quit()
+	get_tree().quit(code)
+
+
+func _abort(reason: String) -> void:
+	if _finished:
+		return
+	_finished = true
+	var code: int = validation.abort(reason)
+	_emit_verdict()
+	_write_log()
+	get_tree().quit(code)
+
+
+func _emit_verdict() -> void:
+	var last: Array = validation.d.last
+	L("ENVIRONMENT %s" % [validation.environment()])
+	# Written straight to the log: these lines must not be re-read as checks.
+	for line in validation.summary_lines(last[0], last[1], last[2]):
+		log_lines.append(line)
+		print(line)
 
 
 var _track_bot: Node3D = null
@@ -135,12 +204,23 @@ var _last_us := 0
 
 
 func _process(delta: float) -> void:
+	if slow_ms > 0:
+		OS.delay_msec(slow_ms)
 	var now_us := Time.get_ticks_usec()
 	if hitch_log and _last_us > 0 and now_us - _last_us > 50000:
 		L("  HITCH %.0f ms" % ((now_us - _last_us) / 1000.0))
+	# Real frame time. `delta` is capped by the engine at 8 physics steps
+	# (66.7 ms), so it cannot be used to measure a slow frame.
+	var real_dt := (now_us - _last_us) / 1000000.0 if _last_us > 0 else delta
 	_last_us = now_us
+	if validation:
+		validation.frame(real_dt)
+		if not _finished and Time.get_ticks_msec() / 1000.0 > _timeout_s:
+			L("WATCHDOG: process alive for more than %.0f s; ending without a verdict" % _timeout_s)
+			_abort("watchdog: exceeded %.0f s" % _timeout_s)
+			return
 	if _recording:
-		_frame_times.append(delta)
+		_frame_times.append(real_dt)
 	if _track_bot and is_instance_valid(_track_bot):
 		var tgt: Vector3 = _track_bot.bones.pelvis.global_position + Vector3(0, 0.2, 0)
 		var cur := player.camera.global_position - player.camera.global_transform.basis.z * 4.0
@@ -151,6 +231,8 @@ func L(s: String) -> void:
 	var line := "[%7.2f] %s" % [Time.get_ticks_msec() / 1000.0, s]
 	log_lines.append(line)
 	print(line)
+	if validation:
+		validation.note_log(s)
 
 
 func _wait(t: float) -> void:

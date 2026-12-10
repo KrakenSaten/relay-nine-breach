@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dn6uvb8mp777k"
-path="res://.godot/imported/security_camera_02_security_camera_02_nor_gl_1k.jpg-d5e68a2cdfa75801d78667f63153ab3b.ctex"
+path.s3tc="res://.godot/imported/security_camera_02_security_camera_02_nor_gl_1k.jpg-d5e68a2cdfa75801d78667f63153ab3b.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "94b34e222928e3f1f4c2a51fa38a774b"
@@ -14,17 +15,17 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/ph/security_camera_02_security_camera_02_nor_gl_1k.jpg"
-dest_files=["res://.godot/imported/security_camera_02_security_camera_02_nor_gl_1k.jpg-d5e68a2cdfa75801d78667f63153ab3b.ctex"]
+dest_files=["res://.godot/imported/security_camera_02_security_camera_02_nor_gl_1k.jpg-d5e68a2cdfa75801d78667f63153ab3b.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

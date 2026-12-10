@@ -3,27 +3,28 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d0mks1tpt82j4"
-path="res://.godot/imported/albedo.jpg-6fb26459158daa3d1469a55deb78939a.ctex"
+path.bptc="res://.godot/imported/albedo.jpg-6fb26459158daa3d1469a55deb78939a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/concrete_wall_008/albedo.jpg"
-dest_files=["res://.godot/imported/albedo.jpg-6fb26459158daa3d1469a55deb78939a.ctex"]
+dest_files=["res://.godot/imported/albedo.jpg-6fb26459158daa3d1469a55deb78939a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""
