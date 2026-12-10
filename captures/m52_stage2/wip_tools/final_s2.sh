@@ -1,4 +1,4 @@
-R="C:/Users/ANDRWG~1/AppData/Local/Temp/claude/s/492750559989/scratchpad/r"
+R="<work>"
 cd "$R/f3"
 PS="powershell -NoProfile -ExecutionPolicy Bypass -File"
 G="$LOCALAPPDATA/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"

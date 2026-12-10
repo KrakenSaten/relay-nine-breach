@@ -4,7 +4,7 @@ extends EditorPlugin
 ## office room scene through the editor's own API, saves the scene, and saves
 ## pictures of the editor window before and after each.
 
-const OUT := "C:/Users/ANDRWG~1/AppData/Local/Temp/claude/s/492750559989/scratchpad/r/out/demo/"
+const OUT := "<work>/out/demo/"
 const ROOM := "res://scenes/levels/substation_9b/rooms/office.tscn"
 
 
