@@ -514,6 +514,125 @@ func component_state() -> void:
 	L("COMPONENT STATE")
 	Settings.set_quality(2, false)
 	await _frames(4)
+	var text := _state_text()
+	_store(ap.out_dir.path_join("component_state.txt"), text)
+	var write_to := _arg("--write_baseline=")
+	if write_to != "":
+		_store(write_to, text)
+		L("  reference written: %s (no comparison in this run)" % write_to)
+		return
+	var base_path := _arg("--baseline=")
+	if base_path == "" or not FileAccess.file_exists(base_path):
+		req("component state reference exists", base_path == "", base_path)
+		return
+	_compare_text("component state matches the reference", FileAccess.get_file_as_string(base_path), text, "component_state_diff.txt")
+	L("COMPONENT STATE done")
+
+
+## Compare two fingerprint-format texts exactly; one check, and a diff file on a mismatch.
+func _compare_text(label: String, base_text: String, text: String, diff_name: String) -> bool:
+	var diff: Dictionary = Fingerprint.compare(Fingerprint.parse(base_text), Fingerprint.parse(text))
+	if diff.is_empty():
+		return req(label, true, "%d lines" % text.count("\n"))
+	var missing := 0
+	var extra := 0
+	for name in diff:
+		missing += diff[name].missing.size()
+		extra += diff[name].extra.size()
+	_store(ap.out_dir.path_join(diff_name), Fingerprint.diff_text(diff))
+	return req(label, false, "%d only in reference, %d only now" % [missing, extra])
+
+
+## --rv_cpstate=<objectives|relay core|extraction>: what a restart from that
+## checkpoint restores. Phase A plays the mission's own events up to the
+## checkpoint (with two ammunition caches partly and fully emptied first),
+## dies and restarts. Phase B, in the reloaded scene, writes the level
+## fingerprint and the component state of the restored level and compares
+## them with stored references (--baseline_dir=, --write_baseline_dir=).
+func checkpoint_state() -> void:
+	var which := _arg("--rv_cpstate=")
+	var slug := which.replace(" ", "_")
+	var m = main.mission
+	var lv = main.level
+	if Game.checkpoint.has("rv_cpstate"):
+		Game.checkpoint.erase("rv_cpstate")
+		L("CHECKPOINT STATE '%s' phase B: restored level" % which)
+		var guard := 0
+		while Game.checkpoint.get("pending", false) and guard < 600:
+			await _frames(1)
+			guard += 1
+		Settings.set_quality(2, false)
+		await _frames(6)
+		req("restored from checkpoint '%s'" % which, m.stage == {"objectives": "upload", "relay core": "core", "extraction": "extract"}.get(which, "?"), "stage %s" % m.stage)
+		# The alarm pulses the emergency beacons every frame. Stop it and put the
+		# beacons at the level a restore sets, so the dump does not depend on timing.
+		m.set_process(false)
+		if Game.emergency:
+			m._emergency_lighting(true)
+		var fp = Fingerprint.capture(main)
+		var texts := {
+			"fingerprint": fp.to_text({"level": "substation_9b", "checkpoint": which}),
+			"state": _state_text(),
+		}
+		var write_dir := _arg("--write_baseline_dir=")
+		var base_dir := _arg("--baseline_dir=")
+		for kind in texts:
+			var fname := "checkpoint_%s_%s.txt" % [slug, kind]
+			_store(ap.out_dir.path_join(fname), texts[kind])
+			if write_dir != "":
+				DirAccess.make_dir_recursive_absolute(write_dir)
+				_store(write_dir.path_join(fname), texts[kind])
+				L("  reference written: %s" % write_dir.path_join(fname))
+			elif base_dir != "":
+				if not req("checkpoint reference exists (%s)" % fname, FileAccess.file_exists(base_dir.path_join(fname)), base_dir):
+					continue
+				_compare_text("checkpoint '%s': restored %s matches the reference" % [which, kind], FileAccess.get_file_as_string(base_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_diff.txt"))
+		L("CHECKPOINT STATE done")
+		return
+	L("CHECKPOINT STATE '%s' phase A: play to the checkpoint, die, restart" % which)
+	await ap._wait(3.0)
+	var caches: Array = m.ex.caches
+	caches[0].rifle = 37
+	caches[0].pistol = 11
+	caches[0].refresh()
+	caches[2].rifle = 0
+	caches[2].pistol = 0
+	caches[2].refresh()
+	m.ex.lockdown_panel.done.emit()
+	m.ex.breakers[0].done.emit()
+	m.ex.breakers[1].done.emit()
+	if which != "objectives":
+		await ap._wait(1.2)
+		lv.console.uploading = true
+		lv.console.connected.emit()
+		lv.console.progress = 0.995
+		var t0 := 0.0
+		while m.stage != "core" and t0 < 15.0:
+			await ap._wait(0.25)
+			t0 += 0.25
+		if which == "extraction":
+			await ap._wait(4.0)
+			for c in m.ex.capacitors:
+				c.destroy()
+	var t := 0.0
+	while Game.checkpoint.get("name", "") != which and t < 30.0:
+		await ap._wait(0.25)
+		t += 0.25
+	if not req("phase A: checkpoint '%s' saved" % which, Game.checkpoint.get("name", "") == which, str(Game.checkpoint.get("name", "none"))):
+		return
+	Game.checkpoint["rv_cpstate"] = true
+	# No units in the restored scene: they open doors and would make the level
+	# state depend on how long the dump takes. What is compared is the level.
+	Game.checkpoint["bots"] = []
+	player.bot_input.god = false
+	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
+	await ap._wait(2.5)
+	ap._write_log_named("rv_cpstate_phaseA.txt")
+	main.menus._restart_checkpoint()
+	Game.set_meta("rv_reload_pending", true)
+
+
+func _state_text() -> String:
 	var lines: Array = []
 	var nodes: Array = main.level.find_children("*", "", true, false)
 	nodes.push_front(main.level)
@@ -547,26 +666,9 @@ func component_state() -> void:
 			lines.append("expansion|var %s\t%s" % [p.name, _describe(ex.get(p.name))])
 	lines.sort()
 	var text := "# Relay Nine: BREACH component state (scripted level nodes after load)\n\n## state (%d)\n%s\n" % [lines.size(), "\n".join(PackedStringArray(lines))]
-	_store(ap.out_dir.path_join("component_state.txt"), text)
 	ap.validation.metric("component_state_lines", lines.size())
-	L("  %d lines" % lines.size())
-	var write_to := _arg("--write_baseline=")
-	if write_to != "":
-		_store(write_to, text)
-		L("  reference written: %s (no comparison in this run)" % write_to)
-		return
-	var base_path := _arg("--baseline=")
-	if base_path == "" or not FileAccess.file_exists(base_path):
-		req("component state reference exists", base_path == "", base_path)
-		return
-	var diff: Dictionary = Fingerprint.compare(Fingerprint.parse(FileAccess.get_file_as_string(base_path)), Fingerprint.parse(text))
-	if diff.is_empty():
-		req("component state matches the reference", true, "%d lines" % lines.size())
-	else:
-		var d: Dictionary = diff["state"]
-		req("component state matches the reference", false, "%d only in reference, %d only now" % [d.missing.size(), d.extra.size()])
-		_store(ap.out_dir.path_join("component_state_diff.txt"), Fingerprint.diff_text(diff))
-	L("COMPONENT STATE done")
+	L("  %d state lines" % lines.size())
+	return text
 
 
 ## A value as text that does not depend on node names or resource files.

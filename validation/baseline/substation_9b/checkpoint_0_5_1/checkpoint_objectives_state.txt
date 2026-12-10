@@ -1,0 +1,361 @@
+# Relay Nine: BREACH component state (scripted level nodes after load)
+
+## state (358)
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|signal done	StaticBody3D.<anonymous lambda>
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _done	false
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _progress	0.000
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _tick	0.000
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var active	true
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var blocked	false
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var cache_name	"SECURITY AMMO CACHE"
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var cans	[<MeshInstance3D at 1.400,0.885,-12.460>, <MeshInstance3D at 1.700,0.885,-12.350>, <MeshInstance3D at 2.000,0.885,-12.460>]
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var glow	<OmniLight3D at 1.700,1.150,-11.744>
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var hold_time	1.000
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var lamp	<MeshInstance3D at 2.135,0.624,-11.984>
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var locked_text	""
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var once	false
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var pistol	11
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var pistol_max	30
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var prompt	"[HOLD F] TAKE AMMUNITION"
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var readout	<Label3D at 1.700,1.120,-12.400>
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var rifle	37
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var rifle_max	60
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|signal done	StaticBody3D.<anonymous lambda>
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var _done	false
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var _progress	0.000
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var _tick	0.000
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var active	true
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var blocked	false
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var cache_name	"CONTROL AMMO CACHE"
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var cans	[<MeshInstance3D at 23.500,0.885,-26.540>, <MeshInstance3D at 23.200,0.885,-26.649>, <MeshInstance3D at 22.900,0.885,-26.540>]
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var glow	<OmniLight3D at 23.200,1.150,-27.256>
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var hold_time	1.000
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var lamp	<MeshInstance3D at 22.765,0.624,-27.016>
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var locked_text	""
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var once	false
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var pistol	0
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var pistol_max	30
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var prompt	"[HOLD F] TAKE AMMUNITION"
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var readout	<Label3D at 23.200,1.120,-26.600>
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var rifle	0
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var rifle_max	90
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|signal done	StaticBody3D.<anonymous lambda>
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var _done	false
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var _progress	0.000
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var _tick	0.000
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var active	true
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var blocked	false
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var cache_name	"SWITCHGEAR AMMO CACHE"
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var cans	[<MeshInstance3D at 36.500,0.885,-2.539>, <MeshInstance3D at 36.200,0.885,-2.649>, <MeshInstance3D at 35.900,0.885,-2.539>]
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var glow	<OmniLight3D at 36.200,1.150,-3.256>
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var hold_time	1.000
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var lamp	<MeshInstance3D at 35.765,0.624,-3.016>
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var locked_text	""
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var once	false
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var pistol	15
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var pistol_max	15
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var prompt	"[HOLD F] TAKE AMMUNITION"
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var readout	<Label3D at 36.200,1.120,-2.599>
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var rifle	60
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var rifle_max	60
+blast_door.gd|Node3D|15.500,0.000,-38.000|var _rest	(0.000,0.000,0.315)
+blast_door.gd|Node3D|15.500,0.000,-38.000|var _t	-1.000
+blast_door.gd|Node3D|15.500,0.000,-38.000|var body	<AnimatableBody3D at 15.500,0.000,-37.685>
+blast_door.gd|Node3D|15.500,0.000,-38.000|var opened	false
+blast_door.gd|Node3D|15.500,0.000,-38.000|var slide	(2.750,0.000,0.000)
+breaker.gd|StaticBody3D|-23.750,1.500,-15.500|var dead	false
+breaker.gd|StaticBody3D|-23.750,1.500,-15.500|var hp	50.000
+breaker.gd|StaticBody3D|-23.750,1.500,-15.500|var led	<MeshInstance3D at -23.750,1.500,-15.500>
+breaker.gd|StaticBody3D|-23.750,1.500,-15.500|var room	"pump"
+breaker.gd|StaticBody3D|-5.750,1.500,-4.000|var dead	false
+breaker.gd|StaticBody3D|-5.750,1.500,-4.000|var hp	50.000
+breaker.gd|StaticBody3D|-5.750,1.500,-4.000|var led	<MeshInstance3D at -5.750,1.500,-4.000>
+breaker.gd|StaticBody3D|-5.750,1.500,-4.000|var room	"office"
+breaker.gd|StaticBody3D|20.750,1.500,-27.000|var dead	false
+breaker.gd|StaticBody3D|20.750,1.500,-27.000|var hp	50.000
+breaker.gd|StaticBody3D|20.750,1.500,-27.000|var led	<MeshInstance3D at 20.750,1.500,-27.000>
+breaker.gd|StaticBody3D|20.750,1.500,-27.000|var room	"servers"
+breaker.gd|StaticBody3D|21.250,1.500,-27.800|var dead	false
+breaker.gd|StaticBody3D|21.250,1.500,-27.800|var hp	50.000
+breaker.gd|StaticBody3D|21.250,1.500,-27.800|var led	<MeshInstance3D at 21.250,1.500,-27.800>
+breaker.gd|StaticBody3D|21.250,1.500,-27.800|var room	"control"
+breaker.gd|StaticBody3D|32.250,1.500,-21.500|var dead	false
+breaker.gd|StaticBody3D|32.250,1.500,-21.500|var hp	50.000
+breaker.gd|StaticBody3D|32.250,1.500,-21.500|var led	<MeshInstance3D at 32.250,1.500,-21.500>
+breaker.gd|StaticBody3D|32.250,1.500,-21.500|var room	"switchgear"
+breaker.gd|StaticBody3D|6.250,1.500,-2.000|var dead	false
+breaker.gd|StaticBody3D|6.250,1.500,-2.000|var hp	50.000
+breaker.gd|StaticBody3D|6.250,1.500,-2.000|var led	<MeshInstance3D at 6.250,1.500,-2.000>
+breaker.gd|StaticBody3D|6.250,1.500,-2.000|var room	"corridor"
+breaker.gd|StaticBody3D|9.250,1.500,-20.000|var dead	false
+breaker.gd|StaticBody3D|9.250,1.500,-20.000|var hp	50.000
+breaker.gd|StaticBody3D|9.250,1.500,-20.000|var led	<MeshInstance3D at 9.250,1.500,-20.000>
+breaker.gd|StaticBody3D|9.250,1.500,-20.000|var room	"hall"
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done	Node._on_breaker
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var _a	1.000
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var _done	true
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var _progress	0.000
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var _tick	0.000
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var active	true
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var blocked	false
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var hold_time	1.600
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var lamp_off	<MeshInstance3D at 41.000,1.300,-2.150>
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var lamp_on	<MeshInstance3D at 41.000,1.300,-2.150>
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var lever	<MeshInstance3D at 40.610,1.300,-2.480>
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var locked_text	""
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var once	true
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var prompt	"[HOLD F] CLOSE MAIN BREAKER A"
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var thrown	true
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done	Node._on_breaker
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var _a	1.000
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var _done	true
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var _progress	0.000
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var _tick	0.000
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var active	true
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var blocked	false
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var hold_time	1.600
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var lamp_off	<MeshInstance3D at 49.850,5.500,-20.000>
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var lamp_on	<MeshInstance3D at 49.850,5.500,-20.000>
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var lever	<MeshInstance3D at 49.520,5.500,-19.610>
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var locked_text	""
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var once	true
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var prompt	"[HOLD F] CLOSE MAIN BREAKER B"
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var thrown	true
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed	Node._on_capacitor
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var broken	<Node3D at 15.500,0.000,-47.500>
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var dead	false
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var glow	<OmniLight3D at 15.500,1.800,-47.500>
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var hp	420.000
+capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var intact	<Node3D at 15.500,0.000,-47.500>
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed	Node._on_capacitor
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|var broken	<Node3D at 22.000,0.000,-59.500>
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|var dead	false
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|var glow	<OmniLight3D at 22.000,1.800,-59.500>
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|var hp	420.000
+capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|var intact	<Node3D at 22.000,0.000,-59.500>
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed	Node._on_capacitor
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var broken	<Node3D at 28.500,0.000,-47.500>
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var dead	false
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var glow	<OmniLight3D at 28.500,1.800,-47.500>
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var hp	420.000
+capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var intact	<Node3D at 28.500,0.000,-47.500>
+door.gd|Node3D|-6.000,0.000,-29.210|var _push_t	-100.000
+door.gd|Node3D|-6.000,0.000,-29.210|var base_yaw	-1.571
+door.gd|Node3D|-6.000,0.000,-29.210|var body	<AnimatableBody3D at -6.000,0.000,-29.210>
+door.gd|Node3D|-6.000,0.000,-29.210|var led	<MeshInstance3D at -6.000,1.250,-27.910>
+door.gd|Node3D|-6.000,0.000,-29.210|var lock_reason	"LOCKED"
+door.gd|Node3D|-6.000,0.000,-29.210|var locked	false
+door.gd|Node3D|-6.000,0.000,-29.210|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|-6.000,0.000,-29.210|var open_angle	0.000
+door.gd|Node3D|-6.000,0.000,-29.210|var speed	2.200
+door.gd|Node3D|-6.000,0.000,-29.210|var target	0.000
+door.gd|Node3D|-6.000,0.000,-29.210|var width	1.420
+door.gd|Node3D|-6.000,0.000,-7.710|var _push_t	-100.000
+door.gd|Node3D|-6.000,0.000,-7.710|var base_yaw	-1.571
+door.gd|Node3D|-6.000,0.000,-7.710|var body	<AnimatableBody3D at -6.000,0.000,-7.710>
+door.gd|Node3D|-6.000,0.000,-7.710|var led	<MeshInstance3D at -6.000,1.250,-6.410>
+door.gd|Node3D|-6.000,0.000,-7.710|var lock_reason	"LOCKED"
+door.gd|Node3D|-6.000,0.000,-7.710|var locked	false
+door.gd|Node3D|-6.000,0.000,-7.710|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|-6.000,0.000,-7.710|var open_angle	0.000
+door.gd|Node3D|-6.000,0.000,-7.710|var speed	2.200
+door.gd|Node3D|-6.000,0.000,-7.710|var target	0.000
+door.gd|Node3D|-6.000,0.000,-7.710|var width	1.420
+door.gd|Node3D|13.290,0.000,-26.000|var _push_t	-100.000
+door.gd|Node3D|13.290,0.000,-26.000|var base_yaw	0.000
+door.gd|Node3D|13.290,0.000,-26.000|var body	<AnimatableBody3D at 13.290,0.000,-26.000>
+door.gd|Node3D|13.290,0.000,-26.000|var led	<MeshInstance3D at 14.590,1.250,-26.000>
+door.gd|Node3D|13.290,0.000,-26.000|var lock_reason	"LOCKED"
+door.gd|Node3D|13.290,0.000,-26.000|var locked	false
+door.gd|Node3D|13.290,0.000,-26.000|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|13.290,0.000,-26.000|var open_angle	0.000
+door.gd|Node3D|13.290,0.000,-26.000|var speed	2.200
+door.gd|Node3D|13.290,0.000,-26.000|var target	0.000
+door.gd|Node3D|13.290,0.000,-26.000|var width	1.420
+door.gd|Node3D|21.000,0.000,-32.710|var _push_t	-100.000
+door.gd|Node3D|21.000,0.000,-32.710|var base_yaw	-1.571
+door.gd|Node3D|21.000,0.000,-32.710|var body	<AnimatableBody3D at 21.000,0.000,-32.710>
+door.gd|Node3D|21.000,0.000,-32.710|var led	<MeshInstance3D at 21.000,1.250,-31.410>
+door.gd|Node3D|21.000,0.000,-32.710|var lock_reason	"LOCKED"
+door.gd|Node3D|21.000,0.000,-32.710|var locked	false
+door.gd|Node3D|21.000,0.000,-32.710|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|21.000,0.000,-32.710|var open_angle	0.000
+door.gd|Node3D|21.000,0.000,-32.710|var speed	2.200
+door.gd|Node3D|21.000,0.000,-32.710|var target	0.000
+door.gd|Node3D|21.000,0.000,-32.710|var width	1.420
+door.gd|Node3D|27.290,0.000,-26.000|var _push_t	-100.000
+door.gd|Node3D|27.290,0.000,-26.000|var base_yaw	0.000
+door.gd|Node3D|27.290,0.000,-26.000|var body	<AnimatableBody3D at 27.290,0.000,-26.000>
+door.gd|Node3D|27.290,0.000,-26.000|var led	<MeshInstance3D at 28.590,1.250,-26.000>
+door.gd|Node3D|27.290,0.000,-26.000|var lock_reason	"LOCKED"
+door.gd|Node3D|27.290,0.000,-26.000|var locked	false
+door.gd|Node3D|27.290,0.000,-26.000|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|27.290,0.000,-26.000|var open_angle	0.000
+door.gd|Node3D|27.290,0.000,-26.000|var speed	2.200
+door.gd|Node3D|27.290,0.000,-26.000|var target	0.000
+door.gd|Node3D|27.290,0.000,-26.000|var width	1.420
+door.gd|Node3D|32.000,0.000,-18.710|var _push_t	-100.000
+door.gd|Node3D|32.000,0.000,-18.710|var base_yaw	-1.571
+door.gd|Node3D|32.000,0.000,-18.710|var body	<AnimatableBody3D at 32.000,0.000,-18.710>
+door.gd|Node3D|32.000,0.000,-18.710|var led	<MeshInstance3D at 32.000,1.250,-17.410>
+door.gd|Node3D|32.000,0.000,-18.710|var lock_reason	"LOCKED"
+door.gd|Node3D|32.000,0.000,-18.710|var locked	false
+door.gd|Node3D|32.000,0.000,-18.710|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|32.000,0.000,-18.710|var open_angle	0.000
+door.gd|Node3D|32.000,0.000,-18.710|var speed	2.200
+door.gd|Node3D|32.000,0.000,-18.710|var target	0.000
+door.gd|Node3D|32.000,0.000,-18.710|var width	1.420
+door.gd|Node3D|33.000,0.000,-28.710|var _push_t	-100.000
+door.gd|Node3D|33.000,0.000,-28.710|var base_yaw	-1.571
+door.gd|Node3D|33.000,0.000,-28.710|var body	<AnimatableBody3D at 33.000,0.000,-28.710>
+door.gd|Node3D|33.000,0.000,-28.710|var led	<MeshInstance3D at 33.000,1.250,-27.410>
+door.gd|Node3D|33.000,0.000,-28.710|var lock_reason	"LOCKED"
+door.gd|Node3D|33.000,0.000,-28.710|var locked	false
+door.gd|Node3D|33.000,0.000,-28.710|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|33.000,0.000,-28.710|var open_angle	0.000
+door.gd|Node3D|33.000,0.000,-28.710|var speed	2.200
+door.gd|Node3D|33.000,0.000,-28.710|var target	0.000
+door.gd|Node3D|33.000,0.000,-28.710|var width	1.420
+door.gd|Node3D|6.000,0.000,-29.210|var _push_t	-100.000
+door.gd|Node3D|6.000,0.000,-29.210|var base_yaw	-1.571
+door.gd|Node3D|6.000,0.000,-29.210|var body	<AnimatableBody3D at 6.000,0.000,-29.210>
+door.gd|Node3D|6.000,0.000,-29.210|var led	<MeshInstance3D at 6.000,1.250,-27.910>
+door.gd|Node3D|6.000,0.000,-29.210|var lock_reason	"LOCKED"
+door.gd|Node3D|6.000,0.000,-29.210|var locked	false
+door.gd|Node3D|6.000,0.000,-29.210|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|6.000,0.000,-29.210|var open_angle	0.000
+door.gd|Node3D|6.000,0.000,-29.210|var speed	2.200
+door.gd|Node3D|6.000,0.000,-29.210|var target	0.000
+door.gd|Node3D|6.000,0.000,-29.210|var width	1.420
+door.gd|Node3D|6.000,0.000,-9.210|var _push_t	-100.000
+door.gd|Node3D|6.000,0.000,-9.210|var base_yaw	-1.571
+door.gd|Node3D|6.000,0.000,-9.210|var body	<AnimatableBody3D at 6.000,0.000,-9.210>
+door.gd|Node3D|6.000,0.000,-9.210|var led	<MeshInstance3D at 6.000,1.250,-7.910>
+door.gd|Node3D|6.000,0.000,-9.210|var lock_reason	"LOCKED"
+door.gd|Node3D|6.000,0.000,-9.210|var locked	false
+door.gd|Node3D|6.000,0.000,-9.210|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|6.000,0.000,-9.210|var open_angle	0.000
+door.gd|Node3D|6.000,0.000,-9.210|var speed	2.200
+door.gd|Node3D|6.000,0.000,-9.210|var target	0.000
+door.gd|Node3D|6.000,0.000,-9.210|var width	1.420
+door.gd|Node3D|6.790,0.000,0.000|var _push_t	-100.000
+door.gd|Node3D|6.790,0.000,0.000|var base_yaw	0.000
+door.gd|Node3D|6.790,0.000,0.000|var body	<AnimatableBody3D at 6.790,0.000,0.000>
+door.gd|Node3D|6.790,0.000,0.000|var led	<MeshInstance3D at 8.090,1.250,0.000>
+door.gd|Node3D|6.790,0.000,0.000|var lock_reason	"LOCKED"
+door.gd|Node3D|6.790,0.000,0.000|var locked	false
+door.gd|Node3D|6.790,0.000,0.000|var max_open	{-1: 1.484, 1: 1.745}
+door.gd|Node3D|6.790,0.000,0.000|var open_angle	0.000
+door.gd|Node3D|6.790,0.000,0.000|var speed	2.200
+door.gd|Node3D|6.790,0.000,0.000|var target	0.000
+door.gd|Node3D|6.790,0.000,0.000|var width	1.420
+door.gd|Node3D|9.000,0.000,-11.710|var _push_t	-100.000
+door.gd|Node3D|9.000,0.000,-11.710|var base_yaw	-1.571
+door.gd|Node3D|9.000,0.000,-11.710|var body	<AnimatableBody3D at 9.000,0.000,-11.710>
+door.gd|Node3D|9.000,0.000,-11.710|var led	<MeshInstance3D at 9.000,1.250,-10.410>
+door.gd|Node3D|9.000,0.000,-11.710|var lock_reason	"LOCKED"
+door.gd|Node3D|9.000,0.000,-11.710|var locked	false
+door.gd|Node3D|9.000,0.000,-11.710|var max_open	{-1: 1.745, 1: 1.745}
+door.gd|Node3D|9.000,0.000,-11.710|var open_angle	0.000
+door.gd|Node3D|9.000,0.000,-11.710|var speed	2.200
+door.gd|Node3D|9.000,0.000,-11.710|var target	0.000
+door.gd|Node3D|9.000,0.000,-11.710|var width	1.420
+door.gd|Node3D|9.000,0.000,-29.710|var _push_t	-100.000
+door.gd|Node3D|9.000,0.000,-29.710|var base_yaw	-1.571
+door.gd|Node3D|9.000,0.000,-29.710|var body	<AnimatableBody3D at 9.000,0.000,-29.710>
+door.gd|Node3D|9.000,0.000,-29.710|var led	<MeshInstance3D at 9.000,1.250,-28.410>
+door.gd|Node3D|9.000,0.000,-29.710|var lock_reason	"LOCKED"
+door.gd|Node3D|9.000,0.000,-29.710|var locked	false
+door.gd|Node3D|9.000,0.000,-29.710|var max_open	{-1: 1.571, 1: 1.745}
+door.gd|Node3D|9.000,0.000,-29.710|var open_angle	0.000
+door.gd|Node3D|9.000,0.000,-29.710|var speed	2.200
+door.gd|Node3D|9.000,0.000,-29.710|var target	0.000
+door.gd|Node3D|9.000,0.000,-29.710|var width	1.420
+expansion|var alarm_points	[(20.000,6.000,-14.000), (7.500,3.000,-15.000), (15.000,3.000,-32.000), (41.000,7.000,-16.000), (-15.000,6.000,-16.000), (8.000,4.500,7.000)]
+expansion|var blast_door	<Node3D at 15.500,0.000,-38.000>
+expansion|var breakers	[<StaticBody3D at 41.000,0.000,-2.150>, <StaticBody3D at 49.850,4.200,-20.000>]
+expansion|var caches	[<StaticBody3D at 1.700,0.000,-12.400>, <StaticBody3D at 36.200,0.000,-2.600>, <StaticBody3D at 23.200,0.000,-26.600>]
+expansion|var capacitors	[<StaticBody3D at 15.500,0.000,-47.500>, <StaticBody3D at 28.500,0.000,-47.500>, <StaticBody3D at 22.000,0.000,-59.500>]
+expansion|var core_array	<Node3D at 22.000,0.000,-52.000>
+expansion|var core_center	(22.000,0.000,-52.000)
+expansion|var core_glow	<OmniLight3D at 22.000,5.000,-52.000>
+expansion|var emergency_lights	[[<SpotLight3D at -6.500,2.600,-26.500>, <MeshInstance3D at -6.500,2.700,-26.500>], [<SpotLight3D at -23.500,2.600,-14.000>, <MeshInstance3D at -23.500,2.700,-14.000>], [<SpotLight3D at -15.000,6.800,-29.600>, <MeshInstance3D at -15.000,6.900,-29.600>], [<SpotLight3D at 0.000,2.700,-27.300>, <MeshInstance3D at 0.000,2.800,-27.300>], [<SpotLight3D at 32.600,2.800,-16.000>, <MeshInstance3D at 32.600,2.900,-16.000>], [<SpotLight3D at 49.600,2.800,-5.000>, <MeshInstance3D at 49.600,2.900,-5.000>], [<OmniLight3D at 40.500,2.340,-15.000>, <MeshInstance3D at 40.500,2.440,-15.000>], [<SpotLight3D at 17.000,3.400,-41.600>, <MeshInstance3D at 17.000,3.500,-41.600>], [<SpotLight3D at 12.400,3.200,-52.000>, <MeshInstance3D at 12.400,3.300,-52.000>], [<SpotLight3D at 31.600,3.200,-52.000>, <MeshInstance3D at 31.600,3.300,-52.000>], [<SpotLight3D at 8.000,5.200,0.450>, <MeshInstance3D at 8.000,5.300,0.450>], [<OmniLight3D at 7.500,3.250,-10.000>, <MeshInstance3D at 7.500,3.350,-10.000>], [<OmniLight3D at 7.500,3.250,-24.000>, <MeshInstance3D at 7.500,3.350,-24.000>], [<SpotLight3D at 0.000,3.300,-3.450>, <MeshInstance3D at 0.000,3.400,-3.450>], [<SpotLight3D at 9.500,6.000,-10.000>, <MeshInstance3D at 9.500,6.100,-10.000>], [<SpotLight3D at 31.500,6.000,-20.000>, <MeshInstance3D at 31.500,6.100,-20.000>], [<SpotLight3D at 20.000,7.000,-25.600>, <MeshInstance3D at 20.000,7.100,-25.600>], [<SpotLight3D at 15.000,3.300,-26.500>, <MeshInstance3D at 15.000,3.400,-26.500>], [<SpotLight3D at 27.000,4.100,-26.500>, <MeshInstance3D at 27.000,4.200,-26.500>]]
+expansion|var lift_panel	<StaticBody3D at 0.150,0.000,8.600>
+expansion|var lockdown_label	<Label3D at 3.600,1.450,-12.725>
+expansion|var lockdown_panel	<StaticBody3D at 3.600,0.000,-12.850>
+expansion|var lockdown_screen	<MeshInstance3D at 3.600,1.450,-12.740>
+expansion|var steam_valve	<StaticBody3D at -6.150,0.000,-18.500>
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done	Node._on_lift_called
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var _done	false
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var _progress	0.000
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var _tick	0.000
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var active	false
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var blocked	false
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var hold_time	2.000
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var locked_text	""
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var once	true
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var prompt	"[HOLD F] CALL FREIGHT LIFT 2"
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done	Node._on_lockdown
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var _done	true
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var _progress	0.000
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var _tick	0.000
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var active	true
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var blocked	false
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var hold_time	2.500
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var locked_text	""
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var once	true
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var prompt	"[HOLD F] RELEASE CONTROL-WING LOCKDOWN"
+level|Node3D|0.000,0.000,0.000|var _nav_blocks	{blast: <StaticBody3D at 15.500,1.200,-38.000>, blast_parked: <StaticBody3D at 18.250,1.200,-37.700>}
+level|Node3D|0.000,0.000,0.000|var beacon	<OmniLight3D at 0.900,3.000,9.700>
+level|Node3D|0.000,0.000,0.000|var bed_table	{antechamber: ["Rev_Small", "", (0.000,0.000,0.000), 0.000], control: ["Rev_Small", "ambience_control", (27.000,3.000,-33.000), -15.500], core: ["Rev_Hall", "ambience_core", (22.000,5.000,-52.000), -7.500], corridor: ["Rev_Small", "ambience_facility", (7.500,2.500,-15.000), -20.000], crawl: ["Rev_Small", "", (0.000,0.000,0.000), 0.000], dock: ["Rev_Dock", "ambience_dock", (8.000,3.000,7.000), -19.000], hall: ["Rev_Hall", "ambience_hall", (20.000,4.000,-14.000), -11.000], office: ["Rev_Small", "electric_buzz_loop", (0.500,3.200,-8.000), -20.500], passage: ["Rev_Small", "", (0.000,0.000,0.000), 0.000], pump: ["Rev_Hall", "ambience_pump", (-15.000,3.000,-16.000), -8.000], servers: ["Rev_Servers", "ambience_servers", (15.000,1.500,-32.000), -17.500], switchgear: ["Rev_Hall", "ambience_switchgear", (41.000,4.000,-16.000), -9.500], tunnel: ["Rev_Small", "", (0.000,0.000,0.000), 0.000]}
+level|Node3D|0.000,0.000,0.000|var console	<Node3D at 27.000,0.000,-37.000>
+level|Node3D|0.000,0.000,0.000|var cover_props	[AABB(3.396, 0, 4.593, 1.2080002, 0.8, 0.8130002), AABB(11.093, 0, 5.396, 0.8129997, 0.8, 1.2080002), AABB(7, 0, 3.2, 2, 1.0539999, 0.5999999), AABB(14.31, 0.0020000003, 1.71, 0.5799999, 0.87600005, 0.5799999), AABB(1.9100001, 0.0020000003, 0.51, 0.5799999, 0.87600005, 0.58000004), AABB(10.093, 0, 9.896, 0.8129997, 0.8, 1.2080002), AABB(8.325001, 0, -14.75, 0.5249996, 1.9000001, 0.5), AABB(6.443, 0, -20.104, 0.8130002, 0.8, 1.2080002), AABB(6.15, 0, -25.75, 0.5250001, 1.9000001, 0.5), AABB(-3.304, -0.00026606786, -10.404, 1.6079999, 1.200266, 0.80800056), AABB(0.696, -0.00026606786, -10.404, 1.6079999, 1.200266, 0.80800056), AABB(-3.304, -0.00026606786, -6.404, 1.6079999, 1.200266, 0.8079996), AABB(4.781, 0, -12.503, 1.019, 2, 0.6060009), AABB(15, 0, -9.6, 8, 3.2, 3.2), AABB(15, 0, -16.6, 8, 3.2, 3.2), AABB(26, 0, -24.5, 4, 3.5, 4), AABB(11.5, 0, -5.8, 2, 1.0539999, 0.6000004), AABB(27.7, 0, -6, 0.5999985, 1.0539999, 2), AABB(11.7, 0, -20.5, 0.6000004, 1.0539999, 2), AABB(24.896, 0, -12.407, 1.2080002, 0.8, 0.8129997), AABB(18.593, 0, -23.104, 0.8129997, 0.8, 1.2080002), AABB(30.509998, 0.0020000003, -16.29, 0.58000183, 0.87600005, 0.5800009), AABB(10.6, 0, -30, 4, 2, 1), AABB(15.9, 0, -30, 3.3, 2, 1), AABB(10.6, 0, -33, 4, 2, 1), AABB(15.9, 0, -33, 3.3, 2, 1), AABB(10.6, 0, -36, 4, 2, 1), AABB(15.9, 0, -36, 3.3, 2, 1), AABB(26.25, 0, -37.4, 1.5, 1, 0.8), AABB(23.096, -0.00026606786, -32.804, 0.80799866, 1.200266, 1.6080017), AABB(30.096, -0.00026606786, -32.804, 0.80799866, 1.200266, 1.6080017), AABB(26, 0, -29.3, 2, 1.0539999, 0.5999985), AABB(-17.15, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-14.65, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-12.15, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-20, 0, -5.36, 8, 2.87, 0.94000006), AABB(-6.7304997, -0.1, -22.43, 0.5204997, 2.04, 0.8600006), AABB(-7.554, 4.2, -29.607, 1.2080002, 0.8000002, 0.8129997), AABB(-21.188759, 0, -11.5494585, 1.3772583, 0.8, 1.0979509), AABB(-12.5, 0, -24.8, 2, 1.0539999, 0.5999985), AABB(-7.29, 0.0020000003, -12.79, 0.5799999, 0.87600005, 0.5799999), AABB(-2.104, 0, -29.706999, 1.2080002, 0.8, 0.8129997), AABB(37.7072, -0.1, -28.509998, 3.872799, 4.2999997, 2.4199982), AABB(42.3072, -0.1, -28.509998, 3.872799, 4.2999997, 2.4199982), AABB(34.5, 0, -15.6, 4, 2.36, 1.2320004), AABB(34.5, 0, -10.632, 4, 2.36, 1.2320004), AABB(38.5, 0, -15.6, 4, 2.36, 1.2320004), AABB(38.5, 0, -10.632, 4, 2.36, 1.2320004), AABB(44.2, 0, -20, 0.5999985, 1.0539999, 2), AABB(35.396, 0, -5.407, 1.2080002, 0.8, 0.8130002), AABB(43.273422, 0, -7.1544724, 1.4526558, 0.8, 1.3080788), AABB(48.692997, 4.2, -26.104, 0.8129997, 0.8000002, 1.2080002), AABB(19, 0, -55, 6, 2, 6), AABB(14.9, 0, -48.1, 1.2, 2.6, 1.2), AABB(27.9, 0, -48.1, 1.2, 2.6, 1.2), AABB(21.4, 0, -60.1, 1.2, 2.6, 1.2), AABB(18.5, 0, -45.899998, 2, 1.0539999, 0.5999985), AABB(24.5, 0, -45.899998, 2, 1.0539999, 0.5999985), AABB(15.900001, 0, -55.5, 0.5999994, 1.0539999, 2), AABB(27.5, 0, -55.5, 0.5999985, 1.0539999, 2), AABB(12.996, 0, -60.807003, 1.2080002, 0.8, 0.8129997), AABB(29.993, 0, -44.204, 0.8129997, 0.8, 1.2080002), AABB(1.096, 0, -12.806999, 1.2080002, 0.8, 0.8129997), AABB(35.596, 0, -3.0059998, 1.2080002, 0.8, 0.81299996), AABB(22.596, 0, -27.006, 1.2080002, 0.8, 0.8129997), AABB(13.483028, -1.1793933e-07, 2.2807004, 0.63394356, 0.9304736, 0.63859963), AABB(15.2, -4.7838355e-10, 10.74, 0.6000004, 1.9, 0.9154167), AABB(-2.000001, 0, -12.569111, 2.0000005, 0.7875, 0.9472141), AABB(23.28405, 0.00080904365, -6.2097306, 0.68538666, 0.65183556, 0.40715313), AABB(13.127501, -0.0015, 4.56, 2.4449997, 2.593, 6.1060004), AABB(4.8163137, -1.3969839e-09, 0.76303506, 1.9920788, 2.16, 2.7630758), AABB(5.934778, 0, 12.434795, 1.3256297, 0.864, 0.9455395), AABB(4.84253, 0, 6.0144615, 1.3146095, 0.993, 0.97103024), AABB(25.138138, 0, -33.229786, 3.7237244, 1.22, 1.1528206)]
+level|Node3D|0.000,0.000,0.000|var doors	{D1: <Node3D at 6.790,0.000,0.000>, D10: <Node3D at 32.000,0.000,-18.710>, D11: <Node3D at 33.000,0.000,-28.710>, D2: <Node3D at 6.000,0.000,-9.210>, D3: <Node3D at 9.000,0.000,-11.710>, D4: <Node3D at 13.290,0.000,-26.000>, D5: <Node3D at 21.000,0.000,-32.710>, D6: <Node3D at 27.290,0.000,-26.000>, D7: <Node3D at 9.000,0.000,-29.710>, D8: <Node3D at -6.000,0.000,-7.710>, D9: <Node3D at 6.000,0.000,-29.210>, D9b: <Node3D at -6.000,0.000,-29.210>}
+level|Node3D|0.000,0.000,0.000|var dyn	<Node3D at 0.000,0.000,0.000>
+level|Node3D|0.000,0.000,0.000|var expansion	<object RefCounted>
+level|Node3D|0.000,0.000,0.000|var extraction_area	<Area3D at 3.000,1.500,11.800>
+level|Node3D|0.000,0.000,0.000|var extraction_pos	(3.000,0.000,11.800)
+level|Node3D|0.000,0.000,0.000|var nav	<NavigationRegion3D at 0.000,0.000,0.000>
+level|Node3D|0.000,0.000,0.000|var player_start	Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11)
+level|Node3D|0.000,0.000,0.000|var room_lights	{}
+level|Node3D|0.000,0.000,0.000|var spawns	[{group: "office", patrol: [(-3.000,0.000,-8.000), (3.500,0.000,-8.000), (3.500,0.000,-11.500), (-4.000,0.000,-11.500)], pos: (-3.000,0.000,-8.000)}, {group: "office", patrol: [], pos: (4.200,0.000,-4.200)}, {group: "corridor", patrol: [(7.500,0.000,-27.000), (7.500,0.000,-12.000)], pos: (7.500,0.000,-22.000)}, {group: "hall", patrol: [(13.000,0.000,-11.500), (24.500,0.000,-11.500), (24.500,0.000,-4.500), (13.000,0.000,-4.500)], pos: (13.000,0.000,-11.500)}, {group: "hall", patrol: [(25.000,0.000,-18.000), (12.500,0.000,-18.500), (12.500,0.000,-23.500), (24.000,0.000,-23.500)], pos: (25.000,0.000,-18.000)}, {group: "hall", patrol: [], pos: (29.000,0.000,-8.000)}, {group: "hall", patrol: [(15.500,0.000,-24.000), (22.000,0.000,-24.500)], pos: (15.500,0.000,-24.000)}, {group: "servers", patrol: [(15.300,0.000,-31.000), (15.300,0.000,-37.000), (10.000,0.000,-37.000), (10.000,0.000,-27.500), (20.000,0.000,-27.500)], pos: (15.300,0.000,-31.000)}, {group: "servers", patrol: [(19.800,0.000,-34.000), (10.200,0.000,-34.000)], pos: (19.800,0.000,-34.000)}, {group: "control", patrol: [(29.000,0.000,-35.000), (24.000,0.000,-35.000), (24.000,0.000,-28.500), (30.000,0.000,-28.500)], pos: (29.000,0.000,-35.000)}]
+relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed	Node._on_console_completed
+relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected	Node._on_console_connected
+relay_console.gd|Node3D|27.000,0.000,-37.000|var _tick	0.000
+relay_console.gd|Node3D|27.000,0.000,-37.000|var connecting	0.000
+relay_console.gd|Node3D|27.000,0.000,-37.000|var done	false
+relay_console.gd|Node3D|27.000,0.000,-37.000|var jammed	false
+relay_console.gd|Node3D|27.000,0.000,-37.000|var powered	true
+relay_console.gd|Node3D|27.000,0.000,-37.000|var progress	0.000
+relay_console.gd|Node3D|27.000,0.000,-37.000|var screen_light	<OmniLight3D at 27.000,1.400,-36.400>
+relay_console.gd|Node3D|27.000,0.000,-37.000|var unpowered_text	"CONSOLE UNPOWERED - CLOSE BOTH MAIN BREAKERS (SWITCHGEAR HALL)"
+relay_console.gd|Node3D|27.000,0.000,-37.000|var uploading	false
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|signal done	RefCounted._on_steam
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var _done	false
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var _progress	0.000
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var _tick	0.000
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var active	true
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var blocked	false
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var center	(-15.000,0.000,-16.500)
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var cooldown	0.000
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var hold_time	1.200
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var locked_text	""
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var once	false
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var prompt	"[HOLD F] STEAM PURGE - BLINDS UNITS IN THE PUMP HALL"
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var room	"pump"
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var volume	<FogVolume at -15.000,3.500,-16.500>
+terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var _read	false
+terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var lines	["PUMP 2-B: flow loss since the relay sync fault.", "Night shift sealed the office and left through the crawlway.", "If units come in, purge steam from the valve by the east door."]
+terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var title	"PUMP LOG"
+terminal.gd|StaticBody3D|1.500,0.950,-9.850|var _read	false
+terminal.gd|StaticBody3D|1.500,0.950,-9.850|var lines	["SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can."]
+terminal.gd|StaticBody3D|1.500,0.950,-9.850|var title	"SEC LOG"
+terminal.gd|StaticBody3D|15.785,1.300,3.400|var _read	false
+terminal.gd|StaticBody3D|15.785,1.300,3.400|var lines	["SHIFT LOG 22:07 - Relay Nine sync fault. Security units", "rejected manual override and sealed the control wing.", "Two techs missing. Do NOT approach the Tesla units."]
+terminal.gd|StaticBody3D|15.785,1.300,3.400|var title	"SHIFT LOG 2207"
+terminal.gd|StaticBody3D|23.500,0.950,-32.000|var _read	false
+terminal.gd|StaticBody3D|23.500,0.950,-32.000|var lines	["RELAY NINE: Sync lost 41h. Units obey the relay, not people.", "Uplink override requires 40s of uninterrupted upload.", "Expect units to converge on the console during transfer."]
+terminal.gd|StaticBody3D|23.500,0.950,-32.000|var title	"RELAY 9"
+terminal.gd|StaticBody3D|32.190,1.300,-7.000|var _read	false
+terminal.gd|StaticBody3D|32.190,1.300,-7.000|var lines	["Relay Nine opened both main breakers at 22:09.", "Relay control is on battery: no power, no uplink.", "Breaker A by the south wall, B up on the east gallery."]
+terminal.gd|StaticBody3D|32.190,1.300,-7.000|var title	"GRID LOG"

@@ -81,6 +81,11 @@ func run(m: Node) -> void:
 		await m4.combat_perf()
 	elif "--rv_fingerprint_selftest" in args:
 		await load("res://scripts/test/m52_tests.gd").new(self).fingerprint_selftest()
+	elif Array(args).any(func(a): return a.begins_with("--rv_cpstate=")):
+		await load("res://scripts/test/m52_tests.gd").new(self).checkpoint_state()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return
 	elif "--rv_state" in args:
 		await load("res://scripts/test/m52_tests.gd").new(self).component_state()
 	elif "--rv_fingerprint" in args:
