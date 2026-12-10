@@ -672,8 +672,10 @@ func _drive(target: Vector3, timeout: float, axis: String, past: float, label: S
 		if (past < 0.0 and v <= past) or (past >= 0.0 and v >= past):
 			player.bot_input.move = Vector2.ZERO
 			L("  CRAWL %-34s reached %s=%.2f in %.1f s (longest stall %.1f s) PASS" % [label, axis, v, t, worst])
+			ap.require("crawlway leg: %s" % label, true, "%.1f s, longest stall %.1f s" % [t, worst])
 			return true
 	player.bot_input.move = Vector2.ZERO
+	ap.require("crawlway leg: %s" % label, false, "stuck at %s after %.1f s" % [player.global_position.snapped(Vector3.ONE * 0.01), t])
 	L("  CRAWL %-34s FAIL: stuck at %s after %.1f s (longest stall %.1f s)" % [label, player.global_position.snapped(Vector3.ONE * 0.01), t, worst])
 	return false
 

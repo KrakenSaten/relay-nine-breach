@@ -87,6 +87,11 @@ exits non-zero unless every run ends as expected. Each run reports PASS, FAIL
 (application), INVALID (machine too slow to judge) or INCOMPLETE; only PASS
 counts. Add `-Exe <path>` to check an exported validation build.
 
+`-Set regression` (about 20 minutes) adds the level safety net: the level
+fingerprint and fixed-pose captures compared with `validation/baseline/`, runs
+with a deliberate change that must be caught, and the navigation, checkpoint,
+door and crawlway tests. See [validation/README.md](validation/README.md).
+
 ## Controls
 
 | Action | Key |
@@ -105,6 +110,7 @@ counts. Add `-Exe <path>` to check an exported validation build.
 
 * [docs/AUDIT_0.4.5.md](docs/AUDIT_0.4.5.md): independent audit of 0.4.5
 * [docs/REPORT_M51.md](docs/REPORT_M51.md): M5.1 foundation and stability; [docs/PLAN_M52.md](docs/PLAN_M52.md): scene and mission-data migration plan
+* [docs/REPORT_M52_STAGE0.md](docs/REPORT_M52_STAGE0.md): M5.2 stage 0, the level fingerprint and reference captures
 * [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design as of the first vertical slice (partly out of date, see its header)
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes

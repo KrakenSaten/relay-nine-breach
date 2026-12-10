@@ -20,3 +20,8 @@
 # Godot writes .import sidecars with LF on every platform; keep them LF so an
 # import run does not leave the working tree looking modified.
 *.import text eol=lf
+
+# Stored validation references are compared as text; keep them LF everywhere.
+validation/baseline/**/*.txt text eol=lf
+validation/baseline/**/*.json text eol=lf
+*.webp binary

@@ -126,6 +126,8 @@ func ammo_cp() -> void:
 		await W(1.6)
 		var saved := [[player.weapons[0].ammo, player.weapons[0].reserve], [player.weapons[1].ammo, player.weapons[1].reserve]]
 		L("  checkpoint '%s' saved: player %s, caches %s" % [Game.checkpoint.get("name", ""), _ammo_str(), cs.map(func(c): return c.stock_text())])
+		if not ap.require("phase A: 'objectives' checkpoint saved", Game.checkpoint.get("name", "") == "objectives", str(Game.checkpoint.get("name", "none"))):
+			return   # nothing to restore; end the run here instead of reloading
 		_set_ammo(30, 50, 15, 60)
 		await _use_cache(cs[1])
 		L("  after the checkpoint: switchgear cache %s, player %s (both must be undone by the restore)" % [cs[1].stock_text(), _ammo_str()])
@@ -137,6 +139,8 @@ func ammo_cp() -> void:
 		var got_c := cs.map(func(c): return [c.rifle, c.pistol])
 		var got_a := [[player.weapons[0].ammo, player.weapons[0].reserve], [player.weapons[1].ammo, player.weapons[1].reserve]]
 		var ok: bool = got_c == e.caches and got_a == e.ammo
+		ap.require("restore: cache stock is the saved stock", got_c == e.caches, "%s (saved %s)" % [got_c, e.caches], false)
+		ap.require("restore: player ammunition is the saved ammunition", got_a == e.ammo, "%s (saved %s)" % [got_a, e.ammo], false)
 		L("AMMO-CP phase B: caches %s (expect %s), player %s (expect %s) -> %s" % [got_c, e.caches, got_a, e.ammo, "PASS" if ok else "FAIL"])
 		await ap.shot("ammo_cp_restored")
 		L("  now saving a checkpoint with almost no ammunition (rifle 4+0, pistol 0+0)")
@@ -148,6 +152,7 @@ func ammo_cp() -> void:
 		var r: Weapon = player.weapons[0]
 		var p: Weapon = player.weapons[1]
 		var ok3: bool = r.ammo + r.reserve >= Mission.RESTORE_MIN_RIFLE and p.ammo + p.reserve >= Mission.RESTORE_MIN_PISTOL and r.ammo == 4
+		ap.require("restore floor: at least %d rifle and %d pistol rounds, loaded magazine kept" % [Mission.RESTORE_MIN_RIFLE, Mission.RESTORE_MIN_PISTOL], ok3, _ammo_str(), false)
 		L("AMMO-CP phase C (restore floor): %s -> %s (floors rifle %d, pistol %d)" % [_ammo_str(), "PASS" if ok3 else "FAIL", Mission.RESTORE_MIN_RIFLE, Mission.RESTORE_MIN_PISTOL])
 		Game.checkpoint.erase("rv_ammo_phase")
 		return

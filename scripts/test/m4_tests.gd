@@ -238,6 +238,8 @@ func checkpoint_test() -> void:
 		await W(0.25)
 		t += 0.25
 	L("  checkpoint now: %s stage=%s caps=%s" % [Game.checkpoint.get("name", "none"), Game.checkpoint.get("stage", ""), Game.checkpoint.get("flags", {}).get("caps", [])])
+	if not ap.require("phase A: 'relay core' checkpoint saved before the player dies", Game.checkpoint.get("name", "") == "relay core", str(Game.checkpoint.get("name", "none"))):
+		return   # nothing to restore; end the run here instead of reloading
 	var expect := {"stage": Game.checkpoint.stage, "alive": Game.checkpoint.bots.map(func(e): return e.id), "kills": Game.checkpoint.stats.kills, "respawn": Game.checkpoint.respawn.origin}
 	expect.alive.sort()
 	Game.checkpoint["test_expect"] = expect
@@ -245,7 +247,10 @@ func checkpoint_test() -> void:
 	player.bot_input.god = false
 	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
 	await W(3.0)
-	L("  player alive=%s state=%s" % [player.alive, Game.State.keys()[Game.state]])
+	# The death is intended here. The state is printed in lower case because an
+	# upper-case FAILED in the log is read as a failed check (validation.gd).
+	L("  player alive=%s mission state=%s" % [player.alive, String(Game.State.keys()[Game.state]).to_lower()])
+	ap.require("phase A: the player is dead and the mission has ended as lost", not player.alive and Game.state == Game.State.FAILED)
 	main.menus.open("failed")
 	await W(0.4)
 	await shot("m4_cp_failed_screen")
@@ -272,6 +277,13 @@ func _cp_phase_b(cp: Dictionary) -> void:
 	L("  nav servers->core after restore: gap=%.2f %s" % [r.gap, "OK" if r.gap < 1.0 else "BLOCKED"])
 	await shot("m4_cp_restored")
 	var pass_all: bool = m.stage == e.stage and ok_alive and lv.doors.D3.locked and m.ex.blast_door.opened and m.ex.capacitors[0].dead and not m.ex.capacitors[1].dead and Game.stats.kills == e.kills and player.alive
+	ap.require("restore: stage is the saved stage", m.stage == e.stage, "%s (saved %s)" % [m.stage, e.stage])
+	ap.require("restore: exactly the saved units are alive", ok_alive, "%d alive, %d saved" % [alive.size(), e.alive.size()])
+	ap.require("restore: D3 sealed and blast door open", lv.doors.D3.locked and m.ex.blast_door.opened)
+	ap.require("restore: capacitor 0 destroyed, capacitor 1 intact", m.ex.capacitors[0].dead and not m.ex.capacitors[1].dead)
+	ap.require("restore: kill count kept", Game.stats.kills == e.kills, "%d (saved %d)" % [Game.stats.kills, e.kills])
+	ap.require("restore: player alive", player.alive)
+	ap.require("restore: navmesh path servers -> core is open", r.gap < 1.0, "gap %.2f m" % r.gap)
 	L("CHECKPOINT RESTORE %s" % ("PASS" if pass_all else "FAIL"))
 	Game.checkpoint.erase("test_expect")
 
@@ -334,6 +346,7 @@ func nav() -> void:
 				break
 		var ok := best < 1.2
 		passed += 1 if ok else 0
+		ap.require("route traversed: %s" % r[0], ok, "closest %.2f m after %.1f s, path %.1f m" % [best, t, info.len])
 		L("  ROUTE %-42s path=%5.1f m gap=%.2f  robot %s in %.1f s (closest %.2f m, longest stall %.1f s%s)" % [r[0], info.len, info.gap, "ARRIVED" if ok else "FAILED", t, best, worst_still, (" at %s" % stall_at.snapped(Vector3.ONE * 0.1)) if worst_still > 1.0 else ""])
 		if not ok:
 			ap.teleport(b.global_position + Vector3(0, 0.05, 2.5), b.global_position + Vector3(0, 1.2, 0))
@@ -343,6 +356,7 @@ func nav() -> void:
 		main.director.bots.erase(b)
 		await W(0.2)
 	L("ROUTES %d/%d traversed" % [passed, routes.size()])
+	ap.require("all %d navigation routes traversed" % routes.size(), passed == routes.size(), "%d/%d" % [passed, routes.size()])
 	# The crawlway must stay player-only.
 	var cr := path_info(Vector3(1.5, 0, 2.0), Vector3(-10, 0, -5))
 	var through := false
@@ -359,6 +373,8 @@ func nav() -> void:
 				off += 1
 				L("  off-mesh point %s %s -> %s" % [id, p, main.director.snap(p)])
 	L("  spawn/patrol points off the navmesh: %d" % off)
+	ap.require("crawlway is not a robot path", not through, "robot path dock -> pump is %.1f m" % cr.len, false)
+	ap.require("every spawn and patrol point lies on the navmesh", off == 0, "%d off-mesh" % off, false)
 
 
 # ------------------------------------------------------------------ encounter behaviour

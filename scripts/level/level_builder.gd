@@ -33,6 +33,11 @@ var beacon: OmniLight3D
 var room_lights := {}
 var expansion: Expansion
 var _nav_blocks := {}
+## Randomness used while building (cosmetic prop variation only). A validation
+## run fixes the seed so the level it measures is the same level every time;
+## normal play keeps a fresh seed per launch, as before.
+const REFERENCE_SEED := 9
+var rng := RandomNumberGenerator.new()
 
 ## Nav-only blockers live on this physics layer: the navmesh bake sees them,
 ## the player, the robots and every gameplay ray ignore them.
@@ -40,6 +45,10 @@ const NAV_BLOCK_LAYER := 1 << 11
 
 
 func build() -> void:
+	if Game.autotest:
+		rng.seed = REFERENCE_SEED
+	else:
+		rng.randomize()
 	props_root = (load("res://assets/models/props.glb") as PackedScene).instantiate()
 	nav = NavigationRegion3D.new()
 	nav.name = "NavRegion"

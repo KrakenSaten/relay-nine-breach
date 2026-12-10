@@ -135,16 +135,30 @@ structure or behaviour, never both.
 
 ### Stage 0: safety net
 
-* Add the fingerprint mode, the deterministic capture mode and an image
-  comparison step to `tools/validate.ps1`.
-* Seed every random call the builders make, so the level is reproducible.
-* Bring the legacy modes listed under "Behaviour" into the runner.
+**Done in v0.5.1 + stage 0; see `docs/REPORT_M52_STAGE0.md`.** As built:
 
-Acceptance:
-* Two consecutive runs of the unchanged game give identical fingerprints.
-* Two consecutive deterministic capture sets differ by less than a threshold
-  set from those two runs (expected: near zero).
-* The extended validation set passes on the unchanged game.
+* `--rv_fingerprint` writes the level fingerprint and compares it with
+  `validation/baseline/substation_9b/fingerprint.txt` (19 sections, about
+  2,900 lines, exact match; a numeric tolerance option exists for stage 1).
+* `--rv_golden` takes 18 level-only captures covering every room and compares
+  them with the stored references. Two departures from the outline above,
+  both forced by measurement: the poses are a new set (the 13 `--compare`
+  poses do not cover the M4 rooms and include actors), and SDFGI is switched
+  off in the capture profile because it does not render repeatably.
+* The level build draws its one random value from a seeded generator during
+  validation runs; normal play is unchanged.
+* `tools/validate.ps1 -Set regression` runs the M5.1 set, the fingerprint and
+  golden comparisons twice each, seven deliberate-change runs that must fail,
+  and the navigation, checkpoint (three kinds), door and crawlway tests.
+
+Acceptance, as met:
+* Two consecutive fingerprint runs of the unchanged game match the stored
+  fingerprint exactly.
+* Two consecutive golden runs match the stored captures within thresholds
+  derived from eight repeat runs, and every deliberate visible change exceeds
+  them.
+* The regression set passes on the unchanged game, in the editor and in an
+  exported validation build.
 
 ### Stage 1: freeze the level into a scene
 
