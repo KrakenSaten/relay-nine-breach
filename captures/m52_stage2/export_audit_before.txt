@@ -1,0 +1,61 @@
+Export audit of the stage 2 project with the stage 1 export filter (before the exclusions were added):
+
+export audit (preset "Windows Release")
+  project files considered: 1028   reachable by the shipped game: 967
+  exported but not reachable: 44 files, 28.8 MiB in the export
+      16.00 MiB     3  assets/textures/book_pattern
+      12.01 MiB    27  assets/models/ph
+       0.55 MiB     4  assets/models/meshes
+       0.20 MiB     1  assets/decals/scorch_1.png
+       0.04 MiB     1  assets/decals/puddle_1_rough.png
+       0.00 MiB     3  assets/models/materials
+       0.00 MiB     1  assets/models/m4_kit.glb
+       0.00 MiB     1  assets/models/env_kit.glb
+       0.00 MiB     1  assets/models/control_kit.glb
+       0.00 MiB     1  assets/models/dock_kit.glb
+       0.00 MiB     1  assets/models/props.glb
+    res://assets/decals/puddle_1_rough.png
+    res://assets/decals/scorch_1.png
+    res://assets/models/control_kit.glb
+    res://assets/models/dock_kit.glb
+    res://assets/models/env_kit.glb
+    res://assets/models/m4_kit.glb
+    res://assets/models/materials/korean_fire_extinguisher_01/korean_fire_extinguisher_01_body.tres
+    res://assets/models/materials/korean_fire_extinguisher_01/korean_fire_extinguisher_01_glass.tres
+    res://assets/models/materials/korean_fire_extinguisher_01/korean_fire_extinguisher_01_paper.tres
+    res://assets/models/meshes/env_kit/env_kit_junction_box_body.res
+    res://assets/models/meshes/env_kit/env_kit_sign_plate_body.res
+    res://assets/models/meshes/korean_fire_extinguisher_01/korean_fire_extinguisher_01_02_low.res
+    res://assets/models/meshes/m4_kit/m4_kit_grate_floor_2_body.res
+    res://assets/models/ph/SchoolChair_01.glb
+    res://assets/models/ph/barrel_03.glb
+    res://assets/models/ph/cardboard_box_01.glb
+    res://assets/models/ph/fire_alarm.glb
+    res://assets/models/ph/hand_truck.glb
+    res://assets/models/ph/hanging_industrial_lamp.glb
+    res://assets/models/ph/industrial_wall_lamp.glb
+    res://assets/models/ph/korean_fire_extinguisher_01.glb
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_arm_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_diff_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_body_nor_gl_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_arm_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_diff_1k.png
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_glass_nor_gl_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_arm_1k.jpg
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_diff_1k.png
+    res://assets/models/ph/korean_fire_extinguisher_01_korean_fire_extinguisher_01_paper_nor_gl_1k.jpg
+    res://assets/models/ph/ladder_sectioned_01.glb
+    res://assets/models/ph/metal_office_desk.glb
+    res://assets/models/ph/metal_tool_chest.glb
+    res://assets/models/ph/modular_electric_cables.glb
+    res://assets/models/ph/modular_industrial_pipes_01.glb
+    res://assets/models/ph/power_box_01.glb
+    res://assets/models/ph/security_camera_02.glb
+    res://assets/models/ph/utility_box_01.glb
+    res://assets/models/ph/utility_box_02.glb
+    res://assets/models/ph/worn_metal_rack.glb
+    res://assets/models/props.glb
+    res://assets/textures/book_pattern/albedo.jpg
+    res://assets/textures/book_pattern/arm.jpg
+    res://assets/textures/book_pattern/normal.jpg
+  nothing the game can reach is excluded
