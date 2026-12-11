@@ -61,7 +61,11 @@ func run(m: Node) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var args := OS.get_cmdline_user_args()
 	var m4 = load("res://scripts/test/m4_tests.gd").new(self)
-	if "--m4mission" in args:
+	if "--rv_mission_fixture" in args:
+		await load("res://scripts/test/mission_tests.gd").new(self).fixture()
+	elif "--rv_mission_def" in args:
+		await load("res://scripts/test/mission_tests.gd").new(self).definition()
+	elif "--m4mission" in args:
 		await m4.mission()
 	elif "--m4cp" in args:
 		await m4.checkpoint_test()
@@ -439,9 +443,9 @@ func _autotest() -> void:
 	await shot("11_control")
 	# Hack flow (M4: lockdown + power are prerequisites; shortcut logged)
 	L("SHORTCUT: M4 lockdown and breakers completed by signal (see --m4mission for the real interactions)")
-	main.mission.ex.lockdown_panel.done.emit()
-	main.mission.ex.breakers[0].done.emit()
-	main.mission.ex.breakers[1].done.emit()
+	main.level.expansion.lockdown_panel.done.emit()
+	main.level.expansion.breakers[0].done.emit()
+	main.level.expansion.breakers[1].done.emit()
 	await _wait(0.5)
 	teleport(Vector3(27.0, 0.05, -35.6), Vector3(27.0, 1.1, -37.0))
 	player.bot_input.interact = true
@@ -537,9 +541,9 @@ func _bench() -> void:
 	var duration := 24.0
 	if "--bench-path=m4" in OS.get_cmdline_user_args():
 		# M4 route: corridor -> tunnel -> pump -> office -> hall -> switchgear -> control -> servers -> core
-		main.mission.ex.lockdown_panel.done.emit()
+		main.level.expansion.lockdown_panel.done.emit()
 		main.level.nav_unblock("blast")
-		main.mission.ex.blast_door.open_now(true)
+		main.level.expansion.blast_door.open_now(true)
 		path = [Vector3(8, 0.05, 11), Vector3(7.5, 0.05, 1.0), Vector3(7.5, 0.05, -28.5), Vector3(-7.0, 0.05, -28.5), Vector3(-15, 0.05, -22), Vector3(-15, 0.05, -10),
 			Vector3(-7.0, 0.05, -7.0), Vector3(0, 0.05, -8), Vector3(7.5, 0.05, -10.5), Vector3(20, 0.05, -14), Vector3(30.5, 0.05, -18), Vector3(36, 0.05, -18),
 			Vector3(44, 0.05, -12), Vector3(36, 0.05, -26.5), Vector3(27, 0.05, -29), Vector3(20, 0.05, -32), Vector3(15.5, 0.05, -34.5), Vector3(15.5, 0.05, -39.5),

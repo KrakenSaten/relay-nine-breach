@@ -8,12 +8,15 @@ var director: Director
 var hud: CanvasLayer
 var menus: CanvasLayer
 var env: Environment
-var mission: Mission
+var mission: MissionRunner
+var mission_def: MissionDef
 var _flicker := []
 var _end_t := -1.0
 
 
-## The facility: Godot scenes, edited in the editor. This is what the game loads.
+## The mission the game plays: a MissionDef, which names its level scene.
+const DEFAULT_MISSION := "res://scenes/levels/substation_9b/substation_9b_mission.tres"
+## Where the legacy conversion tool writes the facility's scenes.
 const BAKED_LEVEL := "res://scenes/levels/substation_9b/substation_9b.tscn"
 ## Legacy tooling, present in the project but never in an export: the code
 ## that originally built the facility (`--level=procedural`, for comparison
@@ -28,9 +31,17 @@ func _ready() -> void:
 	var legacy := ResourceLoader.exists(LEGACY_BUILDER)
 	var baking := "--bake-level" in args and legacy and ResourceLoader.exists(LEVEL_BAKER)
 	var mode := "baked"
+	var mission_path := DEFAULT_MISSION
 	for a in args:
 		if a.begins_with("--level="):
 			mode = a.get_slice("=", 1)
+		elif a.begins_with("--mission=") and Game.autotest:
+			mission_path = a.get_slice("=", 1)   # validation runs only: a test mission
+	mission_def = load(mission_path) as MissionDef
+	if mission_def == null:
+		push_error("no mission definition at %s" % mission_path)
+		get_tree().quit(3)
+		return
 	if (mode == "procedural" or "--bake-level" in args) and not legacy:
 		push_error("the legacy level builder is not part of this build; only the scene-based level can be loaded")
 		get_tree().quit(3)
@@ -42,7 +53,7 @@ func _ready() -> void:
 		level.set("reference_build", baking)
 	else:
 		mode = "baked"
-		level = (load(BAKED_LEVEL) as PackedScene).instantiate()
+		level = (load(mission_def.level_scene) as PackedScene).instantiate()
 	level.name = "Level"
 	add_child(level)
 	level.build()
@@ -54,10 +65,11 @@ func _ready() -> void:
 		var code: int = baker.bake(level, BAKED_LEVEL)
 		get_tree().quit(code)
 		return
-	mission = Mission.new()
+	mission = MissionRunner.new()
 	mission.name = "Mission"
 	add_child(mission)
-	mission.setup(self, level)   # applies checkpoint world state before the bake
+	mission.setup(self, level, mission_def)   # applies checkpoint world state before the bake
+	mission.completed.connect(func(): _end_t = 1.5)
 	Fx.setup(self)
 	# Heightfield so debris particles land on floors and props.
 	var hf := GPUParticlesCollisionHeightField3D.new()

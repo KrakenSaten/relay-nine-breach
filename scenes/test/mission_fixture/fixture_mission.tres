@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="2_stage"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="3_trigger"]
+[ext_resource type="Script" path="res://scripts/mission/mission_spawn.gd" id="4_spawn"]
+[ext_resource type="Script" path="res://scripts/mission/mission_wave.gd" id="5_wave"]
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="6_checkpoint"]
+
+[sub_resource type="Resource" id="stage_reach"]
+script = ExtResource("2_stage")
+id = "reach"
+objective = "USE THE PANEL"
+objective_at = "station:panel"
+goals = Array[String](["panel_used"])
+next = "clear"
+
+[sub_resource type="Resource" id="stage_clear"]
+script = ExtResource("2_stage")
+id = "clear"
+objective = "CLEAR THE BAY"
+objective_at = "spawn:guard"
+goals = Array[String](["guard_down"])
+next = "out"
+
+[sub_resource type="Resource" id="stage_out"]
+script = ExtResource("2_stage")
+id = "out"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="trigger_panel"]
+script = ExtResource("3_trigger")
+id = "panel_used"
+station = "panel"
+
+[sub_resource type="Resource" id="trigger_guard"]
+script = ExtResource("3_trigger")
+id = "guard_down"
+kind = 2
+units = Array[String](["guard"])
+stage = "clear"
+
+[sub_resource type="Resource" id="spawn_guard"]
+script = ExtResource("4_spawn")
+id = "guard"
+leash = 4.0
+
+[sub_resource type="Resource" id="wave_guard"]
+script = ExtResource("5_wave")
+on = "stage:clear"
+delay = 0.5
+units = Array[String](["guard"])
+label = "guard"
+
+[sub_resource type="Resource" id="checkpoint_inside"]
+script = ExtResource("6_checkpoint")
+name = "inside"
+on = "stage:clear"
+delay = 0.2
+only_in_stage = "clear"
+respawn_marker = "respawn/inside"
+label = "cp_inside"
+
+[resource]
+script = ExtResource("1_def")
+id = "mission_fixture"
+title = "Test fixture: panel, then one guard"
+level_scene = "res://scenes/test/mission_fixture/fixture_level.tscn"
+first_stage = "reach"
+stages = Array[ExtResource("2_stage")]([SubResource("stage_reach"), SubResource("stage_clear"), SubResource("stage_out")])
+triggers = Array[ExtResource("3_trigger")]([SubResource("trigger_panel"), SubResource("trigger_guard")])
+roster = Array[ExtResource("4_spawn")]([SubResource("spawn_guard")])
+waves = Array[ExtResource("5_wave")]([SubResource("wave_guard")])
+checkpoints = Array[ExtResource("6_checkpoint")]([SubResource("checkpoint_inside")])

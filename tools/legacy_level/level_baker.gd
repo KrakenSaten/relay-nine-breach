@@ -604,15 +604,13 @@ func _after_replacement(root: Node) -> void:
 # ------------------------------------------------------------------ level data as nodes
 func _level_data_nodes(lv: Node3D, level: Level) -> void:
 	var markers := _container(lv, "Markers")
-	var places := [["player_start", level.player_start], ["extraction", Transform3D(Basis(), level.extraction_pos)], ["core_center", Transform3D(Basis(), level.expansion.core_center)]]
-	for i in level.expansion.alarm_points.size():
-		places.append(["alarm/%d" % i, Transform3D(Basis(), level.expansion.alarm_points[i])])
-	for p in places:
+	for id in level.markers:
 		var m := LevelMarker.new()
-		m.id = p[0]
-		m.name = String(p[0]).replace("/", "_").to_pascal_case()
+		m.id = id
+		m.data = level.marker_data.get(id, {}).duplicate()
+		m.name = String(id).replace("/", "_").to_pascal_case()
 		_adopt(markers, m, lv)
-		m.transform = p[1]
+		m.transform = level.markers[id]
 	var cover := _container(lv, "Cover")
 	for i in level.cover_props.size():
 		var a: AABB = level.cover_props[i]
@@ -628,6 +626,15 @@ func _level_data_nodes(lv: Node3D, level: Level) -> void:
 		var sp := SpawnPoint.new()
 		sp.name = "Post_%02d_%s" % [i, s.group]
 		sp.group = s.group
+		sp.patrol.assign(s.patrol)
+		_adopt(spawns, sp, lv)
+		sp.position = s.pos
+	for id in level.spawn_points:
+		var s: Dictionary = level.spawn_points[id]
+		var sp := SpawnPoint.new()
+		sp.name = "Spawn_%s" % id
+		sp.id = id
+		sp.facing = s.face
 		sp.patrol.assign(s.patrol)
 		_adopt(spawns, sp, lv)
 		sp.position = s.pos

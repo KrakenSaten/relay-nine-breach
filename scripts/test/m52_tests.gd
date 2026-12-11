@@ -651,7 +651,7 @@ func checkpoint_state() -> void:
 		# beacons at the level a restore sets, so the dump does not depend on timing.
 		m.set_process(false)
 		if Game.emergency:
-			m._emergency_lighting(true)
+			m.logic._emergency_lighting(true)
 		# After a lighting change the mission nudges each reflection probe by
 		# 2 mm, one every 0.12 s, to make it capture again, and a probe can be
 		# nudged more than once. How far each has moved by now is a matter of
@@ -689,7 +689,7 @@ func checkpoint_state() -> void:
 		return
 	L("CHECKPOINT STATE '%s' phase A: play to the checkpoint, die, restart" % which)
 	await ap._wait(3.0)
-	var caches: Array = m.ex.caches
+	var caches: Array = m.level.expansion.caches
 	caches[0].rifle = 37
 	caches[0].pistol = 11
 	caches[0].refresh()
@@ -697,10 +697,10 @@ func checkpoint_state() -> void:
 	caches[2].pistol = 0
 	caches[2].refresh()
 	# As a completed hold leaves a station: marked used, then the signal.
-	m.ex.lockdown_panel._done = true
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel._done = true
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	if which != "objectives":
 		await ap._wait(1.2)
 		lv.console.uploading = true
@@ -712,7 +712,7 @@ func checkpoint_state() -> void:
 			t0 += 0.25
 		if which == "extraction":
 			await ap._wait(4.0)
-			for c in m.ex.capacitors:
+			for c in m.level.expansion.capacitors:
 				c.destroy()
 	var t := 0.0
 	while Game.checkpoint.get("name", "") != which and t < 30.0:

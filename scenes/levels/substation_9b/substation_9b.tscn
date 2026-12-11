@@ -173,6 +173,115 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7)
 script = ExtResource("87_pqkfl")
 id = "alarm/5"
 
+[node name="Beacon0" type="Marker3D" parent="Markers" unique_id=1462005795]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 5.2, 0.45)
+script = ExtResource("87_pqkfl")
+id = "beacon/0"
+data = {
+"mount": 0.3
+}
+
+[node name="Beacon1" type="Marker3D" parent="Markers" unique_id=903340022]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -10)
+script = ExtResource("87_pqkfl")
+id = "beacon/1"
+data = {
+"omni": true
+}
+
+[node name="Beacon2" type="Marker3D" parent="Markers" unique_id=1073486818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -24)
+script = ExtResource("87_pqkfl")
+id = "beacon/2"
+data = {
+"omni": true
+}
+
+[node name="Beacon3" type="Marker3D" parent="Markers" unique_id=670309064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -3.45)
+script = ExtResource("87_pqkfl")
+id = "beacon/3"
+data = {
+"mount": 0.3
+}
+
+[node name="Beacon4" type="Marker3D" parent="Markers" unique_id=1688446576]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6, -10)
+script = ExtResource("87_pqkfl")
+id = "beacon/4"
+data = {
+"mount": 0.35
+}
+
+[node name="Beacon5" type="Marker3D" parent="Markers" unique_id=1642598316]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 6, -20)
+script = ExtResource("87_pqkfl")
+id = "beacon/5"
+
+[node name="Beacon6" type="Marker3D" parent="Markers" unique_id=169181920]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 7, -25.6)
+script = ExtResource("87_pqkfl")
+id = "beacon/6"
+data = {
+"mount": 0.25
+}
+
+[node name="Beacon7" type="Marker3D" parent="Markers" unique_id=1383482130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.3, -26.5)
+script = ExtResource("87_pqkfl")
+id = "beacon/7"
+data = {
+"mount": 0.35
+}
+
+[node name="Beacon8" type="Marker3D" parent="Markers" unique_id=1507979277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.1, -26.5)
+script = ExtResource("87_pqkfl")
+id = "beacon/8"
+data = {
+"mount": 0.35
+}
+
+[node name="DispatchSwitchgear" type="Marker3D" parent="Markers" unique_id=2076974893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -16)
+script = ExtResource("87_pqkfl")
+id = "dispatch/switchgear"
+
+[node name="DispatchDock" type="Marker3D" parent="Markers" unique_id=1435570006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8.8)
+script = ExtResource("87_pqkfl")
+id = "dispatch/dock"
+
+[node name="RespawnRelayCore" type="Marker3D" parent="Markers" unique_id=740750074]
+transform = Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 25, 0.05, -29)
+script = ExtResource("87_pqkfl")
+id = "respawn/relay_core"
+
+[node name="RespawnExtraction" type="Marker3D" parent="Markers" unique_id=1158508362]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.05, -40.6)
+script = ExtResource("87_pqkfl")
+id = "respawn/extraction"
+
+[node name="LiftMotor" type="Marker3D" parent="Markers" unique_id=1402755853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 12)
+script = ExtResource("87_pqkfl")
+id = "lift/motor"
+
+[node name="LiftArrive" type="Marker3D" parent="Markers" unique_id=796569383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12)
+script = ExtResource("87_pqkfl")
+id = "lift/arrive"
+
+[node name="ArcTransformer0" type="Marker3D" parent="Markers" unique_id=653578221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 4.3, -27.6)
+script = ExtResource("87_pqkfl")
+id = "arc/transformer/0"
+
+[node name="ArcTransformer1" type="Marker3D" parent="Markers" unique_id=542165202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6)
+script = ExtResource("87_pqkfl")
+id = "arc/transformer/1"
+
 [node name="Cover" type="Node3D" parent="." unique_id=1714168775]
 
 [node name="Cover_000_dock" type="Node3D" parent="Cover" unique_id=115861980]
@@ -604,6 +713,167 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -35)
 script = ExtResource("89_oc0f5")
 group = "control"
 patrol = Array[Vector3]([Vector3(29, 0, -35), Vector3(24, 0, -35), Vector3(24, 0, -28.5), Vector3(30, 0, -28.5)])
+
+[node name="Spawn_o1" type="Marker3D" parent="Spawns" unique_id=127157139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -8)
+script = ExtResource("89_oc0f5")
+id = "o1"
+patrol = Array[Vector3]([Vector3(-3, 0, -8), Vector3(3.5, 0, -8), Vector3(3.5, 0, -11.3), Vector3(-4, 0, -11.3)])
+
+[node name="Spawn_o2" type="Marker3D" parent="Spawns" unique_id=415174370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.2)
+script = ExtResource("89_oc0f5")
+id = "o2"
+facing = Vector3(-1, 0, -0.3)
+
+[node name="Spawn_c1" type="Marker3D" parent="Spawns" unique_id=219470457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -22)
+script = ExtResource("89_oc0f5")
+id = "c1"
+patrol = Array[Vector3]([Vector3(7.5, 0, -27), Vector3(7.5, 0, -12)])
+
+[node name="Spawn_h1" type="Marker3D" parent="Spawns" unique_id=764049232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, -11.5)
+script = ExtResource("89_oc0f5")
+id = "h1"
+patrol = Array[Vector3]([Vector3(13, 0, -11.5), Vector3(24.5, 0, -11.5), Vector3(24.5, 0, -4.5), Vector3(13, 0, -4.5)])
+
+[node name="Spawn_h2" type="Marker3D" parent="Spawns" unique_id=1246219124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, -18)
+script = ExtResource("89_oc0f5")
+id = "h2"
+patrol = Array[Vector3]([Vector3(25, 0, -18), Vector3(12.5, 0, -18.5), Vector3(12.5, 0, -23.5), Vector3(24, 0, -23.5)])
+
+[node name="Spawn_h3" type="Marker3D" parent="Spawns" unique_id=71168556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 0, -9.2)
+script = ExtResource("89_oc0f5")
+id = "h3"
+facing = Vector3(-1, 0, 0)
+
+[node name="Spawn_h4" type="Marker3D" parent="Spawns" unique_id=672537310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, -24)
+script = ExtResource("89_oc0f5")
+id = "h4"
+patrol = Array[Vector3]([Vector3(15.5, 0, -24), Vector3(22, 0, -24.5)])
+
+[node name="Spawn_s1" type="Marker3D" parent="Spawns" unique_id=1005146089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3, 0, -31)
+script = ExtResource("89_oc0f5")
+id = "s1"
+patrol = Array[Vector3]([Vector3(15.3, 0, -31), Vector3(15.3, 0, -36.6), Vector3(10, 0, -36.6), Vector3(10, 0, -27.5), Vector3(20, 0, -27.5)])
+
+[node name="Spawn_s2" type="Marker3D" parent="Spawns" unique_id=223052541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8, 0, -34)
+script = ExtResource("89_oc0f5")
+id = "s2"
+patrol = Array[Vector3]([Vector3(19.8, 0, -34), Vector3(10.2, 0, -34)])
+
+[node name="Spawn_k1" type="Marker3D" parent="Spawns" unique_id=138019273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -35)
+script = ExtResource("89_oc0f5")
+id = "k1"
+patrol = Array[Vector3]([Vector3(29, 0, -35), Vector3(24, 0, -35), Vector3(24, 0, -28.5), Vector3(30, 0, -28.5)])
+
+[node name="Spawn_p1" type="Marker3D" parent="Spawns" unique_id=233784778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.2, -28.8)
+script = ExtResource("89_oc0f5")
+id = "p1"
+facing = Vector3(0, 0, 1)
+
+[node name="Spawn_p2" type="Marker3D" parent="Spawns" unique_id=183594922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -12)
+script = ExtResource("89_oc0f5")
+id = "p2"
+patrol = Array[Vector3]([Vector3(-20, 0, -12), Vector3(-8.4, 0, -12), Vector3(-8.4, 0, -23), Vector3(-20, 0, -23)])
+
+[node name="Spawn_g1" type="Marker3D" parent="Spawns" unique_id=2104190066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, -5.2)
+script = ExtResource("89_oc0f5")
+id = "g1"
+facing = Vector3(0, 0, -1)
+
+[node name="Spawn_g2" type="Marker3D" parent="Spawns" unique_id=553197602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, -12.5)
+script = ExtResource("89_oc0f5")
+id = "g2"
+facing = Vector3(-1, 0, 0)
+
+[node name="Spawn_g3" type="Marker3D" parent="Spawns" unique_id=2109745898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 4.2, -17)
+script = ExtResource("89_oc0f5")
+id = "g3"
+facing = Vector3(-1, 0, -0.2)
+
+[node name="Spawn_d1" type="Marker3D" parent="Spawns" unique_id=1546771715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.55, 0, -6)
+script = ExtResource("89_oc0f5")
+id = "d1"
+facing = Vector3(-1, 0, 0)
+
+[node name="Spawn_d2" type="Marker3D" parent="Spawns" unique_id=2136418430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.55, 0, -12.4)
+script = ExtResource("89_oc0f5")
+id = "d2"
+facing = Vector3(-1, 0, 0)
+
+[node name="Spawn_u1" type="Marker3D" parent="Spawns" unique_id=806542037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -36.8)
+script = ExtResource("89_oc0f5")
+id = "u1"
+
+[node name="Spawn_u2" type="Marker3D" parent="Spawns" unique_id=2055074399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -27.8)
+script = ExtResource("89_oc0f5")
+id = "u2"
+
+[node name="Spawn_u3" type="Marker3D" parent="Spawns" unique_id=1304904700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -20)
+script = ExtResource("89_oc0f5")
+id = "u3"
+
+[node name="Spawn_k2" type="Marker3D" parent="Spawns" unique_id=704857788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, -51)
+script = ExtResource("89_oc0f5")
+id = "k2"
+facing = Vector3(0, 0, 1)
+
+[node name="Spawn_k3" type="Marker3D" parent="Spawns" unique_id=930093157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -51)
+script = ExtResource("89_oc0f5")
+id = "k3"
+facing = Vector3(-0.3, 0, 1)
+
+[node name="Spawn_k4" type="Marker3D" parent="Spawns" unique_id=285936720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -57.2)
+script = ExtResource("89_oc0f5")
+id = "k4"
+facing = Vector3(0, 0, 1)
+
+[node name="Spawn_x1" type="Marker3D" parent="Spawns" unique_id=1092513524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44, 0, -17)
+script = ExtResource("89_oc0f5")
+id = "x1"
+
+[node name="Spawn_x2" type="Marker3D" parent="Spawns" unique_id=527716113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -6)
+script = ExtResource("89_oc0f5")
+id = "x2"
+
+[node name="Spawn_x3" type="Marker3D" parent="Spawns" unique_id=1731059260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 8)
+script = ExtResource("89_oc0f5")
+id = "x3"
+facing = Vector3(-1, 0, 0)
+
+[node name="Spawn_l1" type="Marker3D" parent="Spawns" unique_id=544255935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -9)
+script = ExtResource("89_oc0f5")
+id = "l1"
+
+[node name="Spawn_l2" type="Marker3D" parent="Spawns" unique_id=1132236526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, -16)
+script = ExtResource("89_oc0f5")
+id = "l2"
 
 [node name="Ambience" type="Node3D" parent="." unique_id=1393608094]
 

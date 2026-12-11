@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/baked_level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="2_room"]
+[ext_resource type="Script" path="res://scripts/level/components/level_marker.gd" id="3_marker"]
+[ext_resource type="Script" path="res://scripts/level/components/spawn_point.gd" id="4_spawn"]
+[ext_resource type="PackedScene" path="res://scenes/components/door.tscn" id="5_door"]
+[ext_resource type="PackedScene" path="res://scenes/components/lockdown_panel.tscn" id="6_panel"]
+
+[sub_resource type="BoxShape3D" id="shape_floor"]
+size = Vector3(12.4, 0.2, 12.4)
+
+[sub_resource type="BoxMesh" id="mesh_floor"]
+size = Vector3(12.4, 0.2, 12.4)
+
+[sub_resource type="BoxShape3D" id="shape_wall_x"]
+size = Vector3(12.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_wall_x"]
+size = Vector3(12.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape_wall_z"]
+size = Vector3(0.2, 3, 12)
+
+[sub_resource type="BoxMesh" id="mesh_wall_z"]
+size = Vector3(0.2, 3, 12)
+
+[sub_resource type="BoxShape3D" id="shape_partition"]
+size = Vector3(5.3, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="mesh_partition"]
+size = Vector3(5.3, 3, 0.2)
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1_level")
+nav_source_group = "level_nav_source"
+
+[node name="NavRegion" type="NavigationRegion3D" parent="."]
+
+[node name="Dynamic" type="Node3D" parent="."]
+
+[node name="bay" type="Node3D" parent="."]
+script = ExtResource("2_room")
+room_name = "bay"
+bounds = AABB(-6.2, -1, -6.2, 12.4, 5, 12.4)
+
+[node name="Static" type="Node3D" parent="bay" groups=["level_nav_source"]]
+
+[node name="Floor" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/Floor"]
+shape = SubResource("shape_floor")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/Floor"]
+mesh = SubResource("mesh_floor")
+
+[node name="WallNorth" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -6.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/WallNorth"]
+shape = SubResource("shape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/WallNorth"]
+mesh = SubResource("mesh_wall_x")
+
+[node name="WallSouth" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 6.1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/WallSouth"]
+shape = SubResource("shape_wall_x")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/WallSouth"]
+mesh = SubResource("mesh_wall_x")
+
+[node name="WallWest" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/WallWest"]
+shape = SubResource("shape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/WallWest"]
+mesh = SubResource("mesh_wall_z")
+
+[node name="WallEast" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/WallEast"]
+shape = SubResource("shape_wall_z")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/WallEast"]
+mesh = SubResource("mesh_wall_z")
+
+[node name="PartitionWest" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.36, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/PartitionWest"]
+shape = SubResource("shape_partition")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/PartitionWest"]
+mesh = SubResource("mesh_partition")
+
+[node name="PartitionEast" type="StaticBody3D" parent="bay/Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.36, 1.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="bay/Static/PartitionEast"]
+shape = SubResource("shape_partition")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="bay/Static/PartitionEast"]
+mesh = SubResource("mesh_partition")
+
+[node name="Dynamic" type="Node3D" parent="bay"]
+
+[node name="Door_D1" parent="bay/Dynamic" instance=ExtResource("5_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71, 0, 0)
+width = 1.42
+metadata/level_refs = ["level/doors/D1"]
+
+[node name="Panel" parent="bay/Dynamic" instance=ExtResource("6_panel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5.98)
+prompt = "[HOLD F] USE THE PANEL"
+hold_time = 1.0
+metadata/level_refs = ["station/panel"]
+
+[node name="Fixtures" type="Node3D" parent="bay"]
+
+[node name="Lamp" type="OmniLight3D" parent="bay/Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+light_energy = 2.0
+omni_range = 12.0
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="PlayerStart" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4)
+script = ExtResource("3_marker")
+id = "player_start"
+
+[node name="RespawnInside" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -2)
+script = ExtResource("3_marker")
+id = "respawn/inside"
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Spawn_guard" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3.5)
+script = ExtResource("4_spawn")
+id = "guard"
+facing = Vector3(1, 0, 1)

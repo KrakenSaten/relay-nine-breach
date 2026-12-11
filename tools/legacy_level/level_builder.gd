@@ -76,6 +76,8 @@ func build() -> void:
 	markers = {"player_start": player_start, "extraction": Transform3D(Basis(), extraction_pos), "core_center": Transform3D(Basis(), ex.core_center)}
 	for i in ex.alarm_points.size():
 		markers["alarm/%d" % i] = Transform3D(Basis(), ex.alarm_points[i])
+	# ... and the places the mission refers to by name.
+	load("res://tools/legacy_level/mission_places.gd").apply(self)
 	# Source scenes were only templates for duplication; free them now so
 	# nothing out-of-tree survives until engine teardown.
 	if props_root:

@@ -29,6 +29,10 @@ var doors := {}
 var cover_props: Array = []   # AABBs for cover generation
 var spawns: Array = []        # {pos, patrol, group}
 var markers := {}             # id -> Transform3D (see marker())
+var marker_data := {}         # id -> Dictionary: what a marker carries besides its place
+var spawn_points := {}        # id -> {pos, face, patrol} (see spawn_point())
+var stations := {}            # id -> Node: mission objects by a free name (see station())
+var areas := {}               # id -> Area3D (see area())
 var console: Node3D
 var player_start := Transform3D(Basis(), Vector3(8, 0.05, 11))
 var extraction_pos := Vector3(3.0, 0, 11.8)
@@ -281,6 +285,8 @@ func door_ids() -> Array:
 ## "steam_valve", "blast_door", or an indexed one such as "breakers/0",
 ## "capacitors/2", "caches/1".
 func station(id: String) -> Node:
+	if stations.has(id):
+		return stations[id]
 	if id == "console":
 		return console
 	if expansion == null:
@@ -293,7 +299,39 @@ func station(id: String) -> Node:
 	return v as Node
 
 
-## A named place: "player_start", "extraction", "core_center", "alarm/<n>".
+## Where a unit of a mission's roster stands: {pos, face, patrol}. `face` is
+## Vector3.ZERO when the post has no facing of its own; `patrol` is the route
+## in level space, empty for a unit that stands. Empty when there is none.
+func spawn_point(id: String) -> Dictionary:
+	return spawn_points.get(id, {})
+
+
+## A named volume the mission watches: "extraction".
+func area(id: String) -> Area3D:
+	if areas.has(id):
+		return areas[id]
+	return extraction_area if id == "extraction" else null
+
+
+func has_marker(id: String) -> bool:
+	return markers.has(id)
+
+
+## Ids of the markers "<prefix>/0", "<prefix>/1", ... in order.
+func marker_series(prefix: String) -> Array:
+	var out: Array = []
+	while markers.has("%s/%d" % [prefix, out.size()]):
+		out.append("%s/%d" % [prefix, out.size()])
+	return out
+
+
+## What a marker carries besides its place (LevelMarker.data).
+func marker_info(id: String) -> Dictionary:
+	return marker_data.get(id, {})
+
+
+## A named place: "player_start", "extraction", "core_center", "alarm/<n>",
+## and whatever else the level's LevelMarker nodes declare.
 func marker(id: String) -> Transform3D:
 	if markers.has(id):
 		return markers[id]

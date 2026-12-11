@@ -1,0 +1,141 @@
+# Missions as data
+
+Since M5.2 stage 3 a mission is three things:
+
+| What | Where | Holds |
+|---|---|---|
+| `MissionDef` (a resource) | beside its level, e.g. `scenes/levels/substation_9b/substation_9b_mission.tres` | stages, triggers, roster, waves, checkpoints, starting variables, tunables |
+| `MissionScript` (optional) | beside it, e.g. `substation_9b_mission.gd` | the set pieces only this mission has |
+| `MissionRunner` | `scripts/mission/mission_runner.gd` | the machinery; the same for every mission |
+
+The level owns every coordinate. A mission names places; it never contains one.
+
+## How a mission moves
+
+1. A **trigger** fires.
+2. The mission's script hears it first (`on_trigger`) and can refuse it
+   (`accept_trigger`).
+3. **Waves** and **checkpoints** that follow that trigger are run, or queued
+   if they have a delay.
+4. If the trigger is a **goal** of the current stage and all goals of the
+   stage have now fired, the **next stage** is entered. Entering stage `x`
+   fires the built-in trigger `stage:x`, so waves and checkpoints can follow
+   a stage as well.
+
+A stage marked `ends_mission` completes the mission when it is entered.
+
+## The definition
+
+Open the `.tres` in the Godot inspector. Each list holds small resources.
+
+**Stages** (`MissionStage`)
+
+| Field | Meaning |
+|---|---|
+| `id` | name of the stage |
+| `game_state` | `Game.State` to switch to on entry; -1 leaves it |
+| `objective`, `objective_at`, `objective_offset` | text and place of the objective. Leave the text empty when the script writes it (a count, a timer) |
+| `objective_on_entry` | off when the script shows something else first |
+| `goals` | trigger ids; all must fire while this stage is current |
+| `next` | the stage that follows |
+| `ends_mission` | entering it completes the mission |
+
+**Triggers** (`MissionTrigger`)
+
+| Kind | Fires when | Fields |
+|---|---|---|
+| `STATION_SIGNAL` | a station of the level emits a signal | `station`, `signal_name` |
+| `AREA_HOLD` | the living player has stayed inside an area for `seconds` | `area`, `seconds`, `hold_text`, `stage` |
+| `UNITS_DOWN` | every listed unit that was spawned is dead | `units`, `stage` |
+| `TIMER` | `seconds` after `stage` was entered | `seconds`, `stage` |
+| `SCRIPT` | the script calls `runner.fire("<id>")` | |
+
+`stage` restricts a trigger to one stage; area holds, unit counts and timers
+need it.
+
+**Roster** (`MissionSpawn`): `id`, `point` (a spawn point of the level;
+defaults to the id), `at_start`, `leash` (holds its post within this many
+metres; 0 roams), `dormant`, `hunt`.
+
+**Waves** (`MissionWave`): `on` (a trigger id or `stage:<id>`), `delay`,
+`units`, `order` (`NONE`, `ALERT`, `HUNT`, `HUNT_HUNTERS`) and `order_at`,
+plus optional conditions checked when the wave is due (`only_in_game_state`,
+`only_in_stage`).
+
+**Checkpoints** (`MissionCheckpoint`): `name`, `on`, `delay`,
+`only_in_stage`, and `respawn_marker` (a level marker; its rotation is the
+way the player faces). Without a marker the restart is where the player
+stood at the save.
+
+**Variables** are the mission's own state (`runner.flags`), saved with every
+checkpoint. **Tunables** are named numbers the script reads.
+`restore_min_ammo` is the least ammunition a restart gives per weapon slot.
+
+## Places
+
+Wherever a field asks for a place:
+
+| Written as | Is |
+|---|---|
+| `station:<id>` | a mission object of the level (`Level.station`) |
+| `marker:<id>` | a `LevelMarker` node (`Level.marker`) |
+| `spawn:<id>` | a `SpawnPoint` node with that id (`Level.spawn_point`) |
+| `area:<id>` | a volume (`Level.area`) |
+| `player` | where the player is at that moment |
+
+In the level scene:
+
+* a **marker** is a `LevelMarker` node (`Markers/…`) with an `id`; `data`
+  holds anything else code needs to know about the place;
+* a **spawn point** is a `SpawnPoint` node (`Spawns/…`) with an `id`, a
+  `facing` and a `patrol` route;
+* a **station** is any node carrying the meta `level_refs` with a tag
+  `station/<id>` (Substation 9-B's own objects keep their original tags and
+  are known as `console`, `lockdown_panel`, `breakers/0`, …);
+* an **area** is an `Area3D` tagged `area/<id>`.
+
+## The script
+
+A script extends `MissionScript` and overrides only what it needs:
+
+| Hook | When |
+|---|---|
+| `setup()` | once, level loaded, nothing spawned or restored yet |
+| `accept_trigger(id)` | a trigger is about to fire; `false` drops it |
+| `on_trigger(id)` | a trigger fired |
+| `on_progress(stage)` | a goal was met and others remain |
+| `on_stage_entered(stage)` | after the stage's objective is shown, before its waves |
+| `refresh_objective(quiet)` | the stage has no objective text |
+| `process_always(delta)`, `process_active(delta)` | every frame; every frame of play |
+| `on_restore_world(cp)`, `on_resume(cp)`, `on_stage_resumed(stage)` | restart from a checkpoint: before the navigation bake; once the player exists; when the saved stage is current again |
+
+The runner offers the script: `fire`, `queue(seconds, callable, label)`,
+`spawn`, `hunt`, `dispatch`, `alive`, `place`, `show_objective`,
+`set_stage`, `save_checkpoint`, and `flags`, `bots`, `specs`, `def`.
+
+A script belongs to one level and may know its stations and markers by
+name. It holds no coordinates. `scripts/mission/` and `scripts/core/` hold
+no facility position at all.
+
+## Checking a definition
+
+`MissionRunner.validate()` lists everything a definition refers to that the
+definition or the level does not have. `--rv_mission_def` runs it on the
+shipped mission and on five deliberately broken copies.
+
+## A mission that is not Substation 9-B
+
+`scenes/test/mission_fixture/` is a test fixture: one room, one door, one
+panel, one spawn point, and a two-stage mission with no script. It is played
+to completion by `--rv_mission_fixture`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Only mission-*
+```
+
+It is in the validation export and not in the release export
+(`export_presets.cfg`, `scenes/test/*`).
+
+A mission is chosen by `main.gd` (`DEFAULT_MISSION`); `--mission=<path>` is
+honoured in validation runs only. A mission-select screen is not part of the
+foundation work.

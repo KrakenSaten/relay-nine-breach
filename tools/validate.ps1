@@ -134,8 +134,23 @@ if ($Set -eq 'regression') {
     # Node-count lines of the census that differ between the two levels for
     # structural reasons, with the exact difference each must show, and the one
     # state line that differs by design (docs/REPORT_M52_STAGE2.md, section 4).
-    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:28',
+    # Since stage 3 the level also holds the mission's 45 named places (17
+    # markers, 28 spawn points) as Marker3D nodes: 28 + 45 = 73.
+    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:73',
                  '--fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table')
+    # Since stage 3 the mission's stations are connected to the mission runner's
+    # one trigger handler instead of nine handlers of the old mission script.
+    # These nine "what is this signal connected to" lines therefore differ from
+    # every reference recorded before stage 3 and are reported, not judged,
+    # against those (docs/REPORT_M52_STAGE3.md); the references of the
+    # scene-based level hold the new values and are compared in full.
+    $rewired = @(
+        'breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done', 'breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done',
+        'capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed', 'capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed',
+        'capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed',
+        'hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done', 'hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done',
+        'relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed', 'relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected'
+    ) | ForEach-Object { "--fp_ignore=state:$_" }
     $runs += ,@('fingerprint-comparer', @('--rv_fingerprint_selftest'), 0, 'PASS')
     if ($Level -eq 'baked') {
         $fp = @('--rv_fingerprint', "--baseline=$ref/fingerprint.txt")
@@ -169,7 +184,7 @@ if ($Set -eq 'regression') {
             $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2]), 0, 'PASS')
         }
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..3]), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..3] + $rewired), 0, 'PASS')
         }
     } else {
         # The level built in code (legacy tooling, editor only), against the
@@ -179,11 +194,11 @@ if ($Set -eq 'regression') {
         # stage 0 file is compared as "nothing of it missing or changed".
         $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt", '--reference_is_subset')
         $gold = @('--rv_golden', "--golden=$ref0/golden")
-        $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt") + '--reference_is_subset'), 0, 'PASS')
+        $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt", '--reference_is_subset') + $rewired), 0, 'PASS')
         $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
         $runs += ,@('golden-1', $gold, 0, 'PASS')
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", @("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1"), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1") + $rewired), 0, 'PASS')
         }
     }
     foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim', 'collider_shift') {
@@ -191,6 +206,12 @@ if ($Set -eq 'regression') {
     }
     foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim') {
         $runs += ,@("detect-golden-$k", ($gold + "--perturb=$k"), 1, 'FAIL')
+    }
+    # The mission as data (stage 3): the shipped definition against its level,
+    # and the same runner on a level and a mission that are not Substation 9-B.
+    $runs += ,@('mission-definition', @('--rv_mission_def'), 0, 'PASS')
+    if ($Level -eq 'baked') {
+        $runs += ,@('mission-fixture', @('--mission=res://scenes/test/mission_fixture/fixture_mission.tres', '--rv_mission_fixture'), 0, 'PASS')
     }
     $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')

@@ -10,6 +10,7 @@ extends Level
 ##
 ##   rooms            RoomVolume nodes, registered in their stored order
 ##   markers          LevelMarker nodes: named places ("player_start", ...)
+##   spawn points     SpawnPoint nodes with an id: where a mission's units stand
 ##   cover            CoverSource nodes, in scene order
 ##   garrison posts   SpawnPoint nodes, in scene order
 ##   ambience         AudioBed nodes; the players are created at run time
@@ -74,6 +75,10 @@ func build() -> void:
 	cover_props.clear()
 	spawns.clear()
 	markers.clear()
+	marker_data.clear()
+	spawn_points.clear()
+	stations.clear()
+	areas.clear()
 	bed_table.clear()
 	var refs: Array = []
 	var lit: Array = []
@@ -93,9 +98,14 @@ func build() -> void:
 		elif n is CoverSource:
 			cover_props.append(n.aabb())
 		elif n is SpawnPoint:
-			spawns.append(n.spec())
+			if n.id != "":
+				spawn_points[n.id] = n.point()
+			else:
+				spawns.append(n.spec())
 		elif n is LevelMarker:
 			markers[n.id] = n.global_transform
+			if not n.data.is_empty():
+				marker_data[n.id] = n.data
 		elif n is AudioBed:
 			bed_table[n.room] = ["", n.stream, n.global_position, n.volume_db]
 		if n.has_meta(COSMETIC_YAW) and not Game.autotest:
@@ -137,9 +147,16 @@ func _tag(tag: String, scene_index: int, n: Node) -> Array:
 	return ["~%08d" % scene_index, tag, n]
 
 
-## "level/console", "level/doors/D1", "ex/breakers/0", "ex/emergency_lights/2/1"
+## "level/console", "level/doors/D1", "ex/breakers/0", "ex/emergency_lights/2/1";
+## "station/<id>" and "area/<id>" name a node freely (Level.station, Level.area).
 func _assign(ref: String, n: Node) -> void:
 	var parts := ref.split("/")
+	if parts[0] == "station":
+		stations[ref.substr(8)] = n
+		return
+	if parts[0] == "area":
+		areas[ref.substr(5)] = n
+		return
 	var target: Object = self if parts[0] == "level" else expansion
 	if parts.size() == 2:
 		target.set(parts[1], n)

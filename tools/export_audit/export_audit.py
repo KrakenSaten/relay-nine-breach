@@ -35,7 +35,7 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SHIPPED_SCRIPT_DIRS = ['scripts']
-NOT_SHIPPED = ['scripts/test/']
+NOT_SHIPPED = ['scripts/test/', 'scenes/test/']
 # Excluded on purpose although their folder is reached: the separate
 # ambient-occlusion, roughness and metal maps of a texture set are sources of
 # its packed arm.jpg. MatLib loads albedo, arm and normal only.
