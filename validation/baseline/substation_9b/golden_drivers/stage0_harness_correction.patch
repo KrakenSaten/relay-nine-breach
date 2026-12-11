@@ -1,0 +1,56 @@
+diff --git a/scripts/test/m52_tests.gd b/scripts/test/m52_tests.gd
+index b01864d..48b5c33 100644
+--- a/scripts/test/m52_tests.gd
++++ b/scripts/test/m52_tests.gd
+@@ -266,12 +266,51 @@ func _enter_deterministic() -> Camera3D:
+ 	main.add_child(cam)
+ 	cam.make_current()
+ 	ap.get_tree().paused = true              # doors, audio beds, mission timers: stopped
++	if "--golden_shadows=uniform" in OS.get_cmdline_user_args():
++		# As in the later harness: every shadow gets the same-sized slot.
++		for q in 4:
++			vp.set_positional_shadow_atlas_quadrant_subdiv(q, Viewport.SHADOW_ATLAS_QUADRANT_SUBDIV_16)
++	# Harness correction of M5.2 stage 3, applied to the stage 0 code only to
++	# record its reference set: the reflection probes capture again from
++	# nothing inside the capture profile, and a pose is held for at least
++	# 0.8 s before it is captured.
++	if not ("--golden_shadows=uniform" in OS.get_cmdline_user_args()):
++		# A light keeps the shadow slot it was first given, and which slot that
++		# is depends on what the player's camera saw before this profile took
++		# over, and for how long. Emptying the atlas hands the slots out again
++		# for the capture camera's own fixed sequence of poses. (Not needed, and
++		# not done, when every slot has the same size.)
++		var atlas := vp.positional_shadow_atlas_size
++		vp.positional_shadow_atlas_size = atlas / 2
++		await _frames(2)
++		vp.positional_shadow_atlas_size = atlas
++		await _frames(2)
++	var probes: Array = main.level.find_children("*", "ReflectionProbe", true, false)
++	var shown: Array = []
++	for rp in probes:
++		if rp.visible:
++			shown.append(rp)
++			rp.visible = false
++	await _frames(4)
++	for rp in shown:
++		rp.visible = true
++	await _frames(shown.size() * 12 + 30)
++	L("  %d reflection probes captured again inside the capture profile" % shown.size())
+ 	return cam
+ 
+ 
+ func _capture(cam: Camera3D, pose: Array) -> Image:
+ 	cam.global_transform = Transform3D(Basis(), pose[1]).looking_at(pose[2], Vector3.UP)
++	var held_since := Time.get_ticks_msec()
+ 	await _frames(SETTLE_FRAMES)
++	# The renderer moves a light to a better-fitting shadow slot only once its
++	# slot is half a second old, by the clock. 150 frames take about that long
++	# on this machine, so whether a pose was captured before or after such a
++	# move used to depend on the frame rate of the moment. Hold every pose
++	# well past that, then let the moved shadows be drawn.
++	while Time.get_ticks_msec() - held_since < 800:
++		await _frames(1)
++	await _frames(12)
+ 	await RenderingServer.frame_post_draw
+ 	var img: Image = main.get_viewport().get_texture().get_image()
+ 	img.convert(Image.FORMAT_RGB8)

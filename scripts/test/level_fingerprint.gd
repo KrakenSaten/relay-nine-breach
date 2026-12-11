@@ -348,14 +348,14 @@ func _markers() -> void:
 
 
 func _mission() -> void:
-	var m: Mission = main.mission
+	var m: MissionRunner = main.mission
 	for id in m.specs:
 		var s: Dictionary = m.specs[id]
 		var vals: Array = v3(s.pos) + v3(s.face) + [float(s.leash)]
 		for p in s.patrol:
 			vals += v3(p)
-		_add("mission_spawns", "%s|dormant=%s|hunt=%s|patrol=%d|start=%s" % [id, s.dormant, s.hunt, s.patrol.size(), id in Mission.START_SET], vals)
-	_add("mission_spawns", "_tunables|lift=%s|board=%s|restore_rifle=%d|restore_pistol=%d|upload=%s|connect=%s" % [num(Mission.LIFT_TIME), num(Mission.BOARD_TIME), Mission.RESTORE_MIN_RIFLE, Mission.RESTORE_MIN_PISTOL, num(main.level.console.UPLOAD_TIME), num(main.level.console.CONNECT_TIME)])
+		_add("mission_spawns", "%s|dormant=%s|hunt=%s|patrol=%d|start=%s" % [id, s.dormant, s.hunt, s.patrol.size(), id in main.mission.start_set], vals)
+	_add("mission_spawns", "_tunables|lift=%s|board=%s|restore_rifle=%d|restore_pistol=%d|upload=%s|connect=%s" % [num(main.mission.def.tunable("lift_time")), num(main.mission.def.tunable("board_time")), main.mission.def.restore_min_ammo[0], main.mission.def.restore_min_ammo[1], num(main.level.console.UPLOAD_TIME), num(main.level.console.CONNECT_TIME)])
 
 
 func _cover() -> void:

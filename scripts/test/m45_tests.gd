@@ -17,7 +17,7 @@ var ap
 var main
 var menus
 var br: Briefing
-var m: Mission
+var m: MissionRunner
 
 
 func _init(autopilot) -> void:
@@ -142,7 +142,7 @@ func _phase_a() -> void:
 	var est := 0
 	for r in br.intel.counts:
 		est += br.intel.counts[r][0] + br.intel.counts[r][1]
-	check("threat estimate matches the start roster", est == Mission.START_SET.size(), "%d units" % est)
+	check("threat estimate matches the start roster", est == main.mission.start_set.size(), "%d units" % est)
 	if "--brief_quick" in OS.get_cmdline_user_args():
 		return
 	# Mouse hover: a task row lights its markers on the map.
@@ -205,8 +205,8 @@ func _phase_a() -> void:
 	await W(0.3)
 	check("ESC backs out to the game", menus.screen == "" and Game.is_active())
 	L("SCRIPTED: lockdown panel and breaker A `done` signals emitted (no walking)")
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
 	await W(1.5)
 	await key(KEY_ESCAPE)
 	await W(0.3)

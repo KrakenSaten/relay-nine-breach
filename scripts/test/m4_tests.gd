@@ -11,7 +11,7 @@ extends RefCounted
 var ap
 var main
 var player: Player
-var m: Mission
+var m: MissionRunner
 var lv: Level
 
 
@@ -82,7 +82,7 @@ func fire_at(target: Vector3, secs: float, until: Callable) -> void:
 func _ids_alive() -> Array:
 	var out := []
 	for id in m.bots:
-		if m._alive(id):
+		if m.alive(id):
 			out.append(id)
 	out.sort()
 	return out
@@ -129,8 +129,8 @@ func mission() -> void:
 	await shot("m4_01_lockdown_released")
 	# --- Objective B: two main breakers (switchgear hall)
 	await hold_at(Vector3(41.0, 0.05, -3.35), Vector3(41.0, 1.3, -2.15), 2.2)
-	L("BREAKER A: power=%d thrown=%s" % [m.flags.power, m.ex.breakers[0].thrown])
-	ap.require("objective 02: breaker A closed", m.flags.power >= 1 and m.ex.breakers[0].thrown, "power=%d" % m.flags.power)
+	L("BREAKER A: power=%d thrown=%s" % [m.flags.power, m.level.expansion.breakers[0].thrown])
+	ap.require("objective 02: breaker A closed", m.flags.power >= 1 and m.level.expansion.breakers[0].thrown, "power=%d" % m.flags.power)
 	await shot("m4_02_breaker_a")
 	await hold_at(Vector3(48.75, 4.25, -20.0), Vector3(49.85, 5.5, -20.0), 2.2)
 	L("BREAKER B: power=%d stage=%s console powered=%s objective='%s'" % [m.flags.power, m.stage, lv.console.powered, Game.objective_text])
@@ -147,16 +147,16 @@ func mission() -> void:
 	L("TIME SKIP: console progress forced to 0.98 to reach the complication")
 	lv.console.progress = 0.98
 	await W(1.6)
-	L("COMPLICATION: stage=%s state=%s emergency=%s alarms=%d" % [m.stage, Game.State.keys()[Game.state], Game.emergency, m._alarms.size()])
+	L("COMPLICATION: stage=%s state=%s emergency=%s alarms=%d" % [m.stage, Game.State.keys()[Game.state], Game.emergency, m.logic._alarms.size()])
 	ap.require("objective 03: upload complete -> complication (stage 'core', state CORE, emergency on)", m.stage == "core" and Game.state == Game.State.CORE and Game.emergency, "stage=%s state=%s" % [m.stage, Game.State.keys()[Game.state]])
 	await shot("m4_04_complication_control")
 	await W(1.5)
-	L("  D3 locked=%s reason='%s'  d1 dormant=%s d2 dormant=%s  core defenders=%s" % [lv.doors.D3.locked, lv.doors.D3.lock_reason, m.bots.d1.is_dormant() if m._alive("d1") else "dead", m.bots.d2.is_dormant() if m._alive("d2") else "dead", [m._alive("k2"), m._alive("k3"), m._alive("k4")]])
+	L("  D3 locked=%s reason='%s'  d1 dormant=%s d2 dormant=%s  core defenders=%s" % [lv.doors.D3.locked, lv.doors.D3.lock_reason, m.bots.d1.is_dormant() if m.alive("d1") else "dead", m.bots.d2.is_dormant() if m.alive("d2") else "dead", [m.alive("k2"), m.alive("k3"), m.alive("k4")]])
 	await wait_bake()
 	ap.teleport(Vector3(15.5, 0.05, -33.2), Vector3(15.5, 1.7, -38.0))
 	await W(2.2)
-	L("  blast door opened=%s" % m.ex.blast_door.opened)
-	ap.require("complication: D3 sealed and blast door open", lv.doors.D3.locked and m.ex.blast_door.opened)
+	L("  blast door opened=%s" % m.level.expansion.blast_door.opened)
+	ap.require("complication: D3 sealed and blast door open", lv.doors.D3.locked and m.level.expansion.blast_door.opened)
 	await shot("m4_05_blast_door_open")
 	r = path_info(Vector3(15, 0, -31), Vector3(22, 0, -46))
 	L("nav servers->core: len=%.1f gap=%.2f %s" % [r.len, r.gap, "OK" if r.gap < 1.0 else "BLOCKED"])
@@ -168,7 +168,7 @@ func mission() -> void:
 	# --- Core: three capacitor stacks
 	var vant := [[Vector3(16.3, 0.05, -41.2), 0], [Vector3(24.0, 0.05, -44.3), 1], [Vector3(26.6, 0.05, -58.2), 2]]
 	for v in vant:
-		var cap: M4Objects.CapacitorStack = m.ex.capacitors[v[1]]
+		var cap: M4Objects.CapacitorStack = m.level.expansion.capacitors[v[1]]
 		var aimp := cap.global_position + Vector3(0, 1.3, 0)
 		ap.teleport(v[0], aimp)
 		await W(0.3)
@@ -179,20 +179,20 @@ func mission() -> void:
 			await W(0.4)
 			await shot("m4_06_core_overload")
 	await W(6.0)
-	L("CORE DOWN: stage=%s state=%s hall lit=%s dock lit=%s lift panel active=%s objective='%s'" % [m.stage, Game.State.keys()[Game.state], Game.rooms.hall.lit, Game.rooms.dock.lit, m.ex.lift_panel.active, Game.objective_text])
-	ap.require("core down: stage 'extract', state EXTRACT, lift panel active", m.stage == "extract" and Game.state == Game.State.EXTRACT and m.ex.lift_panel.active, "stage=%s state=%s" % [m.stage, Game.State.keys()[Game.state]])
+	L("CORE DOWN: stage=%s state=%s hall lit=%s dock lit=%s lift panel active=%s objective='%s'" % [m.stage, Game.State.keys()[Game.state], Game.rooms.hall.lit, Game.rooms.dock.lit, m.level.expansion.lift_panel.active, Game.objective_text])
+	ap.require("core down: stage 'extract', state EXTRACT, lift panel active", m.stage == "extract" and Game.state == Game.State.EXTRACT and m.level.expansion.lift_panel.active, "stage=%s state=%s" % [m.stage, Game.State.keys()[Game.state]])
 	await shot("m4_07_core_dead")
 	await W(4.0)
 	L("checkpoint: %s  alive units: %s" % [Game.checkpoint.get("name", "none"), _ids_alive()])
 	ap.require("checkpoint 'relay core' saved", Game.checkpoint.get("name", "") == "relay core", str(Game.checkpoint.get("name", "none")))
 	# --- Extraction: call the lift, hold, board
 	await hold_at(Vector3(1.25, 0.05, 8.6), Vector3(0.3, 1.1, 8.6), 2.5)
-	L("LIFT CALLED: stage=%s lift_t=%.1f" % [m.stage, m._lift_t])
-	ap.require("objective 04: lift called (stage 'lift', countdown running)", m.stage == "lift" and m._lift_t > 0.0, "stage=%s lift_t=%.1f" % [m.stage, m._lift_t])
+	L("LIFT CALLED: stage=%s lift_t=%.1f" % [m.stage, m.logic._lift_t])
+	ap.require("objective 04: lift called (stage 'lift', countdown running)", m.stage == "lift" and m.logic._lift_t > 0.0, "stage=%s lift_t=%.1f" % [m.stage, m.logic._lift_t])
 	await W(5.0)
 	await shot("m4_08_hold_the_dock")
 	L("TIME SKIP: lift countdown forced to 1 s")
-	m._lift_t = 1.0
+	m.logic._lift_t = 1.0
 	await W(1.6)
 	L("LIFT ARRIVED: stage=%s objective='%s'" % [m.stage, Game.objective_text])
 	ap.require("objective 04: lift arrived (stage 'board')", m.stage == "board", "stage=%s" % m.stage)
@@ -213,14 +213,14 @@ func checkpoint_test() -> void:
 	L("CHECKPOINT TEST phase A: reach the relay-core checkpoint, then die")
 	await W(3.0)
 	L("SHORTCUT: objectives completed by emitting the station signals (interaction itself is covered by --m4mission)")
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	await W(1.5)
 	L("  checkpoint after objectives: %s" % Game.checkpoint.get("name", "none"))
 	# Kill two garrison units before the next checkpoint: they must stay dead.
 	for id in ["h1", "c1"]:
-		if m._alive(id):
+		if m.alive(id):
 			m.bots[id].take_damage(9999.0, "torso", m.bots[id].global_position, Vector3.FORWARD, Vector3.UP, player)
 	lv.console.uploading = true
 	lv.console.connected.emit()
@@ -232,7 +232,7 @@ func checkpoint_test() -> void:
 		await W(0.25)
 		t += 0.25
 	await W(4.0)
-	m.ex.capacitors[0].destroy()
+	m.level.expansion.capacitors[0].destroy()
 	t = 0.0
 	while Game.checkpoint.get("name", "") != "relay core" and t < 15.0:
 		await W(0.25)
@@ -267,8 +267,8 @@ func _cp_phase_b(cp: Dictionary) -> void:
 	var alive := _ids_alive()
 	var ok_alive: bool = alive == e.alive
 	L("  stage=%s (expect %s) state=%s" % [m.stage, e.stage, Game.State.keys()[Game.state]])
-	L("  D3 locked=%s blast door open=%s emergency=%s D5 locked=%s console done=%s" % [lv.doors.D3.locked, m.ex.blast_door.opened, Game.emergency, lv.doors.D5.locked, lv.console.done])
-	L("  capacitors dead=%s flags=%s" % [m.ex.capacitors.map(func(c): return c.dead), m.flags.caps])
+	L("  D3 locked=%s blast door open=%s emergency=%s D5 locked=%s console done=%s" % [lv.doors.D3.locked, m.level.expansion.blast_door.opened, Game.emergency, lv.doors.D5.locked, lv.console.done])
+	L("  capacitors dead=%s flags=%s" % [m.level.expansion.capacitors.map(func(c): return c.dead), m.flags.caps])
 	L("  units alive=%s match=%s" % [alive, ok_alive])
 	if not ok_alive:
 		L("  expected units=%s" % [e.alive])
@@ -276,11 +276,11 @@ func _cp_phase_b(cp: Dictionary) -> void:
 	var r := path_info(Vector3(15, 0, -31), Vector3(22, 0, -46))
 	L("  nav servers->core after restore: gap=%.2f %s" % [r.gap, "OK" if r.gap < 1.0 else "BLOCKED"])
 	await shot("m4_cp_restored")
-	var pass_all: bool = m.stage == e.stage and ok_alive and lv.doors.D3.locked and m.ex.blast_door.opened and m.ex.capacitors[0].dead and not m.ex.capacitors[1].dead and Game.stats.kills == e.kills and player.alive
+	var pass_all: bool = m.stage == e.stage and ok_alive and lv.doors.D3.locked and m.level.expansion.blast_door.opened and m.level.expansion.capacitors[0].dead and not m.level.expansion.capacitors[1].dead and Game.stats.kills == e.kills and player.alive
 	ap.require("restore: stage is the saved stage", m.stage == e.stage, "%s (saved %s)" % [m.stage, e.stage])
 	ap.require("restore: exactly the saved units are alive", ok_alive, "%d alive, %d saved" % [alive.size(), e.alive.size()])
-	ap.require("restore: D3 sealed and blast door open", lv.doors.D3.locked and m.ex.blast_door.opened)
-	ap.require("restore: capacitor 0 destroyed, capacitor 1 intact", m.ex.capacitors[0].dead and not m.ex.capacitors[1].dead)
+	ap.require("restore: D3 sealed and blast door open", lv.doors.D3.locked and m.level.expansion.blast_door.opened)
+	ap.require("restore: capacitor 0 destroyed, capacitor 1 intact", m.level.expansion.capacitors[0].dead and not m.level.expansion.capacitors[1].dead)
 	ap.require("restore: kill count kept", Game.stats.kills == e.kills, "%d (saved %d)" % [Game.stats.kills, e.kills])
 	ap.require("restore: player alive", player.alive)
 	ap.require("restore: navmesh path servers -> core is open", r.gap < 1.0, "gap %.2f m" % r.gap)
@@ -291,9 +291,9 @@ func _cp_phase_b(cp: Dictionary) -> void:
 # ------------------------------------------------------------------ navigation
 func nav() -> void:
 	L("M4 NAV TEST: late-game topology (lockdown released, blast door open); test units drive each route")
-	m.ex.lockdown_panel.done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
 	lv.nav_unblock("blast")
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	lv.rebake()
 	await wait_bake()
 	_remove_bots()
@@ -470,23 +470,23 @@ func spots() -> void:
 		await shot(p[0])
 	player.bot_input.crouch_set = false
 	await W(0.6)
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	for p in [["m4s_14_core_from_antechamber", Vector3(17.0, 0.05, -40.8), Vector3(22.0, 3.2, -52.0)],
 			["m4s_15_core_corner", Vector3(30.2, 0.05, -60.2), Vector3(20.0, 3.0, -48.0)],
 			["m4s_16_core_capacitor", Vector3(18.6, 0.05, -45.0), Vector3(15.5, 1.4, -47.5)]]:
 		ap.teleport(p[1], p[2])
 		await W(1.4)
 		await shot(p[0])
-	m._emergency_lighting(true)
+	m.logic._emergency_lighting(true)
 	for p in [["m4s_17_emergency_hall", Vector3(13.0, 0.05, -4.0), Vector3(28.0, 2.0, -12.0)], ["m4s_18_emergency_pump", Vector3(-7.5, 0.05, -25.5), Vector3(-18.0, 1.5, -12.0)]]:
 		ap.teleport(p[1], p[2])
 		await W(1.6)
 		await shot(p[0])
-	for c in m.ex.capacitors:
+	for c in m.level.expansion.capacitors:
 		c.destroy(true)
-	m.ex.core_glow.visible = false
-	m._core_dark()
-	m._blackout(true)
+	m.level.expansion.core_glow.visible = false
+	m.logic._core_dark()
+	m.logic._blackout(true)
 	ap.teleport(Vector3(18.6, 0.05, -45.0), Vector3(22.0, 2.0, -52.0))
 	await W(1.6)
 	await shot("m4s_19_core_dead_dark")
@@ -528,8 +528,8 @@ func video() -> void:
 	await W(4.5)
 	# 3. Breaker B on the switchgear gallery
 	L("CUT: switchgear gallery")
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
 	await hold_at(Vector3(48.75, 4.25, -20.0), Vector3(49.85, 5.5, -20.0), 2.0)
 	ap._look(Vector3(40.0, 1.0, -14.0))
 	await W(2.5)
@@ -543,18 +543,18 @@ func video() -> void:
 	await W(4.5)
 	# 5. Core: two stacks pre-destroyed (logged), shoot the last
 	L("CUT: core; TIME SKIP: capacitor stacks 1 and 2 destroyed by script")
-	m.ex.capacitors[0].destroy()
-	m.ex.capacitors[1].destroy()
+	m.level.expansion.capacitors[0].destroy()
+	m.level.expansion.capacitors[1].destroy()
 	ap.teleport(Vector3(26.6, 0.05, -57.6), Vector3(22.0, 1.3, -59.5))
 	await W(0.6)
-	var cap: M4Objects.CapacitorStack = m.ex.capacitors[2]
+	var cap: M4Objects.CapacitorStack = m.level.expansion.capacitors[2]
 	await fire_at(cap.global_position + Vector3(0, 1.3, 0), 9.0, func(): return cap.dead)
-	ap._look(m.ex.core_center + Vector3(0, 4.0, 0))
+	ap._look(m.level.expansion.core_center + Vector3(0, 4.0, 0))
 	await W(6.5)
 	# 6. Lift
 	L("CUT: dock; TIME SKIP: lift countdown forced to 3 s")
 	await hold_at(Vector3(1.25, 0.05, 8.6), Vector3(0.3, 1.1, 8.6), 2.5)
-	m._lift_t = 3.0
+	m.logic._lift_t = 3.0
 	ap._look(Vector3(3.0, 2.0, 12.0))
 	await W(3.8)
 	ap.teleport(Vector3(3.0, 0.1, 11.4), Vector3(8.0, 1.5, 4.0))
@@ -575,21 +575,21 @@ func perf() -> void:
 	var views := [["control", Vector3(25.0, 1.6, -29.0), Vector3(21.0, 1.2, -32.0)], ["hall", Vector3(13.0, 1.6, -4.0), Vector3(28.0, 2.0, -12.0)],
 		["pump", Vector3(-7.5, 1.6, -25.5), Vector3(-18.0, 1.5, -12.0)], ["core", Vector3(17.0, 1.6, -40.8), Vector3(22.0, 3.2, -52.0)]]
 	_freeze_bots()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	await W(4.0)
 	var states := ["normal", "emergency", "emergency_noalarm_nofoglights", "blackout"]
 	for st in states:
 		if st == "emergency":
-			m._emergency_lighting(true)
-			m._alarm(true)
+			m.logic._emergency_lighting(true)
+			m.logic._alarm(true)
 		elif st == "emergency_noalarm_nofoglights":
-			m._alarm(false)
-			for e in m.ex.emergency_lights:
+			m.logic._alarm(false)
+			for e in m.level.expansion.emergency_lights:
 				(e[0] as OmniLight3D).light_volumetric_fog_energy = 0.0
 		elif st == "blackout":
-			for e in m.ex.emergency_lights:
+			for e in m.level.expansion.emergency_lights:
 				(e[0] as OmniLight3D).light_volumetric_fog_energy = 1.5
-			m._blackout(true)
+			m.logic._blackout(true)
 		await W(2.0)
 		var row := []
 		for v in views:
@@ -635,9 +635,9 @@ func _sample(secs: float) -> Dictionary:
 
 func combat_perf() -> void:
 	L("M4 COMBAT LOAD PROBE (preset %s): all units alerted to relay control, player there (god mode)" % Settings.PRESETS[Settings.quality])
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	await W(1.5)
 	ap.teleport(Vector3(27.0, 0.05, -30.5), Vector3(21.0, 1.2, -32.0))
 	for b in main.director.bots:

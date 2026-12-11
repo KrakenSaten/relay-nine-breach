@@ -79,7 +79,7 @@ static func xz(v: Vector3) -> Vector2:
 ## Everything the briefing shows about the operation, from the live mission.
 static func gather(main: Node) -> Dictionary:
 	var level: Level = main.level
-	var mission: Mission = main.mission
+	var mission: MissionRunner = main.mission
 	var ex: ExpansionState = level.expansion
 	var rooms := []
 	for id in Game.rooms:
@@ -111,7 +111,7 @@ static func gather(main: Node) -> Dictionary:
 	# Pre-deployment estimate: the start roster at its posts and patrol starts.
 	var threats := []
 	var counts := {}
-	for id in Mission.START_SET:
+	for id in main.mission.start_set:
 		var s: Dictionary = mission.specs[id]
 		threats.append({"pos": xz(s.pos), "dormant": s.dormant})
 		var r := Game.room_at(s.pos + Vector3.UP * 0.5)

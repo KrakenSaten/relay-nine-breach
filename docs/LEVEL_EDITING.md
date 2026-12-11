@@ -55,9 +55,10 @@ for lamps) and set its properties in the inspector.
 
 ## What the mission knows by name
 
-The mission still refers to a few objects by name (doors `D1` … `D11` and `D9b`, the
+The mission refers to objects by name (doors `D1` … `D11` and `D9b`, the
 console, the lockdown panel, the breakers, the capacitor stacks, the caches,
-and some lights). A node is known under a name through its metadata
+and some lights); `docs/MISSIONS.md` describes the mission side. A node is
+known under a name through its metadata
 `level_refs`, an array of strings such as `level/doors/D3` or `ex/breakers/0`.
 The existing tags start with a running number and a bar
 (`000012|level/doors/D3`); the number keeps the order in which the old code
@@ -70,16 +71,18 @@ the scene. A new door is the exception: it needs a tag `level/doors/<id>` to
 be in the level's door list, which is what the units' door handling, the
 swing fitting at load and the briefing map read.
 
-Moving the mission itself into data (stage 3 of `docs/PLAN_M52.md`) will
-replace these tags with ids.
+A new level names its mission objects freely: a tag `station/<id>` makes a
+node `Level.station("<id>")`, and `area/<id>` makes an `Area3D`
+`Level.area("<id>")`. Substation 9-B's objects keep their original tags.
 
 ## Markers, cover, garrison posts, ambience
 
 | Node | Script | What to edit |
 |---|---|---|
-| `Markers/*` | `LevelMarker` | Position (and rotation for the player start). `id` is what code asks for: `player_start`, `extraction`, `core_center`, `alarm/0` … |
+| `Markers/*` | `LevelMarker` | A named place; `id` is what the mission asks for. Position, and rotation where a facing is used (`player_start`, `respawn/*`, the wall beacons `beacon/*`). `data` holds what else belongs to the place (`mount`, `omni` on a beacon). A series is numbered without gaps: `alarm/0`, `alarm/1` … |
 | `Cover/*` | `CoverSource` | An axis-aligned box: the node's position is its low corner, `size` its extent. Drawn in the editor only. Cover points are generated around it at load. A cover box does not follow the prop it was made for: move both. |
-| `Spawns/*` | `SpawnPoint` | The post's position, its `patrol` corners and its `group`. The mission of 0.5.1 places its units from its own table; these nodes are what stage 3 will read. |
+| `Spawns/Spawn_*` | `SpawnPoint` | Where a unit of the mission's roster stands: position, `facing`, `patrol` corners. `id` is the name the roster uses. Move the node and the unit starts there. |
+| `Spawns/Post_*` | `SpawnPoint` | The ten posts of the original garrison list (no `id`). Nothing spawns from them; they remain because the comparison with the stage 0 references counts them. |
 | `Ambience/*` | `AudioBed` | Position, `room`, `stream` (a file name in `assets/audio/` without `.wav`) and `volume_db`. |
 | `<room>/Fixtures/Reverb_<room>` | `Area3D` | The room's reverb zone. Its bus is in the node's metadata `reverb_bus` (`Rev_Small`, `Rev_Hall`, `Rev_Dock`, `Rev_Servers`), not in the *Reverb Bus > Name* property: those buses are created when the game starts, the editor does not know them, and it empties the property on every save. |
 

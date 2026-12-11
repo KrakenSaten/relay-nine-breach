@@ -378,8 +378,13 @@ written by the importer), and the mesh files remain uncompressed.
    engine message that a slow enough machine may show again; nothing in the
    game depends on it.
 4. **Non-repeatable capture (`golden-2`) and a run that ended without a
-   verdict (`slowframes`), pass 2.** **Explained by circumstance, not
-   proven.** Both fell within five minutes of the only change of Windows
+   verdict (`slowframes`), pass 2.** *Correction, added in stage 3: the
+   capture failure has since been reproduced to the digit and traced to the
+   capture harness (reflection probes and shadow slots that depend on how
+   long the game took to start); see `docs/REPORT_M52_STAGE3.md`, section
+   4a. The paragraph below is what was known when stage 2 was accepted; the
+   aborted `slowframes` run remains unexplained.* **Explained by
+   circumstance, not proven.** Both fell within five minutes of the only change of Windows
    session state in a 16-hour window (Kernel-Power event 566, reason
    "InputAccelerometer", 10 December 07:48 local time): the moment the
    machine was picked up again after the night. Before and after it, the same

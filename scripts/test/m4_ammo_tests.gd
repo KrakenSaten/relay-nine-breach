@@ -6,7 +6,7 @@ extends RefCounted
 var ap
 var main
 var player: Player
-var m: Mission
+var m: MissionRunner
 
 
 func _init(autopilot) -> void:
@@ -56,7 +56,7 @@ func ammo() -> void:
 		b.global_position += Vector3(0, -80, 0)
 	main.hud.visible = true
 	await W(4.0)
-	var cs: Array = m.ex.caches
+	var cs: Array = m.level.expansion.caches
 	for c in cs:
 		L("  CACHE %-22s at %s stock %s  (player start: %s)" % [c.cache_name, c.global_position.snapped(Vector3.ONE * 0.1), c.stock_text(), _ammo_str()])
 	var a: M4Objects.AmmoCache = cs[0]
@@ -101,8 +101,8 @@ func ammo() -> void:
 	await W(0.4)
 	L("  6 hold released at 0.5 s: %s stock %s -> %s" % [_ammo_str(), bsw.stock_text(), "OK" if player.weapons[0].reserve == 0 and bsw.rifle == 10 else "FAIL"])
 	# 7. Findability in the blackout.
-	m._emergency_lighting(true)
-	m._blackout(true)
+	m.logic._emergency_lighting(true)
+	m.logic._blackout(true)
 	ap.teleport(Vector3(26.0, 0.05, -30.5), cc.global_position + Vector3.UP * 0.6)
 	await W(2.0)
 	await ap.shot("ammo_05_control_cache_blackout")
@@ -114,15 +114,15 @@ func ammo() -> void:
 func ammo_cp() -> void:
 	var cp: Dictionary = Game.checkpoint
 	var phase: int = cp.get("rv_ammo_phase", 0)
-	var cs: Array = m.ex.caches
+	var cs: Array = m.level.expansion.caches
 	if phase == 0:
 		L("AMMO-CP phase A: take from the office cache, reach the objectives checkpoint, then use the switchgear cache and die")
 		await W(3.0)
 		_set_ammo(30, 30, 15, 30)
 		await _use_cache(cs[0])
-		m.ex.lockdown_panel.done.emit()
-		m.ex.breakers[0].done.emit()
-		m.ex.breakers[1].done.emit()
+		m.level.expansion.lockdown_panel.done.emit()
+		m.level.expansion.breakers[0].done.emit()
+		m.level.expansion.breakers[1].done.emit()
 		await W(1.6)
 		var saved := [[player.weapons[0].ammo, player.weapons[0].reserve], [player.weapons[1].ammo, player.weapons[1].reserve]]
 		L("  checkpoint '%s' saved: player %s, caches %s" % [Game.checkpoint.get("name", ""), _ammo_str(), cs.map(func(c): return c.stock_text())])
@@ -151,9 +151,9 @@ func ammo_cp() -> void:
 		await W(2.0)
 		var r: Weapon = player.weapons[0]
 		var p: Weapon = player.weapons[1]
-		var ok3: bool = r.ammo + r.reserve >= Mission.RESTORE_MIN_RIFLE and p.ammo + p.reserve >= Mission.RESTORE_MIN_PISTOL and r.ammo == 4
-		ap.require("restore floor: at least %d rifle and %d pistol rounds, loaded magazine kept" % [Mission.RESTORE_MIN_RIFLE, Mission.RESTORE_MIN_PISTOL], ok3, _ammo_str(), false)
-		L("AMMO-CP phase C (restore floor): %s -> %s (floors rifle %d, pistol %d)" % [_ammo_str(), "PASS" if ok3 else "FAIL", Mission.RESTORE_MIN_RIFLE, Mission.RESTORE_MIN_PISTOL])
+		var ok3: bool = r.ammo + r.reserve >= main.mission.def.restore_min_ammo[0] and p.ammo + p.reserve >= main.mission.def.restore_min_ammo[1] and r.ammo == 4
+		ap.require("restore floor: at least %d rifle and %d pistol rounds, loaded magazine kept" % [main.mission.def.restore_min_ammo[0], main.mission.def.restore_min_ammo[1]], ok3, _ammo_str(), false)
+		L("AMMO-CP phase C (restore floor): %s -> %s (floors rifle %d, pistol %d)" % [_ammo_str(), "PASS" if ok3 else "FAIL", main.mission.def.restore_min_ammo[0], main.mission.def.restore_min_ammo[1]])
 		Game.checkpoint.erase("rv_ammo_phase")
 		return
 	ap._write_log_named("rv_ammocp_phase%d.txt" % phase)

@@ -7,7 +7,7 @@ extends RefCounted
 var ap
 var main
 var player: Player
-var m: Mission
+var m: MissionRunner
 var lv: Level
 
 
@@ -67,7 +67,7 @@ func gunaudio() -> void:
 		main.director.bots.erase(b)
 		b.queue_free()
 	m.bots.clear()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	await W(4.0)
 	var spots := [
 		["office (small room)", Vector3(-1.0, 0.05, -7.0), Vector3(0.0, 1.5, -12.8)],
@@ -116,7 +116,7 @@ func ambaudio() -> void:
 		main.director.bots.erase(b)
 		b.queue_free()
 	m.bots.clear()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	var mute := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--amb_mute="):
@@ -182,7 +182,7 @@ func tour() -> void:
 		main.director.bots.erase(b)
 		b.queue_free()
 	m.bots.clear()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	for id in ["D1", "D2", "D3", "D4", "D7", "D8", "D9", "D9b", "D10"]:
 		lv.doors[id].target = lv.doors[id].max_open[1]
 	await W(6.0)
@@ -348,7 +348,7 @@ func geo() -> void:
 		main.director.bots.erase(b)
 		b.queue_free()
 	m.bots.clear()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	await W(1.0)
 	_index_solids()
 	L("  structural boxes: %d" % _solids.size())
@@ -546,11 +546,11 @@ func _prep_static() -> void:
 		main.director.bots.erase(bt)
 		bt.queue_free()
 	m.bots.clear()
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	for id in ["D1", "D2", "D3", "D4", "D7", "D8", "D9", "D9b", "D10"]:
 		lv.doors[id].target = lv.doors[id].max_open[1]
 	if "--emergency" in OS.get_cmdline_user_args():
-		m._emergency_lighting(true)
+		m.logic._emergency_lighting(true)
 	await W(5.0)
 
 

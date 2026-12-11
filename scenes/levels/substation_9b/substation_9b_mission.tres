@@ -1,0 +1,387 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3 uid="uid://djhnx281g4jdc"]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="1_i6xac"]
+[ext_resource type="Script" path="res://scenes/levels/substation_9b/substation_9b_mission.gd" id="2_6bj3c"]
+[ext_resource type="Script" path="res://scripts/mission/mission_spawn.gd" id="3_budkt"]
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="4_fnu6a"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="5_j3shy"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="6_53g4n"]
+[ext_resource type="Script" path="res://scripts/mission/mission_wave.gd" id="7_5mwgu"]
+
+[sub_resource type="Resource" id="Resource_6ah1n"]
+script = ExtResource("1_i6xac")
+name = "objectives"
+on = "stage:upload"
+delay = 1.0
+only_in_stage = "upload"
+label = "cp_objectives"
+
+[sub_resource type="Resource" id="Resource_bss5k"]
+script = ExtResource("1_i6xac")
+name = "relay core"
+on = "stage:core"
+delay = 7.0
+only_in_stage = "core"
+respawn_marker = "respawn/relay_core"
+label = "cp_core"
+
+[sub_resource type="Resource" id="Resource_l4vex"]
+script = ExtResource("1_i6xac")
+name = "extraction"
+on = "blackout"
+delay = 9.0
+only_in_stage = "extract"
+respawn_marker = "respawn/extraction"
+label = "cp_extract"
+
+[sub_resource type="Resource" id="Resource_xv2b3"]
+script = ExtResource("3_budkt")
+id = "o1"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_aupxd"]
+script = ExtResource("3_budkt")
+id = "o2"
+at_start = true
+leash = 4.0
+
+[sub_resource type="Resource" id="Resource_o4ngf"]
+script = ExtResource("3_budkt")
+id = "c1"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_hx1rp"]
+script = ExtResource("3_budkt")
+id = "h1"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_akq8k"]
+script = ExtResource("3_budkt")
+id = "h2"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_3woyl"]
+script = ExtResource("3_budkt")
+id = "h3"
+at_start = true
+leash = 6.0
+
+[sub_resource type="Resource" id="Resource_sdos0"]
+script = ExtResource("3_budkt")
+id = "h4"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_1yjti"]
+script = ExtResource("3_budkt")
+id = "s1"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_dj8cl"]
+script = ExtResource("3_budkt")
+id = "s2"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_ovabs"]
+script = ExtResource("3_budkt")
+id = "k1"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_12aij"]
+script = ExtResource("3_budkt")
+id = "p1"
+at_start = true
+leash = 3.5
+
+[sub_resource type="Resource" id="Resource_ssh0r"]
+script = ExtResource("3_budkt")
+id = "p2"
+at_start = true
+
+[sub_resource type="Resource" id="Resource_osgte"]
+script = ExtResource("3_budkt")
+id = "g1"
+at_start = true
+leash = 6.0
+
+[sub_resource type="Resource" id="Resource_nkvda"]
+script = ExtResource("3_budkt")
+id = "g2"
+at_start = true
+leash = 5.0
+
+[sub_resource type="Resource" id="Resource_2ufpp"]
+script = ExtResource("3_budkt")
+id = "g3"
+at_start = true
+leash = 4.0
+
+[sub_resource type="Resource" id="Resource_j5jo3"]
+script = ExtResource("3_budkt")
+id = "d1"
+at_start = true
+dormant = true
+hunt = true
+
+[sub_resource type="Resource" id="Resource_66grm"]
+script = ExtResource("3_budkt")
+id = "d2"
+at_start = true
+dormant = true
+hunt = true
+
+[sub_resource type="Resource" id="Resource_0khuh"]
+script = ExtResource("3_budkt")
+id = "u1"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_efloj"]
+script = ExtResource("3_budkt")
+id = "u2"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_0phtw"]
+script = ExtResource("3_budkt")
+id = "u3"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_1hmd2"]
+script = ExtResource("3_budkt")
+id = "k2"
+leash = 5.0
+
+[sub_resource type="Resource" id="Resource_ftvn4"]
+script = ExtResource("3_budkt")
+id = "k3"
+leash = 5.0
+
+[sub_resource type="Resource" id="Resource_2vhy3"]
+script = ExtResource("3_budkt")
+id = "k4"
+leash = 3.5
+
+[sub_resource type="Resource" id="Resource_imubk"]
+script = ExtResource("3_budkt")
+id = "x1"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_8egfn"]
+script = ExtResource("3_budkt")
+id = "x2"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_o74vq"]
+script = ExtResource("3_budkt")
+id = "x3"
+leash = 6.0
+
+[sub_resource type="Resource" id="Resource_os8ss"]
+script = ExtResource("3_budkt")
+id = "l1"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_krfby"]
+script = ExtResource("3_budkt")
+id = "l2"
+hunt = true
+
+[sub_resource type="Resource" id="Resource_2v6co"]
+script = ExtResource("5_j3shy")
+id = "infiltrate"
+goals = Array[String](["lockdown", "breaker_0", "breaker_1"])
+next = "upload"
+
+[sub_resource type="Resource" id="Resource_h1ad1"]
+script = ExtResource("5_j3shy")
+id = "upload"
+objective = "CONNECT THE OVERRIDE AT RELAY CONTROL"
+objective_at = "station:console"
+goals = Array[String](["console_completed"])
+next = "core"
+
+[sub_resource type="Resource" id="Resource_gsmjn"]
+script = ExtResource("5_j3shy")
+id = "core"
+game_state = 6
+goals = Array[String](["capacitor_0", "capacitor_1", "capacitor_2"])
+next = "extract"
+
+[sub_resource type="Resource" id="Resource_eklwy"]
+script = ExtResource("5_j3shy")
+id = "extract"
+objective = "EXTRACT: CALL FREIGHT LIFT 2 (DOCK)"
+objective_at = "station:lift_panel"
+objective_offset = Vector3(0, 1, 0)
+objective_on_entry = false
+goals = Array[String](["lift_called"])
+next = "lift"
+
+[sub_resource type="Resource" id="Resource_x32fm"]
+script = ExtResource("5_j3shy")
+id = "lift"
+goals = Array[String](["lift_arrived"])
+next = "board"
+
+[sub_resource type="Resource" id="Resource_60c70"]
+script = ExtResource("5_j3shy")
+id = "board"
+objective = "BOARD FREIGHT LIFT 2"
+objective_at = "marker:extraction"
+goals = Array[String](["boarded"])
+next = "done"
+
+[sub_resource type="Resource" id="Resource_5uq2p"]
+script = ExtResource("5_j3shy")
+id = "done"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="Resource_n2xxh"]
+script = ExtResource("6_53g4n")
+id = "lockdown"
+station = "lockdown_panel"
+
+[sub_resource type="Resource" id="Resource_auxip"]
+script = ExtResource("6_53g4n")
+id = "breaker_0"
+station = "breakers/0"
+
+[sub_resource type="Resource" id="Resource_4o35g"]
+script = ExtResource("6_53g4n")
+id = "breaker_1"
+station = "breakers/1"
+
+[sub_resource type="Resource" id="Resource_yyw6k"]
+script = ExtResource("6_53g4n")
+id = "console_connected"
+station = "console"
+signal_name = "connected"
+
+[sub_resource type="Resource" id="Resource_laga3"]
+script = ExtResource("6_53g4n")
+id = "console_completed"
+station = "console"
+signal_name = "completed"
+
+[sub_resource type="Resource" id="Resource_vaxw1"]
+script = ExtResource("6_53g4n")
+id = "capacitor_0"
+station = "capacitors/0"
+signal_name = "destroyed"
+
+[sub_resource type="Resource" id="Resource_nobqa"]
+script = ExtResource("6_53g4n")
+id = "capacitor_1"
+station = "capacitors/1"
+signal_name = "destroyed"
+
+[sub_resource type="Resource" id="Resource_cchsw"]
+script = ExtResource("6_53g4n")
+id = "capacitor_2"
+station = "capacitors/2"
+signal_name = "destroyed"
+
+[sub_resource type="Resource" id="Resource_htj1p"]
+script = ExtResource("6_53g4n")
+id = "blackout"
+kind = 4
+
+[sub_resource type="Resource" id="Resource_ottv6"]
+script = ExtResource("6_53g4n")
+id = "lift_called"
+station = "lift_panel"
+
+[sub_resource type="Resource" id="Resource_1g2ih"]
+script = ExtResource("6_53g4n")
+id = "lift_arrived"
+kind = 4
+
+[sub_resource type="Resource" id="Resource_to6jk"]
+script = ExtResource("6_53g4n")
+id = "boarded"
+kind = 1
+area = "extraction"
+seconds = 2.0
+hold_text = "BOARDING... %.1f"
+stage = "board"
+
+[sub_resource type="Resource" id="Resource_del6j"]
+script = ExtResource("7_5mwgu")
+on = "console_connected"
+delay = 1.0
+units = Array[String](["u1"])
+order = 1
+order_at = "station:console"
+only_in_game_state = 2
+
+[sub_resource type="Resource" id="Resource_emwao"]
+script = ExtResource("7_5mwgu")
+on = "console_connected"
+delay = 12.0
+units = Array[String](["u2"])
+order = 1
+order_at = "station:console"
+only_in_game_state = 2
+
+[sub_resource type="Resource" id="Resource_pqm8w"]
+script = ExtResource("7_5mwgu")
+on = "console_connected"
+delay = 22.0
+units = Array[String](["u3"])
+order = 1
+order_at = "station:console"
+only_in_game_state = 2
+
+[sub_resource type="Resource" id="Resource_5api0"]
+script = ExtResource("7_5mwgu")
+on = "stage:core"
+units = Array[String](["k2", "k3", "k4"])
+
+[sub_resource type="Resource" id="Resource_wm6te"]
+script = ExtResource("7_5mwgu")
+on = "blackout"
+units = Array[String](["x1", "x2", "x3"])
+order = 3
+order_at = "player"
+
+[sub_resource type="Resource" id="Resource_o1g5o"]
+script = ExtResource("7_5mwgu")
+on = "lift_called"
+delay = 0.5
+units = Array[String](["l1"])
+order = 2
+order_at = "marker:dispatch/dock"
+
+[sub_resource type="Resource" id="Resource_vxbiq"]
+script = ExtResource("7_5mwgu")
+on = "lift_called"
+delay = 6.5
+units = Array[String](["l2"])
+order = 2
+order_at = "marker:dispatch/dock"
+
+[resource]
+script = ExtResource("4_fnu6a")
+id = "substation_9b_deadband"
+title = "Operation DEADBAND"
+level_scene = "res://scenes/levels/substation_9b/substation_9b.tscn"
+logic = ExtResource("2_6bj3c")
+first_stage = "infiltrate"
+stages = Array[ExtResource("5_j3shy")]([SubResource("Resource_2v6co"), SubResource("Resource_h1ad1"), SubResource("Resource_gsmjn"), SubResource("Resource_eklwy"), SubResource("Resource_x32fm"), SubResource("Resource_60c70"), SubResource("Resource_5uq2p")])
+triggers = Array[ExtResource("6_53g4n")]([SubResource("Resource_n2xxh"), SubResource("Resource_auxip"), SubResource("Resource_4o35g"), SubResource("Resource_yyw6k"), SubResource("Resource_laga3"), SubResource("Resource_vaxw1"), SubResource("Resource_nobqa"), SubResource("Resource_cchsw"), SubResource("Resource_htj1p"), SubResource("Resource_ottv6"), SubResource("Resource_1g2ih"), SubResource("Resource_to6jk")])
+roster = Array[ExtResource("3_budkt")]([SubResource("Resource_xv2b3"), SubResource("Resource_aupxd"), SubResource("Resource_o4ngf"), SubResource("Resource_hx1rp"), SubResource("Resource_akq8k"), SubResource("Resource_3woyl"), SubResource("Resource_sdos0"), SubResource("Resource_1yjti"), SubResource("Resource_dj8cl"), SubResource("Resource_ovabs"), SubResource("Resource_12aij"), SubResource("Resource_ssh0r"), SubResource("Resource_osgte"), SubResource("Resource_nkvda"), SubResource("Resource_2ufpp"), SubResource("Resource_j5jo3"), SubResource("Resource_66grm"), SubResource("Resource_0khuh"), SubResource("Resource_efloj"), SubResource("Resource_0phtw"), SubResource("Resource_1hmd2"), SubResource("Resource_ftvn4"), SubResource("Resource_2vhy3"), SubResource("Resource_imubk"), SubResource("Resource_8egfn"), SubResource("Resource_o74vq"), SubResource("Resource_os8ss"), SubResource("Resource_krfby")])
+waves = Array[ExtResource("7_5mwgu")]([SubResource("Resource_del6j"), SubResource("Resource_emwao"), SubResource("Resource_pqm8w"), SubResource("Resource_5api0"), SubResource("Resource_wm6te"), SubResource("Resource_o1g5o"), SubResource("Resource_vxbiq")])
+checkpoints = Array[ExtResource("1_i6xac")]([SubResource("Resource_6ah1n"), SubResource("Resource_bss5k"), SubResource("Resource_l4vex")])
+variables = {
+"caps": [false, false, false],
+"complication": false,
+"core": false,
+"lift": false,
+"lockdown": false,
+"power": 0,
+"upload": false
+}
+tunables = {
+"board_time": 2.0,
+"lift_time": 25.0
+}
+restore_min_ammo = Array[int]([90, 30])

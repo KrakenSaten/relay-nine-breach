@@ -131,6 +131,8 @@ door and crawlway tests. See [validation/README.md](validation/README.md).
 * [docs/REPORT_M52_STAGE1.md](docs/REPORT_M52_STAGE1.md): M5.2 stage 1, the facility as Godot scenes
 * [docs/REPORT_M52_STAGE2.md](docs/REPORT_M52_STAGE2.md): M5.2 stage 2, the scenes as the source of the level; component scenes
 * [docs/LEVEL_EDITING.md](docs/LEVEL_EDITING.md): how to edit the level in the Godot editor
+* [docs/MISSIONS.md](docs/MISSIONS.md): how a mission is written as data (definition, triggers, script)
+* [docs/DEV_JOURNAL.md](docs/DEV_JOURNAL.md): state of the work in progress and where to continue
 * [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design as of the first vertical slice (partly out of date, see its header)
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes

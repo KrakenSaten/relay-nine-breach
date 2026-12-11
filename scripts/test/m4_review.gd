@@ -10,7 +10,7 @@ extends RefCounted
 var ap
 var main
 var player: Player
-var m: Mission
+var m: MissionRunner
 var lv: Level
 
 
@@ -109,7 +109,7 @@ func doors() -> void:
 		d.locked = was_locked
 	L("DOORS with contacts: %d (of %d door/side cases)" % [problems, lv.doors.size() * 2])
 	# Interactive / dynamic objects (absent from the static audit)
-	var ex: ExpansionState = m.ex
+	var ex: ExpansionState = m.level.expansion
 	var objs := [["lockdown_panel", ex.lockdown_panel], ["breaker_A", ex.breakers[0]], ["breaker_B", ex.breakers[1]], ["lift_panel", ex.lift_panel], ["steam_valve", ex.steam_valve]]
 	for i in ex.capacitors.size():
 		objs.append(["capacitor_%d" % i, ex.capacitors[i]])
@@ -241,8 +241,8 @@ func sweep() -> void:
 		await ap.shot(p[0])
 	player.bot_input.crouch_set = false
 	await W(0.6)
-	m.ex.blast_door.open_now(true)
-	for c in m.ex.capacitors:
+	m.level.expansion.blast_door.open_now(true)
+	for c in m.level.expansion.capacitors:
 		c.destroy(true)
 	for p in [["rv23_blast_door_open_server_side", Vector3(16.2, 0.05, -34.2), Vector3(17.6, 1.7, -38.0)], ["rv24_capacitor_destroyed", Vector3(25.6, 0.05, -48.6), Vector3(28.5, 0.9, -47.5)],
 			["rv25_capacitor_destroyed_north", Vector3(19.0, 0.05, -57.8), Vector3(22.0, 0.9, -59.5)]]:
@@ -318,9 +318,9 @@ func edge() -> void:
 	L("  locked wing: %d units alerted to a player behind sealed D5/D6/D11" % srv.size())
 	await _stall_watch(srv, 14.0, "locked wing")
 	# 3. Release lockdown, run the complication (D3 sealed), alert corridor/office units to the hall.
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	await W(1.0)
 	lv.console.uploading = true
 	lv.console.connected.emit()
@@ -348,9 +348,9 @@ func edge() -> void:
 # ------------------------------------------------------------------ heavy combat
 func combat() -> void:
 	L("REVIEW heavy combat (preset %s): complication state, all units alerted to relay control, scripted firing for 40 s" % Settings.PRESETS[Settings.quality])
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	await W(1.0)
 	ap.teleport(Vector3(26.0, 0.05, -29.6), Vector3(21.0, 1.2, -32.0))
 	lv.console.uploading = true
@@ -419,9 +419,9 @@ func reload() -> void:
 	await W(4.0)
 	if n >= 6:
 		# Last cycle: start the complication and quit in the middle of it.
-		m.ex.lockdown_panel.done.emit()
-		m.ex.breakers[0].done.emit()
-		m.ex.breakers[1].done.emit()
+		m.level.expansion.lockdown_panel.done.emit()
+		m.level.expansion.breakers[0].done.emit()
+		m.level.expansion.breakers[1].done.emit()
 		lv.console.uploading = true
 		lv.console.connected.emit()
 		lv.console.progress = 0.995
@@ -430,12 +430,12 @@ func reload() -> void:
 			await W(0.2)
 			t += 0.2
 		await W(1.5)
-		L("RELOAD final: quitting mid-complication (stage=%s, events pending=%d, alarms=%d)" % [m.stage, m._events.size(), m._alarms.size()])
+		L("RELOAD final: quitting mid-complication (stage=%s, events pending=%d, alarms=%d)" % [m.stage, m._events.size(), m.logic._alarms.size()])
 		return
 	if n % 2 == 1:
-		m.ex.lockdown_panel.done.emit()
-		m.ex.breakers[0].done.emit()
-		m.ex.breakers[1].done.emit()
+		m.level.expansion.lockdown_panel.done.emit()
+		m.level.expansion.breakers[0].done.emit()
+		m.level.expansion.breakers[1].done.emit()
 		await W(1.6)
 		L("RELOAD: restart from checkpoint '%s'" % Game.checkpoint.get("name", "none"))
 		main.menus._restart_checkpoint()
@@ -446,7 +446,7 @@ func reload() -> void:
 
 
 func _blast_state(tag: String) -> void:
-	var bd: M4Objects.BlastDoor = m.ex.blast_door
+	var bd: M4Objects.BlastDoor = m.level.expansion.blast_door
 	var mesh_x := 0.0
 	var mis := bd.body.find_children("*", "MeshInstance3D", true, false)
 	if not mis.is_empty():
@@ -471,7 +471,7 @@ func blast() -> void:
 	ap.teleport(Vector3(15.25, 0.05, -34.0), Vector3(15.5, 1.6, -38.0))
 	await W(1.0)
 	await ap.shot("rv_blast_closed")
-	m.ex.blast_door.open_now(false)
+	m.level.expansion.blast_door.open_now(false)
 	for t in [0.5, 1.5, 3.0, 4.5]:
 		await W(t if t == 0.5 else 1.5)
 		await _blast_state("animated t~%.1f" % t)
@@ -480,7 +480,7 @@ func blast() -> void:
 	await W(1.0)
 	await ap.shot("rv_blast_open_from_antechamber")
 	# Fresh instance of the instant path: reset and open instantly.
-	var bd: M4Objects.BlastDoor = m.ex.blast_door
+	var bd: M4Objects.BlastDoor = m.level.expansion.blast_door
 	bd.opened = false
 	bd.body.position = bd._rest
 	await main.get_tree().physics_frame
@@ -505,7 +505,7 @@ func cp_extract() -> void:
 				xs.append(b.spawn_id)
 		xs.sort()
 		L("  extraction units alive: %s (expected at most %s)" % [xs, cp.rv_expect.x])
-		L("  total units %d (expected %d), stage %s, state %s, lift panel active %s" % [main.director.bots.size(), cp.rv_expect.n, m.stage, Game.State.keys()[Game.state], m.ex.lift_panel.active])
+		L("  total units %d (expected %d), stage %s, state %s, lift panel active %s" % [main.director.bots.size(), cp.rv_expect.n, m.stage, Game.State.keys()[Game.state], m.level.expansion.lift_panel.active])
 		var ok: bool = xs.size() <= (cp.rv_expect.x as Array).size() and main.director.bots.size() == cp.rv_expect.n and m.stage == "extract"
 		ap.require("restore: no extra extraction units", xs.size() <= (cp.rv_expect.x as Array).size(), "%s (saved %s)" % [xs, cp.rv_expect.x])
 		ap.require("restore: unit count is the saved count", main.director.bots.size() == cp.rv_expect.n, "%d (saved %d)" % [main.director.bots.size(), cp.rv_expect.n])
@@ -515,9 +515,9 @@ func cp_extract() -> void:
 		return
 	L("CP-EXTRACT phase A: core destroyed -> extraction checkpoint -> die")
 	await W(3.0)
-	m.ex.lockdown_panel.done.emit()
-	m.ex.breakers[0].done.emit()
-	m.ex.breakers[1].done.emit()
+	m.level.expansion.lockdown_panel.done.emit()
+	m.level.expansion.breakers[0].done.emit()
+	m.level.expansion.breakers[1].done.emit()
 	await W(1.2)
 	lv.console.uploading = true
 	lv.console.connected.emit()
@@ -527,7 +527,7 @@ func cp_extract() -> void:
 		await W(0.25)
 		t += 0.25
 	await W(4.0)
-	for c in m.ex.capacitors:
+	for c in m.level.expansion.capacitors:
 		c.destroy()
 	t = 0.0
 	while Game.checkpoint.get("name", "") != "extraction" and t < 25.0:
@@ -624,7 +624,7 @@ func fixshots() -> void:
 	ap.teleport(Vector3(7.2, 0.05, -26.0), Vector3(8.2, 1.2, -29.7))
 	await W(1.5)
 	await ap.shot("fx_D7_open_into_corridor")
-	m.ex.blast_door.open_now(true)
+	m.level.expansion.blast_door.open_now(true)
 	ap.teleport(Vector3(15.3, 0.05, -36.7), Vector3(20.5, 1.6, -37.7))
 	await W(1.5)
 	await ap.shot("fx_blast_leaf_parked")

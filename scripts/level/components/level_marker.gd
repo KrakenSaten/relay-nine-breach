@@ -5,3 +5,6 @@ extends Marker3D
 ## the editor to move the place; its rotation is the facing where one is used.
 
 @export var id := ""
+## Anything else code needs to know about the place (Level.marker_info):
+## plain values only.
+@export var data := {}
