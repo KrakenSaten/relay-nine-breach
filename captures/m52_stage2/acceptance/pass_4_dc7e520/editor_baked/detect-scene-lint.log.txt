@@ -1,0 +1,10 @@
+[  10.72] SCENE LINT
+[  10.73]   packed_array_node.gd: stored variable 'names' is a packed array (used in packed_array_node.tscn)
+[  10.74]   packed_array_node.tscn: node 'PackedArrayNode' stores names as a packed array
+[  10.74]   CHECK ok: every level and component scene loads
+[  10.74]   CHECK NOT MET: no packed array is stored on a node in the level and component scenes  [2 found in 1 scenes, 1 nodes, 1 scripts]
+[  10.74] SCENE LINT done
+[  10.74] ENVIRONMENT { "degraded": false, "frames": 0, "slow_frames": 0, "slow_share": 0.0, "avg_real_fps": 0.0, "worst_frame_ms": 0.0, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1240.3, "video_mem_mb": 1437.3, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 5287.3 }
+VALIDATION RESULT: FAIL (exit 1) mode=--autotest --rv_scene_lint --lint_dir=res://validation/fixtures/scene_lint - 1 timing-independent check(s) failed
+VALIDATION checks: 2 recorded, 1 failed
+  FAILED CHECK: no packed array is stored on a node in the level and component scenes  [2 found in 1 scenes, 1 nodes, 1 scripts]

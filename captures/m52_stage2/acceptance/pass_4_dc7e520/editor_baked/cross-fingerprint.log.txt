@@ -1,0 +1,29 @@
+[   5.77] LEVEL FINGERPRINT
+[   6.21]   2933 entries in 20 sections -> <work>/out/p4/editor_baked/cross-fingerprint/fingerprint.txt
+[   6.22]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 177  [reference 670.0, now 847.0]
+[   6.22]   CHECK ok: structural line census 'Level|Marker3D' differs by exactly 28  [reference 0.0, now 28.0]
+[   6.22]   CHECK ok: fingerprint section 'audio' matches the baseline  [9 entries]
+[   6.22]   CHECK ok: fingerprint section 'census' matches the baseline  [15 entries]
+[   6.22]   CHECK ok: fingerprint section 'colliders' matches the baseline  [340 entries]
+[   6.22]   CHECK ok: fingerprint section 'cover' matches the baseline  [327 entries]
+[   6.22]   CHECK ok: fingerprint section 'decals' matches the baseline  [31 entries]
+[   6.22]   CHECK ok: fingerprint section 'doors' matches the baseline  [12 entries]
+[   6.22]   CHECK ok: fingerprint section 'environment' matches the baseline  [98 entries]
+[   6.22]   CHECK ok: fingerprint section 'interactables' matches the baseline  [37 entries]
+[   6.22]   CHECK ok: fingerprint section 'labels' matches the baseline  [100 entries]
+[   6.22]   CHECK ok: fingerprint section 'lights' matches the baseline  [97 entries]
+[   6.22]   CHECK ok: fingerprint section 'markers' matches the baseline  [22 entries]
+[   6.22]   CHECK ok: fingerprint section 'materials' matches the baseline  [118 entries]
+[   6.22]   CHECK ok: fingerprint section 'meshes' matches the baseline  [1634 entries]
+[   6.22]   CHECK ok: fingerprint section 'mission_spawns' matches the baseline  [29 entries]
+[   6.22]   CHECK ok: fingerprint section 'multimeshes' matches the baseline  [1 entries]
+[   6.22]   CHECK ok: fingerprint section 'navigation' matches the baseline  [16 entries]
+[   6.22]   CHECK ok: fingerprint section 'particles' matches the baseline  [6 entries]
+[   6.22]   CHECK ok: fingerprint section 'probes' matches the baseline  [13 entries]
+[   6.22]   CHECK ok: fingerprint section 'reverb' matches the baseline  [13 entries]
+[   6.23]   CHECK ok: fingerprint section 'rooms' matches the baseline  [13 entries]
+[   6.23]   CHECK ok: fingerprint tolerance is the documented one  [tolerance 0.0000 m]
+[   6.23] LEVEL FINGERPRINT done (tolerance 0.0000 m)
+[   6.23] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 1, "slow_share": 0.25, "avg_real_fps": 15.2, "worst_frame_ms": 168.2, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2033.1, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 1382.8 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_fingerprint --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 - 23 checks held
+VALIDATION checks: 23 recorded, 0 failed

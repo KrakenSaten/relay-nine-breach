@@ -1,0 +1,19 @@
+[   6.11] STABILITY TEST: springs and robot animation at slow-frame time steps
+[   6.11]   CHECK ok: reference: previous integrator diverges at omega 13, dt 66.7 ms (test can detect the defect)  [x after 400 steps = -822006292661894380000.0]
+[   6.11]   CHECK ok: critically damped spring stays finite for every omega x dt
+[   6.11]   CHECK ok: critically damped spring never overshoots from rest  [max overshoot 0.000000000]
+[   6.12]   CHECK ok: critically damped spring converges within 20 time constants  [max error 0.000000834]
+[   6.12]   CHECK ok: critically damped spring is step-size independent  [dx 0.000000060 dv 0.000000179]
+[   6.12]   CHECK ok: impulse spring stays finite and within its energy bound for every dt
+[   6.12]   CHECK ok: impulse spring has decayed after 3 s for every dt
+[   6.12]   CHECK ok: impulse spring is step-size independent  [dx 0.000000015]
+[   6.12]   CHECK ok: a robot's turn reaches its target direction exactly within 6 s
+[   6.12]   CHECK ok: a robot's facing stays unit length through the turn
+[   6.30]   CHECK ok: robots animated for 300 slow-frame steps have only finite bone transforms  [15 robots, 0 non-finite bones]
+[   6.30]   CHECK ok: no robot needed its non-finite recovery path during normal animation  [0 resets]
+[   6.30]   CHECK ok: a robot with poisoned (NaN/inf) animation state recovers on the next update  [resets=1]
+[   7.75]   CHECK ok: renderer reported no non-finite transforms  [0 errors]
+[   7.75] STABILITY TEST done
+[   7.75] ENVIRONMENT { "degraded": false, "frames": 82, "slow_frames": 1, "slow_share": 0.0122, "avg_real_fps": 48.8, "worst_frame_ms": 241.0, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.2, "video_mem_mb": 2035.4, "version": "0.5.1", "export_build": false, "level_mode": "procedural", "level_ready_ms": 1700.3 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --level=procedural --rv_stability - 14 checks held
+VALIDATION checks: 14 recorded, 0 failed

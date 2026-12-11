@@ -1,13 +1,13 @@
-# M5.2 stage 2: the scenes are the level (work in progress)
+# M5.2 stage 2: the scenes are the level
 
-> **Status: not accepted, not complete.** The implementation is finished and
-> pushed, but there is no clean acceptance pass of the final code. Work was
-> stopped on the owner's instruction before the third pass could run. Section
-> 10 says exactly what was and was not validated; section 9a lists the open
-> defects. Read those two before anything else.
+> **Status: complete.** Acceptance pass 4 (`dc7e520`, 11 December 2026) is
+> clean in all three configurations: 33 of 33 runs on the exported build, 41
+> of 41 from the editor, 29 of 29 on the legacy level, no engine error in any
+> run. Sections 9a and 10 say what was open after the earlier passes and what
+> became of each item, including the two that are explained but not proven.
 
-Branch `m52-stage2-native-level`, stacked on `m52-stage1-scene-conversion`
-(`8ba72b4`). Engine: Godot 4.7.2 stable, Forward+. Measurements are from one
+Branch `m52-stage2-native-level`, on `m43-quality-pass` (which holds stage 1,
+`8ba72b4`, since 10 December). Engine: Godot 4.7.2 stable, Forward+. Measurements are from one
 machine (Intel Arc B580, Vulkan) and are not claims about other hardware.
 
 Stage 1 was accepted with two documented deviations; the acceptance and one
@@ -26,10 +26,10 @@ used to build the level is legacy tooling outside every export.
 | Builders and bake tool in legacy tooling, outside the export | Done |
 | Reusable interactable and lighting component scenes | Done: 17 scenes, 85 instances |
 | Cover sources, spawn points, audio beds as editable nodes | Done; the mission does not read spawn points yet (stage 3) |
-| Component-level checkpoint serialization, behaviour unchanged | Done; equivalence shown in pass 1 for two of three checkpoints from the editor and all three in the export; **not re-validated on the final commit** |
+| Component-level checkpoint serialization, behaviour unchanged | Done; all three checkpoints hold in pass 4, in every configuration |
 | No unnecessary resources in the export | Done: 28.8 MiB of unreachable assets excluded; there were no duplicates of the kind stage 1 described |
 | Level edited in Godot without touching scripts | Demonstrated |
-| Final acceptance validation | **Not done**: no pass is clean on the final code |
+| Final acceptance validation | Done: pass 4, `dc7e520` (section 10) |
 
 Things a reviewer should know before reading further:
 
@@ -43,8 +43,11 @@ Things a reviewer should know before reading further:
   the editor silently emptied every reverb zone's bus on save, and nothing
   would have noticed (section 7).
 * **Stage 1's explanation of the export growth was wrong** (section 8).
-* **Level load times were measured in two passes and are not stable enough
-  between sessions to compare with stage 1** (section 10).
+* **Level load time against stage 1, same session:** equal on the exported
+  build (720 ms and 727 ms), 7 % slower on the editor binary (section 10).
+* **The graphics driver of the reference machine changed during the stage.**
+  Capture references are now kept per driver; the original sets are
+  untouched (section 10).
 
 ## 2. What changed
 
@@ -242,11 +245,11 @@ doors and beacons would differ by timing).
 After the change, the same test must find every one of those lines in what
 is restored now.
 
-| Checkpoint | Pass 1, export | Pass 1, editor | After the test correction (editor, 2 runs each, not a full pass) |
+| Checkpoint | Pass 1, export | Pass 1, editor | Pass 4: export, editor, legacy level |
 |---|---|---|---|
-| `objectives` | held | held | held |
-| `relay core` | held | **failed**: one reflection probe 2 mm off | held |
-| `extraction` | held | held | held |
+| `objectives` | held | held | held, held, held |
+| `relay core` | held | **failed**: one reflection probe 2 mm off | held, held, held |
+| `extraction` | held | held | held, held, held |
 
 "Held" means both comparisons: exact against the scene-level reference, and
 every line of the 0.5.1 dump present. The failure was the test, not the
@@ -258,7 +261,7 @@ differently loaded machine (all three configurations failed `extraction`).
 The test now puts the probes back before reading the level, and the 0.5.1
 references were recorded again from the stage 1 code (`e6a46a5`) with only
 that correction: they differ from the earlier ones in one probe line in two
-of six files. **No full pass has run since.**
+of six files. Pass 4 ran with the corrected test and references.
 
 Lines that exist now and not in the 0.5.1 dumps are new variables and node
 kinds (the labels a terminal and a breaker now refer to, markers, cover
@@ -349,27 +352,54 @@ the same size to the byte.
 Not done: the two identical 1.3 MiB textures remain (their materials are
 written by the importer), and the mesh files remain uncompressed.
 
-## 9a. Open defects and unmet criteria
+## 9a. What was open after pass 2, and what became of it
 
-1. **No clean acceptance pass on the final code** (section 10).
-2. **Unexplained non-repeatable capture** (`golden-2`, pass 2) and
-   **unexplained aborted run** (`slowframes`, pass 2).
-3. **Engine error during real play.** A manual play session on `37ebc27`
-   logged `The axis Vector3 (0.0, 0.999494, 0.0) must be normalized` 2,373
-   times from `scripts/ai/teslabot.gd:1084` (`_steer`). That file was not
-   changed in stage 1 or 2 and the message is in none of the automated runs,
-   but whether it occurs in 0.5.1 or with the legacy level **has not been
-   checked**, so it cannot be called pre-existing. Log excerpt:
-   `captures/m52_stage2/play_session_37ebc27.log.txt`.
-4. **`Parameter "scenario" is null`** on a scene reload (pass 2). Not
-   investigated.
-5. **Loading performance against stage 1 not measured like for like.**
-6. **Editor overview screenshots of the restructured level were not taken**;
-   the editing demonstration's six screenshots are the editor evidence.
-7. **A local path is in the branch history.** Commit `d5593c0` holds work
-   files containing the temporary folder path with the short form of the
-   owner's Windows user name. They were scrubbed in `37ebc27` and removed
-   after; the old commit remains because history was not to be rewritten.
+1. **No clean acceptance pass.** Closed: pass 4 (section 10).
+2. **Engine error during real play** (`The axis ... must be normalized`,
+   2,373 times in one session, from `teslabot.gd` `_steer`). **Cause found,
+   reproduced outside the game, fixed.** A unit turning toward a fixed
+   direction with `Vector3.slerp` keeps halving the remaining angle. About
+   12 s after it last turned, the cross product of the two directions is a
+   subnormal number, the engine can no longer normalise the rotation axis,
+   the turn stops making progress and the error repeats on every physics tick
+   from then on. It needs a posted unit that turned away and came back, which
+   a play session produces and the automated runs do not. The file is
+   byte-identical back to 0.4.2, so the defect predates M5 and is unrelated
+   to the level. `Teslabot.turn_toward` now finishes a turn once less than
+   0.08 degrees remain; `--rv_stability` has two new conditions for it (14
+   in total).
+3. **`Parameter "scenario" is null`** on a scene reload (pass 2, once in each
+   binary, in `checkpoint-ammo`). **Not reproduced**: not in three targeted
+   repeats of that test, not in a minimal project that reloads a scene while
+   reflection probes are re-capturing, and not in any of the 103 runs of
+   pass 4. It is logged by the renderer when a reflection probe is still
+   queued for capture as its scene is freed. The two runs it appeared in
+   passed all their checks, in a session that ran at 22 FPS. It stays an
+   engine message that a slow enough machine may show again; nothing in the
+   game depends on it.
+4. **Non-repeatable capture (`golden-2`) and a run that ended without a
+   verdict (`slowframes`), pass 2.** **Explained by circumstance, not
+   proven.** Both fell within five minutes of the only change of Windows
+   session state in a 16-hour window (Kernel-Power event 566, reason
+   "InputAccelerometer", 10 December 07:48 local time): the moment the
+   machine was picked up again after the night. Before and after it, the same
+   runs repeat exactly, in every pass. Switching the display off in the
+   middle of a capture run, twice, did **not** reproduce a difference, so the
+   mechanism is not established; a session change itself cannot be triggered
+   from a script without locking the owner's machine. What was done instead:
+   the runner keeps display and machine awake for the length of a set, and a
+   run during which the session state changed is listed as NOT ACCEPTED
+   whatever it reports (`tools/validate.ps1`).
+5. **Loading performance against stage 1.** Measured like for like
+   (section 10).
+6. **Editor overview screenshots.** Taken: `captures/m52_stage2/editor/`
+   (the facility from above, a room, a component, an instance selected with
+   its exported properties in the inspector).
+7. **A local path is in the branch history.** Unchanged, by instruction:
+   commit `d5593c0` holds work files containing the temporary folder path
+   with the short form of the owner's Windows user name. They were scrubbed
+   in `37ebc27` and removed after; removing the old commit needs a history
+   rewrite, which is the owner's decision.
 
 ## 9. Remaining debt
 
@@ -414,9 +444,9 @@ Game and tooling:
 
 ## 10. Acceptance runs
 
-**There is no clean acceptance pass of the final code.** Three passes were
-started, each from a fresh clone with the tree clean before and after and the
-exported build verified against its commit. Evidence for the first two is in
+**Pass 4 is the acceptance pass.** Four passes were started, each from a
+fresh clone with the tree clean before and after and the exported build
+verified against its commit. Evidence for passes 1, 2 and 4 is in
 `captures/m52_stage2/acceptance/`.
 
 | Pass | Commit | Exported, scenes (33 runs) | Editor, scenes (41) | Editor, legacy level (29) |
@@ -424,31 +454,33 @@ exported build verified against its commit. Evidence for the first two is in
 | 1 | `0bf5546` | all as expected | 40; `checkpoint-state-relay_core` failed | all as expected |
 | 2 | `a1abc36` (test fix) | 30; `checkpoint-state-extraction` failed, `slowframes` ended without a verdict, `golden-2` failed | 40; `checkpoint-state-extraction` failed | 28; `checkpoint-state-extraction` failed |
 | 3 | `96b768e` (test and reference fix) | interrupted after the build: no results | not run | not run |
+| **4** | `dc7e520` | **all 33 as expected** | **all 41 as expected** | **all 29 as expected** |
+
+Between pass 3 and pass 4 the code changed in three places: the robots' turn
+(section 9a, item 2), the capture harness (reference sets per graphics
+driver, below) and the runner (stay awake, session changes, `-Only`). The
+scenes did not change. No run of pass 4 logged an engine error, and no
+session change fell inside it.
 
 What the failures were:
 
 * **Checkpoint dumps** (pass 1 and pass 2): the probe-nudge timing described
-  in section 6. Understood and corrected; the correction itself has only
-  been run in isolation.
+  in section 6. Understood and corrected; all three hold in pass 4.
 * **`slowframes` in pass 2** stopped after its first log line with no verdict
   and no error output. Windows logged a Kernel-Power event (id 566) within
   seconds of its start. Run twice afterwards on the same executable, it
-  passed. Cause not established.
+  passed. See section 9a, item 4.
 * **`golden-2` in pass 2**: two poses (`g01_dock` mean 0.064, `g06_hall_deep`
   0.004) differed in the second of two identical capture runs, four minutes
   after that event; `golden-1` had matched exactly. Three repeats afterwards
-  matched. **Cause not established.** A capture that is not repeatable is a
-  defect of either the machine state or the game until shown otherwise.
+  matched. See section 9a, item 4: explained by circumstance, not proven.
+  In pass 4 `golden-1` and `golden-2` gave the same worst mean to nine
+  digits in both binaries.
 * Pass 2 also logged `Parameter "scenario" is null`
   (`_render_reflection_probe_step`) once in `checkpoint-ammo`, in the export
-  and in the editor. Not seen in pass 1. Not investigated.
+  and in the editor. Not seen in pass 1 or pass 4. See section 9a, item 3.
 
-What may be relied on: pass 1 for everything except the relay-core dump,
-which is to say fingerprint, component state, captures, lineage, cross-mode
-comparisons, behaviour suites, lint and the export, at `0bf5546`. The game
-code and the scenes have not changed since `0bf5546`; the commits after it
-changed `scripts/test/m52_tests.gd` and reference files. That is an argument,
-not a validation.
+What may be relied on: pass 4, for everything in this report.
 
 The exported build cannot run the legacy builder, so the comparisons against
 it are editor runs. `-Level procedural` runs the legacy level against the
@@ -458,29 +490,56 @@ Build provenance is as in stage 1. Pass 1: validation executable built at
 `0bf554614885f604aaeac6028a689d9b6f3a7579` from a clean tree, SHA-256
 `22b68cd106021659215a312bfe88d1b803f51541560dbeb4298678d34c8041dc`, verified
 by the runner. Pass 2: `a1abc366833071178cbe2c7763482da94d2b6cfc`, SHA-256
-`5f00253bc4bee3335fe8b1356feb6013605a586f609603b9f3fe892ac4b6d802`.
+`5f00253bc4bee3335fe8b1356feb6013605a586f609603b9f3fe892ac4b6d802`. Pass 4:
+`dc7e52030508f0ee067680e9640fda575dec4924`, SHA-256
+`24c60479ef693b151aa0f798618160ea83e497ec47ca048d8f0d043796ef1621`.
 
-Fresh clone (passes 1 and 2): first import with 0 errors and 0 UID warnings;
+Fresh clone (passes 1, 2 and 4): first import with 0 errors and 0 UID warnings;
 `git status` clean after import, builds and all runs.
+
+### The graphics driver changed
+
+On 10 December the graphics driver of the reference machine was replaced
+(Intel Arc, Vulkan API 1.4.335 to 1.4.359), between two restarts that day.
+The capture harness refuses to compare against references from another
+driver, so every stored comparison ended INVALID, as it should. Measured
+with the stage 0 code on both: the new driver moves individual poses by up
+to 0.0029 mean, above the 0.002 limit.
+
+References are therefore kept per driver. A set recorded with another driver
+is neither judged against nor overwritten; the set for the current driver
+lives beside it (`validation/README.md`, "A new graphics driver"):
+
+* `validation/baseline/substation_9b/golden_drivers/<driver>/` was recorded
+  **by the stage 0 code** (`b4a43a4`, checked out in a second clone), so it
+  is a stage 0 reference in the same sense as the original. Two further runs
+  of that code matched it with a worst mean of 0.0001.
+* `.../scene_level/golden_drivers/<driver>/` was recorded from the stage 2
+  level at a commit whose fingerprint run passes.
+
+On the new driver the stage 2 level matches the stage 0 set in 15 poses and
+differs in the same three shadow-slot poses as before (section 5), with the
+same magnitudes (worst mean 0.039). The frozen sets were not touched.
 
 ### Loading time
 
-Median of 5, in ms (`captures/m52_stage2/load_times.txt`):
+Stage 1 against stage 2, like for like: both validation exports built in the
+same session from clean trees, the scene-based level in both, 7 runs each,
+alternating. Median level-ready time in ms
+(`captures/m52_stage2/load_times_stage1_vs_stage2.txt`):
 
-| | Pass 1 | Pass 2 |
-|---|---|---|
-| Exported build, scenes | 712 | 743 |
-| Editor binary, scenes | 1323 | 1370 |
-| Editor binary, legacy level | 1513 | 1588 |
+| | Stage 1 (`8ba72b4`) | Stage 2 (`27718ca`) | |
+|---|---|---|---|
+| Exported build | 720 (702 to 804) | 727 (709 to 843) | +1 %, inside the spread |
+| Editor binary | 1256 (1226 to 1310) | 1346 (1331 to 1453) | +7 %, 90 ms |
 
-Within each pass the scene-based level loads faster than the legacy level
-from the editor binary (the reverse of stage 1), but the legacy builder now
-does extra work for the conversion tool, so this is not a like-for-like
-statement about the old code. Against stage 1's figures (682 ms exported,
-1198 ms editor) the scene-based level is 4 to 14 % slower, but those were
-taken in another session and the two stage 2 passes already differ from each
-other by 4 %. A same-session comparison of the stage 1 and stage 2 exports
-was planned and **was not done**. No loading-performance claim is made.
+On the build that ships, stage 2 loads the level as fast as stage 1. From
+the editor binary it is 90 ms slower; that was not investigated further (85
+instanced component scenes are the obvious candidate).
+
+The two earlier passes, for the record (median of 5,
+`captures/m52_stage2/load_times.txt`): exported 712 and 743, editor 1323 and
+1370, legacy level from the editor 1513 and 1588.
 
 ### Reuse of earlier evidence
 
@@ -491,14 +550,14 @@ report was measured on the stage 2 code.
 
 ## 11. Not done, by instruction
 
-Stage 3 was not started: the mission is unchanged apart from the checkpoint
-hand-over in section 6. No gameplay content was added. `master` was not
+Within this stage the mission is unchanged apart from the checkpoint
+hand-over in section 6 (stage 3 is a separate pull request). No gameplay content was added. `master` was not
 touched, no pull request was merged and nothing was released.
 
 ## 12. How to reproduce
 
 ```powershell
-# the regression set, from the editor (about 35 minutes)
+# the regression set, from the editor (about 25 minutes)
 powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression
 
 # the same on an exported build made from a clean tree
@@ -507,6 +566,9 @@ powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Exe
 
 # the legacy level against the frozen references (editor only)
 powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Level procedural
+
+# one run again, after a machine problem
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Only golden-2
 
 # what the export carries
 python -I tools\export_audit\export_audit.py --list

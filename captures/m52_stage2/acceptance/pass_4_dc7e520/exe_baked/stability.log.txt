@@ -1,0 +1,19 @@
+[   3.81] STABILITY TEST: springs and robot animation at slow-frame time steps
+[   3.81]   CHECK ok: reference: previous integrator diverges at omega 13, dt 66.7 ms (test can detect the defect)  [x after 400 steps = -822006292661894380000.0]
+[   3.81]   CHECK ok: critically damped spring stays finite for every omega x dt
+[   3.81]   CHECK ok: critically damped spring never overshoots from rest  [max overshoot 0.000000000]
+[   3.82]   CHECK ok: critically damped spring converges within 20 time constants  [max error 0.000000834]
+[   3.82]   CHECK ok: critically damped spring is step-size independent  [dx 0.000000060 dv 0.000000179]
+[   3.82]   CHECK ok: impulse spring stays finite and within its energy bound for every dt
+[   3.82]   CHECK ok: impulse spring has decayed after 3 s for every dt
+[   3.82]   CHECK ok: impulse spring is step-size independent  [dx 0.000000015]
+[   3.82]   CHECK ok: a robot's turn reaches its target direction exactly within 6 s
+[   3.82]   CHECK ok: a robot's facing stays unit length through the turn
+[   3.95]   CHECK ok: robots animated for 300 slow-frame steps have only finite bone transforms  [15 robots, 0 non-finite bones]
+[   3.95]   CHECK ok: no robot needed its non-finite recovery path during normal animation  [0 resets]
+[   3.95]   CHECK ok: a robot with poisoned (NaN/inf) animation state recovers on the next update  [resets=1]
+[   5.72]   CHECK ok: renderer reported no non-finite transforms  [0 errors]
+[   5.72] STABILITY TEST done
+[   5.72] ENVIRONMENT { "degraded": false, "frames": 125, "slow_frames": 1, "slow_share": 0.008, "avg_real_fps": 63.7, "worst_frame_ms": 188.6, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.2, "video_mem_mb": 2034.7, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 749.8 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_stability - 14 checks held
+VALIDATION checks: 14 recorded, 0 failed

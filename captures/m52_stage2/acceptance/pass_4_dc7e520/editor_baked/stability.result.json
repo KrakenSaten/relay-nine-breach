@@ -1,0 +1,124 @@
+{
+  "checks": [
+    {
+      "detail": "x after 400 steps = -822006292661894380000.0",
+      "name": "reference: previous integrator diverges at omega 13, dt 66.7 ms (test can detect the defect)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "critically damped spring stays finite for every omega x dt",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "max overshoot 0.000000000",
+      "name": "critically damped spring never overshoots from rest",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "max error 0.000000834",
+      "name": "critically damped spring converges within 20 time constants",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "dx 0.000000060 dv 0.000000179",
+      "name": "critically damped spring is step-size independent",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "impulse spring stays finite and within its energy bound for every dt",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "impulse spring has decayed after 3 s for every dt",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "dx 0.000000015",
+      "name": "impulse spring is step-size independent",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a robot's turn reaches its target direction exactly within 6 s",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a robot's facing stays unit length through the turn",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "15 robots, 0 non-finite bones",
+      "name": "robots animated for 300 slow-frame steps have only finite bone transforms",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 resets",
+      "name": "no robot needed its non-finite recovery path during normal animation",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "resets=1",
+      "name": "a robot with poisoned (NaN/inf) animation state recovers on the next update",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 errors",
+      "name": "renderer reported no non-finite transforms",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 14,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 55.8,
+    "degraded": false,
+    "export_build": false,
+    "frames": 96,
+    "level_mode": "baked",
+    "level_ready_ms": 1381.0,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0104,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2034.7,
+    "window": "1920x1080",
+    "worst_frame_ms": 228.1
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --rv_stability",
+  "reason": "14 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 1.9
+}

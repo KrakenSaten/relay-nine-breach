@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "detail": "1 reference lines missing or changed",
+      "name": "fingerprint holds everything the reference has (every reference line present; 14 lines the reference does not have)",
+      "ok": false,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 1,
+  "checks_total": 1,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 15.4,
+    "degraded": false,
+    "export_build": false,
+    "frames": 4,
+    "level_mode": "procedural",
+    "level_ready_ms": 1594.6,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.25,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2035.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 164.9
+  },
+  "exit_code": 1,
+  "metrics": {
+    "fingerprint_sections": {
+      "audio": 9,
+      "census": 16,
+      "colliders": 340,
+      "cover": 327,
+      "decals": 31,
+      "doors": 12,
+      "environment": 98,
+      "interactables": 37,
+      "labels": 100,
+      "lights": 97,
+      "markers": 22,
+      "materials": 118,
+      "meshes": 1634,
+      "mission_spawns": 29,
+      "multimeshes": 1,
+      "navigation": 16,
+      "particles": 6,
+      "probes": 13,
+      "reverb": 13,
+      "rooms": 13
+    },
+    "fingerprint_sha256": "9d0c71428dffdfe0baed94364df4f117fc0931cf00eb82cb289eadae379402fe",
+    "lines_not_in_reference_fingerprint_lineage_diff": 14,
+    "perturb": "mesh_hide",
+    "resource_sharing": {
+      "distinct_material_contents": 117,
+      "distinct_materials": 122,
+      "distinct_meshes": 880,
+      "distinct_shapes": 340,
+      "materials_inside_model_mesh_files": 0,
+      "mesh_instances": 1634,
+      "their_distinct_contents": 0
+    }
+  },
+  "mode": "--autotest --level=procedural --rv_fingerprint --reference_is_subset --perturb=mesh_hide",
+  "reason": "1 timing-independent check(s) failed",
+  "verdict": "FAIL",
+  "wall_seconds": 0.7
+}
