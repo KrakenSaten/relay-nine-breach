@@ -27,7 +27,7 @@ Level|CollisionShape3D	337.000
 Level|Decal	31.000
 Level|FogVolume	1.000
 Level|Label3D	100.000
-Level|Marker3D	73.000
+Level|Marker3D	79.000
 Level|MeshInstance3D	1634.000
 Level|MultiMeshInstance3D	1.000
 Level|NavigationRegion3D	1.000

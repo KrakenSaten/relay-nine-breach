@@ -95,6 +95,8 @@
 script = ExtResource("1_64haa")
 matlib_materials = Array[Material]([ExtResource("2_reu8t"), ExtResource("3_11jd6"), ExtResource("4_wu3b6"), ExtResource("5_g0yg1"), ExtResource("6_gactd"), ExtResource("7_rarwh"), ExtResource("8_hdibx"), ExtResource("9_hewug"), ExtResource("10_jp34f"), ExtResource("11_fg6f5"), ExtResource("12_r403h"), ExtResource("13_nri54"), ExtResource("14_iyjk8"), ExtResource("15_ur0q8"), ExtResource("16_03fvs"), ExtResource("17_r1nqg"), ExtResource("18_r1a5c"), ExtResource("19_andw8"), ExtResource("20_kvtai"), ExtResource("21_rdv1p"), ExtResource("22_4h8dm"), ExtResource("23_msajk"), ExtResource("24_gxuqx"), ExtResource("25_qpo5r"), ExtResource("26_tfcu6"), ExtResource("27_sojrv"), ExtResource("28_ig7l3"), ExtResource("29_kpxsa"), ExtResource("30_wljgu"), ExtResource("31_14cqa"), ExtResource("32_76gff"), ExtResource("33_cjsxx"), ExtResource("34_o1x7n"), ExtResource("35_w0kpc"), ExtResource("36_0cyip"), ExtResource("37_1xdpk"), ExtResource("38_c6fp7"), ExtResource("39_44672"), ExtResource("40_hq7xy"), ExtResource("41_ti8bf"), ExtResource("42_n2xle"), ExtResource("43_qglt1"), ExtResource("44_tysi6"), ExtResource("45_e458g"), ExtResource("46_hv7my"), ExtResource("47_14ewi"), ExtResource("48_ajpox"), ExtResource("49_4q15c"), ExtResource("50_p2yuc"), ExtResource("51_pyqyr"), ExtResource("52_2trui"), ExtResource("53_btkps"), ExtResource("54_gh2fp"), ExtResource("55_qemde"), ExtResource("56_1eugf"), ExtResource("57_ub6ws"), ExtResource("58_662um"), ExtResource("59_7i0ux"), ExtResource("60_2fou1"), ExtResource("61_2rsg2"), ExtResource("62_iw0mh"), ExtResource("63_7vl52"), ExtResource("64_g34y1"), ExtResource("65_upode"), ExtResource("66_c33mq"), ExtResource("67_rs5qk"), ExtResource("68_4wsjt"), ExtResource("69_ss07y"), ExtResource("70_lgdo1"), ExtResource("71_co7r8"), ExtResource("72_fakeg"), ExtResource("73_7vjj4")])
 nav_source_group = "level_nav_source"
+ambience_loop = "ambience_facility"
+ambience_db = -11.0
 
 [node name="NavRegion" type="NavigationRegion3D" parent="." unique_id=506135080]
 
@@ -281,6 +283,59 @@ id = "arc/transformer/0"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6)
 script = ExtResource("87_pqkfl")
 id = "arc/transformer/1"
+
+[node name="FxDebrisField" type="Marker3D" parent="Markers" unique_id=780370270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -24)
+script = ExtResource("87_pqkfl")
+id = "fx/debris_field"
+data = {
+"size": Vector3(78, 14, 80)
+}
+
+[node name="Dust0" type="Marker3D" parent="Markers" unique_id=588711833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 4.5, -14)
+script = ExtResource("87_pqkfl")
+id = "dust/0"
+data = {
+"size": Vector3(22, 8.5, 23),
+"amount": 260
+}
+
+[node name="Dust1" type="Marker3D" parent="Markers" unique_id=15131768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 7)
+script = ExtResource("87_pqkfl")
+id = "dust/1"
+data = {
+"size": Vector3(15, 5.5, 13),
+"amount": 140
+}
+
+[node name="Dust2" type="Marker3D" parent="Markers" unique_id=268419763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4.5, -16.5)
+script = ExtResource("87_pqkfl")
+id = "dust/2"
+data = {
+"size": Vector3(17, 8, 25),
+"amount": 160
+}
+
+[node name="Dust3" type="Marker3D" parent="Markers" unique_id=1422423398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 5, -16)
+script = ExtResource("87_pqkfl")
+id = "dust/3"
+data = {
+"size": Vector3(17, 9, 27),
+"amount": 160
+}
+
+[node name="Dust4" type="Marker3D" parent="Markers" unique_id=679822724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6, -52)
+script = ExtResource("87_pqkfl")
+id = "dust/4"
+data = {
+"size": Vector3(19, 11, 19),
+"amount": 180
+}
 
 [node name="Cover" type="Node3D" parent="." unique_id=1714168775]
 

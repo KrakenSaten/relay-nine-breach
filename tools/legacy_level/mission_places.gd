@@ -6,8 +6,8 @@ extends RefCounted
 ## mission the same level, and it is what the conversion tool wrote those
 ## nodes from.
 ##
-## These numbers were the coordinate literals of scripts/core/mission.gd up
-## to M5.2 stage 2.
+## These numbers were the coordinate literals of scripts/core/mission.gd and
+## scripts/main.gd up to M5.2 stage 2.
 
 ## id: [post, patrol route, facing]
 const SPAWN_POINTS := {
@@ -72,6 +72,15 @@ const MARKERS := [
 	# Bushings of the two energised transformers (ambient arcs).
 	["arc/transformer/0", Vector3(39.6, 4.3, -27.6), Vector3.ZERO, {}],
 	["arc/transformer/1", Vector3(44.2, 4.3, -27.6), Vector3.ZERO, {}],
+	# What the game's effects need to know about the facility (GameRoot): the
+	# volume in which debris particles collide with floors and props, and the
+	# dust in the air of the large rooms (centre, size, particle count).
+	["fx/debris_field", Vector3(13.0, 5.0, -24.0), Vector3.ZERO, {"size": Vector3(78.0, 14.0, 80.0)}],
+	["dust/0", Vector3(20.5, 4.5, -14.0), Vector3.ZERO, {"size": Vector3(22.0, 8.5, 23.0), "amount": 260}],
+	["dust/1", Vector3(8.0, 3.0, 7.0), Vector3.ZERO, {"size": Vector3(15.0, 5.5, 13.0), "amount": 140}],
+	["dust/2", Vector3(-15.0, 4.5, -16.5), Vector3.ZERO, {"size": Vector3(17.0, 8.0, 25.0), "amount": 160}],
+	["dust/3", Vector3(41.0, 5.0, -16.0), Vector3.ZERO, {"size": Vector3(17.0, 9.0, 27.0), "amount": 160}],
+	["dust/4", Vector3(22.0, 6.0, -52.0), Vector3.ZERO, {"size": Vector3(19.0, 11.0, 19.0), "amount": 180}],
 ]
 
 
@@ -82,6 +91,8 @@ static func marker_transform(pos: Vector3, facing: Vector3) -> Transform3D:
 ## Give a level built in code the named places a scene-based level reads from
 ## its nodes.
 static func apply(level: Level) -> void:
+	level.ambience_loop = "ambience_facility"
+	level.ambience_db = -11.0
 	for id in SPAWN_POINTS:
 		var s: Array = SPAWN_POINTS[id]
 		level.spawn_points[id] = {"pos": s[0], "face": s[2], "patrol": s[1].duplicate()}

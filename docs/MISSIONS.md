@@ -136,6 +136,7 @@ powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Onl
 It is in the validation export and not in the release export
 (`export_presets.cfg`, `scenes/test/*`).
 
-A mission is chosen by `main.gd` (`DEFAULT_MISSION`); `--mission=<path>` is
-honoured in validation runs only. A mission-select screen is not part of the
-foundation work.
+The mission to play is a property of the root scene (`mission_path` on the
+`Game` node of `scenes/game.tscn`); the definition names its level scene, and
+`GameRoot` loads both. `--mission=<path>` is honoured in validation runs
+only. A mission-select screen is not part of the foundation work.

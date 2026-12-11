@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://v1n27dsncdim"]
+
+[ext_resource type="Script" uid="uid://cif4owq8yl4dr" path="res://scripts/game_root.gd" id="1_root"]
+[ext_resource type="Script" path="res://scripts/ui/loading_screen.gd" id="2_loading"]
+
+[sub_resource type="Environment" id="Environment_8cj0n"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.2, 0.24, 0.3, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 4
+tonemap_exposure = 1.45
+tonemap_white = 6.0
+ssr_fade_in = 0.1
+ssr_depth_tolerance = 0.3
+ssil_intensity = 0.8
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.4
+sdfgi_min_cell_size = 0.15
+sdfgi_energy = 0.9
+glow_enabled = true
+glow_levels/2 = 0.6
+glow_levels/3 = 0.8
+glow_levels/4 = 0.5
+glow_levels/5 = 0.3
+glow_intensity = 0.6
+glow_strength = 0.9
+glow_bloom = 0.04
+glow_blend_mode = 2
+glow_hdr_threshold = 1.2
+fog_light_color = Color(0.12, 0.12, 0.13, 1)
+fog_density = 0.012
+volumetric_fog_density = 0.022
+volumetric_fog_albedo = Color(0.76, 0.78, 0.82, 1)
+volumetric_fog_gi_inject = 0.5
+volumetric_fog_anisotropy = 0.55
+volumetric_fog_length = 48.0
+volumetric_fog_detail_spread = 1.6
+volumetric_fog_ambient_inject = 0.15
+adjustment_enabled = true
+adjustment_contrast = 1.06
+adjustment_saturation = 0.95
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_uwrxv"]
+auto_exposure_enabled = true
+auto_exposure_scale = 0.35
+auto_exposure_speed = 0.6
+auto_exposure_min_sensitivity = 160.0
+auto_exposure_max_sensitivity = 520.0
+
+[node name="Game" type="Node3D" unique_id=534378512 node_paths=PackedStringArray("world_environment", "loading")]
+script = ExtResource("1_root")
+mission_path = "res://scenes/levels/substation_9b/substation_9b_mission.tres"
+world_environment = NodePath("WorldEnvironment")
+loading = NodePath("Loading")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=847533169]
+environment = SubResource("Environment_8cj0n")
+camera_attributes = SubResource("CameraAttributesPractical_uwrxv")
+
+[node name="Loading" type="CanvasLayer" parent="." unique_id=1983364664 node_paths=PackedStringArray("title", "status", "bar")]
+layer = 90
+script = ExtResource("2_loading")
+title = NodePath("Backdrop/Centre/Box/Title")
+status = NodePath("Backdrop/Centre/Box/Status")
+bar = NodePath("Backdrop/Centre/Box/Bar")
+
+[node name="Backdrop" type="ColorRect" parent="Loading" unique_id=1941914847]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.016, 0.02, 0.024, 1)
+
+[node name="Centre" type="CenterContainer" parent="Loading/Backdrop" unique_id=2110950793]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Loading/Backdrop/Centre" unique_id=1408716826]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Loading/Backdrop/Centre/Box" unique_id=1839570112]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(0.86, 0.88, 0.86, 1)
+text = "RELAY NINE: BREACH"
+horizontal_alignment = 1
+
+[node name="Status" type="Label" parent="Loading/Backdrop/Centre/Box" unique_id=1761889437]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.55, 0.78, 0.72, 1)
+text = "LOADING"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Loading/Backdrop/Centre/Box" unique_id=1006113697]
+custom_minimum_size = Vector2(460, 6)
+layout_mode = 2
+show_percentage = false

@@ -56,6 +56,10 @@ var bed_table := {}
 ## geometry is spread over room scenes; the procedural level keeps the
 ## original "children of the region" rule. Empty = children of `nav`.
 @export var nav_source_group := ""
+## The level's overall ambience: a looping sound heard everywhere (a file name
+## in assets/audio/ without ".wav"), and its volume. Empty: none.
+@export var ambience_loop := ""
+@export var ambience_db := -10.0
 
 const BED_PANNING := 0.35
 const BED_CUTOFF := 9000.0

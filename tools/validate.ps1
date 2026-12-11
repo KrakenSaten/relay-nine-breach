@@ -135,9 +135,10 @@ if ($Set -eq 'regression') {
     # structural reasons, with the exact difference each must show, and the one
     # state line that differs by design (docs/REPORT_M52_STAGE2.md, section 4).
     # Since stage 3 the level also holds the mission's 45 named places (17
-    # markers, 28 spawn points) as Marker3D nodes: 28 + 45 = 73; and the
+    # markers, 28 spawn points) as Marker3D nodes, and since stage 4 six more
+    # (the debris field and five dust volumes): 28 + 45 + 6 = 79; and the
     # mission node has one child, its logic script.
-    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:73', '--fp_structural=census:Mission|Node:1',
+    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:79', '--fp_structural=census:Mission|Node:1',
                  '--fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table')
     # Since stage 3 the mission's stations are connected to the mission runner's
     # one trigger handler instead of nine handlers of the old mission script.
@@ -218,6 +219,14 @@ if ($Set -eq 'regression') {
     if ($Level -eq 'baked') {
         $runs += ,@('mission-fixture', @('--mission=res://scenes/test/mission_fixture/fixture_mission.tres', '--rv_mission_fixture'), 0, 'PASS')
     }
+    # The GameRoot (stage 4): what the root scene is, three restarts in a row,
+    # and a mission definition that does not exist, which must end the run
+    # (exit 3, nothing written) instead of leaving a window open.
+    $runs += ,@('gameroot', @('--rv_gameroot'), 0, 'PASS')
+    # The start as a player gets it: loading screen, briefing, DEPLOY, a restart
+    # from a checkpoint and a restart of the mission, driven with real input events.
+    $runs += ,@('briefing-flow', @('--ui_flow', '--rv_briefing'), 0, 'PASS')
+    $runs += ,@('gameroot-missing-mission', @('--mission=res://scenes/test/no_such_mission.tres', '--rv_gameroot'), 3, 'MISSING')
     $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')
     $runs += ,@('checkpoint-ammo', @('--rv_ammocp'), 0, 'PASS')

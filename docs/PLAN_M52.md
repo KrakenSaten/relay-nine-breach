@@ -272,6 +272,12 @@ Acceptance:
 
 ### Stage 4: GameRoot
 
+**Implemented; see `docs/REPORT_M52_STAGE4.md`.** Two departures from the
+outline below: the level does not load on a thread by default (threaded
+loading crashed the engine and is kept as an option, off), and the start-up
+time was compared with stage 3, not with 0.5.1. Its acceptance pass was
+stopped before the legacy-level set; the report says what was run.
+
 * Replace the wiring in `main.gd._ready` with `game.tscn`, which loads the
   level and mission named by a `MissionDef`.
 * Take the remaining facility values out of `main.gd`: particle heightfield
