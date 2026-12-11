@@ -66,6 +66,7 @@ const BED_CUTOFF := 9000.0
 const BED_OUTSIDE_DB := -6.0        # a bed heard from another room
 const BED_OUTSIDE_CUTOFF := 500.0   # ... through a wall: the machinery thump, not the air
 const BED_XFADE := 0.6
+var _bed_gain := 0.0                # ambience volume last applied to the beds (dB)
 var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset)]
 
 
@@ -241,7 +242,10 @@ func _spawn_beds() -> void:
 			holder.set_meta(RUNTIME_ONLY, true)
 			add_child(holder)
 			holder.global_position = cfg[2]
-			var p := Sfx.loop_3d(cfg[1], holder, cfg[3], 14.0)
+			# The beds stay on the bus they have always had; the ambience volume
+			# reaches them as a gain (see _process), which also scales their part
+			# of the room reverb.
+			var p := Sfx.loop_3d(cfg[1], holder, cfg[3], 14.0, "Master")
 			if p:
 				p.max_distance = maxf(aabb.size.x, aabb.size.z) * 0.9
 				p.attenuation_filter_cutoff_hz = BED_CUTOFF
@@ -265,15 +269,17 @@ func _process(delta: float) -> void:
 	if cam == null:
 		return
 	var here := Game.room_at(cam.global_position)
+	var gain := Settings.ambience_db()
 	for b in _beds:
 		var tgt := 0.0 if b[1] == here else 1.0
 		var k: float = tgt if b[3] < 0.0 else move_toward(b[3], tgt, delta / BED_XFADE)
-		if k == b[3]:
+		if k == b[3] and gain == _bed_gain:
 			continue
 		b[3] = k
 		var p: AudioStreamPlayer3D = b[0]
-		p.volume_db = b[2] + BED_OUTSIDE_DB * k
+		p.volume_db = b[2] + BED_OUTSIDE_DB * k + gain
 		p.attenuation_filter_cutoff_hz = BED_CUTOFF * pow(BED_OUTSIDE_CUTOFF / BED_CUTOFF, k)
+	_bed_gain = gain
 
 
 # ------------------------------------------------------------------ contract

@@ -1,58 +1,72 @@
 extends CanvasLayer
 ## Pause, settings, loadout (attachments) and end-of-mission screens; hosts the
 ## tactical briefing (Briefing) before deployment and for review from pause.
+##
+## The screens are lists built into `content`, over the game blurred behind
+## them. Settings is the shared SettingsScreen.
 
 signal deploy
 
+const MAIN_MENU := "res://scenes/main_menu.tscn"
+const ACCENT := UIKit.AMBER
+
 var font: Font
-var panel: PanelContainer
+var panel: Control
 var content: VBoxContainer
 var screen := ""
 var player: Player
-var _style: StyleBoxFlat
-var _dim: ColorRect
-var _center: CenterContainer
 var briefing: Briefing
+var settings: SettingsScreen
 var ui_test := false   # validation runs that drive the real menus (--ui_flow)
-
-const ACCENT := Color(0.92, 0.72, 0.32)
+var _dim: ColorRect
+var _center: Control
+var _hints: Label
+var _pending := ""     # what the confirmation screen is asking about
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 10
 	ui_test = "--ui_flow" in OS.get_cmdline_user_args()
-	var sf := SystemFont.new()
-	sf.font_names = PackedStringArray(["Bahnschrift", "Segoe UI", "Arial"])
-	font = sf
-	var dim := ColorRect.new()
-	dim.name = "Dim"
-	dim.color = Color(0.0, 0.0, 0.0, 0.55)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	_dim = dim
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-	_center = center
-	panel = PanelContainer.new()
-	_style = StyleBoxFlat.new()
-	_style.bg_color = Color(0.06, 0.065, 0.07, 0.94)
-	_style.border_color = Color(0.25, 0.26, 0.27)
-	_style.border_width_left = 1
-	_style.border_width_top = 1
-	_style.border_width_right = 1
-	_style.border_width_bottom = 1
-	_style.content_margin_left = 36
-	_style.content_margin_right = 36
-	_style.content_margin_top = 28
-	_style.content_margin_bottom = 28
-	panel.add_theme_stylebox_override("panel", _style)
-	center.add_child(panel)
+	font = UIKit.font("label")
+	_dim = UIKit.blur_backdrop(0.66)
+	_dim.name = "Dim"
+	add_child(_dim)
+	var grade := ColorRect.new()
+	grade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var gm := UIKit.shader(UIKit.GRADE_SHADER)
+	gm.set_shader_parameter("side", 1.0)
+	gm.set_shader_parameter("strength", 0.6)
+	grade.material = gm
+	_dim.add_child(grade)
+	# The list: a column on the left, centred vertically.
+	var column := VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	column.offset_left = 118
+	column.offset_right = 118 + 1180
+	column.offset_top = 40
+	column.offset_bottom = -70
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(column)
+	_center = column
+	panel = column
 	content = VBoxContainer.new()
-	content.add_theme_constant_override("separation", 10)
-	content.custom_minimum_size = Vector2(760, 0)
-	panel.add_child(content)
+	content.add_theme_constant_override("separation", 4)
+	content.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(content)
+	_hints = UIKit.label("W S  /  ARROWS   SELECT          ENTER   CONFIRM          ESC   BACK", "mono", 13, UIKit.MUTED)
+	_hints.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_hints.offset_left = 120
+	_hints.offset_right = 1200
+	_hints.offset_top = -52
+	_hints.offset_bottom = -30
+	add_child(_hints)
+	settings = SettingsScreen.new()
+	settings.name = "Settings"
+	add_child(settings)
+	settings.closed.connect(_back)
 	Game.request_loadout.connect(func(): open("loadout"))
 	briefing = Briefing.new()
 	briefing.name = "Briefing"
@@ -65,9 +79,14 @@ func _ready() -> void:
 func hide_all() -> void:
 	screen = ""
 	visible = false
+	Settings.flush()
+	if settings:
+		settings.visible = false
 	if briefing:
 		briefing.dismiss()
 	get_tree().paused = false
+	if is_instance_valid(player):
+		player.hold_fire()
 	if Game.state not in [Game.State.COMPLETE, Game.State.FAILED, Game.State.BRIEFING]:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -75,25 +94,34 @@ func hide_all() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if Game.autotest and not ui_test:
 		return
-	if event.is_action_pressed("pause"):
-		if screen == "":
-			if Game.is_active():
-				open("pause")
-		elif screen == "briefing_review":
+	var esc: bool = event is InputEventKey and event.pressed and not event.echo and (event as InputEventKey).physical_keycode == KEY_ESCAPE
+	if screen == "":
+		if event.is_action_pressed("pause") and Game.is_active():
 			open("pause")
-		elif screen == "licences":
-			open("settings")
-		elif screen in ["pause", "settings", "loadout"] and Game.state != Game.State.BRIEFING:
-			if screen == "pause":
-				hide_all()
-			else:
-				open("pause")
-		elif screen in ["settings", "loadout"]:
-			open("briefing")
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("loadout") and Game.is_active():
+			open("loadout")
+			get_viewport().set_input_as_handled()
+		return
+	if screen == "pause" and event.is_action_pressed("pause"):
+		hide_all()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("loadout") and screen == "" and Game.is_active():
-		open("loadout")
+	elif esc:
+		match screen:
+			"briefing_review": open("pause")
+			"licences": _back()
+			"settings": settings.back()
+			"loadout", "confirm": _back()
 		get_viewport().set_input_as_handled()
+	elif event is InputEventKey and event.pressed and _center.visible:
+		# W and S move through a list like the arrow keys.
+		var k: int = (event as InputEventKey).physical_keycode
+		if k == KEY_W or k == KEY_S:
+			var ev := InputEventAction.new()
+			ev.action = "ui_up" if k == KEY_W else "ui_down"
+			ev.pressed = true
+			Input.parse_input_event(ev)
+			get_viewport().set_input_as_handled()
 
 
 func open(s: String) -> void:
@@ -102,72 +130,83 @@ func open(s: String) -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	for c in content.get_children():
+		content.remove_child(c)
 		c.queue_free()
 	var brief := s in ["briefing", "briefing_review"]
+	var list := not brief and s != "settings"
 	_dim.visible = not brief
-	_center.visible = not brief
+	_center.visible = list
+	_hints.visible = list
+	settings.visible = false
 	if brief:
 		briefing.present("deploy" if s == "briefing" else "review", get_parent())
 	else:
 		briefing.dismiss()
 	match s:
 		"pause": _pause()
-		"settings": _settings()
+		"settings": settings.open()
 		"loadout": _loadout()
 		"licences": _licences()
+		"confirm": _confirm()
 		"complete": _end(true)
 		"failed": _end(false)
+	if list:
+		_focus_first.call_deferred()
 
 
-func _title(t: String, size := 34, col := Color(0.95, 0.94, 0.9)) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.add_theme_font_override("font", font)
-	l.add_theme_font_size_override("font_size", size)
-	l.add_theme_color_override("font_color", col)
+func _focus_first() -> void:
+	for c in content.find_children("*", "Button", true, false):
+		var b := c as Button
+		if not b.disabled and b.focus_mode != Control.FOCUS_NONE and b.is_visible_in_tree():
+			b.grab_focus()
+			return
+
+
+# ---------------------------------------------------------------- pieces
+func _title(t: String, size := 34, col := UIKit.INK) -> Label:
+	var l := UIKit.label(t, "display", size, col)
 	content.add_child(l)
 	return l
 
 
-func _text(t: String, size := 16, col := Color(0.78, 0.79, 0.77)) -> Label:
-	var l := _title(t, size, col)
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.custom_minimum_size.x = 700
+func _kicker(t: String, col := UIKit.AMBER) -> Label:
+	var l := UIKit.label(t, "mono", 13, col)
+	content.add_child(l)
 	return l
 
 
+func _text(t: String, size := 16, col := UIKit.BODY) -> Label:
+	var l := UIKit.label(t, "body", size, col, true)
+	l.custom_minimum_size.x = 760
+	content.add_child(l)
+	return l
+
+
+## An entry of the list (a direct child of `content`).
+func _entry(t: String, cb: Callable, note := "") -> Button:
+	var e := UIKit.entry(t, cb, note, 30)
+	e.custom_minimum_size.x = 620
+	e.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	content.add_child(e)
+	return e
+
+
 func _button(t: String, cb: Callable, parent: Control = null, selected := false) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.add_theme_font_override("font", font)
-	b.add_theme_font_size_override("font_size", 18)
-	var n := StyleBoxFlat.new()
-	n.bg_color = Color(0.13, 0.135, 0.14) if not selected else Color(0.35, 0.27, 0.1)
-	n.border_color = ACCENT if selected else Color(0.3, 0.3, 0.3)
-	n.border_width_bottom = 2
-	n.content_margin_left = 14
-	n.content_margin_right = 14
-	n.content_margin_top = 8
-	n.content_margin_bottom = 8
-	var h := n.duplicate()
-	h.bg_color = Color(0.22, 0.2, 0.15)
-	h.border_color = ACCENT
-	b.add_theme_stylebox_override("normal", n)
-	b.add_theme_stylebox_override("hover", h)
-	b.add_theme_stylebox_override("pressed", h)
-	b.add_theme_stylebox_override("focus", n)
-	b.add_theme_color_override("font_color", Color(0.92, 0.92, 0.9))
-	b.pressed.connect(func():
-		Sfx.play("ui_click", -6.0)
-		cb.call())
+	var b := UIKit.button(t, cb, selected)
 	(parent if parent else content).add_child(b)
+	if parent == null:
+		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	return b
 
 
 func _spacer(h := 8) -> void:
-	var c := Control.new()
-	c.custom_minimum_size.y = h
-	content.add_child(c)
+	content.add_child(UIKit.spacer(h))
+
+
+func _rule() -> void:
+	var r := UIKit.rule(560.0, 120.0)
+	r.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	content.add_child(r)
 
 
 # ---------------------------------------------------------------- screens
@@ -175,7 +214,7 @@ func _on_briefing_request(what: String) -> void:
 	match what:
 		"loadout": open("loadout")
 		"settings": open("settings")
-		"quit": get_tree().quit()
+		"quit": _to_menu()
 		"return": open("pause")
 
 
@@ -186,96 +225,91 @@ func _deploy() -> void:
 
 
 func _pause() -> void:
-	_title("PAUSED", 40)
-	_text("Objective: " + Game.objective_text, 15)
-	_spacer()
-	_button("RESUME", hide_all)
-	_button("MISSION BRIEFING", func(): open("briefing_review"))
-	_button("LOADOUT", func(): open("loadout"))
-	_button("SETTINGS", func(): open("settings"))
+	_kicker("OPERATION SUSPENDED")
+	_title("PAUSED", 76)
+	_rule()
+	_spacer(6)
+	_kicker("CURRENT OBJECTIVE", UIKit.MUTED)
+	_text(Game.objective_text if Game.objective_text != "" else "-", 18, UIKit.INK)
+	_spacer(18)
+	_entry("RESUME", hide_all)
+	_entry("MISSION BRIEFING", func(): open("briefing_review"))
+	_entry("LOADOUT", func(): open("loadout"))
+	_entry("SETTINGS", func(): open("settings"))
 	if _has_checkpoint():
-		_button("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
-	_button("RESTART MISSION", _restart)
-	_button("QUIT TO DESKTOP", func(): get_tree().quit())
+		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
+	_entry("RESTART MISSION", func(): _ask("restart"))
+	_entry("MAIN MENU", func(): _ask("menu"))
+	_entry("QUIT TO DESKTOP", func(): _ask("quit"))
 
 
 func _back() -> void:
 	open("briefing" if Game.state == Game.State.BRIEFING else "pause")
 
 
-func _settings() -> void:
-	_title("SETTINGS", 36)
-	_text("GRAPHICS QUALITY", 14, ACCENT)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	content.add_child(row)
-	for i in Settings.PRESETS.size():
-		var q := i
-		_button(Settings.PRESETS[i].to_upper(), func(): Settings.set_quality(q); open("settings"), row, Settings.quality == i)
-	_text(["Low: no GI/SSR/SSAO, simple fog, 77% res + FSR2, FXAA.", "Medium: SSAO, volumetric fog, FXAA.", "High: SDFGI, SSR, SSAO, filtered volumetric fog, TAA.", "Ultra: + SSIL, 32-ray GI, larger shadow atlas, sharper fog."][Settings.quality], 13, Color(0.6, 0.62, 0.6))
-	_slider("FIELD OF VIEW", 70, 110, Settings.fov, 1, func(v): Settings.fov = v)
-	_slider("MOUSE SENSITIVITY", 0.5, 6.0, Settings.sensitivity * 1000.0, 0.1, func(v): Settings.sensitivity = v / 1000.0)
-	_slider("RENDER SCALE %", 50, 100, Settings.render_scale * 100.0, 5, func(v): Settings.render_scale = v / 100.0; Settings.apply())
-	_slider("MASTER VOLUME", 0, 100, Settings.master_volume * 100.0, 1, func(v): Settings.master_volume = v / 100.0; Settings.apply_audio())
-	var row2 := HBoxContainer.new()
-	row2.add_theme_constant_override("separation", 8)
-	content.add_child(row2)
-	_button("VSYNC: " + ("ON" if Settings.vsync else "OFF"), func(): Settings.vsync = not Settings.vsync; Settings.apply(); open("settings"), row2)
-	_button("FPS COUNTER: " + ("ON" if Settings.show_fps else "OFF"), func(): Settings.show_fps = not Settings.show_fps; open("settings"), row2)
-	_spacer()
-	_button("LICENCES AND CREDITS", func(): Settings.save_settings(); open("licences"))
-	_button("BACK", func(): Settings.save_settings(); _back())
+## Leaving the mission loses what was done since the last checkpoint: ask.
+func _ask(what: String) -> void:
+	_pending = what
+	open("confirm")
+
+
+func _confirm() -> void:
+	var titles := {"restart": "RESTART THE MISSION?", "menu": "RETURN TO THE MAIN MENU?", "quit": "QUIT TO DESKTOP?"}
+	_kicker("CONFIRM")
+	_title(titles.get(_pending, "CONFIRM?"), 52)
+	_rule()
+	_spacer(6)
+	_text("The operation ends here. Progress in this mission, checkpoints included, is not kept.", 18)
+	_spacer(18)
+	_entry("NO, GO BACK", _back)
+	_entry("YES", _confirmed)
+
+
+func _confirmed() -> void:
+	match _pending:
+		"restart": _restart()
+		"menu": _to_menu()
+		"quit":
+			Settings.flush()
+			get_tree().quit()
+
+
+func _to_menu() -> void:
+	Settings.flush()
+	Game.checkpoint = {}
+	Game.state = Game.State.BRIEFING
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MAIN_MENU)
 
 
 ## Godot Engine and third-party notices. Distributed builds must carry them;
 ## the same texts are written next to the executable by the release script.
+## (The main menu shows them under Credits.)
 func _licences() -> void:
-	_title("LICENCES AND CREDITS", 36)
+	_kicker("RELAY NINE: BREACH")
+	_title("LICENCES AND CREDITS", 44)
+	_spacer(6)
 	var box := RichTextLabel.new()
 	box.bbcode_enabled = false
 	box.selection_enabled = true
-	box.custom_minimum_size = Vector2(980, 560)
-	box.add_theme_font_override("normal_font", font)
+	box.custom_minimum_size = Vector2(1180, 620)
+	box.add_theme_font_override("normal_font", UIKit.font("mono"))
 	box.add_theme_font_size_override("normal_font_size", 14)
-	box.add_theme_color_override("default_color", Color(0.78, 0.79, 0.77))
+	box.add_theme_color_override("default_color", UIKit.BODY)
 	box.text = Legal.full_text()
 	content.add_child(box)
 	_spacer()
-	_button("BACK", func(): open("settings"))
-
-
-func _slider(label: String, mn: float, mx: float, val: float, step: float, cb: Callable) -> void:
-	var row := HBoxContainer.new()
-	content.add_child(row)
-	var l := Label.new()
-	l.text = label
-	l.custom_minimum_size.x = 260
-	l.add_theme_font_override("font", font)
-	l.add_theme_color_override("font_color", Color(0.78, 0.79, 0.77))
-	row.add_child(l)
-	var s := HSlider.new()
-	s.min_value = mn
-	s.max_value = mx
-	s.step = step
-	s.value = val
-	s.custom_minimum_size.x = 340
-	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(s)
-	var v := Label.new()
-	v.text = str(snappedf(val, step))
-	v.custom_minimum_size.x = 60
-	v.add_theme_font_override("font", font)
-	row.add_child(v)
-	s.value_changed.connect(func(x):
-		v.text = str(snappedf(x, step))
-		cb.call(x))
+	_button("BACK", _back)
 
 
 func _loadout() -> void:
-	_title("VK-9 CARBINE  //  LOADOUT", 30)
+	_kicker("ARMORY")
+	_title("VK-9 CARBINE  //  LOADOUT", 44)
+	_rule()
+	_spacer(4)
 	var l: Dictionary = player.loadout if player else WeaponDefs.DEFAULT_LOADOUT
 	for slot in ["optic", "muzzle", "grip", "mag"]:
-		_text(slot.to_upper(), 13, ACCENT)
+		_kicker(slot.to_upper())
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		content.add_child(row)
@@ -283,13 +317,15 @@ func _loadout() -> void:
 			var a: String = att
 			var s: String = slot
 			_button(WeaponDefs.ATTACHMENTS[a].label, _pick.bind(s, a), row, l[slot] == a)
-		_text(WeaponDefs.ATTACHMENTS[l[slot]].desc, 13, Color(0.6, 0.62, 0.6))
+		_text(WeaponDefs.ATTACHMENTS[l[slot]].desc, 15, UIKit.MUTED)
+		_spacer(2)
 	if player:
 		var st: Dictionary = player.weapons[0].stats
 		_spacer(4)
-		_text("DAMAGE %.0f   RPM %.0f   MAG %d   RELOAD %.2fs   AIM %.2fs   V-RECOIL %.2f   H-RECOIL %.2f   NOISE %.0fm   ADS ZOOM %.2fx" % [
-			st.damage, st.rpm, st.mag, st.reload, st.ads_time, st.recoil_v, st.recoil_h, st.noise, 0.86 / st.ads_fov], 14, Color(0.85, 0.86, 0.84))
-		_text("Changes apply immediately. Magazine size changes take effect on the next reload.", 12, Color(0.5, 0.52, 0.5))
+		var stats := UIKit.label("DAMAGE %.0f   RPM %.0f   MAG %d   RELOAD %.2fs   AIM %.2fs   V-RECOIL %.2f   H-RECOIL %.2f   NOISE %.0fm   ADS ZOOM %.2fx" % [
+			st.damage, st.rpm, st.mag, st.reload, st.ads_time, st.recoil_v, st.recoil_h, st.noise, 0.86 / st.ads_fov], "mono", 14, UIKit.CYAN)
+		content.add_child(stats)
+		_text("Changes apply immediately. Magazine size changes take effect on the next reload.", 14, UIKit.MUTED)
 	_spacer()
 	_button("BACK", _back)
 
@@ -320,14 +356,35 @@ func _has_checkpoint() -> bool:
 
 func _end(win: bool) -> void:
 	var s := Game.stats
-	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 44, ACCENT if win else Color(1, 0.35, 0.25))
-	_text("Relay Nine destroyed. Extraction on Freight Lift 2 confirmed." if win else "The Teslabots hold Substation 9-B.", 17)
-	_spacer()
+	_kicker("OPERATION DEADBAND" if win else "SIGNAL LOST", ACCENT if win else UIKit.RED)
+	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 76, UIKit.INK if win else UIKit.RED)
+	_rule()
+	_spacer(6)
+	_text("Relay Nine destroyed. Extraction on Freight Lift 2 confirmed." if win else "The Teslabots hold Substation 9-B.", 19, UIKit.INK)
+	_spacer(10)
 	var acc = 0.0 if s.shots == 0 else float(s.hits) / s.shots * 100.0
-	_text("TIME  %d:%02d      KILLS  %d      ACCURACY  %.0f%%      CORE OVERLOADS  %d      OPTIC HITS  %d      DAMAGE TAKEN  %d" % [
-		int(Game.elapsed()) / 60, int(Game.elapsed()) % 60, s.kills, acc, s.core_kills, s.head_hits, s.damage_taken], 15, Color(0.85, 0.86, 0.84))
-	_spacer()
+	var grid := GridContainer.new()
+	grid.columns = 6
+	grid.add_theme_constant_override("h_separation", 44)
+	grid.add_theme_constant_override("v_separation", 2)
+	content.add_child(grid)
+	var cells := [
+		["TIME", "%d:%02d" % [int(Game.elapsed()) / 60, int(Game.elapsed()) % 60]],
+		["KILLS", str(s.kills)],
+		["ACCURACY", "%.0f%%" % acc],
+		["CORE OVERLOADS", str(s.core_kills)],
+		["OPTIC HITS", str(s.head_hits)],
+		["DAMAGE TAKEN", str(int(s.damage_taken))],
+	]
+	for c in cells:
+		grid.add_child(UIKit.label(c[0], "mono", 13, UIKit.MUTED))
+	for c in cells:
+		grid.add_child(UIKit.label(c[1], "display", 34, UIKit.INK))
+	_spacer(18)
 	if not win and _has_checkpoint():
-		_button("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint, null, true)
-	_button("RESTART MISSION", _restart)
-	_button("QUIT TO DESKTOP", func(): get_tree().quit())
+		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
+	_entry("RESTART MISSION", _restart)
+	_entry("MAIN MENU", _to_menu)
+	_entry("QUIT TO DESKTOP", func():
+		Settings.flush()
+		get_tree().quit())

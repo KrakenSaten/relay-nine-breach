@@ -16,6 +16,16 @@ var _shown := 0.0
 func begin(mission_title: String) -> void:
 	visible = true
 	title.text = mission_title.to_upper()
+	# The menus' type and colours (the controls themselves are in the scene).
+	title.add_theme_font_override("font", UIKit.font("display"))
+	title.add_theme_font_size_override("font_size", 46)
+	title.add_theme_color_override("font_color", UIKit.INK)
+	status.add_theme_font_override("font", UIKit.font("mono"))
+	status.add_theme_font_size_override("font_size", 14)
+	status.add_theme_color_override("font_color", UIKit.AMBER)
+	bar.add_theme_stylebox_override("background", UIKit.box(Color(UIKit.LINE, 0.8)))
+	bar.add_theme_stylebox_override("fill", UIKit.box(UIKit.AMBER))
+	bar.custom_minimum_size = Vector2(520, 3)
 	progress("LOADING", 0.0)
 
 

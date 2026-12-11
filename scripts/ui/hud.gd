@@ -83,7 +83,7 @@ func _ready() -> void:
 	health_bar.size = Vector2(260, 6)
 	root.add_child(health_bar)
 	health_lbl = _label(30, Color(0.95, 0.95, 0.93), Control.PRESET_BOTTOM_LEFT, Vector2(40, -104), HORIZONTAL_ALIGNMENT_LEFT, 200)
-	gear_lbl = _label(15, DIM, Control.PRESET_BOTTOM_LEFT, Vector2(40, -46), HORIZONTAL_ALIGNMENT_LEFT, 400)
+	gear_lbl = _label(15, DIM, Control.PRESET_BOTTOM_LEFT, Vector2(40, -46), HORIZONTAL_ALIGNMENT_LEFT, 760)
 	# Top: objective
 	obj_lbl = _label(18, Color(0.95, 0.94, 0.9), Control.PRESET_CENTER_TOP, Vector2(-450, 26), HORIZONTAL_ALIGNMENT_CENTER, 900)
 	msg_lbl = _label(17, ACCENT, Control.PRESET_CENTER_TOP, Vector2(-500, 92), HORIZONTAL_ALIGNMENT_CENTER, 1000)
@@ -256,8 +256,19 @@ func _on_hit(res: Dictionary) -> void:
 	Sfx.play("hitmarker_kill" if res.kill else "hitmarker", -6.0 if res.kill else -10.0, 0.05)
 
 
+## Prompts are written with the default keys ("[F] OPEN DOOR    [V] BREACH",
+## "[HOLD F] ..."); show the keys the player has actually bound.
+static func keyed(t: String) -> String:
+	if t.find("[") == -1:
+		return t
+	# Two steps, so a key put in by one replacement is not taken for a token
+	# by the next (Interact rebound to V).
+	t = t.replace("[HOLD F]", "[HOLD \u0001]").replace("[F]", "[\u0001]").replace("[V]", "[\u0002]")
+	return t.replace("\u0001", Settings.key("interact")).replace("\u0002", Settings.key("kick"))
+
+
 func _on_prompt(t: String, progress: float) -> void:
-	prompt_lbl.text = t
+	prompt_lbl.text = keyed(t)
 	prompt_bar.size.x = 180.0 * progress
 	prompt_bg.visible = progress > 0.0
 	prompt_bar.visible = progress > 0.0
@@ -270,13 +281,14 @@ func _process(delta: float) -> void:
 	if delta > 0.0:
 		_fps_min = minf(_fps_min, 1.0 / delta)
 	if _fps_acc >= 0.5:
-		fps_lbl.text = "%d FPS  (%.1f ms, min %d)  %s" % [_fps_frames / _fps_acc, _fps_acc / _fps_frames * 1000.0, _fps_min, Settings.PRESETS[Settings.quality].to_upper()]
+		fps_lbl.text = "%d FPS  (%.1f ms, min %d)  %s" % [_fps_frames / _fps_acc, _fps_acc / _fps_frames * 1000.0, _fps_min, Settings.preset_name().to_upper()]
 		_fps_acc = 0.0
 		_fps_frames = 0
 		_fps_min = 999.0
 	fps_lbl.visible = Settings.show_fps
 	if Input.is_action_just_pressed("toggle_fps"):
 		Settings.show_fps = not Settings.show_fps
+		Settings.mark()
 	if player == null:
 		return
 	var w := player.weapon()
@@ -294,14 +306,17 @@ func _process(delta: float) -> void:
 			parts.append(WeaponDefs.ATTACHMENTS[w.loadout[slot]].label)
 		att = "   " + " | ".join(parts)
 	mode_lbl.text = mode + att if w.id == "rifle" else mode
-	mode_lbl.position.x = -730 if w.id == "rifle" else -330
-	mode_lbl.size.x = 700 if w.id == "rifle" else 300
+	# Anchored to the bottom right corner: the offsets are distances from it.
+	# (Setting `position` here placed the label left of the screen.)
+	mode_lbl.offset_left = -730 if w.id == "rifle" else -330
+	mode_lbl.offset_right = -30
 	var hp := player.health
 	health_lbl.text = str(int(ceil(hp)))
 	health_bar.size.x = 260.0 * hp / 100.0
 	health_bar.color = Color(1, 0.3, 0.22) if hp < 35 else Color(0.92, 0.92, 0.9)
 	var stance := "CROUCHED" if player.is_crouched() else "STANDING"
-	gear_lbl.text = "%s    SHIELD x%d [G]    BREACH [V]    NV %d%% [N]%s" % [stance, player.shields_left, int(player.nv_battery * 100.0), " ON" if player.nv_on else ""]
+	gear_lbl.text = "%s    SHIELD x%d %s    BREACH %s    NV %d%% %s%s" % [stance, player.shields_left, Settings.prompt("deploy"), Settings.prompt("kick"),
+		int(player.nv_battery * 100.0), Settings.prompt("night_vision"), " ON" if player.nv_on else ""]
 	nv_rect.visible = player.nv_on
 	if player.nv_on:
 		var nm: ShaderMaterial = nv_rect.material
