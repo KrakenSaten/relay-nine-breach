@@ -221,8 +221,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	for w in player.weapons:
 		w._flash.visible = true
 		w.visible = true
+	menus.warm(true)        # the menus' backdrop shader, so the first pause does not hitch
 	await get_tree().process_frame
 	await get_tree().process_frame
+	menus.warm(false)
 	for w in player.weapons:
 		w._flash.visible = false
 	player.weapons[1].visible = false

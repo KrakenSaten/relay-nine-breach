@@ -61,7 +61,7 @@ func run(p_dir: String) -> void:
 	await wait(2.5)
 	await take("11_hud")
 	root.menus.open("pause")
-	await wait(0.5)
+	await wait(1.2)
 	await take("12_pause")
 	root.menus.open("settings")
 	root.menus.settings.open(1)
@@ -79,6 +79,18 @@ func run(p_dir: String) -> void:
 	root.menus.open("complete")
 	await wait(0.5)
 	await take("17_mission_complete")
+	# Back to the main menu from a mission.
+	root.menus._to_menu()
+	for i in 100:
+		await wait(0.1)
+		if get_tree().current_scene is MainMenu:
+			break
+	if not (get_tree().current_scene is MainMenu):
+		push_error("ui_shots: the main menu did not come back")
+		get_tree().quit(1)
+		return
+	await wait(4.0)
+	await take("18_back_at_main_menu")
 	get_tree().quit()
 
 

@@ -241,8 +241,8 @@ void fragment() {
 ## A menu entry (see UIKit.entry).
 class MenuEntry extends Button:
 	var _bar := 0.0
+	var _to := 0.0
 	var _note := ""
-	var _tw: Tween
 
 	func setup(p_text: String, note: String, size: int) -> void:
 		text = p_text
@@ -264,6 +264,8 @@ class MenuEntry extends Button:
 		add_theme_color_override("font_focus_color", UIKit.INK)
 		add_theme_color_override("font_pressed_color", UIKit.AMBER)
 		add_theme_color_override("font_disabled_color", Color(UIKit.MUTED, 0.55))
+		process_mode = Node.PROCESS_MODE_ALWAYS
+		set_process(false)
 		focus_entered.connect(func():
 			UIKit.tick()
 			_slide(1.0))
@@ -273,13 +275,15 @@ class MenuEntry extends Button:
 				UIKit.focus(self))
 
 	func _slide(to: float) -> void:
-		if _tw:
-			_tw.kill()
-		_tw = create_tween()
-		_tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)     # the pause menu runs in a paused tree
-		_tw.tween_method(func(v: float):
-			_bar = v
-			queue_redraw(), _bar, to, 0.14).set_trans(Tween.TRANS_SINE)
+		_to = to
+		set_process(true)
+
+	## Moved here, not by a Tween: the pause menu runs in a paused tree.
+	func _process(delta: float) -> void:
+		_bar = move_toward(_bar, _to, delta / 0.14)
+		queue_redraw()
+		if _bar == _to:
+			set_process(false)
 
 	func _draw() -> void:
 		if _bar > 0.01:

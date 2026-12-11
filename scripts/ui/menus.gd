@@ -91,6 +91,15 @@ func hide_all() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+## Draw the backdrop once behind the loading screen, so its shader is
+## compiled before the player first opens a menu.
+func warm(on: bool) -> void:
+	visible = on
+	_dim.visible = on
+	_center.visible = false
+	_hints.visible = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if Game.autotest and not ui_test:
 		return

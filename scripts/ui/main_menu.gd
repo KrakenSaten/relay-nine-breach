@@ -163,7 +163,7 @@ func _dress(room: Node) -> void:
 	_core_light.light_energy = 2.4
 	_core_light.omni_range = 9.0
 	_core_light.omni_attenuation = 1.4
-	_core_light.light_volumetric_fog_energy = 2.2
+	_core_light.light_volumetric_fog_energy = 1.6
 	add_child(_core_light)
 	_core_light.global_position = core_at + Vector3(1.7, -3.1, 2.9)
 	var rim := OmniLight3D.new()
