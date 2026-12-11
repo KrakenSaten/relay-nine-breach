@@ -459,6 +459,29 @@ func _capture_environment() -> Dictionary:
 	}
 
 
+## Where the reference set of the current graphics driver is kept when `dir`
+## holds a set recorded with another one.
+func _driver_dir(dir: String, env: Dictionary) -> String:
+	var tag := ("%s_%s" % [env.adapter, env.api_version]).to_lower()
+	var slug := ""
+	for i in tag.length():
+		var c := tag[i]
+		slug += c if (c >= "a" and c <= "z") or (c >= "0" and c <= "9") or c == "." else "_"
+	while slug.contains("__"):
+		slug = slug.replace("__", "_")
+	return dir.trim_suffix("/") + "_drivers/" + slug
+
+
+func _same_driver(dir: String, env: Dictionary) -> bool:
+	var meta_path := dir.path_join("golden.json")
+	if not FileAccess.file_exists(meta_path):
+		return true      # nothing recorded there: the usual "reference exists" check reports it
+	var meta = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
+	if not (meta is Dictionary) or not meta.has("environment"):
+		return true
+	return str(meta.environment.get("adapter", "")) == str(env.adapter) and str(meta.environment.get("api_version", "")) == str(env.api_version)
+
+
 func golden() -> void:
 	L("GOLDEN CAPTURES: %d level-only poses, deterministic profile, %d settle frames each" % [POSES.size(), SETTLE_FRAMES])
 	var write_dir := _arg("--write_golden=")
@@ -474,6 +497,17 @@ func golden() -> void:
 	if not sized:
 		ap.validation.invalidate("the game window could not be set to %dx%d (got %s); golden captures need that size" % [CAPTURE_SIZE.x, CAPTURE_SIZE.y, env.capture_size])
 	var base_meta := {}
+	# Captures are comparable only with a reference from the same graphics
+	# driver. A reference set recorded with another driver is never judged
+	# against and never overwritten: the set for this driver, if one was
+	# recorded, lives beside it in <dir>_drivers/<adapter and driver>/.
+	if base_dir != "" and not _same_driver(base_dir, env) and FileAccess.file_exists(_driver_dir(base_dir, env).path_join("golden.json")):
+		base_dir = _driver_dir(base_dir, env)
+		L("  reference set for this graphics driver: %s" % base_dir)
+	if write_dir != "" and FileAccess.file_exists(write_dir.path_join("golden.json")) and not _same_driver(write_dir, env):
+		write_dir = _driver_dir(write_dir, env)
+		L("  the existing reference set is from another graphics driver and is kept; writing %s" % write_dir)
+	ap.validation.metric("golden_reference_dir", base_dir)
 	if base_dir != "":
 		var meta_path := base_dir.path_join("golden.json")
 		if not FileAccess.file_exists(meta_path):
@@ -482,7 +516,7 @@ func golden() -> void:
 		base_meta = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
 		for k in ["adapter", "api_version", "renderer", "engine", "capture_size"]:
 			if str(base_meta.environment.get(k, "")) != str(env[k]):
-				ap.validation.invalidate("golden reference was recorded with %s '%s'; this run has '%s'. Reference images are only comparable on the same graphics adapter, driver, renderer, engine and size" % [k, base_meta.environment.get(k, ""), env[k]])
+				ap.validation.invalidate("golden reference was recorded with %s '%s'; this run has '%s'. Reference images are only comparable on the same graphics adapter, driver, renderer, engine and size (validation/README.md: a new graphics driver)" % [k, base_meta.environment.get(k, ""), env[k]])
 	var comparable: bool = sized and ap.validation.d.invalid.is_empty()
 	# Poses whose difference from the stored reference is known and explained
 	# (--golden_known=a,b,...): measured and reported, not judged. Every other

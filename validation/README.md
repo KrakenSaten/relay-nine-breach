@@ -79,9 +79,42 @@ change has been reviewed. It writes `scene_level/` only. The pull request
 that changes the level must contain the regenerated references, so the
 reviewer sees the fingerprint diff.
 
-Golden captures also have to be recorded again after a graphics driver or
-engine update on the reference machine. Do that from a commit whose
-fingerprint run passes, so the pixels are known to show the same level.
+### A new graphics driver
+
+Captures are comparable only with references from the same adapter and driver;
+a run against a set from another driver ends INVALID. The driver of the
+reference machine changed on 10 December 2026 (Vulkan API 1.4.335 to 1.4.359),
+which moves individual poses by up to 0.003 mean, more than the 0.002 limit.
+
+A set recorded with another driver is neither judged against nor overwritten.
+The set for the current driver lives beside it, and the capture run picks it
+up by itself:
+
+```
+baseline/substation_9b/golden/                       stage 0, driver 1.4.335 (frozen)
+baseline/substation_9b/golden_drivers/<driver>/      stage 0 code, later drivers
+baseline/substation_9b/scene_level/golden/           scene-based level, driver 1.4.335
+baseline/substation_9b/scene_level/golden_drivers/<driver>/
+```
+
+To add a driver:
+
+* `golden_drivers/<driver>/` must be recorded **by the stage 0 code**, or it
+  is not a stage 0 reference: check out commit `b4a43a4` in a second clone,
+  import it, and run it with
+  `-- --autotest --rv_golden --write_golden=<this repository>/validation/baseline/substation_9b/golden_drivers/<driver>`.
+  Run it twice more with `--golden=` on that folder to see that it repeats.
+  The folder name is the adapter name and API version in lower case with
+  everything but letters, digits and dots replaced by `_`; a run against the
+  frozen set prints the name it looks for.
+* `scene_level/golden_drivers/<driver>/` is written by `-RecordBaseline`, or
+  by `--rv_golden --write_golden=<...>/scene_level/golden` alone, from a
+  commit whose fingerprint run passes, so the pixels are known to show the
+  same level. An existing set from another driver is kept.
+
+`golden_drivers/intel_r_arc_tm_b580_graphics_1.4.359/` was recorded this way
+on 11 December 2026; two further runs of the stage 0 code matched it with a
+worst mean of 0.0001.
 
 Never raise the thresholds in `scripts/test/m52_tests.gd` to make a run pass.
 They come from a measurement; if the measurement is out of date, repeat it and

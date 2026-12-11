@@ -7,6 +7,9 @@
   result.json (see scripts/test/validation.gd):
       0 PASS / NO_CHECKS    1 FAIL (application)    2 INVALID (machine)    3 INCOMPLETE
   A run that leaves no result.json, or leaves it INCOMPLETE, is never a pass.
+  Nor is a run during which the Windows session state changed (lock, unlock,
+  display or lid): it is listed as NOT ACCEPTED and the set ends with exit 2.
+  The display and the machine are kept awake while the set runs.
 
   The harness self-tests are expected to end 1, 2 and 3: they prove that the
   harness can report failure at all. The "detect-" runs of the regression set
@@ -60,7 +63,10 @@ param(
     [int]$TimeoutSec = 600,
     [switch]$RecordBaseline,
     [switch]$AllowUnverifiedExe,
-    [ValidateSet('procedural', 'baked')] [string]$Level = 'baked'
+    [ValidateSet('procedural', 'baked')] [string]$Level = 'baked',
+    # Run only the runs whose name matches this wildcard (for repeating one run
+    # after a machine problem). The summary of a partial set says so.
+    [string]$Only = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -210,6 +216,21 @@ if ($RecordBaseline) {
     )
 }
 
+# Keep the display and the machine awake for the length of the set, and note
+# every change of the Windows session state (lock, unlock, display or lid
+# state: Kernel-Power event 566) that falls inside a run. One acceptance pass
+# of M5.2 stage 2 had a run end without a verdict and a capture run that did
+# not repeat, both within minutes of such a change and nowhere else; a run it
+# falls in is therefore not accepted as evidence, whatever it reports.
+try {
+    Add-Type -Namespace Rnb -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);' -ErrorAction Stop
+    $null = [Rnb.Power]::SetThreadExecutionState([uint32]2147483651)   # continuous | system required | display required
+} catch { Write-Host 'Could not ask Windows to stay awake; continuing.' }
+function Get-SessionChanges([datetime]$since) {
+    try { @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 566; StartTime = $since } -ErrorAction Stop).Count } catch { 0 }
+}
+
+if ($Only) { $runs = @($runs | Where-Object { $_[0] -like $Only }); if ($runs.Count -eq 0) { Write-Host "No run of this set matches '$Only'."; exit 2 } }
 $rows = @()
 $bad = 0
 foreach ($r in $runs) {
@@ -222,6 +243,7 @@ foreach ($r in $runs) {
     $argv = $pre + @('--') + @('--autotest') + $uargs + @("--shots=$shots")
     # Start-Process joins arguments with spaces and does not quote them.
     $argv = $argv | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
+    $started = Get-Date
     $p = Start-Process -FilePath $bin -ArgumentList $argv -PassThru `
         -RedirectStandardOutput (Join-Path $dir 'stdout.txt') -RedirectStandardError (Join-Path $dir 'stderr.txt')
     $null = $p.Handle   # Windows PowerShell 5.1 loses ExitCode unless the handle is read first
@@ -244,10 +266,16 @@ foreach ($r in $runs) {
         if ($res.environment.degraded) { $env = 'degraded' } else { $env = 'healthy' }
     }
     $ok = ($code -eq $wantCode) -and ($verdict -eq $wantVerdict)
+    $result = $(if ($ok) { 'as expected' } else { 'UNEXPECTED' })
+    $changes = Get-SessionChanges $started
+    if ($changes -gt 0) {
+        $env = "$env, session changed".TrimStart(',', ' ')
+        if ($ok) { $ok = $false; $result = 'NOT ACCEPTED (session changed)' }
+    }
     if (-not $ok) { $bad++ }
     $rows += [pscustomobject]@{
         Run = $name; Exit = $code; Verdict = $verdict; Expected = "$wantCode $wantVerdict"
-        Machine = $env; Result = $(if ($ok) { 'as expected' } else { 'UNEXPECTED' }); Reason = $reason
+        Machine = $env; Result = $result; Reason = $reason
     }
 }
 $rows | Format-Table -AutoSize -Wrap | Out-String -Width 220 | Write-Host
@@ -256,9 +284,10 @@ if ($Exe) { $exeIdentity | ConvertTo-Json | Set-Content (Join-Path $Out 'executa
 if ($bad -gt 0) {
     Write-Host "VALIDATION SET '$Set' (level: $Level): $bad of $($runs.Count) run(s) did not end as expected."
     # A machine problem is reported as such, never as a pass.
+    # So is a run during which the Windows session state changed: repeat it.
     $appFail = @($rows | Where-Object { $_.Result -eq 'UNEXPECTED' -and $_.Verdict -ne 'INVALID' }).Count
     if ($appFail -eq 0) { exit 2 }
     exit 1
 }
-Write-Host "VALIDATION SET '$Set' (level: $Level): all $($runs.Count) runs ended as expected."
+Write-Host "VALIDATION SET '$Set' (level: $Level)$(if ($Only) { ", ONLY '$Only'" }): all $($runs.Count) runs ended as expected."
 exit 0

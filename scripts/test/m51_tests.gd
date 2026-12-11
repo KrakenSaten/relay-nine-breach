@@ -109,6 +109,22 @@ func stability() -> void:
 		v60b = a60 * k60.z + v60b * k60.w
 		a60 = na
 	req("impulse spring is step-size independent", absf((Vector3(4, 0, 0) * k1.y).x - a60.x) < 1.0e-5, "dx %.9f" % absf((Vector3(4, 0, 0) * k1.y).x - a60.x))
+	# 4b) A robot's turn toward a fixed direction must finish. Left to
+	# Vector3.slerp alone the remaining angle halves for ever, and once the
+	# cross product is a subnormal number the engine can no longer normalise
+	# the rotation axis and logs an error on every physics tick.
+	var turn_done := true
+	var turn_unit := true
+	for to in [Vector3(-1, 0, 0), Vector3(0, 0, 1), Vector3(0, 0, -1), Vector3(-1, 0, -0.3).normalized(), Vector3(-0.3, 0, 1).normalized()]:
+		for from in [Vector3(0, 0, -1), Vector3(-0.6, 0, 0.8), Vector3(0.3, 0, 0.954).normalized(), Vector3(1, 0, 0.14).normalized()]:
+			for tick in [1.0 / 120.0, 1.0 / 60.0, 1.0 / 15.0]:
+				var f: Vector3 = from
+				for i in int(6.0 / tick):
+					f = Teslabot.turn_toward(f, to, 1.0 - exp(-4.0 * tick))
+					turn_unit = turn_unit and absf(f.length() - 1.0) < 1.0e-4
+				turn_done = turn_done and f == to
+	req("a robot's turn reaches its target direction exactly within 6 s", turn_done)
+	req("a robot's facing stays unit length through the turn", turn_unit)
 	# 5) Live robots: drive the real animation at hostile steps, then inspect bones.
 	await ap._wait(1.0)
 	var bots: Array = main.director.bots.filter(func(b): return b.state != Teslabot.S.DEAD and not b.is_dormant())
