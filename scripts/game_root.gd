@@ -27,8 +27,9 @@ extends Node3D
 ## shows the step but cannot move while the scene loads.
 ##
 ## Off by default because of what was measured in M5.2 stage 4: with loader
-## sub-threads the engine crashed in 2 of about 90 starts; with one loader
-## thread it did not crash in 38, but a start took two to three times as long.
+## sub-threads the engine crashed in 2 of about 90 starts. With one loader
+## thread it did not crash in 38 starts and was about as fast as the main
+## thread, but 38 starts do not clear a fault that showed twice in 90.
 @export var threaded_loading := false
 
 var level: Level
@@ -97,9 +98,9 @@ func _ready() -> void:
 		_fail("Mission '%s' names a level scene that does not exist: '%s'." % [mission_def.id, mission_def.level_scene])
 		return
 	# One loader thread, and not before the scene this one replaced is gone.
-	# Loading with sub-threads, started in the same frame as a restart frees
-	# the previous level, crashed the engine in 2 of about 90 starts (heap
-	# corruption, once after a texture came out half-sized).
+	# Loading with sub-threads crashed the engine in 2 of about 90 starts (heap
+	# corruption; once at the first start after a texture came out half-sized,
+	# once at a restart).
 	await get_tree().process_frame
 	await get_tree().process_frame
 	if not threaded_loading:

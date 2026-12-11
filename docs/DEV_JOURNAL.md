@@ -23,6 +23,34 @@ holds the state of the work between them.
 
 ---
 
+## 2026-12-11 (6): closeout
+
+* The stage 4 acceptance pass (`e481b75`, fresh clone) was stopped on
+  instruction after two of three sets: exported 38 of 39 (a test defect,
+  fixed), editor 45 of 47 (two engine crashes).
+* The crashes were heap corruption from threaded level loading with loader
+  sub-threads. The level now loads on the main thread by default
+  (`GameRoot.threaded_loading` off). Restart, checkpoint, mission and
+  briefing runs repeated on the rebuilt exported build (`a1d2d27`): passed,
+  apart from one mouse-hover condition once in three briefing runs.
+* Release build 0.5.2 from the fresh clone at `a1d2d27`
+  (`dist/BREACH_0.5.2/`, not committed, not published), started for a manual
+  session.
+* Pull requests: #4 (stage 2, ready), #5 (stage 3, draft), #6 (stage 4,
+  draft), stacked in that order.
+
+**Where to continue**
+
+1. Play the 0.5.2 build; anything found there outranks the list below.
+2. One complete acceptance pass of `m52-stage4-game-root`, including the
+   legacy-level set: `tools\acceptance_pass.ps1 -WorkDir <new folder>`.
+   Nothing else may render while it runs, and the mouse should stay off
+   the game window during `briefing-flow`.
+3. Decide about threaded loading: leave it off, or find the engine fault
+   (start with `use_sub_threads` and the textures the level scene pulls in).
+4. Review and merge #4, #5, #6 in order.
+5. Then `docs/PLAN_M53.md`.
+
 ## 2026-12-11 (5): stage 4 implemented
 
 Branch `m52-stage4-game-root`, on top of stage 3.

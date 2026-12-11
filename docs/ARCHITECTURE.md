@@ -14,7 +14,7 @@ Ryzen 7 9700X, 32 GB, Windows 11.
 ```
 GameRoot (scenes/game.tscn)
  ├─ WorldEnvironment            the look: tonemap, glow, fog, exposure
- ├─ Loading                     progress while the level loads; freed after
+ ├─ Loading                     the loading screen; freed when ready
  ├─ Level                       a scene: rooms, components, markers
  ├─ Mission (MissionRunner)     plays a MissionDef in that level
  │   └─ Logic (MissionScript)   the mission's own set pieces
@@ -97,9 +97,10 @@ docs/                         reports per milestone; LEVEL_EDITING, MISSIONS,
 
 1. reads the mission definition named by the scene (`mission_path`), or by
    `--mission=` in a validation run;
-2. asks for the definition's level scene on a loader thread and shows the
-   loading screen with the loader's progress;
-3. when the scene is in memory: instantiates it, lets it adopt its nodes
+2. shows the loading screen and loads the definition's level scene (on the
+   main thread; a loader-thread path with live progress exists behind
+   `threaded_loading` and is off, see `docs/REPORT_M52_STAGE4.md`, 2a);
+3. instantiates it, lets it adopt its nodes
    (`Level.build`), creates the mission runner (which applies a pending
    checkpoint's world state), the level's effects, navigation, the director,
    the player, HUD and menus, then the units;
