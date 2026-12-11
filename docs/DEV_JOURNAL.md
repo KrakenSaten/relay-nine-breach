@@ -20,7 +20,7 @@ holds the state of the work between them.
   `-Exe dist_validation\Breach_validation.exe` (export, after
   `tools/build_release.ps1 -Preset Validation` from a clean tree),
   `-Level procedural` (legacy level). `-Only <wildcard>` repeats single runs.
-  A whole pass from a fresh clone: `toolscceptance_pass.ps1`.
+  A whole pass from a fresh clone: `tools\acceptance_pass.ps1`.
 
 **Next step:** see the top entry below.
 
