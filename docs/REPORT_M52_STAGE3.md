@@ -1,0 +1,218 @@
+# M5.2 stage 3: the mission is data
+
+Branch `m52-stage3-mission-data`, stacked on `m52-stage2-native-level`
+(`8c0a63b`). Engine: Godot 4.7.2 stable, Forward+. Measurements are from one
+machine (Intel Arc B580, Vulkan API 1.4.359) and are not claims about other
+hardware.
+
+## 1. Result
+
+Operation DEADBAND plays as before, and nothing of it is written into the
+game's machinery any more. `scripts/core/mission.gd` (685 lines, one
+facility, 60 coordinate literals) is gone. In its place:
+
+| Part | File | What it is |
+|---|---|---|
+| The mission | `scenes/levels/substation_9b/substation_9b_mission.tres` | A `MissionDef`: 7 stages, 12 triggers, a roster of 28, 7 waves, 3 checkpoints, variables and tunables |
+| Its set pieces | `scenes/levels/substation_9b/substation_9b_mission.gd` | A `MissionScript`: the lockdown, the complication, the overload, the blackout, the lift |
+| The machinery | `scripts/mission/` | `MissionRunner` and the data classes; no facility, no mission |
+| The places | the level scene | 28 `SpawnPoint` and 17 `LevelMarker` nodes |
+
+| Objective | State |
+|---|---|
+| `MissionDef` resources | Done |
+| Generic `MissionRunner` | Done; the same runner plays DEADBAND and the test mission |
+| `MissionScript` for mission-specific sequences | Done |
+| Objectives, encounters, events and checkpoints as data | Done, with the limits in section 3 |
+| Named level markers instead of facility coordinates | Done: no facility position in `scripts/mission/` or `scripts/core/` |
+| Substation 9-B separated from generic mission logic | Done |
+| DEADBAND and existing gameplay preserved | Shown: section 5 |
+| Independent minimal test mission, not in release builds | Done: `scenes/test/mission_fixture/` |
+| Acceptance | Section 7 |
+
+How to write a mission is in `docs/MISSIONS.md`.
+
+## 2. How it is built
+
+A mission moves by **triggers**. A trigger is a station's signal, the player
+holding an area, listed units going down, a timer, or the script calling
+`fire()`. When one fires, the script hears it first, then the waves and
+checkpoints that follow it are run or queued, and if it is a goal of the
+current stage and all goals have fired, the next stage is entered. Entering
+a stage is itself a trigger (`stage:<id>`), so waves and checkpoints can
+follow a stage.
+
+DEADBAND in those terms:
+
+| Stage | Goals | Next |
+|---|---|---|
+| `infiltrate` | lockdown panel done, breaker A done, breaker B done | `upload` |
+| `upload` | console completed | `core` |
+| `core` | capacitor stacks 0, 1 and 2 destroyed | `extract` |
+| `extract` | lift panel done | `lift` |
+| `lift` | `lift_arrived` (fired by the script when its countdown ends) | `board` |
+| `board` | `boarded`: 2.0 s inside the extraction area | `done` |
+| `done` | ends the mission | |
+
+| Follows | After | What |
+|---|---|---|
+| console connected | 1, 12, 22 s | `u1`, `u2`, `u3`, sent to the console; only while the upload is running |
+| `stage:core` | at once | `k2`, `k3`, `k4` |
+| `stage:upload` | 1 s | checkpoint "objectives", where the player stands |
+| `stage:core` | 7 s | checkpoint "relay core", at marker `respawn/relay_core` |
+| `blackout` (script) | at once | `x1`, `x2`, `x3`; the hunters among them search for the player |
+| `blackout` | 9 s | checkpoint "extraction", at marker `respawn/extraction` |
+| lift panel done | 0.5, 6.5 s | `l1`, `l2`, searching around marker `dispatch/dock` |
+
+The level's part:
+
+* `Level.spawn_point(id)`: position, facing and patrol route of a
+  `SpawnPoint` node. The roster entry adds what is the mission's (present at
+  the start, leash, dormant, hunter).
+* `Level.marker(id)`, `marker_info(id)`, `marker_series(prefix)`: named
+  places. A `LevelMarker` can carry `data`; the nine red beacons of the old
+  rooms are markers `beacon/0` … `beacon/8` whose rotation is the beacon's
+  facing and whose data says how far the wall is and which ones are omni.
+* `Level.station(id)` and `Level.area(id)`: a new level names these freely
+  with `station/<id>` and `area/<id>` tags.
+
+The legacy level built in code gets the same places from one table,
+`tools/legacy_level/mission_places.gd`, which is where the coordinate
+literals of the old mission script went. The conversion tool writes the
+nodes from that table.
+
+## 3. What is data and what is not
+
+Data: which stages exist and in which order, what completes each, the
+objective text and place where it is fixed, the game state a stage sets, who
+is in the roster and with which behaviour, who arrives when and with which
+order, where and when checkpoints are taken, the ammunition floor of a
+restart, the lift and boarding times.
+
+Script, deliberately (the plan said so, and trying to express these as data
+would have meant inventing a scripting language):
+
+* what releasing the lockdown and closing a breaker do to the facility;
+* the complication: emergency lighting, the alarm, the sealed door, the
+  waking charge-bay units, the blast door, all on their own timeline;
+* the core overload and the blackout;
+* objectives that are composed (the infiltrate status line, the capacitor
+  count, the lift countdown);
+* ambient arcs and the beacon pulse;
+* what a restart must put back that belongs to no single object.
+
+Three things in the definition are there because DEADBAND needs them and
+are honest about being specific: a stage can hold its objective back
+(`objective_on_entry`), because the overload shows "get clear" for five
+seconds before the extraction objective; a wave can be limited to a game
+state, because the upload reinforcements stop when the upload does; and
+`HUNT_HUNTERS` orders only the roster's hunters, because the dock guard of
+the extraction wave holds its post.
+
+## 4. Changes a reviewer should look at
+
+* **Checkpoints store which goals of the stage have fired.** 0.5.1 decided
+  everything from flags. The runner decides stage completion from goals, so
+  a checkpoint in the middle of a stage must remember them (key `goals`).
+  No DEADBAND checkpoint is taken mid-stage with a goal met, except in the
+  briefing test, which saves after the lockdown and one breaker and passes.
+* **Stage strings are named constants** in the mission script, and
+  **objective text is no longer used as state.** The old condition "the
+  objective begins with DESTROY" is a flag set when the capacitor count is
+  first shown.
+* **Nine signal connections moved.** The stations are connected to the
+  runner's one trigger handler instead of nine handlers of the old script.
+  The component-state dump records what each signal is connected to, so
+  these nine lines differ from every reference recorded before this stage.
+  The lineage runs report them without judging them (`$rewired` in
+  `tools/validate.ps1`); the references of the scene-based level hold the
+  new values and are compared in full.
+* **The level scene gained 45 nodes** (17 markers, 28 spawn points), all
+  `Marker3D`, none rendered. The scene diff is additions only: the nodes
+  were spliced into the file as text, after a first attempt to let a
+  headless Godot save the scene dropped its uid and reordered its header.
+* **The ten `Post_*` nodes of stage 2 are still unused.** They are the
+  original garrison list, which differs slightly from where the mission
+  actually places its units, and the comparison with the stage 0 references
+  counts them. The mission spawns from the new `Spawn_*` nodes. Remove the
+  posts when the lineage runs are retired.
+* **`main.gd` chooses the mission** (`DEFAULT_MISSION`) and reads its level
+  scene from the definition. `--mission=<path>` is honoured in validation
+  runs only. Stage 4 replaces this.
+
+## 5. That nothing changed for the player
+
+| Evidence | Result |
+|---|---|
+| Level fingerprint against the stage 2 reference | Two lines differ, both counts in the census: `Level|Marker3D` 28 to 73, `Mission|Node` 1 to 2 (the script is a child node). Every collider, mesh, light (the nine beacons included), door, room, probe, marker and the whole `mission_spawns` section (28 units with position, facing, leash, patrol, flags, and the tunables) are identical |
+| Captures against the stage 2 references | 18 of 18, worst mean 0.0000 |
+| Component state against the stage 2 reference | 179 new lines (the new nodes, two new properties on each existing post and one on each existing marker, four new variables of the level) and 10 changed: the nine connections above and the level's marker table, which now holds 26 places instead of 9 |
+| `--m4mission`: the whole mission by script | 18 conditions, as in M5.1 |
+| Checkpoint tests (`--m4cp`, `--rv_ammocp`, `--rv_cpx`) and the three checkpoint dumps against what 0.5.1 restored | Section 7 |
+| The mission played on the legacy level | Section 7 (`-Level procedural`) |
+
+The spawn roster, wave timing and tunables are the "dump before and after"
+the plan asked for: the `mission_spawns` section of the fingerprint, which is
+compared line for line with the stage 0 reference in every lineage run.
+
+## 6. The test mission
+
+`scenes/test/mission_fixture/`: one room with a partition, one door, one
+panel, one spawn point, two markers; a `MissionDef` with two stages and no
+script.
+
+1. `reach`: use the panel (a station signal).
+2. `clear`: a wave spawns one guard half a second in, a checkpoint is saved
+   at a marker; the stage ends when the guard is down (`UNITS_DOWN`).
+3. `out`: ends the mission.
+
+`--rv_mission_fixture` plays it to completion with 16 conditions, on the
+same `MissionRunner`, unchanged. It also runs the definition check
+(`MissionRunner.validate()`) on the fixture and on five broken copies of it
+(a unit outside the roster, a stage that leads nowhere, a missing marker, a
+missing station, a missing spawn point), each of which must be reported.
+`--rv_mission_def` does the same for the shipped mission.
+
+The fixture is in the validation export and not in the release export:
+`scenes/test/*` is in the release preset's exclusions and in the export
+audit's list of what is not shipped.
+
+What the fixture does not exercise: `AREA_HOLD` and `SCRIPT` triggers
+(DEADBAND does), `TIMER` triggers and a restart from the fixture's
+checkpoint (nothing does yet).
+
+## 7. Acceptance
+
+ACCEPTANCE_SECTION
+
+## 8. Remaining debt
+
+* The briefing and the tactical map are still written for DEADBAND: they
+  read the mission's flags and Substation 9-B's stations by name
+  (`scripts/ui/briefing.gd`, `briefing_intel.gd`). A second mission needs
+  its briefing as data (`docs/ROADMAP_M6.md`, C5).
+* `ExpansionState` is still how Substation 9-B's mission objects are named
+  (`ex/breakers/0`). New levels use `station/<id>`; the old tags were kept
+  because the stage 0 comparisons depend on their registration order.
+* `TIMER` triggers and stage timers are not saved in a checkpoint: after a
+  restart the stage clock starts again.
+* `MissionRunner.validate()` is not run when the game starts, only by the
+  tests. A wrong definition fails with an error in the log at the point of
+  use.
+* The mission script reaches into the runner's main node for the
+  environment (`runner.main.env`) to darken the facility at the blackout.
+* There is no mission-select screen; one mission is named by the root scene.
+* Debt carried from stage 2 is unchanged (section 9 of its report).
+
+## 9. How to reproduce
+
+```powershell
+# the mission runs only
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Only mission-*
+
+# everything, from the editor; on an exported build; on the legacy level
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -Preset Validation
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Exe dist_validation\Breach_validation.exe
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Level procedural
+```

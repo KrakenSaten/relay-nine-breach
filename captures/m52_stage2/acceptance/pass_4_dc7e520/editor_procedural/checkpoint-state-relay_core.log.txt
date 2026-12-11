@@ -1,0 +1,11 @@
+[  19.66] CHECKPOINT STATE 'relay core' phase B: restored level
+[  19.82]   CHECK ok: restored from checkpoint 'relay core'  [stage core]
+[  19.97]   375 state lines
+[  19.97]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_fingerprint.txt)  [<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  19.97]   CHECK ok: checkpoint 'relay core': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)  [0 reference lines missing or changed]
+[  19.98]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_state.txt)  [<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  19.98]   CHECK ok: checkpoint 'relay core': restored state holds what 0.5.1 restored (every reference line present; 17 lines the reference does not have)  [0 reference lines missing or changed]
+[  19.98] CHECKPOINT STATE done
+[  19.98] ENVIRONMENT { "degraded": false, "frames": 593, "slow_frames": 1, "slow_share": 0.0017, "avg_real_fps": 49.3, "worst_frame_ms": 131.8, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2035.1, "version": "0.5.1", "export_build": false, "level_mode": "procedural", "level_ready_ms": 1311.0 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --level=procedural --rv_cpstate=relay core --lineage_dir=<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1 - 6 checks held
+VALIDATION checks: 6 recorded, 0 failed

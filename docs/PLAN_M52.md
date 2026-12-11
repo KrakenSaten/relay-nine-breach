@@ -212,8 +212,8 @@ Acceptance:
 
 ### Stage 2: rooms and components become the source
 
-**Implemented, not yet accepted: there is no clean acceptance pass of the
-final code. See `docs/REPORT_M52_STAGE2.md`, sections 9a and 10.** Where the implementation departs
+**Done; see `docs/REPORT_M52_STAGE2.md` (acceptance pass 4, section 10).**
+Where the implementation departs
 from the outline below: the component scenes were produced by extending the
 conversion tool, not by a separate editor script; lamps became fixture scenes
 with a small `LightFixture` script; cover sources, garrison posts, room
@@ -243,6 +243,14 @@ Acceptance:
   scratch branch, not merged).
 
 ### Stage 3: the mission becomes data
+
+**Done; see `docs/REPORT_M52_STAGE3.md` and `docs/MISSIONS.md`.** Where the
+implementation departs from the outline below: stages complete on
+*triggers* (a station's signal, an area hold, units down, a timer, or the
+script), and waves and checkpoints follow triggers, which is what made one
+runner serve two missions; the mission's places are `SpawnPoint` and
+`LevelMarker` nodes added to the level scene; the test level lives in
+`scenes/test/`.
 
 * Add `MissionDef`, `MissionRunner` and `MissionScript`. Convert
   `_define_encounters()`, the stage transitions, the wave timers and the three

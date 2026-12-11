@@ -1,0 +1,7 @@
+[   5.90] COMPONENT STATE
+[   6.12]   626 state lines
+[   6.13]   CHECK ok: component state matches the reference  [629 lines]
+[   6.13] COMPONENT STATE done
+[   6.13] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 1, "slow_share": 0.25, "avg_real_fps": 15.7, "worst_frame_ms": 161.1, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2034.5, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 1483.2 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_state - 1 checks held
+VALIDATION checks: 1 recorded, 0 failed

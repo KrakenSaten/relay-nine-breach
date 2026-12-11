@@ -1,0 +1,18 @@
+[  17.59] CHECKPOINT STATE 'relay core' phase B: restored level
+[  17.75]   CHECK ok: restored from checkpoint 'relay core'  [stage core]
+[  17.88]   626 state lines
+[  17.88]   CHECK ok: checkpoint reference exists (checkpoint_relay_core_fingerprint.txt)  [<work>/p4/validation/baseline/substation_9b/scene_level/checkpoint]
+[  17.89]   CHECK ok: checkpoint 'relay core': restored fingerprint matches the reference  [2980 lines]
+[  17.89]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_fingerprint.txt)  [<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  17.90]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 177  [reference 676.0, now 853.0]
+[  17.90]   CHECK ok: structural line census 'Level|Marker3D' differs by exactly 28  [reference 0.0, now 28.0]
+[  17.90]   CHECK ok: checkpoint 'relay core': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)  [0 reference lines missing or changed]
+[  17.90]   CHECK ok: checkpoint reference exists (checkpoint_relay_core_state.txt)  [<work>/p4/validation/baseline/substation_9b/scene_level/checkpoint]
+[  17.91]   CHECK ok: checkpoint 'relay core': restored state matches the reference  [629 lines]
+[  17.91]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_state.txt)  [<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  17.91]   KNOWN DIFFERENCE (reported, not judged) state 'level|Node3D|0.000,0.000,0.000|var bed_table': differs
+[  17.92]   CHECK ok: checkpoint 'relay core': restored state holds what 0.5.1 restored (every reference line present; 268 lines the reference does not have)  [0 reference lines missing or changed]
+[  17.92] CHECKPOINT STATE done
+[  17.92] ENVIRONMENT { "degraded": false, "frames": 663, "slow_frames": 3, "slow_share": 0.0045, "avg_real_fps": 54.1, "worst_frame_ms": 134.6, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2034.4, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 917.3 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_cpstate=relay core --baseline_dir=<work>/p4/validation/baseline/substation_9b/scene_level/checkpoint --lineage_dir=<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1 --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table - 12 checks held
+VALIDATION checks: 12 recorded, 0 failed

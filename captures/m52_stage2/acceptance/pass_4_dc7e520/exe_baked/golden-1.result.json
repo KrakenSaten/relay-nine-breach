@@ -1,0 +1,308 @@
+{
+  "checks": [
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.001 at [288, 192] (limit 0.5)",
+      "name": "golden g01_dock matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.001 at [224, 256] (limit 0.5)",
+      "name": "golden g02_dock_crawl_mouth matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [352, 160] (limit 0.5)",
+      "name": "golden g03_corridor matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)",
+      "name": "golden g04_office matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [64, 160] (limit 0.5)",
+      "name": "golden g05_passage_to_hall matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.001 at [96, 224] (limit 0.5)",
+      "name": "golden g06_hall_deep matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.003 at [480, 224] (limit 0.5)",
+      "name": "golden g07_servers matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.001 at [320, 160] (limit 0.5)",
+      "name": "golden g08_control matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.002 at [736, 224] (limit 0.5)",
+      "name": "golden g09_pump_from_gallery matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00002 (limit 0.002), worst tile 0.004 at [160, 256] (limit 0.5)",
+      "name": "golden g10_pump_floor matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.001 at [448, 160] (limit 0.5)",
+      "name": "golden g11_tunnel matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [0, 0] (limit 0.5)",
+      "name": "golden g12_crawlway matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00000 (limit 0.002), worst tile 0.000 at [928, 32] (limit 0.5)",
+      "name": "golden g13_switchgear_from_gallery matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00001 (limit 0.002), worst tile 0.002 at [352, 64] (limit 0.5)",
+      "name": "golden g14_switchgear_aisle matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00006 (limit 0.002), worst tile 0.007 at [480, 192] (limit 0.5)",
+      "name": "golden g15_blast_door matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00022 (limit 0.002), worst tile 0.006 at [96, 448] (limit 0.5)",
+      "name": "golden g16_antechamber matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00019 (limit 0.002), worst tile 0.007 at [800, 480] (limit 0.5)",
+      "name": "golden g17_core_from_entry matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "mean 0.00028 (limit 0.002), worst tile 0.008 at [832, 480] (limit 0.5)",
+      "name": "golden g18_core_corner matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 18,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 277.0,
+    "degraded": false,
+    "export_build": true,
+    "frames": 2731,
+    "level_mode": "baked",
+    "level_ready_ms": 738.1,
+    "renderer": "vulkan",
+    "slow_frames": 20,
+    "slow_share": 0.0073,
+    "texture_mem_mb": 1409.9,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1622.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 153.2
+  },
+  "exit_code": 0,
+  "metrics": {
+    "capture_environment": {
+      "adapter": "Intel(R) Arc(TM) B580 Graphics",
+      "api_version": "1.4.359",
+      "capture_size": "1920x1080",
+      "engine": "4.7.2",
+      "renderer": "vulkan",
+      "window_mode": 0
+    },
+    "golden": {
+      "g01_dock": {
+        "mean": 0.00000578703703703704,
+        "tile": 0.0009765625,
+        "tile_at": [
+          288,
+          192
+        ]
+      },
+      "g02_dock_crawl_mouth": {
+        "mean": 0.00000321502057613169,
+        "tile": 0.0009765625,
+        "tile_at": [
+          224,
+          256
+        ]
+      },
+      "g03_corridor": {
+        "mean": 0.00000192901234567901,
+        "tile": 0.000325520833333333,
+        "tile_at": [
+          352,
+          160
+        ]
+      },
+      "g04_office": {
+        "mean": 0.0,
+        "tile": 0.0,
+        "tile_at": [
+          0,
+          0
+        ]
+      },
+      "g05_passage_to_hall": {
+        "mean": 0.000000643004115226338,
+        "tile": 0.000325520833333333,
+        "tile_at": [
+          64,
+          160
+        ]
+      },
+      "g06_hall_deep": {
+        "mean": 0.0000051440329218107,
+        "tile": 0.00130208333333333,
+        "tile_at": [
+          96,
+          224
+        ]
+      },
+      "g07_servers": {
+        "mean": 0.00000707304526748971,
+        "tile": 0.00260416666666667,
+        "tile_at": [
+          480,
+          224
+        ]
+      },
+      "g08_control": {
+        "mean": 0.00000257201646090535,
+        "tile": 0.000651041666666667,
+        "tile_at": [
+          320,
+          160
+        ]
+      },
+      "g09_pump_from_gallery": {
+        "mean": 0.0000147890946502058,
+        "tile": 0.00162760416666667,
+        "tile_at": [
+          736,
+          224
+        ]
+      },
+      "g10_pump_floor": {
+        "mean": 0.0000186471193415638,
+        "tile": 0.00423177083333333,
+        "tile_at": [
+          160,
+          256
+        ]
+      },
+      "g11_tunnel": {
+        "mean": 0.00000707304526748971,
+        "tile": 0.00130208333333333,
+        "tile_at": [
+          448,
+          160
+        ]
+      },
+      "g12_crawlway": {
+        "mean": 0.0,
+        "tile": 0.0,
+        "tile_at": [
+          0,
+          0
+        ]
+      },
+      "g13_switchgear_from_gallery": {
+        "mean": 0.00000257201646090535,
+        "tile": 0.000325520833333333,
+        "tile_at": [
+          928,
+          32
+        ]
+      },
+      "g14_switchgear_aisle": {
+        "mean": 0.0000102880658436214,
+        "tile": 0.001953125,
+        "tile_at": [
+          352,
+          64
+        ]
+      },
+      "g15_blast_door": {
+        "mean": 0.0000623713991769547,
+        "tile": 0.00651041666666667,
+        "tile_at": [
+          480,
+          192
+        ]
+      },
+      "g16_antechamber": {
+        "mean": 0.000220550411522634,
+        "tile": 0.005859375,
+        "tile_at": [
+          96,
+          448
+        ]
+      },
+      "g17_core_from_entry": {
+        "mean": 0.000190329218106996,
+        "tile": 0.00748697916666667,
+        "tile_at": [
+          800,
+          480
+        ]
+      },
+      "g18_core_corner": {
+        "mean": 0.00027906378600823,
+        "tile": 0.00846354166666667,
+        "tile_at": [
+          832,
+          480
+        ]
+      }
+    },
+    "golden_reference_dir": "<work>/p4/validation/baseline/substation_9b/scene_level/golden_drivers/intel_r_arc_tm_b580_graphics_1.4.359",
+    "golden_worst": {
+      "mean": 0.00027906378600823,
+      "tile": 0.00846354166666667
+    }
+  },
+  "mode": "--autotest --rv_golden",
+  "reason": "18 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 10.0
+}
