@@ -1,0 +1,9 @@
+[  29.94] BRIEFING FLOW phase C
+[  29.94] PASS  RESTART MISSION shows the briefing again
+[  30.75] capture <work>/p7/captures/_acceptance/exe_final_briefing2/briefing-flow/b12_restart_mission_briefing.png
+[  34.71] PASS  ENTER deploys
+[  35.35] capture <work>/p7/captures/_acceptance/exe_final_briefing2/briefing-flow/b13_keyboard_deploy_in_game.png
+[  35.35] BRIEFING FLOW RESULT: 27 checks, 0 failed
+[  35.35] ENVIRONMENT { "degraded": false, "frames": 3132, "slow_frames": 12, "slow_share": 0.0038, "avg_real_fps": 111.6, "worst_frame_ms": 698.4, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1787.7, "video_mem_mb": 2076.1, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 994.2 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --ui_flow --rv_briefing - 27 checks held
+VALIDATION checks: 27 recorded, 0 failed

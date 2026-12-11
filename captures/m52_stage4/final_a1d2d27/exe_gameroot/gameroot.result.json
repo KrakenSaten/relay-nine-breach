@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "detail": "res://scenes/game.tscn",
+      "name": "the root scene is scenes/game.tscn with a GameRoot",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the loading screen is gone once the game is ready",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the environment comes from the scene",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "level effects come from the level: one debris field, a dust volume per 'dust' marker",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[1, 1, 1, 1]",
+      "name": "one ambience loop after every start (it used to stack on each restart)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[6571, 6571, 6571, 6571]",
+      "name": "the node count is the same after every restart",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[0, 0, 0, 0]",
+      "name": "restarts leave no orphan nodes behind",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[17, 17, 17, 17]",
+      "name": "the same units are present after every start",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[2887, 1568, 1495, 1482]",
+      "name": "a restart does not start slower than the first start (x1.5)",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 9,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 76.9,
+    "degraded": false,
+    "export_build": true,
+    "frames": 751,
+    "level_mode": "baked",
+    "level_ready_ms": 1028.1,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1784.4,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.2",
+    "video_mem_mb": 2041.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 67.3
+  },
+  "exit_code": 0,
+  "metrics": {
+    "gameroot_load_ms": [
+      2887,
+      1568,
+      1495,
+      1482
+    ]
+  },
+  "mode": "--autotest --rv_gameroot",
+  "reason": "9 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 14.3
+}

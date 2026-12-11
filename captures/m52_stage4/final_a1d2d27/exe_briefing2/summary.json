@@ -1,0 +1,9 @@
+{
+    "Run":  "briefing-flow",
+    "Exit":  0,
+    "Verdict":  "PASS",
+    "Expected":  "0 PASS",
+    "Machine":  "healthy",
+    "Result":  "as expected",
+    "Reason":  "27 checks held"
+}

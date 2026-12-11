@@ -1,0 +1,5 @@
+[  22.80]   CHECK ok: restore floor: at least 90 rifle and 30 pistol rounds, loaded magazine kept  [rifle 4+86  pistol 0+30]
+[  22.80] AMMO-CP phase C (restore floor): rifle 4+86  pistol 0+30 -> PASS (floors rifle 90, pistol 30)
+[  22.80] ENVIRONMENT { "degraded": false, "frames": 2671, "slow_frames": 1, "slow_share": 0.0004, "avg_real_fps": 152.8, "worst_frame_ms": 603.0, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.4, "video_mem_mb": 2291.6, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 485.2 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_ammocp - 4 checks held
+VALIDATION checks: 4 recorded, 0 failed

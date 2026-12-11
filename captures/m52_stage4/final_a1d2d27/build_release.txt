@@ -1,0 +1,36 @@
+Building 'Windows Release' 0.5.2 -> <work>/p7\dist\BREACH_0.5.2
+colour/data maps: 93   normal maps: 46   left untouched: 46
+0 file(s) do not follow the texture import policy
+legal/THIRD_PARTY_ASSETS.txt is up to date
+export audit (preset "Windows Release")
+  project files considered: 1043   reachable by the shipped game: 469
+  exported but not reachable: 507 files, 163.5 MiB in the export
+     133.34 MiB    64  assets/models/ph
+      28.18 MiB   187  assets/models/meshes
+       0.94 MiB   109  scenes/levels/substation_9b
+       0.19 MiB     1  assets/decals/grime_streak_2.png
+       0.18 MiB     1  assets/decals/grime_streak_1.png
+       0.12 MiB     1  assets/decals/cracks_1_normal.png
+       0.11 MiB     1  assets/decals/oil_stain_1.png
+       0.10 MiB     1  assets/decals/tire_marks_1.png
+       0.09 MiB     1  assets/decals/oil_stain_2.png
+       0.05 MiB     1  assets/decals/floor_scuffs_1.png
+       0.04 MiB   116  assets/models/materials
+       0.04 MiB     1  assets/decals/cracks_1.png
+  nothing the game can reach is excluded
+Commit a1d2d271f475a528981c2a2a17abed41528f917e
+
+Name                            MiB
+----                            ---
+Breach.exe                    510,7
+BUILD_INFO.json                   0
+GODOT_LICENSE.txt                 0
+GODOT_THIRD_PARTY_NOTICES.txt   0,1
+README.txt                        0
+THIRD_PARTY_ASSETS.txt            0
+
+
+
+SHA-256 Breach.exe: 27a767a99955d7918c7819dc166701cb89f95d33ee67b6c2734d2ed66f4cafda
+BUILD OK: <work>/p7\dist\BREACH_0.5.2
+Not code-signed. Do not publish before the open licensing decisions in docs/LICENSING.md are made.

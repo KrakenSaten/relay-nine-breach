@@ -1,0 +1,82 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "the mission definition is sound against its level",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "roster: 28 units, 17 at the start",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "wave on 'console_connected': unit 'nobody' is not in the roster",
+      "name": "a wave naming a unit outside the roster is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage 'infiltrate': next stage 'nowhere' does not exist",
+      "name": "a stage leading to a stage that does not exist is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "checkpoint 'objectives': the level has no marker 'respawn/nowhere'",
+      "name": "a checkpoint at a marker the level does not have is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "trigger 'lockdown': no station 'no_such_station' with signal 'done'",
+      "name": "a trigger on a station the level does not have is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "roster 'o1': the level has no spawn point 'no_such_post'",
+      "name": "a roster unit without a spawn point in the level is reported",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 7,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 0.0,
+    "degraded": false,
+    "export_build": false,
+    "frames": 0,
+    "level_mode": "procedural",
+    "level_ready_ms": 1509.1,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1240.3,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1438.0,
+    "window": "1920x1080",
+    "worst_frame_ms": 0.0
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --level=procedural --rv_mission_def",
+  "reason": "7 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.2
+}

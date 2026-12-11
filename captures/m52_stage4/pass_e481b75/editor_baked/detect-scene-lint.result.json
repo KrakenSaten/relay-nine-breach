@@ -1,0 +1,59 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "every level and component scene loads",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "2 found in 1 scenes, 1 nodes, 1 scripts",
+      "name": "no packed array is stored on a node in the level and component scenes",
+      "ok": false,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 1,
+  "checks_total": 2,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 0.0,
+    "degraded": false,
+    "export_build": false,
+    "frames": 0,
+    "level_mode": "baked",
+    "level_ready_ms": 729.8,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1975.7,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.2",
+    "video_mem_mb": 2347.2,
+    "window": "1920x1080",
+    "worst_frame_ms": 0.0
+  },
+  "exit_code": 1,
+  "metrics": {
+    "scene_lint": {
+      "nodes": 1,
+      "packed_arrays": 2,
+      "scenes": 1,
+      "scripts": 1
+    }
+  },
+  "mode": "--autotest --rv_scene_lint --lint_dir=res://validation/fixtures/scene_lint",
+  "reason": "1 timing-independent check(s) failed",
+  "verdict": "FAIL",
+  "wall_seconds": 0.3
+}

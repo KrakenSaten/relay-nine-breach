@@ -1,0 +1,136 @@
+{
+  "checks": [
+    {
+      "detail": "mission_fixture on res://scenes/test/mission_fixture/fixture_level.tscn",
+      "name": "the fixture mission is the one running",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "it has no logic script of its own (plain MissionScript)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the fixture definition is sound against the fixture level",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "wave on 'stage:clear': unit 'nobody' is not in the roster",
+      "name": "a wave naming a unit outside the roster is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage 'reach': next stage 'nowhere' does not exist",
+      "name": "a stage leading to a stage that does not exist is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "checkpoint 'inside': the level has no marker 'respawn/nowhere'",
+      "name": "a checkpoint at a marker the level does not have is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "trigger 'panel_used': no station 'no_such_station' with signal 'done'",
+      "name": "a trigger on a station the level does not have is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "roster 'guard': the level has no spawn point 'no_such_post'",
+      "name": "a roster unit without a spawn point in the level is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the level has the panel as a station, a door and the guard's spawn point",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage reach, 'USE THE PANEL' at (3.0, 0.0, -5.98)",
+      "name": "stage 1 is 'reach' with its objective at the panel",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "no unit is in the level before the wave",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage clear, 'CLEAR THE BAY'",
+      "name": "using the panel enters stage 'clear'",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "(-3.0, 0.00001, -3.5)",
+      "name": "the wave spawned the guard at its spawn point",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "inside",
+      "name": "the checkpoint 'inside' was saved at its marker, in stage 'clear'",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the mission is still in play",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "state COMPLETE, stage out",
+      "name": "with the guard down the mission is complete: state COMPLETE, stage 'out', checkpoint cleared",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 16,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 321.2,
+    "degraded": false,
+    "export_build": false,
+    "frames": 570,
+    "level_mode": "baked",
+    "level_ready_ms": 192.5,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0018,
+    "texture_mem_mb": 679.4,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.2",
+    "video_mem_mb": 846.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 105.8
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --mission=res://scenes/test/mission_fixture/fixture_mission.tres --rv_mission_fixture",
+  "reason": "16 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 1.9
+}

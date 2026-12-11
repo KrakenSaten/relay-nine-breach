@@ -1,0 +1,9 @@
+[   5.57] LEVEL FINGERPRINT
+[   5.97]   2933 entries in 20 sections -> <work>/out/s3_dev_baked/fingerprint-lineage/fingerprint.txt
+[   5.99]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 177  [reference 670.0, now 847.0]
+[   5.99]   CHECK ok: structural line census 'Level|Marker3D' differs by exactly 73  [reference 0.0, now 73.0]
+[   5.99]   CHECK ok: structural line census 'Mission|Node' differs by exactly 1  [reference 1.0, now 2.0]
+[   5.99]   CHECK ok: fingerprint holds everything the reference has (every reference line present; 13 lines the reference does not have)  [0 reference lines missing or changed]
+[   5.99] ENVIRONMENT { "degraded": false, "frames": 4, "slow_frames": 1, "slow_share": 0.25, "avg_real_fps": 16.6, "worst_frame_ms": 151.7, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2034.5, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 1327.1 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_fingerprint --reference_is_subset --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:73 --fp_structural=census:Mission|Node:1 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table - 4 checks held
+VALIDATION checks: 4 recorded, 0 failed

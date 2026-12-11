@@ -1,0 +1,35 @@
+Building 'Windows Validation' 0.5.2 -> <work>/p7\dist_validation
+colour/data maps: 93   normal maps: 46   left untouched: 46
+0 file(s) do not follow the texture import policy
+legal/THIRD_PARTY_ASSETS.txt is up to date
+export audit (preset "Windows Release")
+  project files considered: 1043   reachable by the shipped game: 469
+  exported but not reachable: 507 files, 163.5 MiB in the export
+     133.34 MiB    64  assets/models/ph
+      28.18 MiB   187  assets/models/meshes
+       0.94 MiB   109  scenes/levels/substation_9b
+       0.19 MiB     1  assets/decals/grime_streak_2.png
+       0.18 MiB     1  assets/decals/grime_streak_1.png
+       0.12 MiB     1  assets/decals/cracks_1_normal.png
+       0.11 MiB     1  assets/decals/oil_stain_1.png
+       0.10 MiB     1  assets/decals/tire_marks_1.png
+       0.09 MiB     1  assets/decals/oil_stain_2.png
+       0.05 MiB     1  assets/decals/floor_scuffs_1.png
+       0.04 MiB   116  assets/models/materials
+       0.04 MiB     1  assets/decals/cracks_1.png
+  nothing the game can reach is excluded
+Commit e481b75dea3eb6e862a4641c88d0ced568d32f4d
+
+Name                            MiB
+----                            ---
+Breach_validation.exe         510,9
+BUILD_INFO.json                   0
+GODOT_LICENSE.txt                 0
+GODOT_THIRD_PARTY_NOTICES.txt   0,1
+README.txt                        0
+THIRD_PARTY_ASSETS.txt            0
+
+
+
+SHA-256 Breach_validation.exe: 2ad359ca622ed3335afcaf5a83de7c469b52d01c70fef3cd3abadf6772ac3f92
+BUILD OK: <work>/p7\dist_validation
