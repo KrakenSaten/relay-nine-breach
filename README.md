@@ -95,7 +95,7 @@ and [docs/LICENSING.md](docs/LICENSING.md).
 ## Validate
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File toolsalidate.ps1 -Set full
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set full
 ```
 
 Runs the targeted checks (animation stability, forced slow frames, mouse look,
@@ -104,10 +104,15 @@ exits non-zero unless every run ends as expected. Each run reports PASS, FAIL
 (application), INVALID (machine too slow to judge) or INCOMPLETE; only PASS
 counts. Add `-Exe <path>` to check an exported validation build.
 
-`-Set regression` (about 35 minutes) adds the level safety net: the level
+`-Set regression` (about 30 minutes) adds the level safety net: the level
 fingerprint and fixed-pose captures compared with `validation/baseline/`, runs
-with a deliberate change that must be caught, and the navigation, checkpoint,
-door and crawlway tests. See [validation/README.md](validation/README.md).
+with a deliberate change that must be caught, the mission definition and a
+test mission, the game root (restarts, the briefing flow), and the navigation,
+checkpoint, door and crawlway tests. See [validation/README.md](validation/README.md).
+
+`tools\acceptance_pass.ps1 -WorkDir <new folder>` runs a whole acceptance pass
+of the pushed branch from a fresh clone: import, validation export, and the
+regression set on the export, from the editor and on the legacy level.
 
 ## Controls
 
@@ -130,11 +135,14 @@ door and crawlway tests. See [validation/README.md](validation/README.md).
 * [docs/REPORT_M52_STAGE0.md](docs/REPORT_M52_STAGE0.md): M5.2 stage 0, the level fingerprint and reference captures
 * [docs/REPORT_M52_STAGE1.md](docs/REPORT_M52_STAGE1.md): M5.2 stage 1, the facility as Godot scenes
 * [docs/REPORT_M52_STAGE2.md](docs/REPORT_M52_STAGE2.md): M5.2 stage 2, the scenes as the source of the level; component scenes
+* [docs/REPORT_M52_STAGE3.md](docs/REPORT_M52_STAGE3.md): M5.2 stage 3, the mission as data
+* [docs/REPORT_M52_STAGE4.md](docs/REPORT_M52_STAGE4.md): M5.2 stage 4, the game root: generic level and mission loading
+* [docs/PLAN_M53.md](docs/PLAN_M53.md): proposed next milestone, player experience; [docs/ROADMAP_M6.md](docs/ROADMAP_M6.md): content expansion roadmap
 * [docs/LEVEL_EDITING.md](docs/LEVEL_EDITING.md): how to edit the level in the Godot editor
 * [docs/MISSIONS.md](docs/MISSIONS.md): how a mission is written as data (definition, triggers, script)
 * [docs/DEV_JOURNAL.md](docs/DEV_JOURNAL.md): state of the work in progress and where to continue
 * [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
-* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design as of the first vertical slice (partly out of date, see its header)
+* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the game is put together: layers, start-up, the level contract, missions, validation
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes
 * [docs/REPORT_M3.md](docs/REPORT_M3.md): M3 animation, environment, effects, performance, v0.3.0
 * [docs/REPORT_M2.md](docs/REPORT_M2.md): M2 visual overhaul, AI refinement, performance, regression results
