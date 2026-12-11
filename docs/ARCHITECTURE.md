@@ -12,6 +12,10 @@ Ryzen 7 9700X, 32 GB, Windows 11.
 ## The shape of it
 
 ```
+MainMenu (scenes/main_menu.tscn)   the start scene: title, mission launch,
+ │                                 settings, credits; a room scene behind it
+ └─ changes scene to ─┐
+                      ▼
 GameRoot (scenes/game.tscn)
  ├─ WorldEnvironment            the look: tonemap, glow, fog, exposure
  ├─ Loading                     the loading screen; freed when ready
@@ -55,6 +59,7 @@ written for Substation 9-B and its mission.
 ```
 project.godot                 autoloads, 120 Hz physics, layers, main scene
 scenes/
+  main_menu.tscn              MainMenu: the start scene
   game.tscn                   GameRoot: environment, loading screen
   levels/substation_9b/
     substation_9b.tscn        the level: 13 room instances, markers, cover,
@@ -77,12 +82,15 @@ scripts/
                               _checkpoint, mission_runner, mission_script
   ai/                         teslabot, director, bot_anim
   player/                     player, weapon, weapon_defs
-  ui/                         hud, menus, briefing, loading_screen
+  ui/                         ui_kit (shared look), main_menu,
+                              settings_screen, credits_screen, menus (pause,
+                              loadout, end), hud, briefing, loading_screen
   test/                       the validation harness; validation builds only
 tools/
   validate.ps1                runs a validation set and judges it
   build_release.ps1           exports, with build identity and licence notices
   export_audit/               what the export carries and whether it is reachable
+  dev/ui_shots.gd             pictures every menu screen (developer tool)
   legacy_level/               the code that built the facility before M5.2,
                               and the tool that wrote the scenes from it;
                               never exported
@@ -93,10 +101,18 @@ docs/                         reports per milestone; LEVEL_EDITING, MISSIONS,
 
 ## Start-up and restart
 
+The project starts in `main_menu.tscn`. `MainMenu` shows one room scene
+behind the interface (its `backdrop_scene`, with its own environment), offers
+the missions in its `missions` list, and on launch stores the chosen
+definition's path in `Game.selected_mission` and changes to `game.tscn`. A
+validation run (`--autotest`, `--bench`) and `--skip-menu` change to
+`game.tscn` at once, so the game scene is what every test starts in.
+
 `GameRoot._ready`:
 
-1. reads the mission definition named by the scene (`mission_path`), or by
-   `--mission=` in a validation run;
+1. reads the mission definition chosen in the main menu
+   (`Game.selected_mission`), else the one named by the scene
+   (`mission_path`), or by `--mission=` in a validation run;
 2. shows the loading screen and loads the definition's level scene (on the
    main thread; a loader-thread path with live progress exists behind
    `threaded_loading` and is off, see `docs/REPORT_M52_STAGE4.md`, 2a);
@@ -109,6 +125,9 @@ docs/                         reports per milestone; LEVEL_EDITING, MISSIONS,
 
 If the definition or the scene is missing or of the wrong kind, the loading
 screen says so; a validation run ends with exit code 3.
+
+"Main menu" (pause, end screens, briefing) clears the checkpoint and changes
+back to `main_menu.tscn`.
 
 "Restart" and "restart from checkpoint" reload `game.tscn`. `Game.checkpoint`
 survives the reload; nothing else of the run does: the root clears the
@@ -298,6 +317,37 @@ when blinded. Heavy hit bursts or door breaches stagger them and cancel charges.
 | AA / scale | FXAA, 77% FSR2 | FXAA | TAA | TAA |
 | Shadow atlas | 2048 hard | 4096 | 4096 soft | 8192 soft |
 
-Render scale (50–100%, FSR2), FOV, sensitivity, volume, VSync and the FPS
-counter are user settings, saved to `user://settings.cfg`. Lights use
-distance fade, and only about a dozen cast shadows.
+A preset is a row of `Settings.PRESET_DETAIL` over six options (shadows,
+ambient occlusion, global illumination, reflections, fog, anti-aliasing);
+the player may set each option alone, which makes the preset "Custom". With a
+preset selected the renderer receives exactly the values of the table above.
+
+Lights use distance fade, and only about a dozen cast shadows.
+
+## Settings
+
+`Settings` (`scripts/core/settings.gd`) holds every preference, applies it and
+saves it:
+
+* **Display**: window mode (windowed, borderless, exclusive fullscreen),
+  window resolution, V-Sync, frame-rate limit, field of view, FPS counter.
+* **Graphics**: preset, the six options, render scale (50 to 100 %, FSR 2
+  below 100 %).
+* **Audio**: master, effects, ambience, interface. `Sfx` builds the buses:
+  `Master <- Effects <- (Weapons, the room reverbs)`, `Ambience`,
+  `Interface`. The room beds of a level stay on the bus the level gives them
+  and take the ambience volume as a gain (`Level._process`).
+* **Controls**: sensitivity, aiming multiplier, invert look, and the
+  bindings: `ACTIONS` lists the rebindable actions, `DEFAULT_BINDS` their
+  defaults; a binding is a physical key code or minus a mouse button, two per
+  action. `Settings.key(action)` is the label of the first; the HUD rewrites
+  prompts written with the default keys (`[F]`, `[V]`, `[HOLD F]`).
+
+A change goes through `Settings.touch()` (apply and save) or `mark()` (save
+only); the file `user://settings.cfg` is written within half a second and
+when a screen closes or the game quits. A validation run is "sandboxed": it
+reads and writes no file, moves no window and runs on the defaults.
+
+The interface is built in code from `UIKit` (palette, type, buttons, list
+entries, blur backdrop). `SettingsScreen` is one control used by the main
+menu and by the pause menu.

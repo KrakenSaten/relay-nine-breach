@@ -53,6 +53,15 @@ adapter, driver, renderer and engine version recorded in `golden.json`. On
 anything else the golden runs end INVALID, which is neither a pass nor a
 defect.
 
+## What a validation run starts from
+
+Since M5.3A the project's start scene is the main menu. A validation run
+(`--autotest`, `--bench`) changes to `scenes/game.tscn` at once and never
+shows it. It also runs "sandboxed": `Settings` reads no settings file, writes
+none and does not move or resize the window, so a run does not depend on what
+the player of that machine has chosen (before M5.3A a run read the player's
+field of view, sensitivity and quality).
+
 ## `fixtures/`
 
 Small inputs for runs that must fail. `scene_lint/` holds a scene whose node

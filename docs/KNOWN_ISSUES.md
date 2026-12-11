@@ -10,6 +10,26 @@ Each stage report holds the detail (`docs/REPORT_M52_STAGE2.md`,
 `docs/AUDIT_0.4.5.md` and scheduled in `docs/PLAN_M53.md`; they are not
 repeated here.
 
+## 0. Policy since M5.3A (11 December 2026)
+
+This document first required one complete acceptance pass of the default
+branch before any M5.3 code change (sections 2 and 5, as written at the
+merge). **The owner has withdrawn that requirement**: M5.3A started from
+`v0.5.2` without the pass, and the 80-minute suite is not to be run for it.
+Player-facing work is checked with targeted functional tests and by looking
+at the result (`docs/REPORT_M53A.md`, section 4).
+
+What that decision does not change:
+
+* Every gap in section 2 is still a gap. The merged default branch has never
+  been validated as a whole, and M5.3A adds changes on top of it that were
+  checked only by the runs its report lists.
+* The risk is accepted, not removed: a regression in an area no targeted run
+  covers (the detection runs, the legacy level, the checkpoint lineage, the
+  exported build) would not be seen until a full pass is run or a player
+  meets it.
+* The frozen references and all recorded evidence stay as they are.
+
 ## 1. Decisions taken at acceptance
 
 * **The level loads on the main thread.** `GameRoot.threaded_loading` is off
@@ -38,9 +58,14 @@ repeated here.
 | Start-up time not compared with 0.5.1 | Compared with stage 3 from the editor: about 5.5 s before and after |
 | No new gameplay screenshots | Editor screenshots from stage 2 only |
 
-The first task on this baseline that touches code should start with one
-complete pass: `tools\acceptance_pass.ps1 -WorkDir <new folder>` (about 80
-minutes, nothing else rendering, mouse off the game window).
+A complete pass is `tools\acceptance_pass.ps1 -WorkDir <new folder>` (about
+80 minutes, nothing else rendering, mouse off the game window). It was to be
+the first task on this baseline; that requirement is withdrawn (section 0).
+It remains the way to close these gaps when the owner asks for it.
+
+Evidence: `captures/m52_stage3/` and `captures/m52_stage4/` were cited by the
+stage reports but missing from the repository until M5.3A added them
+(`docs/REPORT_M53A.md`, section 6).
 
 ## 3. Open defects
 
@@ -99,9 +124,24 @@ Repository:
 * The default branch is still named `m43-quality-pass`.
 * The stage branches were kept after the merge.
 
-## 5. Before starting M5.3
+Interface (added by M5.3A):
 
-1. One complete acceptance pass of the default branch (section 2).
-2. Branch from the default branch; one behaviour change per pull request
-   (`docs/PLAN_M53.md`, "Rules for the milestone").
+* The interface uses Windows system fonts (Bahnschrift, Cascadia Mono).
+* Resolution is selectable for the window only; fullscreen puts out the
+  display's own resolution. No monitor selection.
+* Menu navigation keys, Esc, F3, F11 and the briefing's Enter/Space are not
+  rebindable. No gamepad.
+* AI timers run on the wall clock during pause; the mission time does not.
+* The operations panel of the main menu shows one mission with the
+  briefing's text.
+* `tools/dev/ui_shots.gd` reaches into the menus' private members.
+
+## 5. Starting M5.3
+
+1. ~~One complete acceptance pass of the default branch.~~ Withdrawn by the
+   owner on 11 December 2026 (section 0).
+2. M5.3A (`docs/REPORT_M53A.md`) is one feature branch and one pull request,
+   by the owner's instruction; the "one behaviour change per pull request"
+   rule of `docs/PLAN_M53.md` applies again to what follows it unless the
+   owner says otherwise.
 3. Items D6 and D7 are small and fit M5.3 priority 2.
