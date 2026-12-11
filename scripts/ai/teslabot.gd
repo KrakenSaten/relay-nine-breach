@@ -125,6 +125,7 @@ var profile: Dictionary = BotProfile.TYPES["line"]
 var hunter := false             # the mission sends it looking for the player
 var _diff: Dictionary = {}      # Difficulty.cur() when the unit was made
 var _eye_col := Color(1.0, 0.18, 0.05)
+var _led_mat: StandardMaterial3D
 var _eye_now := Color(1.0, 0.18, 0.05)
 var _committed := false         # the charge has stopped following the target
 var _relocate := false          # move before the next shot (skirmishers)
@@ -334,6 +335,17 @@ func set_persona(id: String) -> void:
 		m.albedo_color = _eye_col
 	if eye_light:
 		eye_light.light_color = _eye_col.lerp(Color(1.0, 0.25, 0.12), 0.35)
+	# The status lamps on the body carry the same colour: they are what is
+	# seen of a unit from across a hall, long before its optics.
+	if _led_mat == null:
+		_led_mat = MatLib.flat(_eye_col, 0.0, 0.3, _eye_col, 5.0).duplicate()
+		for mi in model.find_children("*", "MeshInstance3D", true, false):
+			var n := String(mi.name)
+			if n.begins_with("led") or n.ends_with("_leds"):
+				for i in (mi as MeshInstance3D).mesh.get_surface_count():
+					(mi as MeshInstance3D).set_surface_override_material(i, _led_mat)
+	_led_mat.albedo_color = _eye_col
+	_led_mat.emission = _eye_col
 	if hum:
 		hum.pitch_scale = profile.pitch
 

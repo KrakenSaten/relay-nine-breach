@@ -45,7 +45,7 @@ const TYPES := {
 	# Never where it was: goes for the flank and moves after every shot.
 	"skirmisher": {
 		"label": "SKIRMISHER",
-		"eye": Color(1.0, 0.72, 0.1),
+		"eye": Color(0.72, 1.0, 0.18),
 		"pitch": 1.05, "speed": 1.18, "band": 8.0, "windup": 1.0, "err": 1.15, "cooldown": 1.05,
 		"pinned": 0.9, "sense": 1.0, "role": "flanker", "nerve": 0.35, "relocate": true, "rush": false,
 	},

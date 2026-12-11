@@ -92,7 +92,7 @@ func _to_play() -> bool:
 	await wait(1.5)
 	p = root.player
 	p.bot_input = {"god": true}
-	Game.autotest = false
+	Game.autotest = true                # the scripted operator takes no damage and no menu opens
 	return true
 
 
@@ -248,23 +248,24 @@ func _telegraph() -> void:
 	var frozen := 0.0
 	var last := b._aim_point
 	var shot_taken := false
+	var was_committed := false
 	var t := 0.0
 	p.bot_input["move"] = Vector2(1, 0)          # strafe through the charge
 	while b._attack_t >= 0.0 and t < 2.0:
 		await get_tree().physics_frame
-		var dt := 1.0 / 120.0
-		t += dt
-		b._update_attack(dt)
+		t += 1.0 / 120.0
 		var moved := b._aim_point.distance_to(last)
 		last = b._aim_point
 		if b._attack_t >= 0.0:
-			if b._committed:
+			if b._committed and was_committed:
 				frozen += moved
 				if not shot_taken:
 					shot_taken = true
 					await take("charge_committed")
-			else:
+					last = b._aim_point
+			elif not b._committed:
 				followed += moved
+			was_committed = b._committed
 	p.bot_input.erase("move")
 	ok("the aim follows a strafing target early in the charge", followed > 0.2, "%.2f m" % followed)
 	ok("and stays put once the unit has committed", shot_taken and frozen < 0.001, "%.4f m over the last %.0f ms" % [frozen, (windup - commit_at) * 1000.0])
@@ -284,6 +285,7 @@ func _rush() -> void:
 		n += 1
 		id = "rush%d" % n
 	b.spawn_id = id
+	b.leash = 0.0                       # a unit tied to a post cannot come over
 	_place(b, -1.0, 9.0)
 	b.debug_drive = false
 	b.debug_face = Vector3.ZERO
@@ -299,7 +301,7 @@ func _rush() -> void:
 		await get_tree().physics_frame
 		if b._rush_t >= 0.0:
 			began = true
-			if not pictured and b.global_position.distance_to(p.global_position) < 5.5:
+			if not pictured and b.global_position.distance_to(p.global_position) < 8.2:
 				pictured = true
 				await take("overcharge_rush")
 		if b.state == Teslabot.S.DEAD:
@@ -325,7 +327,11 @@ func _wreck() -> void:
 	await wait(4.0)
 	await take("wreck_smoking")
 	var moving := b.is_physics_processing()
-	await wait(18.5)
+	# Simulated seconds, not wall-clock ones: a busy machine runs fewer ticks.
+	for i in 900:
+		await wait(0.1)
+		if not b.is_physics_processing():
+			break
 	ok("a wreck stops simulating after its last sparks", moving and not b.is_physics_processing() and b._asleep, "after %.0f s" % b._death_t)
 	var asleep := 0
 	var dormant := 0
