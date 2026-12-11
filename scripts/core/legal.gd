@@ -4,7 +4,7 @@ class_name Legal
 ## third-party game assets. The engine texts come from the running engine, so
 ## they always match the build that is actually shipped.
 ##
-## Shown in-game (Settings -> Licences) and written next to the executable by
+## Shown in-game (main menu, Credits) and written next to the executable by
 ## tools/build_release.ps1 (via tools/dump_licences.gd).
 
 const ASSETS_NOTICE := "res://legal/THIRD_PARTY_ASSETS.txt"

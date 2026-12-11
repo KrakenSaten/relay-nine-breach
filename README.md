@@ -65,7 +65,7 @@ through `3` (Ultra), or set it in Settings. `--skip-menu` goes straight to the
 mission. To edit, open `project.godot` in the Godot 4.7.2 editor.
 
 Settings are kept in `user://settings.cfg`
-(`%APPDATA%\Godot\app_userdata\Relay Nine BREACH\`); delete the file to return
+(`%APPDATA%\Godot\app_userdata\Relay Nine- BREACH\`); delete the file to return
 to the defaults.
 
 ## The level
