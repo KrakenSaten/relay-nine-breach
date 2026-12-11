@@ -1,0 +1,9 @@
+Level ready time in ms (from creating the level to the end of its build() call, as the game records it).
+Scene-based level in both stages (stage 1 run with --level=baked). 7 runs each, alternating
+stage 1 exe, stage 2 exe, stage 1 editor, stage 2 editor, in one session on 11 December 2026 (graphics driver 1.4.359).
+Both validation exports were built in this session from clean trees.
+
+stage 1 (8ba72b4)  exported build  runs [804, 716, 720, 747, 702, 720, 709]  median 720  min 702  max 804
+stage 2 (27718ca)  exported build  runs [724, 728, 777, 843, 725, 727, 709]  median 727  min 709  max 843
+stage 1 (8ba72b4)  editor binary   runs [1310, 1274, 1256, 1228, 1226, 1257, 1238]  median 1256  min 1226  max 1310
+stage 2 (27718ca)  editor binary   runs [1453, 1346, 1442, 1340, 1331, 1339, 1350]  median 1346  min 1331  max 1453
