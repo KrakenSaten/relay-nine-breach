@@ -245,7 +245,7 @@ footnote.
 | Regression set from the working tree, legacy level | `978248c` | 30 of 30 as expected |
 | Acceptance pass from a fresh clone: import, validation export, exported set | `978248c` | Import 0 errors, build verified, 34 of 35: `golden-1` failed (section 4a). The pass was stopped there to investigate |
 | After the harness correction: every capture run through the runner | `7e38347` (this stage's final code) | 9 of 9 (scene level), 4 of 4 (legacy level) |
-| Acceptance pass of stage 4 from a fresh clone, which contains this stage's code unchanged | see `docs/REPORT_M52_STAGE4.md`, section 5 | the fresh-clone and exported-build evidence for this code |
+| Acceptance pass of stage 4 from a fresh clone, which contains this stage's code unchanged (stopped before its legacy-level set) | `e481b75` | Import 0 errors. Exported build: 38 of 39, the one failure a stage 4 test condition. Editor: 45 of 47, the two failures engine crashes from stage 4's threaded loading. Every mission, checkpoint, capture, fingerprint and lineage run of this stage passed in both. See `docs/REPORT_M52_STAGE4.md`, section 5 |
 
 Between `978248c` and `7e38347` only the capture harness, the capture
 reference sets, `tools/validate.ps1` (two capture runs) and documents
