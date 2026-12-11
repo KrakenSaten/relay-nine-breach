@@ -125,6 +125,11 @@ shipped mission and on five deliberately broken copies.
 
 ## A mission that is not Substation 9-B
 
+To offer a mission in the main menu, add its definition to the `missions`
+list of `scenes/main_menu.tscn`. The menu passes the chosen path to the game
+scene in `Game.selected_mission`. Today the operations panel shows the first
+entry only, with the DEADBAND briefing's text.
+
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
 to completion by `--rv_mission_fixture`:

@@ -1,0 +1,12 @@
+[  13.28] GAMEROOT cycle 3 of 3
+[  15.70]   { "ambience_loops": 1, "nodes": 6571, "orphans": 0, "load_ms": 923, "units": 17 }
+[  15.70]   CHECK ok: one ambience loop after every start (it used to stack on each restart)  [[1, 1, 1, 1]]
+[  15.70]   CHECK ok: the node count is the same after every restart  [[6571, 6571, 6571, 6571]]
+[  15.70]   CHECK ok: restarts leave no orphan nodes behind  [[0, 0, 0, 0]]
+[  15.70]   CHECK ok: the same units are present after every start  [[17, 17, 17, 17]]
+[  15.70]   CHECK ok: a restart does not start slower than the first start (x1.5)  [[2484, 904, 906, 923]]
+[  15.70] GAMEROOT done
+[  15.70] ENVIRONMENT { "degraded": false, "frames": 764, "slow_frames": 1, "slow_share": 0.0013, "avg_real_fps": 79.2, "worst_frame_ms": 70.2, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.4, "video_mem_mb": 2328.6, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 477.2 }
+VALIDATION RESULT: FAIL (exit 1) mode=--autotest --rv_gameroot - 1 timing-independent check(s) failed
+VALIDATION checks: 10 recorded, 1 failed
+  FAILED CHECK: the mission is named by the scene or the command line, not by the script

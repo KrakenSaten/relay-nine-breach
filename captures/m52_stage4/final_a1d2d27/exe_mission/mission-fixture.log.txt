@@ -1,0 +1,21 @@
+[   2.25] MISSION FIXTURE: mission_fixture on res://scenes/test/mission_fixture/fixture_level.tscn
+[   2.25]   CHECK ok: the fixture mission is the one running  [mission_fixture on res://scenes/test/mission_fixture/fixture_level.tscn]
+[   2.25]   CHECK ok: it has no logic script of its own (plain MissionScript)
+[   2.25]   CHECK ok: the fixture definition is sound against the fixture level
+[   2.25]   CHECK ok: a wave naming a unit outside the roster is reported  [wave on 'stage:clear': unit 'nobody' is not in the roster]
+[   2.25]   CHECK ok: a stage leading to a stage that does not exist is reported  [stage 'reach': next stage 'nowhere' does not exist]
+[   2.25]   CHECK ok: a checkpoint at a marker the level does not have is reported  [checkpoint 'inside': the level has no marker 'respawn/nowhere']
+[   2.25]   CHECK ok: a trigger on a station the level does not have is reported  [trigger 'panel_used': no station 'no_such_station' with signal 'done']
+[   2.25]   CHECK ok: a roster unit without a spawn point in the level is reported  [roster 'guard': the level has no spawn point 'no_such_post']
+[   2.25]   CHECK ok: the level has the panel as a station, a door and the guard's spawn point
+[   2.57]   CHECK ok: stage 1 is 'reach' with its objective at the panel  [stage reach, 'USE THE PANEL' at (3.0, 0.0, -5.98)]
+[   2.57]   CHECK ok: no unit is in the level before the wave
+[   2.67]   CHECK ok: using the panel enters stage 'clear'  [stage clear, 'CLEAR THE BAY']
+[   3.68]   CHECK ok: the wave spawned the guard at its spawn point  [(-3.0, 0.00001, -3.5)]
+[   3.68]   CHECK ok: the checkpoint 'inside' was saved at its marker, in stage 'clear'  [inside]
+[   3.68]   CHECK ok: the mission is still in play
+[   4.28]   CHECK ok: with the guard down the mission is complete: state COMPLETE, stage 'out', checkpoint cleared  [state COMPLETE, stage out]
+[   4.28] MISSION FIXTURE done
+[   4.29] ENVIRONMENT { "degraded": false, "frames": 701, "slow_frames": 0, "slow_share": 0.0, "avg_real_fps": 335.4, "worst_frame_ms": 62.7, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 679.4, "video_mem_mb": 814.4, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 205.9 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --mission=res://scenes/test/mission_fixture/fixture_mission.tres --rv_mission_fixture - 16 checks held
+VALIDATION checks: 16 recorded, 0 failed

@@ -1,0 +1,15 @@
+GameRoot start time (root entering the tree to ready) per start; each gameroot run is one first start and three restarts.
+Editor binary, 11 December 2026.
+
+loader sub-threads (first version)   editor  load ms ['2880', '1237', '977', '1207']
+one loader thread, no sub-threads    st_gr1  load ms ['8042', '2069', '2020', '2125']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr2  load ms ['3853', '2061', '2160', '2192']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr3  load ms ['3835', '2335', '2053', '2653']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr4  load ms ['3804', '2539', '2166', '2186']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr5  load ms ['3776', '2068', '2083', '1980']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr6  load ms ['3851', '2184', '2068', '2036']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr7  load ms ['3791', '2153', '2134', '2078']  VALIDATION RESULT: PASS
+one loader thread, no sub-threads    st_gr8  load ms ['3988', '2105', '2031', '2457']  VALIDATION RESULT: PASS
+main thread (the default)            sy_gr1  load ms ['3577', '1937', '1925', '1936']  VALIDATION RESULT: PASS
+main thread (the default)            sy_gr2  load ms ['3563', '1947', '1996', '1941']  VALIDATION RESULT: PASS
+main thread (the default)            sy_gr3  load ms ['3541', '2142', '2014', '1983']  VALIDATION RESULT: PASS

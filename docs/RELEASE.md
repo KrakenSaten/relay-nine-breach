@@ -39,8 +39,8 @@ exported build and is never shipped. `-SkipImport` reuses the existing import.
 
 The plain Godot export command still works, but produces only the exe. A
 folder made that way must not be distributed, because the notice files are
-missing (the notices are also inside the game, under Settings -> Licences and
-credits, but the build script is the supported route).
+missing (the notices are also inside the game, under Credits in the main
+menu, but the build script is the supported route).
 
 ## What is in the package
 

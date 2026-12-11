@@ -22,6 +22,7 @@ var start_time := 0.0
 var autotest := false
 var emergency := false     # relay countermeasures active (red lighting, alarm)
 var checkpoint := {}       # survives scene reloads; filled by Mission
+var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the game scene's own
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 
 
@@ -68,6 +69,12 @@ func set_objective(text: String, pos: Vector3, quiet := false) -> void:
 	objective_changed.emit(text, pos)
 	if changed and not quiet:
 		Sfx.play("ui_objective", -6.0, 0.0)
+
+
+## The mission clock does not run while the game is paused.
+func _process(delta: float) -> void:
+	if get_tree().paused and is_active():
+		start_time += delta
 
 
 func elapsed() -> float:

@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "detail": "relay core",
+      "name": "phase A: 'relay core' checkpoint saved before the player dies",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "phase A: the player is dead and the mission has ended as lost",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "core (saved core)",
+      "name": "restore: stage is the saved stage",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "19 alive, 19 saved",
+      "name": "restore: exactly the saved units are alive",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "restore: D3 sealed and blast door open",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "restore: capacitor 0 destroyed, capacitor 1 intact",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "2 (saved 2)",
+      "name": "restore: kill count kept",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "restore: player alive",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "gap 0.40 m",
+      "name": "restore: navmesh path servers -> core is open",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 9,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 57.8,
+    "degraded": false,
+    "export_build": false,
+    "frames": 1067,
+    "level_mode": "baked",
+    "level_ready_ms": 1331.5,
+    "renderer": "vulkan",
+    "slow_frames": 2,
+    "slow_share": 0.0019,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2034.8,
+    "window": "1920x1080",
+    "worst_frame_ms": 86.4
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --m4cp",
+  "reason": "9 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 21.6
+}

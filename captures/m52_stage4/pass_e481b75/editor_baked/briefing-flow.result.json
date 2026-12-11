@@ -1,0 +1,202 @@
+{
+  "checks": [
+    {
+      "detail": "screen=briefing",
+      "name": "briefing opens on a new mission",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "mission waits in BRIEFING while the briefing is up",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "109 walls",
+      "name": "map built from level geometry",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "objective markers placed from mission objects",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "17 units",
+      "name": "threat estimate matches the start roster",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "hovering task 02 highlights the breakers on the map",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "focus=03 map=03",
+      "name": "arrow keys move focus through the tasking",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "LOADOUT opens from the briefing",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "BACK returns to the briefing",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "DEPLOY does not start the mission before the cut",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "mission still waiting during the title card",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "state=1 stage=infiltrate",
+      "name": "gameplay starts after the transition",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "RELEASE LOCKDOWN: SECURITY OFFICE   |   MAIN POWER 0/2: SWITCHGEAR HALL",
+      "name": "first objective set by the mission",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "mouse captured for play",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "ESC opens the pause menu",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "pause menu offers MISSION BRIEFING",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "briefing review opens from pause",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "ESC backs out to the game",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "review shows live progress",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "RETURN goes back to the pause menu",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "checkpoint saved",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "pause menu offers RESTART FROM CHECKPOINT",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "screen=",
+      "name": "checkpoint respawn skips the briefing",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "checkpoint state restored",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "pause menu offers RESTART MISSION",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "RESTART MISSION shows the briefing again",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "",
+      "name": "ENTER deploys",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 27,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 98.6,
+    "degraded": false,
+    "export_build": false,
+    "frames": 2743,
+    "level_mode": "baked",
+    "level_ready_ms": 454.3,
+    "renderer": "vulkan",
+    "slow_frames": 12,
+    "slow_share": 0.0044,
+    "texture_mem_mb": 1787.7,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.2",
+    "video_mem_mb": 2236.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 690.3
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --ui_flow --rv_briefing",
+  "reason": "27 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 30.7
+}

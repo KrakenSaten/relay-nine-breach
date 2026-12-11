@@ -1,0 +1,107 @@
+{
+  "checks": [
+    {
+      "detail": "res://scenes/game.tscn",
+      "name": "the root scene is scenes/game.tscn with a GameRoot",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the loading screen is gone once the game is ready",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the environment comes from the scene",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the mission is named by the scene or the command line, not by the script",
+      "ok": false,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "level effects come from the level: one debris field, a dust volume per 'dust' marker",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[1, 1, 1, 1]",
+      "name": "one ambience loop after every start (it used to stack on each restart)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[6571, 6571, 6571, 6571]",
+      "name": "the node count is the same after every restart",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[0, 0, 0, 0]",
+      "name": "restarts leave no orphan nodes behind",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[17, 17, 17, 17]",
+      "name": "the same units are present after every start",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[2484, 904, 906, 923]",
+      "name": "a restart does not start slower than the first start (x1.5)",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 1,
+  "checks_total": 10,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 79.2,
+    "degraded": false,
+    "export_build": true,
+    "frames": 764,
+    "level_mode": "baked",
+    "level_ready_ms": 477.2,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0013,
+    "texture_mem_mb": 1784.4,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.2",
+    "video_mem_mb": 2328.6,
+    "window": "1920x1080",
+    "worst_frame_ms": 70.2
+  },
+  "exit_code": 1,
+  "metrics": {
+    "gameroot_load_ms": [
+      2484,
+      904,
+      906,
+      923
+    ]
+  },
+  "mode": "--autotest --rv_gameroot",
+  "reason": "1 timing-independent check(s) failed",
+  "verdict": "FAIL",
+  "wall_seconds": 12.4
+}

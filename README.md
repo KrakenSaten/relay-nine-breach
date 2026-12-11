@@ -1,8 +1,9 @@
 # Relay Nine: BREACH
 
 Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built in
-Godot 4.7.2 (Forward+). Current version: 0.5.2 (M4 mission; M5 foundation: stability, the facility as
-Godot scenes, the mission as data, a generic game root).
+Godot 4.7.2 (Forward+). Development baseline: 0.5.2, tag `v0.5.2` (M4 mission; M5 foundation:
+stability, the facility as Godot scenes, the mission as data, a generic game root).
+In development: 0.5.3 (M5.3A: main menu, settings, key bindings).
 
 ## Requirements
 
@@ -58,8 +59,14 @@ $godot = .\Play_BREACH.cmd --find-godot
 .\Play_BREACH.cmd
 ```
 
-Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low) through `3`
-(Ultra), or set it in Settings. To edit, open `project.godot` in the Godot 4.7.2 editor.
+The game starts at the main menu (`scenes/main_menu.tscn`); DEPLOY starts the
+mission. Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low)
+through `3` (Ultra), or set it in Settings. `--skip-menu` goes straight to the
+mission. To edit, open `project.godot` in the Godot 4.7.2 editor.
+
+Settings are kept in `user://settings.cfg`
+(`%APPDATA%\Godot\app_userdata\Relay Nine- BREACH\`); delete the file to return
+to the defaults.
 
 ## The level
 
@@ -127,8 +134,15 @@ regression set on the export, from the editor and on the legacy level.
 | Deploy / pick up shield | G / F |
 | Night vision (battery) | N |
 | Loadout / pause / FPS counter | T / Esc / F3 |
+| Fullscreen | F11 or Alt+Enter |
+
+These are the defaults. Every action except Esc, F3 and F11 can be rebound in
+Settings, Controls, with a second key or mouse button per action.
 
 ## Docs
+
+* [docs/REPORT_M53A.md](docs/REPORT_M53A.md): M5.3A, main menu and PC settings (in development)
+* [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): open defects, debt and validation gaps at the 0.5.2 baseline
 
 * [docs/AUDIT_0.4.5.md](docs/AUDIT_0.4.5.md): independent audit of 0.4.5
 * [docs/REPORT_M51.md](docs/REPORT_M51.md): M5.1 foundation and stability; [docs/PLAN_M52.md](docs/PLAN_M52.md): scene and mission-data migration plan

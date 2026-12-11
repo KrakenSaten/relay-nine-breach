@@ -8,7 +8,7 @@ the owner can make. It is an engineering record, not legal advice.
 
 | Obligation | Source | How the build meets it |
 | --- | --- | --- |
-| Godot Engine licence notice (MIT/Expat) | Godot licence | `GODOT_LICENSE.txt` next to the exe, and in-game under Settings -> Licences and credits |
+| Godot Engine licence notice (MIT/Expat) | Godot licence | `GODOT_LICENSE.txt` next to the exe, and in-game under Credits in the main menu |
 | Notices for third-party code compiled into the engine (FreeType, mbed TLS, ENet, zlib, and others) | Each component's licence; Godot's "Complying with licenses" page | `GODOT_THIRD_PARTY_NOTICES.txt` next to the exe, and the same in-game screen |
 | Credit for third-party game assets | None required: all are CC0 1.0. Credited as a courtesy | `THIRD_PARTY_ASSETS.txt` next to the exe, packaged as `res://legal/THIRD_PARTY_ASSETS.txt`, and the in-game screen |
 

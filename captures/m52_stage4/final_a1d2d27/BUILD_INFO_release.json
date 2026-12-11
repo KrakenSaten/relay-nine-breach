@@ -1,0 +1,13 @@
+{
+    "preset":  "Windows Release",
+    "version":  "0.5.2",
+    "commit":  "a1d2d271f475a528981c2a2a17abed41528f917e",
+    "tree_clean":  true,
+    "tree_changes":  [
+
+                     ],
+    "built_utc":  "2026-12-11T10:47:00Z",
+    "executable":  "Breach.exe",
+    "bytes":  535537680,
+    "sha256":  "27a767a99955d7918c7819dc166701cb89f95d33ee67b6c2734d2ed66f4cafda"
+}

@@ -1,0 +1,28 @@
+[  17.44] CHECKPOINT STATE 'relay core' phase B: restored level
+[  17.59]   CHECK ok: restored from checkpoint 'relay core'  [stage core]
+[  17.72]   805 state lines
+[  17.72]   CHECK ok: checkpoint reference exists (checkpoint_relay_core_fingerprint.txt)  [<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint]
+[  17.73]   CHECK ok: checkpoint 'relay core': restored fingerprint matches the reference  [2980 lines]
+[  17.73]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_fingerprint.txt)  [<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  17.74]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 177  [reference 676.0, now 853.0]
+[  17.74]   CHECK ok: structural line census 'Level|Marker3D' differs by exactly 73  [reference 0.0, now 73.0]
+[  17.74]   CHECK ok: structural line census 'Mission|Node' differs by exactly 1  [reference 1.0, now 2.0]
+[  17.74]   CHECK ok: checkpoint 'relay core': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)  [0 reference lines missing or changed]
+[  17.74]   CHECK ok: checkpoint reference exists (checkpoint_relay_core_state.txt)  [<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint]
+[  17.75]   CHECK ok: checkpoint 'relay core': restored state matches the reference  [808 lines]
+[  17.75]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_relay_core_state.txt)  [<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  17.75]   KNOWN DIFFERENCE (reported, not judged) state 'level|Node3D|0.000,0.000,0.000|var bed_table': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed': differs
+[  17.76]   KNOWN DIFFERENCE (reported, not judged) state 'relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected': differs
+[  17.76]   CHECK ok: checkpoint 'relay core': restored state holds what 0.5.1 restored (every reference line present; 447 lines the reference does not have)  [0 reference lines missing or changed]
+[  17.76] CHECKPOINT STATE done
+[  17.76] ENVIRONMENT { "degraded": false, "frames": 699, "slow_frames": 1, "slow_share": 0.0014, "avg_real_fps": 56.6, "worst_frame_ms": 127.2, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2034.4, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 959.1 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_cpstate=relay core --baseline_dir=<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint --lineage_dir=<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1 --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:73 --fp_structural=census:Mission|Node:1 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table --fp_ignore=state:breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done --fp_ignore=state:breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done --fp_ignore=state:capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed --fp_ignore=state:hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done --fp_ignore=state:hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected - 13 checks held
+VALIDATION checks: 13 recorded, 0 failed

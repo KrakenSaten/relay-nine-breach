@@ -1,0 +1,94 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "identical fingerprints compare equal",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a 1 mm change is a difference in exact mode",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "the same change is accepted with a 1.5 mm tolerance",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a 10 mm change is still a difference with a 1.5 mm tolerance",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a changed key is a difference at any tolerance",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a missing duplicate entry is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "a new section is reported",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "stored text parses the same with Windows line endings",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "",
+      "name": "negative zero prints as zero",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 9,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 0.0,
+    "degraded": false,
+    "export_build": false,
+    "frames": 0,
+    "level_mode": "baked",
+    "level_ready_ms": 1326.6,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1240.3,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1437.3,
+    "window": "1920x1080",
+    "worst_frame_ms": 0.0
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --rv_fingerprint_selftest",
+  "reason": "9 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.2
+}

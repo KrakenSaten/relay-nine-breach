@@ -1,0 +1,38 @@
+[
+    {
+        "Run":  "mouse",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "3 checks held"
+    },
+    {
+        "Run":  "m4mission",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "18 checks held"
+    },
+    {
+        "Run":  "mission-definition",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "7 checks held"
+    },
+    {
+        "Run":  "mission-fixture",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "16 checks held"
+    }
+]

@@ -1,0 +1,197 @@
+{
+  "checks": [
+    {
+      "detail": "extraction",
+      "name": "phase A: checkpoint 'extraction' saved",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage extract",
+      "name": "restored from checkpoint 'extraction'",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint",
+      "name": "checkpoint reference exists (checkpoint_extraction_fingerprint.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "2981 lines",
+      "name": "checkpoint 'extraction': restored fingerprint matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_extraction_fingerprint.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 676.0, now 853.0",
+      "name": "structural line census 'Level|Node3D' differs by exactly 177",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 0.0, now 73.0",
+      "name": "structural line census 'Level|Marker3D' differs by exactly 73",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 1.0, now 2.0",
+      "name": "structural line census 'Mission|Node' differs by exactly 1",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'extraction': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint",
+      "name": "checkpoint reference exists (checkpoint_extraction_state.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "808 lines",
+      "name": "checkpoint 'extraction': restored state matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_extraction_state.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'extraction': restored state holds what 0.5.1 restored (every reference line present; 447 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 13,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 61.4,
+    "degraded": false,
+    "export_build": true,
+    "frames": 1430,
+    "level_mode": "baked",
+    "level_ready_ms": 887.7,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.0007,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2051.0,
+    "window": "1920x1080",
+    "worst_frame_ms": 133.6
+  },
+  "exit_code": 0,
+  "metrics": {
+    "component_state_lines": 805,
+    "fingerprint_structural": [
+      {
+        "expected_delta": 177.0,
+        "key": "Level|Node3D",
+        "now": 853.0,
+        "reference": 676.0,
+        "section": "census"
+      },
+      {
+        "expected_delta": 73.0,
+        "key": "Level|Marker3D",
+        "now": 73.0,
+        "reference": 0.0,
+        "section": "census"
+      },
+      {
+        "expected_delta": 1.0,
+        "key": "Mission|Node",
+        "now": 2.0,
+        "reference": 1.0,
+        "section": "census"
+      }
+    ],
+    "lines_not_in_reference_checkpoint_extraction_fingerprint_lineage_diff": 13,
+    "lines_not_in_reference_checkpoint_extraction_state_lineage_diff": 447,
+    "lines_not_judged": [
+      {
+        "key": "level|Node3D|0.000,0.000,0.000|var bed_table",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected",
+        "same": false,
+        "section": "state"
+      }
+    ]
+  },
+  "mode": "--autotest --rv_cpstate=extraction --baseline_dir=<work>/p5/validation/baseline/substation_9b/scene_level/checkpoint --lineage_dir=<work>/p5/validation/baseline/substation_9b/checkpoint_0_5_1 --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:73 --fp_structural=census:Mission|Node:1 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table --fp_ignore=state:breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done --fp_ignore=state:breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done --fp_ignore=state:capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed --fp_ignore=state:hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done --fp_ignore=state:hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected",
+  "reason": "13 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 25.0
+}

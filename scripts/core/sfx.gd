@@ -32,6 +32,7 @@ func _ready() -> void:
 		p.attenuation_filter_db = -18.0
 		p.panning_strength = 1.0
 		p.area_mask = 1 << 5
+		p.bus = "Effects"
 		add_child(p)
 		_pool3d.append(p)
 	for i in POOL_2D:
@@ -99,9 +100,16 @@ func play(name: String, volume_db := 0.0, pitch_var := 0.04) -> void:
 	var p := _pool2d[_i2]
 	_i2 = (_i2 + 1) % POOL_2D
 	p.stream = s
+	p.bus = "Interface" if _is_interface(name) else "Effects"
 	p.volume_db = volume_db
 	p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
 	p.play()
+
+
+## Sounds of the interface itself (clicks, objective chimes, hit markers) go
+## to the Interface bus; everything else that plays in 2D is an effect.
+func _is_interface(name: String) -> bool:
+	return name.begins_with("ui_") or name.begins_with("hitmarker")
 
 
 ## One layer of the player's own gunfire (2D, Weapons bus).
@@ -132,7 +140,7 @@ func weapon_slap(name: String, pos: Vector3, volume_db: float) -> void:
 
 
 ## Looping emitter attached to a node (ambience, robot hum).
-func loop_3d(name: String, parent: Node3D, volume_db := -6.0, unit := 3.0) -> AudioStreamPlayer3D:
+func loop_3d(name: String, parent: Node3D, volume_db := -6.0, unit := 3.0, bus := "Effects") -> AudioStreamPlayer3D:
 	var s := stream(name)
 	if s == null:
 		return null
@@ -145,13 +153,14 @@ func loop_3d(name: String, parent: Node3D, volume_db := -6.0, unit := 3.0) -> Au
 	p.volume_db = volume_db
 	p.unit_size = unit
 	p.max_distance = 30.0
+	p.bus = bus
 	p.autoplay = true
 	p.area_mask = 1 << 5
 	parent.add_child(p)
 	return p
 
 
-func loop_2d(name: String, volume_db := -10.0) -> AudioStreamPlayer:
+func loop_2d(name: String, volume_db := -10.0, bus := "Ambience") -> AudioStreamPlayer:
 	var s := stream(name)
 	if s == null:
 		return null
@@ -162,6 +171,7 @@ func loop_2d(name: String, volume_db := -10.0) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = s
 	p.volume_db = volume_db
+	p.bus = bus
 	add_child(p)
 	p.play()
 	return p
@@ -178,19 +188,28 @@ const REVERBS := {
 }
 
 
+## Bus layout: Master <- Effects <- (Weapons, the room reverbs), Ambience,
+## Interface. The three groups are what the audio settings control; with
+## every volume at 100 % the mix is the one the game had on Master alone.
 func _setup_buses() -> void:
+	for group in ["Effects", "Ambience", "Interface"]:
+		if AudioServer.get_bus_index(group) == -1:
+			AudioServer.add_bus()
+			var gi := AudioServer.bus_count - 1
+			AudioServer.set_bus_name(gi, group)
+			AudioServer.set_bus_send(gi, "Master")
 	if AudioServer.get_bus_index("Weapons") == -1:
 		AudioServer.add_bus()
 		var wi := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(wi, "Weapons")
-		AudioServer.set_bus_send(wi, "Master")
+		AudioServer.set_bus_send(wi, "Effects")
 	for name in REVERBS:
 		if AudioServer.get_bus_index(name) != -1:
 			continue
 		AudioServer.add_bus()
 		var i := AudioServer.bus_count - 1
 		AudioServer.set_bus_name(i, name)
-		AudioServer.set_bus_send(i, "Master")
+		AudioServer.set_bus_send(i, "Effects")
 		var r := AudioEffectReverb.new()
 		var c: Dictionary = REVERBS[name]
 		r.room_size = c.room
@@ -206,6 +225,7 @@ func _setup_buses() -> void:
 		var lim := AudioEffectHardLimiter.new()
 		lim.ceiling_db = -0.5
 		AudioServer.add_bus_effect(0, lim)
+	Settings.apply_audio()
 
 
 ## A one-shot at the listener (player weapon, foley). Played as 3D so room

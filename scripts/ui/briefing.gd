@@ -19,7 +19,13 @@ const PANEL_BG := Color(0.016, 0.021, 0.025, 0.8)
 
 const SITREP := "Relay Nine, the substation's control relay, lost sync with the grid 41 hours ago and took the security network with it. Its Teslabot units have sealed the control wing. Both main breakers are open; relay control is on battery, with no uplink. The night shift got out through the crawlway. Two technicians are unaccounted for."
 const PRIMARY := "Upload the manual override at relay control and return Relay Nine to operator command."
-const KEYS := "WASD MOVE   SHIFT SPRINT   CTRL CROUCH   Q/E LEAN   RMB AIM   R RELOAD   B FIRE MODE   F INTERACT   V BREACH   G SHIELD   N NIGHT VISION   T LOADOUT   ESC PAUSE"
+## The controls line, with the keys as the player has bound them.
+static func keys_line() -> String:
+	var k := func(a: String) -> String: return Settings.key(a)
+	return "%s%s%s%s MOVE   %s SPRINT   %s CROUCH   %s/%s LEAN   %s AIM   %s RELOAD   %s FIRE MODE   %s INTERACT   %s BREACH   %s SHIELD   %s NIGHT VISION   %s LOADOUT   %s PAUSE" % [
+		k.call("move_forward"), k.call("move_left"), k.call("move_back"), k.call("move_right"), k.call("sprint"), k.call("crouch"),
+		k.call("lean_left"), k.call("lean_right"), k.call("aim"), k.call("reload"), k.call("fire_mode"), k.call("interact"),
+		k.call("kick"), k.call("deploy"), k.call("night_vision"), k.call("loadout"), k.call("pause")]
 
 static var _seen := false          # the full reveal plays on the first briefing of a session
 static var _clock0 := -1.0         # mission clock (02:40 local at the first briefing)
@@ -157,7 +163,7 @@ func _build() -> void:
 	body.add_child(_right)
 	_bottom = _bottom_bar()
 	vb.add_child(_bottom)
-	_keys = _lbl(KEYS, f_mono, 11, Color(MUTED, 0.8))
+	_keys = _lbl(keys_line(), f_mono, 12, Color(MUTED, 0.8))
 	_keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_keys)
 	_fx = ColorRect.new()
@@ -311,7 +317,7 @@ func _left_column() -> Control:
 	v.add_child(_header("SECONDARY", "OPTIONAL"))
 	var sec := VBoxContainer.new()
 	sec.add_theme_constant_override("separation", 2)
-	_sec_rows.append(_row("AMMO", "", "AMMUNITION", "SECURITY OFFICE  ·  SWITCHGEAR HALL  ·  RELAY CONTROL", "Three caches. Hold F to top up; limited stock, no refill.", true))
+	_sec_rows.append(_row("AMMO", "", "AMMUNITION", "SECURITY OFFICE  ·  SWITCHGEAR HALL  ·  RELAY CONTROL", "Three caches. Hold %s to top up; limited stock, no refill." % Settings.key("interact"), true))
 	_sec_rows.append(_row("STM", "", "STEAM PURGE", "PUMP STATION 2  ·  VALVE BY THE EAST DOOR", "Blinds units in the pump hall for about 20 seconds.", true))
 	for r in _sec_rows:
 		sec.add_child(r)
@@ -530,7 +536,7 @@ func _bottom_bar() -> Control:
 	_side_buttons.add_theme_constant_override("separation", 8)
 	_side_buttons.add_child(_ghost("LOADOUT", func(): request.emit("loadout")))
 	_side_buttons.add_child(_ghost("SETTINGS", func(): request.emit("settings")))
-	_side_buttons.add_child(_ghost("QUIT", func(): request.emit("quit")))
+	_side_buttons.add_child(_ghost("MAIN MENU", func(): request.emit("quit")))
 	h.add_child(_side_buttons)
 	_deploy = _primary_button("DEPLOY", "ENTER")
 	_deploy.pressed.connect(start_deploy)
@@ -859,6 +865,7 @@ func present(p_mode: String, p_main: Node) -> void:
 	_bars.queue_redraw()
 	_prog.queue_redraw()
 	_side_buttons.visible = mode == "deploy"
+	_keys.text = keys_line()
 	_deploy.visible = mode == "deploy"
 	_deploy.disabled = false
 	_deploy.text = "DEPLOY"

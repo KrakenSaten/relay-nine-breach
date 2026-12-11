@@ -10,8 +10,14 @@ holds the state of the work between them.
   `m43-quality-pass` (pull requests #4, #5, #6, merge commits, in that
   order). The merge of #6 is tagged `v0.5.2`: the consolidated development
   baseline. No release was published.
-* Next milestone: M5.3 player experience, `docs/PLAN_M53.md`. Open defects,
-  debt and the validation that was not done: `docs/KNOWN_ISSUES.md`.
+* In progress: M5.3A, the PC experience, on `m53a-pc-experience` (version
+  0.5.3, one pull request, not merged). Report: `docs/REPORT_M53A.md`. Plan
+  for the rest of M5.3: `docs/PLAN_M53.md`. Open defects, debt and the
+  validation that was not done: `docs/KNOWN_ISSUES.md`.
+* Policy (owner, 11 December 2026): no complete acceptance pass is required
+  before or during M5.3A, and the 80-minute suite is not to be run for it.
+  Targeted functional tests and visual inspection instead. The gaps and the
+  risk are recorded in `docs/KNOWN_ISSUES.md`, section 0.
 * Rules that do not change: never weaken a check to pass; frozen references
   are never written; no force-push, no history rewrite; the legacy builders
   stay until stage 5; one GPU test at a time; `GameRoot.threaded_loading`
@@ -25,6 +31,30 @@ holds the state of the work between them.
 **Next step:** see the top entry below.
 
 ---
+
+## 2026-12-11 (8): M5.3A, the PC experience
+
+* The requirement of entry (7) below, "one complete acceptance pass before
+  the first code change", is superseded by the owner's instruction for
+  M5.3A. Entry (7) is left as written; `docs/KNOWN_ISSUES.md` section 0 says
+  what the decision does and does not change.
+* Built on `m53a-pc-experience`: main menu scene in front of the game,
+  mission launch, credits, exit; settings rebuilt (window modes, resolution,
+  V-Sync, frame limit, six graphics options beside the presets, four volume
+  groups, mouse and aiming sensitivity, rebindable keys); pause, loadout and
+  end screens restyled; return to the main menu. Four interface and input
+  defects of the 0.4.5 audit fixed (9, 11, 12, pause clock).
+* Checked with the quick set, six single regression runs and a one-off
+  settings check; pictures in `captures/m53a/`. No full suite.
+* Found on the way: the stage 3 and stage 4 evidence folders were never in
+  the repository (`.gitignore`). Added, unchanged.
+* Release build 0.5.3 made for a manual session; not published.
+
+**Where to continue**
+
+1. The owner plays 0.5.3; anything found there comes first.
+2. Review and merge the M5.3A pull request (not merged without approval).
+3. The rest of `docs/PLAN_M53.md`: its status table says what M5.3A covered.
 
 ## 2026-12-11 (7): M5.2 accepted and consolidated
 

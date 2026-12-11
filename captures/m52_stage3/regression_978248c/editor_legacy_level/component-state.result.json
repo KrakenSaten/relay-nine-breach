@@ -1,0 +1,96 @@
+{
+  "checks": [
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "component state matches the reference (every reference line present; 21 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 1,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 15.9,
+    "degraded": false,
+    "export_build": false,
+    "frames": 4,
+    "level_mode": "procedural",
+    "level_ready_ms": 1511.6,
+    "renderer": "vulkan",
+    "slow_frames": 1,
+    "slow_share": 0.25,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2035.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 157.6
+  },
+  "exit_code": 0,
+  "metrics": {
+    "component_state_lines": 379,
+    "lines_not_in_reference_component_state_diff": 21,
+    "lines_not_judged": [
+      {
+        "key": "breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed",
+        "same": false,
+        "section": "state"
+      },
+      {
+        "key": "relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected",
+        "same": false,
+        "section": "state"
+      }
+    ]
+  },
+  "mode": "--autotest --level=procedural --rv_state --reference_is_subset --fp_ignore=state:breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|signal done --fp_ignore=state:breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done --fp_ignore=state:capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|22.000,0.000,-59.500|signal destroyed --fp_ignore=state:capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|signal destroyed --fp_ignore=state:hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done --fp_ignore=state:hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed --fp_ignore=state:relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected",
+  "reason": "1 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.5
+}

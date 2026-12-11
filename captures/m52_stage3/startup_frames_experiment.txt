@@ -1,0 +1,16 @@
+Captures against the scene-level reference with extra frames drawn before the capture profile (--golden_pre_frames).
+Editor binary, 11 December 2026. "harness as it was": probes and shadow slots as start-up left them (references of that time).
+
+harness as it was    extra frames 0    worst mean 0.0000  verdict PASS  poses over the limit -
+harness as it was    extra frames 1    worst mean 0.0003  verdict PASS  poses over the limit -
+harness as it was    extra frames 2    worst mean 0.0000  verdict PASS  poses over the limit -
+harness as it was    extra frames 20   worst mean 0.0356  verdict FAIL  poses over the limit {'g08': 0.0356}
+harness as it was    extra frames 4    worst mean 0.0003  verdict PASS  poses over the limit -
+harness as it was    extra frames 8    worst mean 0.0004  verdict PASS  poses over the limit -
+corrected harness    extra frames 0    worst mean 0.0001  verdict PASS  poses over the limit -
+corrected harness    extra frames 0    worst mean 0.0001  verdict PASS  poses over the limit -
+corrected harness    extra frames 0    worst mean 0.0001  verdict PASS  poses over the limit -
+corrected harness    extra frames 1    worst mean 0.0001  verdict PASS  poses over the limit -
+corrected harness    extra frames 150  worst mean 0.0000  verdict PASS  poses over the limit -
+corrected harness    extra frames 60   worst mean 0.0002  verdict PASS  poses over the limit -
+probes re-captured, shadow atlas not emptied   extra frames 60   worst mean 0.0639  worst tile 2.390  verdict FAIL  (dock pose: the failure of stage 2 pass 2, mean 0.0639, tile 2.390)

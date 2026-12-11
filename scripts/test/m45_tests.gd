@@ -250,11 +250,18 @@ func _phase_b() -> void:
 	await W(0.3)
 	var rm := button("RESTART MISSION")
 	check("pause menu offers RESTART MISSION", rm != null)
+	# Since M5.3A the pause menu asks before it abandons the mission.
+	var yes: Button = null
+	if rm:
+		await click(rm)
+		await W(0.3)
+		yes = button("YES")
+	check("RESTART MISSION asks for confirmation", menus.screen == "confirm" and yes != null, "screen=%s" % menus.screen)
 	Game.set_meta("rv_brief_phase", "C")
 	Game.set_meta("rv_reload_pending", true)
 	ap._write_log_named("briefing_log_B.txt")
-	if rm:
-		click_now(rm)
+	if yes:
+		click_now(yes)
 
 
 func _phase_c() -> void:

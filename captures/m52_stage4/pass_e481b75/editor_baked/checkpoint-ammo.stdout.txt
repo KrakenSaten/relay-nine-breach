@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.359 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) B580 Graphics
+
+[   4.77] AMMO-CP phase A: take from the office cache, reach the objectives checkpoint, then use the switchgear cache and die
+[   7.22] TELEPORT player -> (1.7, 0.05, -11.15)
+[   7.62]     prompt: '[HOLD F] TAKE AMMUNITION  (RIFLE 60  |  PISTOL 30)'
+[mission] trigger lockdown at 9.32 (stage infiltrate)
+[mission] trigger breaker_0 at 9.33 (stage infiltrate)
+[mission] trigger breaker_1 at 9.33 (stage infiltrate)
+[mission] queued cp_objectives at 9.33 (+1.0 s)
+[mission] event cp_objectives fired at 10.33
+[  10.93]   checkpoint 'objectives' saved: player rifle 30+90  pistol 15+60, caches ["RIFLE 0  |  PISTOL 0", "RIFLE 60  |  PISTOL 15", "RIFLE 90  |  PISTOL 30"]
+[  10.93]   CHECK ok: phase A: 'objectives' checkpoint saved  [objectives]
+[  10.93] TELEPORT player -> (36.2, 0.05, -3.85)
+[  11.33]     prompt: '[HOLD F] TAKE AMMUNITION  (RIFLE 60  |  PISTOL 15)'
+[  13.04]   after the checkpoint: switchgear cache RIFLE 0  |  PISTOL 15, player rifle 30+110  pistol 15+60 (both must be undone by the restore)

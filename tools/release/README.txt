@@ -3,10 +3,13 @@ Singleplayer close-quarters tactical FPS. Development build, not a finished game
 
 RUN
   Breach.exe          Windows 10/11 x64, a GPU with current Vulkan drivers.
-  Nothing to install. Settings are saved under
+  Nothing to install. The game starts at its main menu; DEPLOY starts the
+  mission. Display, graphics, audio and key bindings are under SETTINGS.
+  Settings are saved under
   %APPDATA%\Godot\app_userdata\Relay Nine- BREACH\
+  (delete settings.cfg there to return to the defaults).
 
-CONTROLS
+CONTROLS (defaults; rebind them in Settings, Controls)
   Move / sprint / crouch / jump     WASD / Shift / Ctrl or C / Space
   Lean                              Q / E
   Aim / fire / reload / fire mode   RMB / LMB / R / B
@@ -16,11 +19,12 @@ CONTROLS
   Deploy / pick up shield           G / F
   Night vision                      N
   Loadout / pause / FPS counter     T / Esc / F3
+  Fullscreen                        F11 or Alt+Enter
 
 LICENCES
   This game is built with Godot Engine and uses public-domain (CC0) assets.
   The notices are in the files next to this one and in the game under
-  Settings -> Licences and credits:
+  Credits in the main menu:
     GODOT_LICENSE.txt
     GODOT_THIRD_PARTY_NOTICES.txt
     THIRD_PARTY_ASSETS.txt

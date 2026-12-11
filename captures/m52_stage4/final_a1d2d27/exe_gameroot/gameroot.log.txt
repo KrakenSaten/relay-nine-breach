@@ -1,0 +1,11 @@
+[  15.70] GAMEROOT cycle 3 of 3
+[  18.10]   { "ambience_loops": 1, "nodes": 6571, "orphans": 0, "load_ms": 1482, "units": 17 }
+[  18.10]   CHECK ok: one ambience loop after every start (it used to stack on each restart)  [[1, 1, 1, 1]]
+[  18.10]   CHECK ok: the node count is the same after every restart  [[6571, 6571, 6571, 6571]]
+[  18.10]   CHECK ok: restarts leave no orphan nodes behind  [[0, 0, 0, 0]]
+[  18.10]   CHECK ok: the same units are present after every start  [[17, 17, 17, 17]]
+[  18.10]   CHECK ok: a restart does not start slower than the first start (x1.5)  [[2887, 1568, 1495, 1482]]
+[  18.10] GAMEROOT done
+[  18.10] ENVIRONMENT { "degraded": false, "frames": 751, "slow_frames": 0, "slow_share": 0.0, "avg_real_fps": 76.9, "worst_frame_ms": 67.3, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.4, "video_mem_mb": 2041.1, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 1028.1 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_gameroot - 9 checks held
+VALIDATION checks: 9 recorded, 0 failed

@@ -1,0 +1,11 @@
+[  29.82] BRIEFING FLOW phase C
+[  29.82] PASS  RESTART MISSION shows the briefing again
+[  30.63] capture <work>/p7/captures/_acceptance/exe_final_briefing/briefing-flow/b12_restart_mission_briefing.png
+[  34.59] PASS  ENTER deploys
+[  35.22] capture <work>/p7/captures/_acceptance/exe_final_briefing/briefing-flow/b13_keyboard_deploy_in_game.png
+[  35.22] BRIEFING FLOW RESULT: 27 checks, 1 failed
+[  35.22] ENVIRONMENT { "degraded": false, "frames": 3282, "slow_frames": 11, "slow_share": 0.0034, "avg_real_fps": 117.7, "worst_frame_ms": 645.3, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1787.7, "video_mem_mb": 2076.1, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 991.9 }
+VALIDATION RESULT: FAIL (exit 1) mode=--autotest --ui_flow --rv_briefing - 2 check(s) failed on a healthy machine
+VALIDATION checks: 28 recorded, 2 failed
+  FAILED CHECK: log: FAIL  hovering task 02 highlights the breakers on the map  [FAIL token in harness log]
+  FAILED CHECK: hovering task 02 highlights the breakers on the map

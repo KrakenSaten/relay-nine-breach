@@ -1,0 +1,77 @@
+[   3.63] M4 MISSION TEST: scripted run with real interactions, god mode. Teleports between objectives are logged.
+[   7.39] start: stage=infiltrate D5=true D6=true D11=true bots=17 (dormant 2)
+[   7.39] console prompt before power: 'CONSOLE UNPOWERED - CLOSE BOTH MAIN BREAKERS (SWITCHGEAR HALL)'
+[   7.39] nav dock->console while sealed: gap=6.9 (blocked as intended)
+[   7.39]   CHECK ok: start: control wing sealed (D5, D6, D11 locked, no path to the console)
+[  12.39] TELEPORT player -> (3.6, 0.05, -11.75)
+[  16.00] LOCKDOWN: flag=true D5=false D6=false D11=false objective='LOCKDOWN RELEASED   |   MAIN POWER 0/2: SWITCHGEAR HALL'
+[  16.62]   navmesh rebake finished (waited 0.0 s)
+[  16.62] nav dock->console after release: len=56.4 gap=0.40 OK
+[  16.62]   CHECK ok: objective 01: lockdown released (flag set, D5/D6/D11 unlocked)
+[  16.62]   CHECK ok: objective 01: navmesh opens a path dock -> console  [gap 0.40 m]
+[  17.19] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_01_lockdown_released.png
+[  17.19] TELEPORT player -> (41.0, 0.05, -3.35)
+[  17.20]   HITCH 582 ms
+[  19.65] BREAKER A: power=1 thrown=true
+[  19.65]   CHECK ok: objective 02: breaker A closed  [power=1]
+[  20.22] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_02_breaker_a.png
+[  20.23] TELEPORT player -> (48.75, 4.25, -20.0)
+[  20.24]   HITCH 593 ms
+[  22.68] BREAKER B: power=2 stage=upload console powered=true objective='CONNECT THE OVERRIDE AT RELAY CONTROL'
+[  22.68]   CHECK ok: objective 02: main power restored, console powered, stage 'upload'  [power=2 stage=upload]
+[  24.18] checkpoint: objectives
+[  24.18]   CHECK ok: checkpoint 'objectives' saved  [objectives]
+[  24.18] TELEPORT player -> (27.0, 0.05, -35.6)
+[  27.19] UPLOAD: uploading=true state=HACK
+[  27.19]   CHECK ok: objective 03: upload started (state HACK)  [HACK]
+[  31.82] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_03_upload_defend.png
+[  31.82] TIME SKIP: console progress forced to 0.98 to reach the complication
+[  31.84]   HITCH 641 ms
+[  32.81] COMPLICATION: stage=core state=CORE emergency=true alarms=6
+[  32.81]   CHECK ok: objective 03: upload complete -> complication (stage 'core', state CORE, emergency on)  [stage=core state=CORE]
+[  33.44] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_04_complication_control.png
+[  33.46]   HITCH 654 ms
+[  34.30]   D3 locked=true reason='SEALED - RELAY COUNTERMEASURE'  d1 dormant=true d2 dormant=true  core defenders=[true, true, true]
+[  34.91]   navmesh rebake finished (waited 0.0 s)
+[  34.91] TELEPORT player -> (15.5, 0.05, -33.2)
+[  37.13]   blast door opened=true
+[  37.13]   CHECK ok: complication: D3 sealed and blast door open
+[  37.71] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_05_blast_door_open.png
+[  37.71] nav servers->core: len=17.1 gap=0.40 OK
+[  37.71]   CHECK ok: complication: navmesh opens a path servers -> core  [gap 0.40 m]
+[  37.71] nav corridor->hall with D3 sealed: len=40.3 (detour expected, direct ~13 m)
+[  37.73]   HITCH 595 ms
+[  40.13] checkpoint: objectives
+[  40.13] TELEPORT player -> (16.3, 0.05, -41.2)
+[  41.56]   capacitor 0 dead=true caps=[true, false, false]
+[  41.56]   CHECK ok: core: capacitor stack 0 destroyed by gunfire
+[  41.56] TELEPORT player -> (24.0, 0.05, -44.3)
+[  46.14]   capacitor 1 dead=true caps=[true, true, false]
+[  46.14]   CHECK ok: core: capacitor stack 1 destroyed by gunfire
+[  46.14] TELEPORT player -> (26.6, 0.05, -58.2)
+[  47.57]   capacitor 2 dead=true caps=[true, true, true]
+[  47.57]   CHECK ok: core: capacitor stack 2 destroyed by gunfire
+[  48.59] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_06_core_overload.png
+[  48.62]   HITCH 646 ms
+[  53.97] CORE DOWN: stage=extract state=EXTRACT hall lit=false dock lit=true lift panel active=true objective='EXTRACT: CALL FREIGHT LIFT 2 (DOCK)'
+[  53.97]   CHECK ok: core down: stage 'extract', state EXTRACT, lift panel active  [stage=extract state=EXTRACT]
+[  54.52] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_07_core_dead.png
+[  54.54]   HITCH 572 ms
+[  57.97] checkpoint: relay core  alive units: ["c1", "d1", "d2", "g1", "g2", "g3", "h1", "h2", "h3", "h4", "k1", "k2", "k3", "k4", "o1", "o2", "p1", "p2", "s1", "s2", "u1", "x1", "x2", "x3"]
+[  57.97]   CHECK ok: checkpoint 'relay core' saved  [relay core]
+[  57.98] TELEPORT player -> (1.25, 0.05, 8.6)
+[  61.09] LIFT CALLED: stage=lift lift_t=24.2
+[  61.09]   CHECK ok: objective 04: lift called (stage 'lift', countdown running)  [stage=lift lift_t=24.2]
+[  66.58] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_08_hold_the_dock.png
+[  66.58] TIME SKIP: lift countdown forced to 1 s
+[  66.60]   HITCH 510 ms
+[  67.70] LIFT ARRIVED: stage=board objective='BOARD FREIGHT LIFT 2'
+[  67.70]   CHECK ok: objective 04: lift arrived (stage 'board')  [stage=board]
+[  67.70] TELEPORT player -> (3.0, 0.1, 11.8)
+[  70.70] BOARDED: state=COMPLETE stage=done checkpoint cleared=true
+[  70.70]   CHECK ok: mission complete: state COMPLETE, stage 'done', checkpoint cleared  [state=COMPLETE stage=done]
+[  71.29] capture <work>/p7/captures/_acceptance/exe_final_mission/m4mission/m4_09_extracted.png
+[  71.29] M4 MISSION TEST done. stats { "shots": 48, "hits": 6, "kills": 0, "head_hits": 1, "core_hits": 0, "core_kills": 0, "damage_taken": 0, "time": 0.0, "god_absorbed": 1050.98842302406 }, elapsed 68 s (includes time skips)
+[  71.29] ENVIRONMENT { "degraded": false, "frames": 9600, "slow_frames": 8, "slow_share": 0.0008, "avg_real_fps": 143.0, "worst_frame_ms": 654.3, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.4, "video_mem_mb": 2047.0, "version": "0.5.2", "export_build": true, "level_mode": "baked", "level_ready_ms": 807.3 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --m4mission - 18 checks held
+VALIDATION checks: 18 recorded, 0 failed

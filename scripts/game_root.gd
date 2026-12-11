@@ -71,7 +71,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var legacy := ResourceLoader.exists(LEGACY_BUILDER)
 	var baking := "--bake-level" in args and legacy and ResourceLoader.exists(LEVEL_BAKER)
-	var path := mission_path
+	var path := mission_path if Game.selected_mission == "" else Game.selected_mission
 	for a in args:
 		if a.begins_with("--level="):
 			_mode = a.get_slice("=", 1)
@@ -221,8 +221,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	for w in player.weapons:
 		w._flash.visible = true
 		w.visible = true
+	menus.warm(true)        # the menus' backdrop shader, so the first pause does not hitch
 	await get_tree().process_frame
 	await get_tree().process_frame
+	menus.warm(false)
 	for w in player.weapons:
 		w._flash.visible = false
 	player.weapons[1].visible = false

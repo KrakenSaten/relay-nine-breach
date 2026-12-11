@@ -43,6 +43,7 @@ var deployed_shield: Node3D = null
 var arms: Node3D   # FPArmsSkinned (M3) or FPArms (M2 fallback)
 
 var input_enabled := true
+var _fire_hold := false
 var _pitch := 0.0
 var _recoil_pitch := 0.0      # accumulated recoil that auto-recovers
 var _recoil_yaw_vel := 0.0
@@ -218,7 +219,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var sens := Settings.sensitivity
 		if _aiming:
 			sens *= Settings.ads_sens_mult * weapon().stats.get("ads_sens", 1.0) * (weapon().stats.ads_fov / 0.86)
-		apply_look(look_delta(event), sens)
+		var rel := look_delta(event)
+		if Settings.invert_y:
+			rel.y = -rel.y
+		apply_look(rel, sens)
 	elif event.is_action_pressed("weapon_1"):
 		_request_switch(0)
 	elif event.is_action_pressed("weapon_2"):
@@ -242,7 +246,21 @@ func _unhandled_input(event: InputEvent) -> void:
 func _act(name: String) -> bool:
 	if bot_input.has(name):
 		return bot_input[name]
-	return input_enabled and not Game.autotest and Input.is_action_pressed(name)
+	if not input_enabled or Game.autotest:
+		return false
+	var down := Input.is_action_pressed(name)
+	if name == "fire" and _fire_hold:
+		if down:
+			return false
+		_fire_hold = false
+	return down
+
+
+## Play is starting or resuming with the fire button possibly still down (the
+## click that skipped the title card or closed a menu): that press is not a
+## shot. Fire works again once the button has been released.
+func hold_fire() -> void:
+	_fire_hold = Input.is_action_pressed("fire")
 
 
 func _move_vec() -> Vector2:

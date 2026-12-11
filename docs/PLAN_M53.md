@@ -1,6 +1,27 @@
 # M5.3 plan: player experience
 
-Design only. Nothing in this document is implemented.
+Written as a design before any of it was built. **Status, 11 December
+2026:** M5.3A (`docs/REPORT_M53A.md`) implemented the items below on one
+branch, by the owner's instruction, together with a main menu, which this
+plan had put off to M6.
+
+| Item | State after M5.3A |
+|---|---|
+| 1.1 display settings | done (resolution for the window; fullscreen is native) |
+| 1.2 settings always saved | done |
+| 1.3 key rebinding | done (keyboard and mouse; prompts follow) |
+| 1.4 audio groups | done |
+| 1.5 mouse | done |
+| 2.1 title-card click fires | done |
+| 2.2 fire-mode label off screen | done |
+| 2.3 ambience stacking | done in M5.2 stage 4 |
+| 2.5 pause stops the clock | mission time only; AI timers open |
+| main menu ("Not in M5.3" below) | done, on the owner's instruction |
+| everything else | open |
+
+The `--rv_settings` check named in 1.1 was not written: the owner asked for
+no new regression infrastructure. The settings were checked once by hand
+with a script that is not in the repository.
 
 M5.1 made the game stable and the tests honest. M5.2 moved the facility into
 scenes and the mission into data. M5.3 is the first milestone since 0.4.5

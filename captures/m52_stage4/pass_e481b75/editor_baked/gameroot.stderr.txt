@@ -1,0 +1,2 @@
+ERROR: Expected Image data size of 128x128x4 (RGBA8 without mipmaps) = 65536 bytes, got 32768 bytes instead.
+   at: initialize_data (core/io/image.cpp:2455)

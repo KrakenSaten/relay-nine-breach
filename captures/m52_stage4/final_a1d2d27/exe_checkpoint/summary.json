@@ -1,0 +1,56 @@
+[
+    {
+        "Run":  "checkpoint-state-objectives",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "13 checks held"
+    },
+    {
+        "Run":  "checkpoint-state-relay_core",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "13 checks held"
+    },
+    {
+        "Run":  "checkpoint-state-extraction",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "13 checks held"
+    },
+    {
+        "Run":  "checkpoint",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "9 checks held"
+    },
+    {
+        "Run":  "checkpoint-ammo",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    },
+    {
+        "Run":  "checkpoint-extraction",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    }
+]

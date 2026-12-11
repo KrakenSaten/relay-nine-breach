@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "detail": "objectives",
+      "name": "phase A: 'objectives' checkpoint saved",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "[[0, 0], [60, 15], [90, 30]] (saved [[0, 0], [60, 15], [90, 30]])",
+      "name": "restore: cache stock is the saved stock",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "[[30, 90], [15, 60]] (saved [[30, 90], [15, 60]])",
+      "name": "restore: player ammunition is the saved ammunition",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "rifle 4+86  pistol 0+30",
+      "name": "restore floor: at least 90 rifle and 30 pistol rounds, loaded magazine kept",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 4,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 125.9,
+    "degraded": false,
+    "export_build": false,
+    "frames": 1970,
+    "level_mode": "baked",
+    "level_ready_ms": 1384.8,
+    "renderer": "vulkan",
+    "slow_frames": 2,
+    "slow_share": 0.001,
+    "texture_mem_mb": 1784.2,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2051.2,
+    "window": "1920x1080",
+    "worst_frame_ms": 656.3
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --rv_ammocp",
+  "reason": "4 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 20.1
+}

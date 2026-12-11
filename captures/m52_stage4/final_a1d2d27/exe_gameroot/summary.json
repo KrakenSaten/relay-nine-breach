@@ -1,0 +1,20 @@
+[
+    {
+        "Run":  "gameroot",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "9 checks held"
+    },
+    {
+        "Run":  "gameroot-missing-mission",
+        "Exit":  3,
+        "Verdict":  "MISSING",
+        "Expected":  "3 MISSING",
+        "Machine":  "",
+        "Result":  "as expected",
+        "Reason":  "no result.json was written"
+    }
+]

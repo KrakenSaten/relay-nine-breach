@@ -1,0 +1,12 @@
+[   4.79] MISSION DEFINITION: substation_9b_deadband (res://scenes/levels/substation_9b/substation_9b_mission.tres)
+[   4.79]   CHECK ok: the mission definition is sound against its level
+[   4.79]   CHECK ok: roster: 28 units, 17 at the start
+[   4.79]   CHECK ok: a wave naming a unit outside the roster is reported  [wave on 'console_connected': unit 'nobody' is not in the roster]
+[   4.79]   CHECK ok: a stage leading to a stage that does not exist is reported  [stage 'infiltrate': next stage 'nowhere' does not exist]
+[   4.79]   CHECK ok: a checkpoint at a marker the level does not have is reported  [checkpoint 'objectives': the level has no marker 'respawn/nowhere']
+[   4.79]   CHECK ok: a trigger on a station the level does not have is reported  [trigger 'lockdown': no station 'no_such_station' with signal 'done']
+[   4.79]   CHECK ok: a roster unit without a spawn point in the level is reported  [roster 'o1': the level has no spawn point 'no_such_post']
+[   4.79] MISSION DEFINITION done
+[   4.79] ENVIRONMENT { "degraded": false, "frames": 0, "slow_frames": 0, "slow_share": 0.0, "avg_real_fps": 0.0, "worst_frame_ms": 0.0, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1240.3, "video_mem_mb": 1437.3, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 909.3 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_mission_def - 7 checks held
+VALIDATION checks: 7 recorded, 0 failed
