@@ -76,7 +76,7 @@ stage reports but missing from the repository until M5.3A added them
 | D3 | `slowframes` ended without a verdict once in stage 2 | Unknown | Not seen again |
 | D4 | `Parameter "scenario" is null` logged once per binary in one stage 2 pass | Engine message at scene free | Not reproduced; the runs passed |
 | D5 | A run during which the Windows session state changes may capture differently | Harness / machine | Mechanism not established; such a run is reported NOT ACCEPTED |
-| D6 | `TIMER` triggers and stage timers are not stored in a checkpoint | Game | A restart from a checkpoint starts the stage clock again |
+| D6 | `TIMER` triggers and stage timers are not stored in a checkpoint | Game | A restart from a checkpoint starts the stage clock again (not changed by M5.3B) |
 | D7 | A wrong mission definition is reported at the point of use, not at start | Game | `MissionRunner.validate()` runs only in the tests |
 
 ## 4. Technical debt
@@ -131,10 +131,21 @@ Interface (added by M5.3A):
   display's own resolution. No monitor selection.
 * Menu navigation keys, Esc, F3, F11 and the briefing's Enter/Space are not
   rebindable. No gamepad.
-* AI timers run on the wall clock during pause; the mission time does not.
+* ~~AI timers run on the wall clock during pause.~~ Corrected in M5.3B
+  (`Game.now()`).
 * The operations panel of the main menu shows one mission with the
   briefing's text.
 * `tools/dev/ui_shots.gd` reaches into the menus' private members.
+
+Gameplay (added by M5.3B, `docs/REPORT_M53B.md`):
+
+* Movement, climb and recoil values were set without a play session.
+* Mantling lets the operator stand on anything up to 1.35 m; the level was
+  not explored for routes this opens. `no_mantle` on a collider excludes it.
+* Only the player's view is drawn between physics ticks; units are not.
+* Doors return closed after a restart from a checkpoint.
+* `tools/dev/play_check.gd` reaches into private members of the player, the
+  HUD and the mission.
 
 ## 5. Starting M5.3
 

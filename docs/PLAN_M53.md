@@ -15,8 +15,18 @@ plan had put off to M6.
 | 2.1 title-card click fires | done |
 | 2.2 fire-mode label off screen | done |
 | 2.3 ambience stacking | done in M5.2 stage 4 |
-| 2.5 pause stops the clock | mission time only; AI timers open |
+| 2.5 pause stops the clock | mission time only in M5.3A; see below |
 | main menu ("Not in M5.3" below) | done, on the owner's instruction |
+| 2.4 checkpoint restore | M5.3B: health, shields, battery, dark rooms. Doors still return closed |
+| 2.5 pause stops the clock | M5.3B: done, units' timers included |
+| 2.8 attachment duplication | M5.3B: confirmed and fixed |
+| 3.1 camera off the physics tick | M5.3B: the view and the viewmodel are drawn between ticks; physics stays at 120 Hz; units are not interpolated |
+| 3.2 step-up and mantle | M5.3B: done |
+| 3.3 crosshair shows true spread | M5.3B: done |
+| 3.4 pitch clamp | M5.3B: done |
+| 3.7 viewmodel lighting | M5.3B: a neutral light on the viewmodel layer |
+| 4.4 objective marker arrow | M5.3B: done (the distance was already shown) |
+| 4.5 damage direction indicator | M5.3B: done |
 | everything else | open |
 
 The `--rv_settings` check named in 1.1 was not written: the owner asked for

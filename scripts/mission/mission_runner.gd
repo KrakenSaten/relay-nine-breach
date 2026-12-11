@@ -421,8 +421,29 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"state": Game.state, "pending": false,
 		"ammo": p.weapons.map(func(w): return [w.ammo, w.reserve]),
 		"components": level.save_components(),
-		"goals": _met.keys()}
+		"goals": _met.keys(),
+		# The operator as they stood, and the rooms whose power is cut.
+		"player": p.save_state(),
+		"cut_rooms": _cut_rooms()}
 	Game.say("CHECKPOINT - " + cp_name.to_upper(), 2.0)
+
+
+## The wall breaker panels of the level (each cuts the power of one room).
+func _room_breakers() -> Array:
+	var out := []
+	for b in level.find_children("*", "StaticBody3D", true, false):
+		if b.has_method("restore_dead"):
+			out.append(b)
+	return out
+
+
+## Rooms whose panel has been destroyed.
+func _cut_rooms() -> Array:
+	var out := []
+	for b in _room_breakers():
+		if b.dead:
+			out.append(b.room)
+	return out
 
 
 ## World state that must exist before the navmesh bake (doors, lights).
@@ -436,6 +457,12 @@ func _apply_world(cp: Dictionary) -> void:
 	for g in cp.get("goals", []):
 		_met[g] = true
 	level.load_components(cp.get("components", {}))
+	# A room whose breaker panel was destroyed stays dark, and the panel stays
+	# dead. (Lighting the mission itself controls is the logic's, below.)
+	for b in _room_breakers():
+		if b.room in cp.get("cut_rooms", []):
+			b.restore_dead()
+			Game.set_room_lit(b.room, false)
 	logic.on_restore_world(cp)
 
 
@@ -477,6 +504,7 @@ func resume() -> void:
 	p.global_transform = cp.respawn
 	p.set_loadout(cp.loadout)
 	_restore_ammo(p, cp.get("ammo", []))
+	p.load_state(cp.get("player", {}))
 	stage = cp.stage
 	logic.on_stage_resumed(stage)
 	# A written objective returns silently; one the logic composes announces

@@ -29,16 +29,20 @@ var nv_rect: ColorRect
 
 var _hit_t := 0.0
 var _hit_col := Color.WHITE
-var _dmg_dirs: Array = []   # [angle, t]
+var _dmg_dirs: Array = []   # [where it came from (world), seconds left, strength 0..1]
+var _reload_hint: Label
 var _dmg_flash := 0.0
 var _msg_t := 0.0
 var _fps_acc := 0.0
 var _fps_frames := 0
 var _fps_min := 999.0
 var _hb_cd := 0.0
+var _cross_px := 20.0
 
 const ACCENT := Color(0.92, 0.72, 0.32)
 const DIM := Color(0.85, 0.86, 0.84, 0.85)
+const DMG_SECONDS := 2.2
+const DMG_COLOR := Color(1.0, 0.24, 0.14)
 
 
 func _ready() -> void:
@@ -127,6 +131,7 @@ func _ready() -> void:
 	upload_box.add_child(upload_lbl)
 	upload_box.visible = false
 	fps_lbl = _label(14, Color(0.7, 0.9, 0.7, 0.9), Control.PRESET_TOP_RIGHT, Vector2(-260, 14), HORIZONTAL_ALIGNMENT_RIGHT, 240)
+	_reload_hint = _label(16, Color(1.0, 0.45, 0.32), Control.PRESET_CENTER, Vector2(-200, 128), HORIZONTAL_ALIGNMENT_CENTER, 400)
 	Game.objective_changed.connect(func(t, _p): obj_lbl.text = t)
 	Game.message.connect(_on_message)
 	Game.hack_progress.connect(_on_hack)
@@ -244,10 +249,18 @@ func _on_hack(v: float) -> void:
 
 func _on_damaged(amount: float, from_pos: Vector3) -> void:
 	_dmg_flash = minf(1.0, _dmg_flash + amount / 30.0)
-	var cam := player.camera
-	var local := cam.global_transform.basis.inverse() * (from_pos - cam.global_position)
-	var ang := atan2(local.x, -local.z)
-	_dmg_dirs.append([ang, 1.2])
+	# The source is kept, not the angle: the marker stays on the attacker while
+	# the player turns toward it. Hits from the same place refresh one marker.
+	var strength := clampf(amount / 25.0, 0.45, 1.0)
+	for d in _dmg_dirs:
+		if (d[0] as Vector3).distance_to(from_pos) < 1.5:
+			d[0] = from_pos
+			d[1] = DMG_SECONDS
+			d[2] = maxf(d[2], strength)
+			return
+	_dmg_dirs.append([from_pos, DMG_SECONDS, strength])
+	if _dmg_dirs.size() > 6:
+		_dmg_dirs.pop_front()
 
 
 func _on_hit(res: Dictionary) -> void:
@@ -310,6 +323,15 @@ func _process(delta: float) -> void:
 	# (Setting `position` here placed the label left of the screen.)
 	mode_lbl.offset_left = -730 if w.id == "rifle" else -330
 	mode_lbl.offset_right = -30
+	# Empty or nearly empty, and not already reloading: say so near the centre.
+	var hint := ""
+	if player.alive and not w.is_reloading():
+		if w.ammo == 0:
+			hint = ("%s  RELOAD" % Settings.prompt("reload")) if w.reserve > 0 else "NO AMMUNITION"
+		elif w.ammo <= int(w.stats.mag * 0.2) and w.reserve > 0:
+			hint = "LOW AMMUNITION"
+	_reload_hint.text = hint
+	_reload_hint.modulate.a = (0.65 + 0.35 * sin(Time.get_ticks_msec() / 140.0)) if w.ammo == 0 else 0.6
 	var hp := player.health
 	health_lbl.text = str(int(ceil(hp)))
 	health_bar.size.x = 260.0 * hp / 100.0
@@ -356,8 +378,12 @@ func _draw_cross() -> void:
 	if w._sprint_blend > 0.5:
 		vis = 0.0
 	if vis > 0.01:
-		var spread: float = lerpf(w.stats.spread_hip, w.stats.spread_ads, w.ads) + player.movement_spread() * w.stats.spread_move
-		var px := tan(deg_to_rad(spread * 0.5)) / tan(deg_to_rad(player.camera.fov * 0.5)) * cross.size.y * 0.5 + 6.0
+		# The gap is the cone the next shot falls in. The field of view is
+		# horizontal, so the scale is half the width, not half the height.
+		var spread: float = w.current_spread()
+		var px := tan(deg_to_rad(spread * 0.5)) / tan(deg_to_rad(player.camera.fov * 0.5)) * cross.size.x * 0.5 + 2.0
+		_cross_px = lerpf(_cross_px, px, 0.35)
+		px = _cross_px
 		var col := Color(1, 1, 1, 0.85 * vis)
 		var sh := Color(0, 0, 0, 0.5 * vis)
 		for d in [Vector2.RIGHT, Vector2.LEFT, Vector2.UP, Vector2.DOWN]:
@@ -369,11 +395,25 @@ func _draw_cross() -> void:
 		var col2 := Color(_hit_col.r, _hit_col.g, _hit_col.b, a)
 		for d in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
 			cross.draw_line(c + d * 7, c + d * 15, col2, 2.0)
-	# Damage direction arcs
+	# Damage direction: a wedge on a ring around the centre, pointing at where
+	# the hit came from, with an arrow head on its outer edge.
+	var cam := player.camera
+	var ring := cross.size.y * 0.21
 	for d in _dmg_dirs:
-		var ang: float = d[0] - PI / 2
-		var a2 := clampf(d[1], 0.0, 1.0)
-		cross.draw_arc(c, 150, ang - 0.28, ang + 0.28, 16, Color(1, 0.25, 0.15, 0.85 * a2), 5.0)
+		var local: Vector3 = cam.global_transform.basis.inverse() * ((d[0] as Vector3) - cam.global_position)
+		var ang := atan2(local.x, -local.z) - PI / 2
+		var life: float = d[1] / DMG_SECONDS
+		var a2: float = clampf(life * 2.2, 0.0, 1.0) * (0.55 + 0.45 * float(d[2]))
+		var half := 0.2 + 0.1 * float(d[2])
+		var grow := 1.0 + (1.0 - clampf((1.0 - life) * 9.0, 0.0, 1.0)) * 0.12
+		var r := ring * grow
+		cross.draw_arc(c, r, ang - half, ang + half, 20, Color(0, 0, 0, 0.45 * a2), 12.0)
+		cross.draw_arc(c, r, ang - half, ang + half, 20, Color(DMG_COLOR, 0.9 * a2), 8.0)
+		var dir := Vector2(cos(ang), sin(ang))
+		var side := Vector2(-dir.y, dir.x)
+		var tip := c + dir * (r + 22.0)
+		var base := c + dir * (r + 7.0)
+		cross.draw_colored_polygon(PackedVector2Array([tip, base + side * 13.0, base - side * 13.0]), Color(DMG_COLOR, 0.95 * a2))
 
 
 func _draw_marker() -> void:
@@ -396,4 +436,15 @@ func _draw_marker() -> void:
 	var col := Color(ACCENT.r, ACCENT.g, ACCENT.b, alpha)
 	var pts := PackedVector2Array([sp + Vector2(0, -8), sp + Vector2(8, 0), sp + Vector2(0, 8), sp + Vector2(-8, 0), sp + Vector2(0, -8)])
 	marker.draw_polyline(pts, col, 2.0)
+	# Off screen: an arrow on the marker, pointing the way to turn.
+	var raw := cam.unproject_position(p)
+	if behind or raw.x < margin or raw.x > sz.x - margin or raw.y < margin or raw.y > sz.y - margin:
+		var local: Vector3 = cam.global_transform.basis.inverse() * (p - cam.global_position)
+		var way := Vector2(local.x, -local.y)
+		if behind and absf(way.x) < 0.001:
+			way.x = 1.0
+		way = way.normalized() if way.length() > 0.001 else Vector2.RIGHT
+		var side := Vector2(-way.y, way.x)
+		var tip := sp + way * 24.0
+		marker.draw_colored_polygon(PackedVector2Array([tip, sp + way * 13.0 + side * 7.0, sp + way * 13.0 - side * 7.0]), col)
 	marker.draw_string(font, sp + Vector2(-30, 26), "%dm" % int(dist), HORIZONTAL_ALIGNMENT_CENTER, 60, 13, col)

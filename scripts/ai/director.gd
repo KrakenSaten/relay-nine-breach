@@ -40,8 +40,9 @@ func setup(world: World3D) -> void:
 	Game.reload_heard.connect(_on_reload_heard)
 
 
+## Simulated time: the squad's timers stand still while the game is paused.
 func now() -> float:
-	return Time.get_ticks_msec() / 1000.0
+	return Game.now()
 
 
 func space() -> PhysicsDirectSpaceState3D:

@@ -267,7 +267,7 @@ func _alarm(on: bool) -> void:
 		var h := Node3D.new()
 		level.add_child(h)
 		h.global_position = p
-		var pl := Sfx.loop_3d("alarm_loop", h, -9.0, 9.0)
+		var pl := Sfx.level_loop("alarm_loop", h, -9.0, 9.0)
 		if pl:
 			pl.max_distance = 34.0
 		_alarms.append(h)
@@ -364,7 +364,7 @@ func _lift_called() -> void:
 		var h := Node3D.new()
 		level.add_child(h)
 		h.global_position = runner.place("marker:lift/motor")
-		_motor = Sfx.loop_3d("lift_motor_loop", h, -4.0, 10.0)
+		_motor = Sfx.level_loop("lift_motor_loop", h, -4.0, 10.0)
 	Game.say("Freight Lift 2 is on its way down. The whole facility heard that - hold the dock.", 4.0)
 	Game.emit_noise(level.extraction_pos, 40.0, Game.player)
 

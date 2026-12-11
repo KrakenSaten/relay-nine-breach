@@ -1,0 +1,29 @@
+-- loadout: attachments on the rifle over ten changes
+PASS  mesh count constant when the same loadout is applied again   [24 -> 24]
+PASS  mesh count back to the start after swapping parts and back   [24 -> 24]
+PASS  one optic on the rail   [1]
+-- pitch limit and crosshair
+PASS  recoil cannot push the view past vertical   [87.85 deg]
+PASS  crosshair gap is the spread cone on screen   [spread 2.60 deg, fov 90.0: gap 23.8 px, expected 23.8; before M5.3B it was 18.3]
+-- camera smoothness while walking (frame rate uncapped, physics 120 Hz)
+   at the last tick (before): 52 frames (104 fps), camera speed 4.13 m/s, deviation 1.054 m/s (25.6 %), worst frame 3.19 m/s off
+   between ticks (now): 52 frames (104 fps), camera speed 4.17 m/s, deviation 0.000 m/s (0.0 %), worst frame 0.00 m/s off
+PASS  the view moves more evenly than the ticks   [deviation 1.054 -> 0.000 m/s]
+-- steps and ledges (a rig of boxes on the dock floor)
+PASS  a 0.30 m step is walked up without a jump   [feet at +0.30 m]
+PASS  a 0.70 m obstacle is not stepped   [feet at +0.30 m]
+PASS  jump at a 0.70 m ledge climbs onto it   [feet at +1.00 m]
+PASS  a wall higher than the reach is not climbed   [feet at +1.00 m]
+-- pictures: viewmodel light, sights, damage direction
+-- pause: the simulation clock and the mission time
+PASS  two seconds of pause do not move the units' clock   [0.000 s]
+PASS  nor the mission time   [0.000 s]
+PASS  the clock runs again afterwards   [0.500 s]
+-- checkpoint: operator and room power
+PASS  a checkpoint was taken
+PASS  health returns as saved   [62]
+PASS  a spent shield stays spent   [0]
+PASS  the goggles' battery returns as saved   [0.46]
+PASS  the room whose breaker was cut is still dark   [corridor]
+PASS  health never returns below the floor   [40]
+RESULT PASS (0 failed)

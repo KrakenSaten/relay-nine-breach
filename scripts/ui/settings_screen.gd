@@ -263,6 +263,10 @@ func _tab_display() -> void:
 		func(): return Settings.fov,
 		func(v): Settings.fov = v; Settings.mark(),
 		func(v): return "%d°" % int(v))
+	_toggle("Camera motion",
+		"The view moves a little with each stride and leans into strafes. Off keeps the camera level; the weapon still moves in the hands.",
+		func(): return Settings.view_bob,
+		func(v): Settings.view_bob = v; Settings.mark())
 	_toggle("Frame-rate counter",
 		"Shows frames per second and frame time in the corner. F3 toggles it during play.",
 		func(): return Settings.show_fps,

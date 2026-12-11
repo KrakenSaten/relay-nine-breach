@@ -66,7 +66,6 @@ const BED_CUTOFF := 9000.0
 const BED_OUTSIDE_DB := -6.0        # a bed heard from another room
 const BED_OUTSIDE_CUTOFF := 500.0   # ... through a wall: the machinery thump, not the air
 const BED_XFADE := 0.6
-var _bed_gain := 0.0                # ambience volume last applied to the beds (dB)
 var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset)]
 
 
@@ -273,13 +272,13 @@ func _process(delta: float) -> void:
 	for b in _beds:
 		var tgt := 0.0 if b[1] == here else 1.0
 		var k: float = tgt if b[3] < 0.0 else move_toward(b[3], tgt, delta / BED_XFADE)
-		if k == b[3] and gain == _bed_gain:
+		var p: AudioStreamPlayer3D = b[0]
+		var db: float = b[2] + BED_OUTSIDE_DB * k + gain
+		if k == b[3] and is_equal_approx(p.volume_db, db):
 			continue
 		b[3] = k
-		var p: AudioStreamPlayer3D = b[0]
-		p.volume_db = b[2] + BED_OUTSIDE_DB * k + gain
+		p.volume_db = db
 		p.attenuation_filter_cutoff_hz = BED_CUTOFF * pow(BED_OUTSIDE_CUTOFF / BED_CUTOFF, k)
-	_bed_gain = gain
 
 
 # ------------------------------------------------------------------ contract

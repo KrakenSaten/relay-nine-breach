@@ -3,7 +3,8 @@
 Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built in
 Godot 4.7.2 (Forward+). Development baseline: 0.5.2, tag `v0.5.2` (M4 mission; M5 foundation:
 stability, the facility as Godot scenes, the mission as data, a generic game root).
-In development: 0.5.3 (M5.3A: main menu, settings, key bindings).
+0.5.3 added the main menu, settings and key bindings (M5.3A). In development: 0.5.4
+(M5.3B: movement, camera, viewmodel and combat feedback).
 
 ## Requirements
 
@@ -126,6 +127,7 @@ regression set on the export, from the editor and on the legacy level.
 | Action | Key |
 | --- | --- |
 | Move / sprint / crouch / jump | WASD / Shift / Ctrl or C / Space |
+| Climb onto an obstacle (up to 1.35 m) | Space while moving into it |
 | Lean | Q / E |
 | Aim / fire / reload / fire mode | RMB / LMB / R / B |
 | Rifle / pistol | 1 / 2 / mouse wheel |
@@ -141,7 +143,8 @@ Settings, Controls, with a second key or mouse button per action.
 
 ## Docs
 
-* [docs/REPORT_M53A.md](docs/REPORT_M53A.md): M5.3A, main menu and PC settings (in development)
+* [docs/REPORT_M53B.md](docs/REPORT_M53B.md): M5.3B, gameplay and immersion (in development)
+* [docs/REPORT_M53A.md](docs/REPORT_M53A.md): M5.3A, main menu and PC settings
 * [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): open defects, debt and validation gaps at the 0.5.2 baseline
 
 * [docs/AUDIT_0.4.5.md](docs/AUDIT_0.4.5.md): independent audit of 0.4.5

@@ -15,6 +15,15 @@ func _ready() -> void:
 	refresh()
 
 
+## A restart from a checkpoint taken after this panel was destroyed: dead and
+## dark again, without the sparks and the noise.
+func restore_dead() -> void:
+	dead = true
+	hp = 0.0
+	if led:
+		led.visible = false
+
+
 ## Show what the properties say (the room name on the plate).
 func refresh() -> void:
 	if label:
