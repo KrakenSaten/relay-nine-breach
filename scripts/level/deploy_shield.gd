@@ -7,6 +7,7 @@ var _mat: StandardMaterial3D
 
 
 func _ready() -> void:
+	add_to_group("deployed_shield")
 	collision_layer = 1
 	collision_mask = 0
 	set_meta("surface", "metal")

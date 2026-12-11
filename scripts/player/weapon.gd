@@ -32,6 +32,16 @@ var _reload_events := {}
 var _kick := 0.0          # spring offset backwards
 var _kick_v := 0.0
 var _kick_rot := Vector3.ZERO
+var _rise := 0.0           # muzzle climb (radians) and its velocity
+var _rise_v := 0.0
+var _shove := Vector2.ZERO # sideways and downward shove of the whole weapon (m)
+var _shove_v := Vector2.ZERO
+var _inertia := Vector3.ZERO      # the weapon lags behind the body's acceleration
+var _inertia_v := Vector3.ZERO
+var _last_lv := Vector3.ZERO
+var _crouch_dip := 0.0
+var _crouch_last := 0.0
+var _ads_last := 0.0
 var _sway := Vector2.ZERO
 var _sway_v := Vector2.ZERO
 var _bob_t := 0.0
@@ -56,6 +66,7 @@ var _parts := {}               # name -> [Node3D, rest Transform3D]
 
 const ATT_SCENE := "res://assets/models/attachments.glb"
 var _att_root: Node3D   # attachment templates (out of tree; freed in _exit_tree)
+var _fitted: Array[Node3D] = []   # the attachment instances on the weapon now
 
 
 func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
@@ -91,9 +102,17 @@ func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
 func apply_loadout(att: Dictionary) -> void:
 	loadout = att.duplicate()
 	_sock_cache.clear()
-	# Remove old attachment instances
-	for c in model.find_children("att_*", "Node3D", true, false):
-		c.queue_free()
+	# Remove the attachments fitted before. They leave the tree at once: a node
+	# that is only queued for deletion keeps its name until the end of the
+	# frame, the new one of the same name is then renamed by the engine, and a
+	# later search by name no longer finds it, so it was never removed and the
+	# weapon carried two of that part.
+	for c in _fitted:
+		if is_instance_valid(c):
+			if c.get_parent():
+				c.get_parent().remove_child(c)
+			c.queue_free()
+	_fitted.clear()
 	if _att_root == null:
 		_att_root = (load(ATT_SCENE) as PackedScene).instantiate()
 	mag_node = null
@@ -109,6 +128,7 @@ func apply_loadout(att: Dictionary) -> void:
 		inst.transform = Transform3D.IDENTITY
 		# Attachment children were authored relative to their empty; keep offsets.
 		sock.add_child(inst)
+		_fitted.append(inst)
 		MatLib.remap_scene(inst)
 		for mi in inst.find_children("*", "MeshInstance3D", true, false):
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -376,15 +396,22 @@ func trigger(held: bool, delta: float) -> void:
 	_cooldown = 60.0 / stats.rpm
 
 
+## The cone the next shot falls in, in degrees (full angle): stance, movement
+## and sustained fire. The crosshair draws this.
+func current_spread() -> float:
+	var spread: float = lerpf(stats.spread_hip, stats.spread_ads, ads)
+	spread += player.movement_spread() * stats.spread_move * (1.0 - ads * 0.7)
+	if _shots_in_burst > 3:
+		spread += minf(_shots_in_burst - 3, 8) * 0.12 * (1.0 - ads * 0.6)
+	return spread
+
+
 func _shoot() -> void:
 	ammo -= 1
 	_shots_in_burst += 1
 	Game.stats.shots += 1
 	var cam: Camera3D = player.camera
-	var spread: float = lerpf(stats.spread_hip, stats.spread_ads, ads)
-	spread += player.movement_spread() * stats.spread_move * (1.0 - ads * 0.7)
-	if _shots_in_burst > 3:
-		spread += minf(_shots_in_burst - 3, 8) * 0.12 * (1.0 - ads * 0.6)
+	var spread := current_spread()
 	var dir := -cam.global_transform.basis.z
 	var r := sqrt(randf()) * deg_to_rad(spread) * 0.5
 	var a := randf() * TAU
@@ -433,6 +460,11 @@ func _shoot() -> void:
 	_kick_v += def.kick_back * 38.0 * (1.0 - ads * 0.35)
 	_kick_rot += Vector3(deg_to_rad(randf_range(2.0, 3.5)), deg_to_rad(randf_range(-1.0, 1.0)), deg_to_rad(randf_range(-2.5, 1.5))) * (1.0 - ads * 0.6)
 	_kick_v += randf_range(-0.05, 0.05)
+	# The muzzle climbs with a burst and the stock shoves the shoulder; both
+	# settle on springs between shots.
+	var hip_k: float = 1.0 - ads * 0.7
+	_rise_v += (0.55 + minf(_shots_in_burst, 6) * 0.05) * hip_k * (0.6 if id == "pistol" else 1.0)
+	_shove_v += Vector2(randf_range(-0.16, 0.2), randf_range(0.02, 0.1)) * hip_k
 	player.apply_recoil(stats.recoil_v, randf_range(-stats.recoil_h, stats.recoil_h * 1.2))
 	_eject_shell()
 	if randf() < 0.5:
@@ -501,6 +533,10 @@ func update_view(delta: float, aiming: bool, sprinting: bool, move_speed: float,
 	_kick_v += (-k * _kick - damp * _kick_v) * delta
 	_kick += _kick_v * delta
 	_kick_rot = _kick_rot.lerp(Vector3.ZERO, 1.0 - exp(-14.0 * delta))
+	_rise_v += (-150.0 * _rise - 19.0 * _rise_v) * delta
+	_rise += _rise_v * delta
+	_shove_v += (-_shove * 210.0 - _shove_v * 20.0) * delta
+	_shove += _shove_v * delta
 	# Mouse sway (lags behind look direction)
 	var sway_target := -look_delta * 0.0009 * (1.0 - ads_e * 0.8)
 	sway_target = sway_target.limit_length(0.05)
@@ -520,7 +556,18 @@ func update_view(delta: float, aiming: bool, sprinting: bool, move_speed: float,
 	var pos := hip.lerp(ads_pos, ads_e) + bob + breathe
 	pos += Vector3(_sway.x, _sway.y, 0)
 	pos.z += _kick
+	pos += Vector3(_shove.x * 0.01, -_shove.y * 0.01, 0.0)
 	var rot := Vector3(_sway.y * 2.5, _sway.x * 2.5, _sway.x * 3.0) + _kick_rot
+	rot.x += _rise * 0.045
+	rot.z += _shove.x * 0.05
+	# Raising and lowering the sights: the weapon rolls in toward the eye and
+	# dips a little on the way, instead of sliding on a straight line.
+	var ads_move := sin(ads * PI)
+	var ads_dir := signf(ads - _ads_last) if absf(ads - _ads_last) > 0.00001 else 0.0
+	_ads_last = ads
+	rot.z += ads_move * 0.085 * (1.0 if ads_dir >= 0.0 else 0.6)
+	pos.y -= ads_move * 0.012
+	rot.x -= ads_move * 0.03
 	# Sprint pose
 	var sp := 1.0 if sprinting and not is_reloading() else 0.0
 	_sprint_blend = move_toward(_sprint_blend, sp, delta * 6.0)
@@ -547,8 +594,25 @@ func update_view(delta: float, aiming: bool, sprinting: bool, move_speed: float,
 	var ads_k := 1.0 - ads_e * 0.75
 	rot.z += -_strafe * 0.07 * ads_k
 	pos.x += -_strafe * 0.008 * ads_k
-	pos.y += -_vert * 0.012 * ads_k - player._land_dip * 0.35
-	rot.x += _vert * 0.03 * ads_k
+	pos.y += -_vert * 0.012 * ads_k - player._land_dip * 0.5
+	rot.x += _vert * 0.03 * ads_k + player._land_dip * 0.9
+	# Starting, stopping and turning against the motion: the weapon has mass
+	# and trails the body for a moment.
+	var accel := (lv - _last_lv) / maxf(delta, 0.0001)
+	_last_lv = lv
+	accel.y = 0.0
+	var lag_to := (-accel * 0.00042).limit_length(0.022)
+	_inertia_v += ((lag_to - _inertia) * 120.0 - _inertia_v * 15.0) * delta
+	_inertia += _inertia_v * delta
+	pos += Vector3(_inertia.x, 0.0, _inertia.z * 0.6) * ads_k
+	rot.z += _inertia.x * 2.2 * ads_k
+	rot.x += -_inertia.z * 1.4 * ads_k
+	# Changing stance: down and forward as the knees bend, back as they settle.
+	var cb: float = player._crouch_blend
+	_crouch_dip = lerpf(_crouch_dip, (cb - _crouch_last) / maxf(delta, 0.0001), 1.0 - exp(-14.0 * delta))
+	_crouch_last = cb
+	pos.y -= clampf(_crouch_dip * 0.004, -0.03, 0.03) * ads_k
+	rot.x -= clampf(_crouch_dip * 0.012, -0.08, 0.08) * ads_k
 	# Wall proximity: pull weapon back instead of clipping
 	pos.z += _clip_pull
 	rot.x += _clip_pull * 3.0
@@ -827,7 +891,7 @@ func _shot_audio(supp: bool) -> void:
 	if not _has_snd("rifle_close"):
 		_shot_audio_m3(supp)
 		return
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := Game.now()
 	_burst_n = _burst_n + 1 if now - _last_shot_t < 0.2 else 0
 	_last_shot_t = now
 	var rifle := id == "rifle"

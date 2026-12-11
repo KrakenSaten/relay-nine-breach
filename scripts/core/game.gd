@@ -24,6 +24,7 @@ var emergency := false     # relay countermeasures active (red lighting, alarm)
 var checkpoint := {}       # survives scene reloads; filled by Mission
 var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the game scene's own
 var _obscured := {}        # room -> time (s) until which it is filled with steam
+var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 
 
 func _ready() -> void:
@@ -38,7 +39,7 @@ func reset_stats() -> void:
 
 func begin_mission() -> void:
 	reset_stats()
-	start_time = Time.get_ticks_msec() / 1000.0
+	start_time = now()
 	emergency = false
 	_obscured.clear()
 	set_state(State.INFILTRATE)
@@ -50,11 +51,11 @@ func is_active() -> bool:
 
 # --- Steam / smoke ----------------------------------------------------------
 func obscure_room(name: String, seconds: float) -> void:
-	_obscured[name] = Time.get_ticks_msec() / 1000.0 + seconds
+	_obscured[name] = now() + seconds
 
 
 func room_obscured(name: String) -> bool:
-	return name != "" and _obscured.get(name, 0.0) > Time.get_ticks_msec() / 1000.0
+	return name != "" and _obscured.get(name, 0.0) > now()
 
 
 func set_state(s: int) -> void:
@@ -71,14 +72,21 @@ func set_objective(text: String, pos: Vector3, quiet := false) -> void:
 		Sfx.play("ui_objective", -6.0, 0.0)
 
 
-## The mission clock does not run while the game is paused.
-func _process(delta: float) -> void:
-	if get_tree().paused and is_active():
-		start_time += delta
+## The time of the simulation, in seconds: it advances with the physics ticks
+## and stands still while the game is paused. Everything that happens in the
+## world (the mission clock, the units' timers, doors, steam) is timed by it,
+## so a pause costs the player nothing and gives the units nothing.
+func now() -> float:
+	return _clock
+
+
+func _physics_process(delta: float) -> void:
+	if not get_tree().paused:
+		_clock += delta
 
 
 func elapsed() -> float:
-	return Time.get_ticks_msec() / 1000.0 - start_time
+	return now() - start_time
 
 
 func emit_noise(pos: Vector3, radius: float, source: Node = null) -> void:
@@ -104,6 +112,15 @@ func room_at(p: Vector3) -> String:
 func is_lit(p: Vector3) -> bool:
 	var r := room_at(p)
 	return r == "" or rooms[r].lit
+
+
+## Rooms whose lights are out, for a checkpoint.
+func dark_rooms() -> Array:
+	var out := []
+	for n in rooms:
+		if not rooms[n].lit:
+			out.append(n)
+	return out
 
 
 func set_room_lit(name: String, lit: bool) -> void:

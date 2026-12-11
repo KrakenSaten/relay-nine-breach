@@ -26,6 +26,9 @@ extends Node3D
 
 ## Developer tool that pictures the menus; in the project, never in a build.
 const SHOT_TOOL := "res://tools/dev/ui_shots.gd"
+## Developer tool that walks the operator through the movement, view and
+## checkpoint cases of M5.3B and pictures them; in the project, never in a build.
+const PLAY_TOOL := "res://tools/dev/play_check.gd"
 const MISSION_NOTES := {
 	"substation_9b_deadband": "SUBSTATION 9-B  ·  NIGHT  ·  SOLO INSERTION",
 }
@@ -74,10 +77,11 @@ func _ready() -> void:
 	_show("home")
 	_intro()
 	for a in args:
-		if a.begins_with("--ui_shots=") and ResourceLoader.exists(SHOT_TOOL):
-			var tool: Node = load(SHOT_TOOL).new()
-			get_tree().root.add_child.call_deferred(tool)
-			tool.run.call_deferred(a.get_slice("=", 1))
+		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL]]:
+			if a.begins_with(pair[0]) and ResourceLoader.exists(pair[1]):
+				var tool: Node = load(pair[1]).new()
+				get_tree().root.add_child.call_deferred(tool)
+				tool.run.call_deferred(a.get_slice("=", 1))
 
 
 func _exit_tree() -> void:

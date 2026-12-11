@@ -151,7 +151,7 @@ func bot_open(bot: Node3D) -> void:
 	var away := _swing(_side_sign(bot.global_position))
 	if is_open() and signf(target) == signf(away):
 		return
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := Game.now()
 	if is_open() and now - _push_t < 2.5:
 		return   # another unit just set this swing; do not flip-flop
 	_push_t = now
