@@ -135,8 +135,9 @@ if ($Set -eq 'regression') {
     # structural reasons, with the exact difference each must show, and the one
     # state line that differs by design (docs/REPORT_M52_STAGE2.md, section 4).
     # Since stage 3 the level also holds the mission's 45 named places (17
-    # markers, 28 spawn points) as Marker3D nodes: 28 + 45 = 73.
-    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:73',
+    # markers, 28 spawn points) as Marker3D nodes: 28 + 45 = 73; and the
+    # mission node has one child, its logic script.
+    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:73', '--fp_structural=census:Mission|Node:1',
                  '--fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table')
     # Since stage 3 the mission's stations are connected to the mission runner's
     # one trigger handler instead of nine handlers of the old mission script.
@@ -184,7 +185,7 @@ if ($Set -eq 'regression') {
             $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2]), 0, 'PASS')
         }
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..3] + $rewired), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..4] + $rewired), 0, 'PASS')
         }
     } else {
         # The level built in code (legacy tooling, editor only), against the
@@ -192,13 +193,13 @@ if ($Set -eq 'regression') {
         # since then appear as extra lines, which the lineage rule reports.
         # The fingerprint gained a section (reverb zones) in stage 2, so the
         # stage 0 file is compared as "nothing of it missing or changed".
-        $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt", '--reference_is_subset')
+        $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt", '--reference_is_subset', $lineage[3])
         $gold = @('--rv_golden', "--golden=$ref0/golden")
         $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt", '--reference_is_subset') + $rewired), 0, 'PASS')
         $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
         $runs += ,@('golden-1', $gold, 0, 'PASS')
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1") + $rewired), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1", $lineage[3]) + $rewired), 0, 'PASS')
         }
     }
     foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim', 'collider_shift') {

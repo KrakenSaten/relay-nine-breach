@@ -244,6 +244,14 @@ Acceptance:
 
 ### Stage 3: the mission becomes data
 
+**Done; see `docs/REPORT_M52_STAGE3.md` and `docs/MISSIONS.md`.** Where the
+implementation departs from the outline below: stages complete on
+*triggers* (a station's signal, an area hold, units down, a timer, or the
+script), and waves and checkpoints follow triggers, which is what made one
+runner serve two missions; the mission's places are `SpawnPoint` and
+`LevelMarker` nodes added to the level scene; the test level lives in
+`scenes/test/`.
+
 * Add `MissionDef`, `MissionRunner` and `MissionScript`. Convert
   `_define_encounters()`, the stage transitions, the wave timers and the three
   checkpoints of `mission.gd` into `substation_9b_mission.tres`.

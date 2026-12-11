@@ -21,7 +21,7 @@ Level|CollisionShape3D	337.000
 Level|Decal	31.000
 Level|FogVolume	1.000
 Level|Label3D	100.000
-Level|Marker3D	28.000
+Level|Marker3D	73.000
 Level|MeshInstance3D	1634.000
 Level|MultiMeshInstance3D	1.000
 Level|NavigationRegion3D	1.000
@@ -30,7 +30,7 @@ Level|OmniLight3D	44.000
 Level|ReflectionProbe	13.000
 Level|SpotLight3D	53.000
 Level|StaticBody3D	310.000
-Mission|Node	1.000
+Mission|Node	2.000
 
 ## colliders (337)
 Level|AnimatableBody3D|box|layer1|mask0|surface=metal|disabled=false	-6.035,0.010,-29.190,-5.965,2.090,-27.810,0.000,-0.707,0.000,0.707
