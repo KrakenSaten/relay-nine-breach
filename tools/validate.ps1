@@ -225,7 +225,7 @@ if ($Set -eq 'regression') {
     $runs += ,@('gameroot', @('--rv_gameroot'), 0, 'PASS')
     # The start as a player gets it: loading screen, briefing, DEPLOY, a restart
     # from a checkpoint and a restart of the mission, driven with real input events.
-    $runs += ,@('briefing-flow', @('--ui_flow', '--rv_briefing', '--brief_quick'), 0, 'PASS')
+    $runs += ,@('briefing-flow', @('--ui_flow', '--rv_briefing'), 0, 'PASS')
     $runs += ,@('gameroot-missing-mission', @('--mission=res://scenes/test/no_such_mission.tres', '--rv_gameroot'), 3, 'MISSING')
     $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')

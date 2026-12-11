@@ -23,6 +23,30 @@ holds the state of the work between them.
 
 ---
 
+## 2026-12-11 (5): stage 4 implemented
+
+Branch `m52-stage4-game-root`, on top of stage 3.
+
+* `scenes/game.tscn` + `scripts/game_root.gd` replace `main.tscn`/`main.gd`:
+  threaded level loading behind a loading screen, level effects from
+  markers, failure handling, restart cleanup. Report:
+  `docs/REPORT_M52_STAGE4.md`.
+* First runs passed at once: `gameroot` (12), missing mission (exit 3),
+  test mission (16), briefing flow (27, now counted), `--m4mission` (18),
+  fingerprint lineage, legacy level start.
+* Baselines recorded again for the scene-based level: fingerprint, state,
+  checkpoint dumps (six new markers) and captures (one pose, shadow slot;
+  with equal slots all 18 poses match stage 0, worst mean 0.0002).
+* Version 0.5.2. Architecture document rewritten; `docs/PLAN_M53.md` and
+  `docs/ROADMAP_M6.md` added; `tools/acceptance_pass.ps1` added.
+
+Next step: one acceptance pass of this branch from a fresh clone
+(`toolscceptance_pass.ps1 -WorkDir <new folder>`); it covers stage 3's
+code as well, which has no fresh-clone pass of its own after the harness
+correction. Then the release build from that clone
+(`toolsuild_release.ps1 -Preset Release`), sections 5 and 7 of the two
+reports, and the pull requests.
+
 ## 2026-12-11 (4): the capture harness, corrected
 
 The first acceptance pass of stage 3 (`978248c`) failed `golden-1` on the

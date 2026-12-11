@@ -1,8 +1,8 @@
 # Relay Nine: BREACH
 
 Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built in
-Godot 4.7.2 (Forward+). Current version: 0.5.1 (M4 mission; M5.1 foundation and
-stability: animation fix, failing validation, compressed textures, licence notices).
+Godot 4.7.2 (Forward+). Current version: 0.5.2 (M4 mission; M5 foundation: stability, the facility as
+Godot scenes, the mission as data, a generic game root).
 
 ## Requirements
 

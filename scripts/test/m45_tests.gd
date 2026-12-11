@@ -41,6 +41,8 @@ func check(name: String, ok: bool, detail := "") -> void:
 	res.append("%s  %s%s" % ["PASS" if ok else "FAIL", name, ("  (" + detail + ")") if detail != "" else ""])
 	Game.set_meta("rv_brief_results", res)
 	L(res[res.size() - 1])
+	# Since M5.2 stage 4 every condition also counts toward the run's verdict.
+	ap.validation.check(name, ok, detail, true)
 
 
 func until(cond: Callable, timeout: float) -> bool:

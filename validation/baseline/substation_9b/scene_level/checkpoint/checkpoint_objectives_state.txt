@@ -1,6 +1,6 @@
 # Relay Nine: BREACH component state (scripted level nodes after load)
 
-## state (805)
+## state (819)
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|signal done	StaticBody3D.<anonymous lambda>
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _done	false
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _progress	0.000
@@ -491,10 +491,14 @@ hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var hold_time	2.500
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var locked_text	""
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var once	true
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var prompt	"[HOLD F] RELEASE CONTROL-WING LOCKDOWN"
+level_marker.gd|Marker3D|-15.000,4.500,-16.500|var data	{amount: 160, size: (17.000,8.000,25.000)}
+level_marker.gd|Marker3D|-15.000,4.500,-16.500|var id	"dust/2"
 level_marker.gd|Marker3D|-15.000,6.000,-16.000|var data	{}
 level_marker.gd|Marker3D|-15.000,6.000,-16.000|var id	"alarm/4"
 level_marker.gd|Marker3D|0.000,3.300,-3.450|var data	{mount: 0.300}
 level_marker.gd|Marker3D|0.000,3.300,-3.450|var id	"beacon/3"
+level_marker.gd|Marker3D|13.000,5.000,-24.000|var data	{size: (78.000,14.000,80.000)}
+level_marker.gd|Marker3D|13.000,5.000,-24.000|var id	"fx/debris_field"
 level_marker.gd|Marker3D|15.000,3.000,-32.000|var data	{}
 level_marker.gd|Marker3D|15.000,3.000,-32.000|var id	"alarm/2"
 level_marker.gd|Marker3D|15.000,3.300,-26.500|var data	{mount: 0.350}
@@ -505,8 +509,12 @@ level_marker.gd|Marker3D|20.000,6.000,-14.000|var data	{}
 level_marker.gd|Marker3D|20.000,6.000,-14.000|var id	"alarm/0"
 level_marker.gd|Marker3D|20.000,7.000,-25.600|var data	{mount: 0.250}
 level_marker.gd|Marker3D|20.000,7.000,-25.600|var id	"beacon/6"
+level_marker.gd|Marker3D|20.500,4.500,-14.000|var data	{amount: 260, size: (22.000,8.500,23.000)}
+level_marker.gd|Marker3D|20.500,4.500,-14.000|var id	"dust/0"
 level_marker.gd|Marker3D|22.000,0.000,-52.000|var data	{}
 level_marker.gd|Marker3D|22.000,0.000,-52.000|var id	"core_center"
+level_marker.gd|Marker3D|22.000,6.000,-52.000|var data	{amount: 180, size: (19.000,11.000,19.000)}
+level_marker.gd|Marker3D|22.000,6.000,-52.000|var id	"dust/4"
 level_marker.gd|Marker3D|25.000,0.050,-29.000|var data	{}
 level_marker.gd|Marker3D|25.000,0.050,-29.000|var id	"respawn/relay_core"
 level_marker.gd|Marker3D|27.000,4.100,-26.500|var data	{mount: 0.350}
@@ -523,6 +531,8 @@ level_marker.gd|Marker3D|39.600,4.300,-27.600|var data	{}
 level_marker.gd|Marker3D|39.600,4.300,-27.600|var id	"arc/transformer/0"
 level_marker.gd|Marker3D|40.000,0.000,-16.000|var data	{}
 level_marker.gd|Marker3D|40.000,0.000,-16.000|var id	"dispatch/switchgear"
+level_marker.gd|Marker3D|41.000,5.000,-16.000|var data	{amount: 160, size: (17.000,9.000,27.000)}
+level_marker.gd|Marker3D|41.000,5.000,-16.000|var id	"dust/3"
 level_marker.gd|Marker3D|41.000,7.000,-16.000|var data	{}
 level_marker.gd|Marker3D|41.000,7.000,-16.000|var id	"alarm/3"
 level_marker.gd|Marker3D|44.200,4.300,-27.600|var data	{}
@@ -537,6 +547,8 @@ level_marker.gd|Marker3D|7.500,3.250,-24.000|var data	{omni: true}
 level_marker.gd|Marker3D|7.500,3.250,-24.000|var id	"beacon/2"
 level_marker.gd|Marker3D|8.000,0.050,11.000|var data	{}
 level_marker.gd|Marker3D|8.000,0.050,11.000|var id	"player_start"
+level_marker.gd|Marker3D|8.000,3.000,7.000|var data	{amount: 140, size: (15.000,5.500,13.000)}
+level_marker.gd|Marker3D|8.000,3.000,7.000|var id	"dust/1"
 level_marker.gd|Marker3D|8.000,4.500,7.000|var data	{}
 level_marker.gd|Marker3D|8.000,4.500,7.000|var id	"alarm/5"
 level_marker.gd|Marker3D|8.000,5.200,0.450|var data	{mount: 0.300}
@@ -544,6 +556,8 @@ level_marker.gd|Marker3D|8.000,5.200,0.450|var id	"beacon/0"
 level_marker.gd|Marker3D|9.500,6.000,-10.000|var data	{mount: 0.350}
 level_marker.gd|Marker3D|9.500,6.000,-10.000|var id	"beacon/4"
 level|Node3D|0.000,0.000,0.000|var _nav_blocks	{blast: <StaticBody3D at 15.500,1.200,-38.000>, blast_parked: <StaticBody3D at 18.250,1.200,-37.700>}
+level|Node3D|0.000,0.000,0.000|var ambience_db	-11.000
+level|Node3D|0.000,0.000,0.000|var ambience_loop	"ambience_facility"
 level|Node3D|0.000,0.000,0.000|var areas	{}
 level|Node3D|0.000,0.000,0.000|var beacon	<OmniLight3D at 0.900,3.000,9.700>
 level|Node3D|0.000,0.000,0.000|var bed_table	{control: ["", "ambience_control", (27.000,3.000,-33.000), -15.500], core: ["", "ambience_core", (22.000,5.000,-52.000), -7.500], corridor: ["", "ambience_facility", (7.500,2.500,-15.000), -20.000], dock: ["", "ambience_dock", (8.000,3.000,7.000), -19.000], hall: ["", "ambience_hall", (20.000,4.000,-14.000), -11.000], office: ["", "electric_buzz_loop", (0.500,3.200,-8.000), -20.500], pump: ["", "ambience_pump", (-15.000,3.000,-16.000), -8.000], servers: ["", "ambience_servers", (15.000,1.500,-32.000), -17.500], switchgear: ["", "ambience_switchgear", (41.000,4.000,-16.000), -9.500]}
@@ -554,8 +568,8 @@ level|Node3D|0.000,0.000,0.000|var dyn	<Node3D at 0.000,0.000,0.000>
 level|Node3D|0.000,0.000,0.000|var expansion	<object RefCounted>
 level|Node3D|0.000,0.000,0.000|var extraction_area	<Area3D at 3.000,1.500,11.800>
 level|Node3D|0.000,0.000,0.000|var extraction_pos	(3.000,0.000,11.800)
-level|Node3D|0.000,0.000,0.000|var marker_data	{beacon/0: {mount: 0.300}, beacon/1: {omni: true}, beacon/2: {omni: true}, beacon/3: {mount: 0.300}, beacon/4: {mount: 0.350}, beacon/6: {mount: 0.250}, beacon/7: {mount: 0.350}, beacon/8: {mount: 0.350}}
-level|Node3D|0.000,0.000,0.000|var markers	{alarm/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -14), alarm/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15), alarm/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, -32), alarm/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 7, -16), alarm/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -16), alarm/5: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7), arc/transformer/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 4.3, -27.6), arc/transformer/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6), beacon/0: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 5.2, 0.45), beacon/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -10), beacon/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -24), beacon/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -3.45), beacon/4: Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6, -10), beacon/5: Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 6, -20), beacon/6: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 7, -25.6), beacon/7: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.3, -26.5), beacon/8: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.1, -26.5), core_center: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52), dispatch/dock: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8.8), dispatch/switchgear: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -16), extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11.8), lift/arrive: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12), lift/motor: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 12), player_start: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11), respawn/extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.05, -40.6), respawn/relay_core: Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 25, 0.05, -29)}
+level|Node3D|0.000,0.000,0.000|var marker_data	{beacon/0: {mount: 0.300}, beacon/1: {omni: true}, beacon/2: {omni: true}, beacon/3: {mount: 0.300}, beacon/4: {mount: 0.350}, beacon/6: {mount: 0.250}, beacon/7: {mount: 0.350}, beacon/8: {mount: 0.350}, dust/0: {amount: 260, size: (22.000,8.500,23.000)}, dust/1: {amount: 140, size: (15.000,5.500,13.000)}, dust/2: {amount: 160, size: (17.000,8.000,25.000)}, dust/3: {amount: 160, size: (17.000,9.000,27.000)}, dust/4: {amount: 180, size: (19.000,11.000,19.000)}, fx/debris_field: {size: (78.000,14.000,80.000)}}
+level|Node3D|0.000,0.000,0.000|var markers	{alarm/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -14), alarm/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15), alarm/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, -32), alarm/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 7, -16), alarm/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -16), alarm/5: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7), arc/transformer/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 4.3, -27.6), arc/transformer/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6), beacon/0: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 5.2, 0.45), beacon/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -10), beacon/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -24), beacon/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -3.45), beacon/4: Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6, -10), beacon/5: Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 6, -20), beacon/6: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 7, -25.6), beacon/7: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.3, -26.5), beacon/8: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.1, -26.5), core_center: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52), dispatch/dock: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8.8), dispatch/switchgear: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -16), dust/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 4.5, -14), dust/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 7), dust/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4.5, -16.5), dust/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 5, -16), dust/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6, -52), extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11.8), fx/debris_field: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -24), lift/arrive: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12), lift/motor: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 12), player_start: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11), respawn/extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.05, -40.6), respawn/relay_core: Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 25, 0.05, -29)}
 level|Node3D|0.000,0.000,0.000|var nav	<NavigationRegion3D at 0.000,0.000,0.000>
 level|Node3D|0.000,0.000,0.000|var player_start	Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11)
 level|Node3D|0.000,0.000,0.000|var room_lights	{}
