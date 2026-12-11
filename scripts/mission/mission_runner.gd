@@ -424,8 +424,26 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"goals": _met.keys(),
 		# The operator as they stood, and the rooms whose power is cut.
 		"player": p.save_state(),
-		"dark_rooms": Game.dark_rooms()}
+		"cut_rooms": _cut_rooms()}
 	Game.say("CHECKPOINT - " + cp_name.to_upper(), 2.0)
+
+
+## The wall breaker panels of the level (each cuts the power of one room).
+func _room_breakers() -> Array:
+	var out := []
+	for b in level.find_children("*", "StaticBody3D", true, false):
+		if b.has_method("restore_dead"):
+			out.append(b)
+	return out
+
+
+## Rooms whose panel has been destroyed.
+func _cut_rooms() -> Array:
+	var out := []
+	for b in _room_breakers():
+		if b.dead:
+			out.append(b.room)
+	return out
 
 
 ## World state that must exist before the navmesh bake (doors, lights).
@@ -439,13 +457,12 @@ func _apply_world(cp: Dictionary) -> void:
 	for g in cp.get("goals", []):
 		_met[g] = true
 	level.load_components(cp.get("components", {}))
-	# Rooms blacked out by their breaker panel stay dark, and the panel stays
+	# A room whose breaker panel was destroyed stays dark, and the panel stays
 	# dead. (Lighting the mission itself controls is the logic's, below.)
-	for room in cp.get("dark_rooms", []):
-		Game.set_room_lit(room, false)
-	for b in main.get_tree().get_nodes_in_group("room_breaker"):
-		if b.room in cp.get("dark_rooms", []) and level.is_ancestor_of(b):
+	for b in _room_breakers():
+		if b.room in cp.get("cut_rooms", []):
 			b.restore_dead()
+			Game.set_room_lit(b.room, false)
 	logic.on_restore_world(cp)
 
 

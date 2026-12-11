@@ -344,7 +344,7 @@ func _pause_clock() -> void:
 func _checkpoint() -> void:
 	say("-- checkpoint: operator and room power")
 	var breaker: Node = null
-	for b in get_tree().get_nodes_in_group("room_breaker"):
+	for b in _breakers():
 		if not b.dead:
 			breaker = b
 			break
@@ -374,7 +374,7 @@ func _checkpoint() -> void:
 	ok("the goggles' battery returns as saved", absf(p.nv_battery - 0.4) < 0.1, "%.2f" % p.nv_battery)
 	if room != "":
 		var dead := false
-		for b in get_tree().get_nodes_in_group("room_breaker"):
+		for b in _breakers():
 			if b.room == room and b.dead:
 				dead = true
 		ok("the room whose breaker was cut is still dark", Game.rooms.has(room) and not Game.rooms[room].lit and dead, room)
@@ -389,3 +389,11 @@ func _checkpoint() -> void:
 	if not await _to_play():
 		return
 	ok("health never returns below the floor", p.health >= Player.RESTORE_MIN_HEALTH - 0.5 and p.health < 60.0, "%.0f" % p.health)
+
+
+func _breakers() -> Array:
+	var out := []
+	for b in root.level.find_children("*", "StaticBody3D", true, false):
+		if b.has_method("restore_dead"):
+			out.append(b)
+	return out

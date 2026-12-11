@@ -114,15 +114,6 @@ func is_lit(p: Vector3) -> bool:
 	return r == "" or rooms[r].lit
 
 
-## Rooms whose lights are out, for a checkpoint.
-func dark_rooms() -> Array:
-	var out := []
-	for n in rooms:
-		if not rooms[n].lit:
-			out.append(n)
-	return out
-
-
 func set_room_lit(name: String, lit: bool) -> void:
 	if not rooms.has(name):
 		return

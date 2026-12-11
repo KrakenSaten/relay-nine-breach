@@ -11,6 +11,7 @@ RUN
 
 CONTROLS (defaults; rebind them in Settings, Controls)
   Move / sprint / crouch / jump     WASD / Shift / Ctrl or C / Space
+  Climb onto an obstacle            Space while moving into it
   Lean                              Q / E
   Aim / fire / reload / fire mode   RMB / LMB / R / B
   Rifle / pistol                    1 / 2 / mouse wheel

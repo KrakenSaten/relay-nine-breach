@@ -10,12 +10,17 @@ holds the state of the work between them.
   `m43-quality-pass` (pull requests #4, #5, #6, merge commits, in that
   order). The merge of #6 is tagged `v0.5.2`: the consolidated development
   baseline. No release was published.
-* In progress: M5.3A, the PC experience, on `m53a-pc-experience` (version
-  0.5.3, one pull request, not merged). Report: `docs/REPORT_M53A.md`. Plan
-  for the rest of M5.3: `docs/PLAN_M53.md`. Open defects, debt and the
-  validation that was not done: `docs/KNOWN_ISSUES.md`.
+* M5.3A, the PC experience, is merged (pull request #7, merge commit
+  `471e6c3`, version 0.5.3; played and accepted by the owner). Report:
+  `docs/REPORT_M53A.md`.
+* In progress: M5.3B, gameplay and immersion, on `m53b-gameplay-immersion`
+  (version 0.5.4, one pull request, not merged). Report:
+  `docs/REPORT_M53B.md`. Plan for the rest of M5.3: `docs/PLAN_M53.md`. Open
+  defects, debt and the validation that was not done:
+  `docs/KNOWN_ISSUES.md`.
 * Policy (owner, 11 December 2026): no complete acceptance pass is required
-  before or during M5.3A, and the 80-minute suite is not to be run for it.
+  before or during M5.3A or M5.3B, and the full suites are not to be run for
+  them.
   Targeted functional tests and visual inspection instead. The gaps and the
   risk are recorded in `docs/KNOWN_ISSUES.md`, section 0.
 * Rules that do not change: never weaken a check to pass; frozen references
@@ -31,6 +36,29 @@ holds the state of the work between them.
 **Next step:** see the top entry below.
 
 ---
+
+## 2026-12-11 (9): M5.3A merged; M5.3B, gameplay and immersion
+
+* M5.3A: the owner played 0.5.3 ("testet OK") and approved the merge. Pull
+  request #7 merged into `m43-quality-pass` as `471e6c3`. No tag, no release.
+  Entry (8) below describes it as not merged; that was its state then.
+* M5.3B on `m53b-gameplay-immersion`: movement (acceleration by case, jump
+  buffer, step-up, mantle), the view drawn between physics ticks, viewmodel
+  recoil, inertia and light, true-spread crosshair, damage direction
+  markers, checkpoints that keep the operator's state and dark rooms,
+  simulated time for the units' timers, the loadout duplication fixed.
+  Physics stays at 120 Hz.
+* Checked with `tools/dev/play_check.gd` (20 conditions) and single runs of
+  the existing set. No full suite. Pictures and numbers in `captures/m53b/`.
+* Release build 0.5.4 made for a manual session; not published.
+
+**Where to continue**
+
+1. The owner plays 0.5.4. Movement feel, the climb and the recoil were set
+   without playing: adjust the constants at the top of `player.gd` and
+   `weapon.gd` from that session first.
+2. Review and merge the M5.3B pull request (not merged without approval).
+3. The rest of `docs/PLAN_M53.md` (its status table).
 
 ## 2026-12-11 (8): M5.3A, the PC experience
 

@@ -324,6 +324,25 @@ preset selected the renderer receives exactly the values of the table above.
 
 Lights use distance fade, and only about a dozen cast shadows.
 
+## Ticks and frames
+
+The simulation runs on physics ticks, 120 a second: the player's body, the
+units, weapons, doors. Two things follow from that and are handled in one
+place each:
+
+* **What the player sees is drawn between ticks.** `Player._physics_process`
+  works on the true position and leaves the view rig where the tick put it;
+  `Player._process` then places the rig between the last two ticks for the
+  frame being drawn and moves everything that is only seen (pitch, the part
+  of the recoil not yet shown, bob, roll, field of view, the weapon and hands
+  between their last two poses). The next tick starts by putting the rig
+  back, so shots, sight lines and interaction never use a drawn position.
+  A move from outside (spawn, checkpoint, a test) is detected and not
+  blended.
+* **Time in the world is `Game.now()`**: seconds that advance with the ticks
+  and stand still in a pause. The mission clock, the squad director, door
+  rate limits and steam use it. Wall-clock time is for the interface only.
+
 ## Settings
 
 `Settings` (`scripts/core/settings.gd`) holds every preference, applies it and

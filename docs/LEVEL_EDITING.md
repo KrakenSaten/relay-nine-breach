@@ -97,6 +97,15 @@ needs to know no facility:
 | marker `fx/debris_field` | `Markers/FxDebrisField` | the volume in which debris particles land on floors and props: the marker is its centre, `data.size` its extent. Without it, the bounds of all rooms are used |
 | markers `dust/0`, `dust/1` … | `Markers/Dust*` | dust in the air of a large room: the marker is the centre, `data.size` the volume, `data.amount` the particle count |
 
+## What the operator can walk up and climb
+
+Since M5.3B the player walks up ledges of at most 0.40 m without a jump and
+climbs, with Jump, onto obstacles whose top is 0.55 to 1.35 m above the feet
+when the top is roughly level and there is room to stand or crouch on it.
+Doors and moving bodies are never climbed. To keep the player off a prop,
+give its collision body the meta `no_mantle` (any value). A kerb, pallet or
+door sill meant to stop the player has to be higher than 0.40 m.
+
 ## Rules the checks enforce
 
 * **No packed arrays on nodes.** Do not give a node's script a stored

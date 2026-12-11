@@ -49,6 +49,7 @@ captures/*
 !captures/m52_stage3/
 !captures/m52_stage4/
 !captures/m53a/
+!captures/m53b/
 
 # --- Godot 4 / toolchain (added for GitHub setup) ---
 .import/

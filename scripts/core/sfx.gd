@@ -160,6 +160,32 @@ func loop_3d(name: String, parent: Node3D, volume_db := -6.0, unit := 3.0, bus :
 	return p
 
 
+## A looping emitter that belongs to a level (an alarm, a motor) stays on the
+## bus the level's fingerprint records, Master, and takes the effects volume
+## as a gain instead, like the room beds take the ambience volume.
+func level_loop(name: String, parent: Node3D, volume_db := -6.0, unit := 3.0) -> AudioStreamPlayer3D:
+	var p := loop_3d(name, parent, volume_db, unit, "Master")
+	if p:
+		_level_loops.append([p, volume_db])
+		p.volume_db = volume_db + linear_to_db(maxf(Settings.effects_volume, 0.0001))
+		if not Settings.changed.is_connected(_regain_level_loops):
+			Settings.changed.connect(_regain_level_loops)
+	return p
+
+
+func _regain_level_loops() -> void:
+	var gain := linear_to_db(maxf(Settings.effects_volume, 0.0001))
+	for i in range(_level_loops.size() - 1, -1, -1):
+		var e: Array = _level_loops[i]
+		if not is_instance_valid(e[0]):
+			_level_loops.remove_at(i)
+		else:
+			(e[0] as AudioStreamPlayer3D).volume_db = e[1] + gain
+
+
+var _level_loops: Array = []      # [player, authored volume in dB]
+
+
 func loop_2d(name: String, volume_db := -10.0, bus := "Ambience") -> AudioStreamPlayer:
 	var s := stream(name)
 	if s == null:

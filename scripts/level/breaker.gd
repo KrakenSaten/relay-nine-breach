@@ -12,7 +12,6 @@ var dead := false
 
 
 func _ready() -> void:
-	add_to_group("room_breaker")
 	refresh()
 
 

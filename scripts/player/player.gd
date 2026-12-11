@@ -29,7 +29,7 @@ const GRAVITY_UP := 15.0
 const GRAVITY_DOWN := 20.0
 const JUMP_BUFFER := 0.13       # a jump pressed this long before landing still counts
 const COYOTE := 0.1             # and one pressed this long after walking off an edge
-const PITCH_LIMIT := 1.5359     # 88 degrees: the view never passes vertical
+const PITCH_LIMIT := 1.535889   # 88 degrees: the view never passes vertical
 ## Ledges up to this height are walked up without a jump.
 const STEP_HEIGHT := 0.4
 ## Obstacles the operator climbs onto with Jump: top between these heights
