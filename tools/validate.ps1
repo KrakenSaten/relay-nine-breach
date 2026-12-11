@@ -165,12 +165,16 @@ if ($Set -eq 'regression') {
         $runs += ,@('fingerprint-2', $fp, 0, 'PASS')
         $runs += ,@('golden-1', $gold, 0, 'PASS')
         $runs += ,@('golden-2', $gold, 0, 'PASS')
-        # Against the frozen stage 0 references: the fingerprint must hold every
-        # stage 0 line apart from the structural ones; the captures must match in
-        # 15 poses, and the three that depend on shadow-slot allocation are
-        # reported, not judged (docs/REPORT_M52_STAGE1.md and _STAGE2.md).
+        # The captures must not depend on how long the game took to start: the
+        # same comparison with 60 more frames drawn before the capture profile.
+        $runs += ,@('golden-late-start', ($gold + '--golden_pre_frames=60'), 0, 'PASS')
+        # Against the stage 0 references: the fingerprint must hold every stage 0
+        # line apart from the structural ones; the captures must match in all 18
+        # poses, with every light given the same-sized shadow slot on both sides
+        # (the reference set recorded that way by the stage 0 code; see
+        # validation/README.md and docs/REPORT_M52_STAGE3.md, section 4a).
         $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage), 0, 'PASS')
-        $runs += ,@('golden-lineage', @('--rv_golden', "--golden=$ref0/golden", '--golden_known=g05_passage_to_hall,g06_hall_deep,g09_pump_from_gallery'), 0, 'PASS')
+        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform"), 0, 'PASS')
         if (-not $Exe) {
             # The legacy builder is not in an export, so these run from the
             # editor only: the scene-based level against the level built in

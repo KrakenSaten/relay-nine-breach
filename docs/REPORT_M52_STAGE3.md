@@ -140,12 +140,55 @@ the extraction wave holds its post.
   scene from the definition. `--mission=<path>` is honoured in validation
   runs only. Stage 4 replaces this.
 
+## 4a. The capture harness was not repeatable, and why
+
+The first acceptance pass of this stage failed one run of 35 on the exported
+build: `golden-1` differed from its reference in two poses by one brightness
+level over about one percent of the pixels, and `golden-2`, fourteen seconds
+later with the same executable, matched. Stage 2's pass 2 had failed the same
+way, in another room, and that was left "explained by circumstance, not
+proven". It is now reproduced and explained:
+
+* The failing run was the only one of 23 in which two frames instead of one
+  were drawn before the capture profile took effect.
+* Drawing extra frames on purpose (`--golden_pre_frames`) changes the
+  captures: 20 extra frames moved a pose of the control room; 60 extra
+  frames reproduced pass 2's failure **to the digit** (dock pose, mean
+  0.0639, worst tile 2.390).
+* Two mechanisms, both in how the engine fills in a scene over its first
+  second, neither in the game: reflection probes that capture during
+  start-up, and shadow slots that are fitted to what the player's camera saw
+  first (`validation/README.md`, "What the capture harness had to learn").
+
+The harness was corrected (`scripts/test/m52_tests.gd`): probes capture
+again inside the capture profile, the shadow atlas is emptied there, and a
+pose is held for at least 0.8 s. With that, six runs with 0, 0, 0, 1, 60 and
+150 extra frames all match the same reference with a worst mean of 0.0002.
+The new run `golden-late-start` keeps it that way.
+
+Consequences:
+
+* **The capture references for the current graphics driver were recorded
+  again** with the corrected harness: the scene-level set from this branch,
+  and the stage 0 sets from the stage 0 code with only the harness
+  correction applied (the patch is stored beside them). The frozen sets of
+  the old driver are untouched.
+* **The comparison with stage 0 is stronger.** With the atlas emptied, slot
+  sizes follow the order in which each level holds its lights, so six poses
+  instead of three would have had to be "reported, not judged". Instead
+  `golden-lineage` now gives every light the same-sized slot on both sides,
+  as `cross-golden` always did, and judges all 18 poses (worst mean 0.0014).
+* The two non-repeatable runs of stage 2 were this, not the Windows session
+  change they coincided with. The runner's rule about session changes stays:
+  it costs nothing.
+
 ## 5. That nothing changed for the player
 
 | Evidence | Result |
 |---|---|
 | Level fingerprint against the stage 2 reference | Two lines differ, both counts in the census: `Level|Marker3D` 28 to 73, `Mission|Node` 1 to 2 (the script is a child node). Every collider, mesh, light (the nine beacons included), door, room, probe, marker and the whole `mission_spawns` section (28 units with position, facing, leash, patrol, flags, and the tunables) are identical |
-| Captures against the stage 2 references | 18 of 18, worst mean 0.0000 |
+| Captures against the stage 2 references (before the harness correction of section 4a) | 18 of 18, worst mean 0.0000 |
+| Captures against the stage 0 code, equal shadow slots | 18 of 18, worst mean 0.0014 |
 | Component state against the stage 2 reference | 179 new lines (the new nodes, two new properties on each existing post and one on each existing marker, four new variables of the level) and 10 changed: the nine connections above and the level's marker table, which now holds 26 places instead of 9 |
 | `--m4mission`: the whole mission by script | 18 conditions, as in M5.1 |
 | Checkpoint tests (`--m4cp`, `--rv_ammocp`, `--rv_cpx`) and the three checkpoint dumps against what 0.5.1 restored | Section 7 |
