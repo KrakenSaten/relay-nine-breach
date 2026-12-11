@@ -41,10 +41,10 @@ Branch `m52-stage4-game-root`, on top of stage 3.
   `docs/ROADMAP_M6.md` added; `tools/acceptance_pass.ps1` added.
 
 Next step: one acceptance pass of this branch from a fresh clone
-(`toolscceptance_pass.ps1 -WorkDir <new folder>`); it covers stage 3's
+(`tools\acceptance_pass.ps1 -WorkDir <new folder>`); it covers stage 3's
 code as well, which has no fresh-clone pass of its own after the harness
 correction. Then the release build from that clone
-(`toolsuild_release.ps1 -Preset Release`), sections 5 and 7 of the two
+(`tools\build_release.ps1 -Preset Release`), sections 5 and 7 of the two
 reports, and the pull requests.
 
 ## 2026-12-11 (4): the capture harness, corrected
