@@ -10,8 +10,8 @@ extends Node3D
 ##
 ## Start-up, in order:
 ##   1. the mission definition (small, loaded at once);
-##   2. the level scene, loaded on a thread while the loading screen shows
-##      progress;
+##   2. the level scene, behind the loading screen (on a loader thread with
+##      live progress if `threaded_loading` is on);
 ##   3. level, mission, navigation, player, HUD, menus, units;
 ##   4. shader warm-up behind the loading screen;
 ##   5. the briefing (or straight back into play after a restart from a
@@ -22,6 +22,14 @@ extends Node3D
 @export_file("*.tres") var mission_path := ""
 @export var world_environment: WorldEnvironment
 @export var loading: LoadingScreen
+## Load the level scene on a loader thread, with live progress. Off (the
+## default): load it on the main thread behind the same screen, which then
+## shows the step but cannot move while the scene loads.
+##
+## Off by default because of what was measured in M5.2 stage 4: with loader
+## sub-threads the engine crashed in 2 of about 90 starts; with one loader
+## thread it did not crash in 38, but a start took two to three times as long.
+@export var threaded_loading := false
 
 var level: Level
 var player: Player
@@ -88,7 +96,21 @@ func _ready() -> void:
 	if not ResourceLoader.exists(mission_def.level_scene):
 		_fail("Mission '%s' names a level scene that does not exist: '%s'." % [mission_def.id, mission_def.level_scene])
 		return
-	var err := ResourceLoader.load_threaded_request(mission_def.level_scene, "PackedScene", true)
+	# One loader thread, and not before the scene this one replaced is gone.
+	# Loading with sub-threads, started in the same frame as a restart frees
+	# the previous level, crashed the engine in 2 of about 90 starts (heap
+	# corruption, once after a texture came out half-sized).
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not threaded_loading:
+		var scene := load(mission_def.level_scene) as PackedScene
+		var lvl: Level = scene.instantiate() as Level if scene else null
+		if lvl == null:
+			_fail("'%s' is not a level scene." % mission_def.level_scene)
+			return
+		_start(lvl, false)
+		return
+	var err := ResourceLoader.load_threaded_request(mission_def.level_scene, "PackedScene", false)
 	if err != OK:
 		_fail("Could not start loading '%s' (error %d)." % [mission_def.level_scene, err])
 		return
