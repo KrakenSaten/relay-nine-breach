@@ -398,12 +398,62 @@ func _enter_deterministic() -> Camera3D:
 	main.add_child(cam)
 	cam.make_current()
 	ap.get_tree().paused = true              # doors, audio beds, mission timers: stopped
+	# Shadow maps are handed out as lights come into view, and a light keeps
+	# the slot it was given. Whatever the player's camera saw before this
+	# profile took effect would otherwise decide the sharpness of shadows in
+	# the first poses. Emptying the atlas lets the capture camera's own fixed
+	# sequence of poses decide, the same way in every run.
+	if not ("--golden_shadows=uniform" in OS.get_cmdline_user_args()):
+		# A light keeps the shadow slot it was first given, and which slot that
+		# is depends on what the player's camera saw before this profile took
+		# over, and for how long. Emptying the atlas hands the slots out again
+		# for the capture camera's own fixed sequence of poses. (Not needed, and
+		# not done, when every slot has the same size.)
+		var atlas := vp.positional_shadow_atlas_size
+		vp.positional_shadow_atlas_size = atlas / 2
+		await _frames(2)
+		vp.positional_shadow_atlas_size = atlas
+		await _frames(2)
+	await _recapture_probes()
 	return cam
+
+
+## Reflection probes capture the level once, one after another, over the first
+## hundred or so frames after load. Until this profile takes effect that is a
+## level with units in it, flickering lamps and another quality preset, and how
+## many frames are drawn before it takes effect depends on how fast the machine
+## starts. A probe caught on the wrong side of that moment tints the glossy
+## surfaces of its room: enough to fail a comparison, in a different room
+## each time. So the probes are taken out and put back here, with the profile
+## in effect: they capture again from nothing, in scene order, exactly as
+## they do when a level loads, and the captures wait until all are done.
+func _recapture_probes() -> void:
+	var probes: Array = main.level.find_children("*", "ReflectionProbe", true, false)
+	var shown: Array = []
+	for rp in probes:
+		if rp.visible:
+			shown.append(rp)
+			rp.visible = false
+	await _frames(4)
+	for rp in shown:
+		rp.visible = true
+	# One update-once probe renders at a time: six faces and a filter pass each.
+	await _frames(shown.size() * 12 + 30)
+	L("  %d reflection probes captured again inside the capture profile" % shown.size())
 
 
 func _capture(cam: Camera3D, pose: Array) -> Image:
 	cam.global_transform = Transform3D(Basis(), pose[1]).looking_at(pose[2], Vector3.UP)
+	var held_since := Time.get_ticks_msec()
 	await _frames(SETTLE_FRAMES)
+	# The renderer moves a light to a better-fitting shadow slot only once its
+	# slot is half a second old, by the clock. 150 frames take about that long
+	# on this machine, so whether a pose was captured before or after such a
+	# move used to depend on the frame rate of the moment. Hold every pose
+	# well past that, then let the moved shadows be drawn.
+	while Time.get_ticks_msec() - held_since < 800:
+		await _frames(1)
+	await _frames(12)
 	await RenderingServer.frame_post_draw
 	var img: Image = main.get_viewport().get_texture().get_image()
 	img.convert(Image.FORMAT_RGB8)
@@ -487,6 +537,13 @@ func golden() -> void:
 	var write_dir := _arg("--write_golden=")
 	var base_dir := _arg("--golden=")
 	L("  before the capture profile: %d frames drawn, %d ms since start, level '%s' ready in %.0f ms" % [Engine.get_frames_drawn(), Time.get_ticks_msec(), str(Game.get_meta("level_mode", "?")), float(Game.get_meta("level_build_ms", 0.0))])
+	# --golden_pre_frames=<n>: let n more frames be drawn before the capture
+	# profile takes effect, as a slow start does. The result must not depend
+	# on it.
+	var pre := int(_arg("--golden_pre_frames=")) if _arg("--golden_pre_frames=") != "" else 0
+	if pre > 0:
+		await _frames(pre)
+		L("  %d extra frame(s) before the capture profile: %d drawn now" % [pre, Engine.get_frames_drawn()])
 	var cam := await _enter_deterministic()
 	await _frames(30)
 	perturb()
@@ -501,7 +558,7 @@ func golden() -> void:
 	# driver. A reference set recorded with another driver is never judged
 	# against and never overwritten: the set for this driver, if one was
 	# recorded, lives beside it in <dir>_drivers/<adapter and driver>/.
-	if base_dir != "" and not _same_driver(base_dir, env) and FileAccess.file_exists(_driver_dir(base_dir, env).path_join("golden.json")):
+	if base_dir != "" and (not _same_driver(base_dir, env) or not FileAccess.file_exists(base_dir.path_join("golden.json"))) and FileAccess.file_exists(_driver_dir(base_dir, env).path_join("golden.json")):
 		base_dir = _driver_dir(base_dir, env)
 		L("  reference set for this graphics driver: %s" % base_dir)
 	if write_dir != "" and FileAccess.file_exists(write_dir.path_join("golden.json")) and not _same_driver(write_dir, env):

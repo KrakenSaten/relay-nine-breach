@@ -93,17 +93,27 @@ up by itself:
 ```
 baseline/substation_9b/golden/                       stage 0, driver 1.4.335 (frozen)
 baseline/substation_9b/golden_drivers/<driver>/      stage 0 code, later drivers
+baseline/substation_9b/golden_uniform_drivers/<driver>/   the same with equal shadow slots
 baseline/substation_9b/scene_level/golden/           scene-based level, driver 1.4.335
 baseline/substation_9b/scene_level/golden_drivers/<driver>/
 ```
+
+The sets for driver 1.4.359 were recorded with the capture harness as
+corrected in M5.2 stage 3 (below): the two frozen sets were recorded with the
+harness as it was, and cannot be recorded again on a driver that no longer
+exists here.
 
 To add a driver:
 
 * `golden_drivers/<driver>/` must be recorded **by the stage 0 code**, or it
   is not a stage 0 reference: check out commit `b4a43a4` in a second clone,
-  import it, and run it with
+  apply `golden_drivers/stage0_harness_correction.patch` (the capture
+  harness correction and nothing else: it touches one test script), import,
+  and run it with
   `-- --autotest --rv_golden --write_golden=<this repository>/validation/baseline/substation_9b/golden_drivers/<driver>`.
-  Run it twice more with `--golden=` on that folder to see that it repeats.
+  Run it again with `--golden=` on that folder to see that it repeats.
+* `golden_uniform_drivers/<driver>/` likewise, with `--golden_shadows=uniform`
+  added to both commands. It is what `golden-lineage` compares with.
   The folder name is the adapter name and API version in lower case with
   everything but letters, digits and dots replaced by `_`; a run against the
   frozen set prints the name it looks for.
@@ -112,9 +122,33 @@ To add a driver:
   commit whose fingerprint run passes, so the pixels are known to show the
   same level. An existing set from another driver is kept.
 
-`golden_drivers/intel_r_arc_tm_b580_graphics_1.4.359/` was recorded this way
-on 11 December 2026; two further runs of the stage 0 code matched it with a
-worst mean of 0.0001.
+The sets for `intel_r_arc_tm_b580_graphics_1.4.359` were recorded this way on
+11 December 2026; a further run of the stage 0 code matched each with a worst
+mean of 0.0002 or less.
+
+### What the capture harness had to learn (stage 3)
+
+Three things made a capture depend on how the game happened to start, each
+found by a run that failed without the game having changed:
+
+* **Reflection probes** capture the level once, one after another, over the
+  first hundred or so frames. How many of those frames fall before the
+  capture profile takes effect (units removed, flicker frozen) depends on the
+  machine. The harness now takes the probes out and puts them back inside
+  the profile, so they capture from nothing in scene order, as at load.
+* **Shadow slots** are kept by the light that got them, and the renderer
+  re-fits a slot only once it is half a second old by the clock. The first
+  pose therefore showed what the player's camera had seen before the profile
+  took over, and for how long. The harness empties the shadow atlas inside
+  the profile (except when all slots are the same size), and holds every
+  pose for at least 0.8 s before capturing it.
+* `--golden_pre_frames=<n>` draws n more frames before the profile; the run
+  `golden-late-start` uses it to show the result no longer depends on that.
+
+Because lights are held in a different order in the level built in code and
+in the scenes, slots of different sizes can never be made to match between
+the two. `golden-lineage` and `cross-golden` therefore give every light the
+same-sized slot on both sides and judge all 18 poses.
 
 Never raise the thresholds in `scripts/test/m52_tests.gd` to make a run pass.
 They come from a measurement; if the measurement is out of date, repeat it and

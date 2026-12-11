@@ -23,6 +23,62 @@ holds the state of the work between them.
 
 ---
 
+## 2026-12-11 (4): the capture harness, corrected
+
+The first acceptance pass of stage 3 (`978248c`) failed `golden-1` on the
+exported build (one brightness level over 1 % of two poses) and was stopped.
+Investigated before retrying:
+
+* Captures depended on how many frames, and how much time, passed before the
+  capture profile took effect. Reproduced on purpose with
+  `--golden_pre_frames`; 60 extra frames give stage 2 pass 2's failure to
+  the digit. Causes: reflection probes capturing during start-up; shadow
+  slots fitted to the player's first view (the renderer re-fits a slot only
+  after 500 ms by the clock).
+* Tried and rejected: re-capturing probes with `UPDATE_ALWAYS` (captures a
+  second generation of reflections, unlike a fresh load); re-enabling each
+  light's shadow (does not free the slot); waiting out the re-fit before the
+  profile (the dock stays bistable).
+* Kept: probes hidden and shown inside the profile; shadow atlas resized and
+  restored inside the profile, except with `--golden_shadows=uniform`
+  (resizing there left a light without a shadow in one of the two levels);
+  every pose held 0.8 s.
+* All per-driver capture sets recorded again; the stage 0 sets by the stage
+  0 code plus `golden_drivers/stage0_harness_correction.patch`.
+  `golden-lineage` now uses equal slots and judges 18 poses.
+  New run `golden-late-start`.
+* Capture runs through the runner: 9 of 9 (scene level), 4 of 4 (legacy).
+
+Next step: the acceptance pass of stage 3 again, from a fresh clone.
+
+## 2026-12-11 (3): stage 3 implemented
+
+Branch `m52-stage3-mission-data`, from the accepted stage 2 head.
+
+* `scripts/core/mission.gd` is replaced by `scripts/mission/` (runner and
+  data classes), `substation_9b_mission.tres` and `substation_9b_mission.gd`.
+  Design and reasons: `docs/REPORT_M52_STAGE3.md`; how to write a mission:
+  `docs/MISSIONS.md`.
+* The level scene gained 45 `Marker3D` nodes (17 markers, 28 spawn points),
+  spliced in as text. Do not let a headless `ResourceSaver.save` rewrite a
+  level scene: it dropped the uid and reordered the header.
+* First runs passed at once: mission definition (7), test mission (16),
+  `--m4mission` (18). Fingerprint against stage 2: two census counts differ,
+  nothing else. Captures: worst mean 0.0000.
+* References of the scene-based level recorded again (fingerprint, component
+  state, three checkpoint dumps; not the captures, which did not change).
+* Lineage allowances in `tools/validate.ps1`: `Marker3D` 28 -> 73,
+  `Mission|Node` +1, and nine signal-connection lines reported, not judged.
+* Development run of the whole regression set from the working tree: 43 of
+  43 (scene level), 30 of 30 (legacy level).
+
+Next step: the acceptance pass from a fresh clone of the branch (import with
+`--headless --import`, `tools/build_release.ps1 -Preset Validation`, then the
+three sets of `tools/validate.ps1`: `-Exe`, plain, `-Level procedural`); then the report's section
+7, the pull request (stacked on `m52-stage2-native-level`), and stage 4 on
+`m52-stage4-game-root`, where `scenes/game.tscn`, `scripts/game_root.gd`,
+the loading screen and `--rv_gameroot` are written but have never been run.
+
 ## 2026-12-11 (2): stage 2 accepted
 
 * Load time, stage 1 against stage 2 in one session: exported 720 and
