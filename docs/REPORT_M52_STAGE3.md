@@ -28,7 +28,7 @@ facility, 60 coordinate literals) is gone. In its place:
 | Substation 9-B separated from generic mission logic | Done |
 | DEADBAND and existing gameplay preserved | Shown: section 5 |
 | Independent minimal test mission, not in release builds | Done: `scenes/test/mission_fixture/` |
-| Acceptance | Section 7 |
+| Acceptance | Criteria met; evidence and its limits in section 7 |
 
 How to write a mission is in `docs/MISSIONS.md`.
 
@@ -226,7 +226,32 @@ checkpoint (nothing does yet).
 
 ## 7. Acceptance
 
-ACCEPTANCE_SECTION
+Against the plan's criteria:
+
+| Criterion | Result |
+|---|---|
+| `--m4mission` passes with the same 18 conditions as in M5.1, plus `--m4cp`, `--rv_ammocp`, `--rv_cpx` | Passed: 18, 9, 4 and 4 conditions. `--m4ai` is a capture run without conditions and was not part of the set |
+| Spawn roster (28, 17 at the start), wave timing and tunables unchanged, by a dump before and after | Passed: the `mission_spawns` section of the fingerprint is identical to stage 2's and holds every line of stage 0's |
+| No facility position in `scripts/mission/` or `scripts/core/` | Passed, by inspection: the `Vector3(` literals left there are offsets (5 cm above the floor, a random search offset, a sound offset below the camera) |
+| A minimal test level with a two-stage mission runs to completion through the same runner, and is not shipped | Passed: `mission-fixture`, 16 conditions; excluded from the release preset |
+
+What was run, and on which commit. **This stage has no fresh-clone pass of
+its own final commit**; that is stated here rather than repeated as a
+footnote.
+
+| Run | Commit | Result |
+|---|---|---|
+| Regression set from the working tree, scene level | `978248c` (before the harness correction) | 43 of 43 as expected |
+| Regression set from the working tree, legacy level | `978248c` | 30 of 30 as expected |
+| Acceptance pass from a fresh clone: import, validation export, exported set | `978248c` | Import 0 errors, build verified, 34 of 35: `golden-1` failed (section 4a). The pass was stopped there to investigate |
+| After the harness correction: every capture run through the runner | `7e38347` (this stage's final code) | 9 of 9 (scene level), 4 of 4 (legacy level) |
+| Acceptance pass of stage 4 from a fresh clone, which contains this stage's code unchanged | see `docs/REPORT_M52_STAGE4.md`, section 5 | the fresh-clone and exported-build evidence for this code |
+
+Between `978248c` and `7e38347` only the capture harness, the capture
+reference sets, `tools/validate.ps1` (two capture runs) and documents
+changed; no game code and no scene.
+
+No run logged an engine error. Evidence: `captures/m52_stage3/`.
 
 ## 8. Remaining debt
 
