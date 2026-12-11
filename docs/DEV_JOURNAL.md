@@ -6,22 +6,43 @@ holds the state of the work between them.
 
 ## How to continue (always current)
 
-* Assignment: finish M5.2 stage 2, then stage 3 (data-driven missions), then
-  stage 4 (GameRoot), each as its own stacked draft pull request; then the
-  foundation consolidation (release build, M5.3 and M6 plans).
+* State: M5.2 stages 2, 3 and 4 are merged into the default branch
+  `m43-quality-pass` (pull requests #4, #5, #6, merge commits, in that
+  order). The merge of #6 is tagged `v0.5.2`: the consolidated development
+  baseline. No release was published.
+* Next milestone: M5.3 player experience, `docs/PLAN_M53.md`. Open defects,
+  debt and the validation that was not done: `docs/KNOWN_ISSUES.md`.
 * Rules that do not change: never weaken a check to pass; frozen references
-  are never written; no force-push, no history rewrite, no merges, no
-  releases; the legacy builders stay until stage 5; one GPU test at a time.
-* Branches: `m52-stage2-native-level` (PR #4) -> `m52-stage3-mission-data`
-  -> `m52-stage4-game-root`. Default branch `m43-quality-pass`.
+  are never written; no force-push, no history rewrite; the legacy builders
+  stay until stage 5; one GPU test at a time; `GameRoot.threaded_loading`
+  stays off.
 * Validation: `tools/validate.ps1 -Set regression` (editor),
   `-Exe dist_validation\Breach_validation.exe` (export, after
   `tools/build_release.ps1 -Preset Validation` from a clean tree),
   `-Level procedural` (legacy level). `-Only <wildcard>` repeats single runs.
+  A whole pass from a fresh clone: `toolscceptance_pass.ps1`.
 
 **Next step:** see the top entry below.
 
 ---
+
+## 2026-12-11 (7): M5.2 accepted and consolidated
+
+* The owner played build 0.5.2 (`a1d2d27`) and accepted it, together with
+  the documented validation limitations and main-thread level loading, as
+  the internal development baseline.
+* `docs/KNOWN_ISSUES.md` added: decisions, validation gaps, open defects and
+  debt in one place.
+* Pull requests #4, #5 and #6 merged in order into `m43-quality-pass` with
+  merge commits; history and evidence kept, stage branches kept. Tag
+  `v0.5.2` on the last merge. No regression suite was run for the merge.
+
+**Where to continue**
+
+1. One complete acceptance pass of the default branch
+   (`docs/KNOWN_ISSUES.md`, section 2) before the first code change.
+2. M5.3, in the order of `docs/PLAN_M53.md`, one behaviour change per pull
+   request, each branched from the default branch.
 
 ## 2026-12-11 (6): closeout
 
