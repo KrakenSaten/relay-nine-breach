@@ -13,14 +13,17 @@ holds the state of the work between them.
 * M5.3A, the PC experience, is merged (pull request #7, merge commit
   `471e6c3`, version 0.5.3; played and accepted by the owner). Report:
   `docs/REPORT_M53A.md`.
-* In progress: M5.3B, gameplay and immersion, on `m53b-gameplay-immersion`
-  (version 0.5.4, one pull request, not merged). Report:
-  `docs/REPORT_M53B.md`. Plan for the rest of M5.3: `docs/PLAN_M53.md`. Open
+* M5.3B, gameplay and immersion, is merged (pull request #8, merge commit
+  `fdd10b5`, tag `v0.5.4`: the development baseline; played and accepted by
+  the owner). Report: `docs/REPORT_M53B.md`.
+* In progress: M5.3C, robot AI and the combat experience, on `m53c-robot-ai`
+  (version 0.5.5, one pull request, not merged). Report:
+  `docs/REPORT_M53C.md`. Plan for the rest of M5.3: `docs/PLAN_M53.md`. Open
   defects, debt and the validation that was not done:
   `docs/KNOWN_ISSUES.md`.
 * Policy (owner, 11 December 2026): no complete acceptance pass is required
-  before or during M5.3A or M5.3B, and the full suites are not to be run for
-  them.
+  before or during M5.3A, M5.3B or M5.3C, and the full suites are not to be
+  run for them.
   Targeted functional tests and visual inspection instead. The gaps and the
   risk are recorded in `docs/KNOWN_ISSUES.md`, section 0.
 * Rules that do not change: never weaken a check to pass; frozen references
@@ -36,6 +39,28 @@ holds the state of the work between them.
 **Next step:** see the top entry below.
 
 ---
+
+## 2026-12-11 (10): M5.3B merged; M5.3C, robot AI and combat
+
+* M5.3B: the owner played 0.5.4 and accepted it. Pull request #8 merged into
+  `m43-quality-pass` as `fdd10b5`, tagged `v0.5.4`. No release. Entry (9)
+  below describes it as not merged; that was its state then.
+* M5.3C on `m53c-robot-ai`: three difficulty levels that change behaviour
+  and forgiveness (never the units' health), chosen in the operations panel;
+  four temperaments shown by colour and voice; the committed charge, state
+  colours and state sounds; the overcharge rush; corrections to flanking,
+  room-entry state, cover release and wreck simulation.
+* Checked with `tools/dev/bot_check.gd` (15 conditions) and single runs of
+  the existing set. No full suite. Pictures in `captures/m53c/`.
+* Release build 0.5.5 made for a manual session; not published.
+
+**Where to continue**
+
+1. The owner plays 0.5.5 on each difficulty. Balance was set without
+   playing: adjust `scripts/core/difficulty.gd` and
+   `scripts/ai/bot_profile.gd` from that session first.
+2. Review and merge the M5.3C pull request (not merged without approval).
+3. The rest of `docs/PLAN_M53.md` (its status table).
 
 ## 2026-12-11 (9): M5.3A merged; M5.3B, gameplay and immersion
 

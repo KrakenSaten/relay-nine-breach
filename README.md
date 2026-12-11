@@ -3,8 +3,9 @@
 Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built in
 Godot 4.7.2 (Forward+). Development baseline: 0.5.2, tag `v0.5.2` (M4 mission; M5 foundation:
 stability, the facility as Godot scenes, the mission as data, a generic game root).
-0.5.3 added the main menu, settings and key bindings (M5.3A). In development: 0.5.4
-(M5.3B: movement, camera, viewmodel and combat feedback).
+0.5.3 added the main menu, settings and key bindings (M5.3A); 0.5.4, tag `v0.5.4`, movement,
+camera, viewmodel and combat feedback (M5.3B). In development: 0.5.5 (M5.3C: robot
+temperaments, readable attacks, difficulty levels).
 
 ## Requirements
 
@@ -60,8 +61,9 @@ $godot = .\Play_BREACH.cmd --find-godot
 .\Play_BREACH.cmd
 ```
 
-The game starts at the main menu (`scenes/main_menu.tscn`); DEPLOY starts the
-mission. Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low)
+The game starts at the main menu (`scenes/main_menu.tscn`); DEPLOY opens the
+operations panel, where the difficulty (RECRUIT, OPERATOR, VETERAN) is chosen
+and the mission started. Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low)
 through `3` (Ultra), or set it in Settings. `--skip-menu` goes straight to the
 mission. To edit, open `project.godot` in the Godot 4.7.2 editor.
 
@@ -143,7 +145,8 @@ Settings, Controls, with a second key or mouse button per action.
 
 ## Docs
 
-* [docs/REPORT_M53B.md](docs/REPORT_M53B.md): M5.3B, gameplay and immersion (in development)
+* [docs/REPORT_M53C.md](docs/REPORT_M53C.md): M5.3C, robot AI and the combat experience (in development)
+* [docs/REPORT_M53B.md](docs/REPORT_M53B.md): M5.3B, gameplay and immersion
 * [docs/REPORT_M53A.md](docs/REPORT_M53A.md): M5.3A, main menu and PC settings
 * [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): open defects, debt and validation gaps at the 0.5.2 baseline
 

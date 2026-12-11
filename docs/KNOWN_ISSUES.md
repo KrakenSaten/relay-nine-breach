@@ -147,6 +147,16 @@ Gameplay (added by M5.3B, `docs/REPORT_M53B.md`):
 * `tools/dev/play_check.gd` reaches into private members of the player, the
   HUD and the mission.
 
+Robots (added by M5.3C, `docs/REPORT_M53C.md`):
+
+* Difficulty and temperament numbers were set without a play session.
+* Temperaments are behaviour, colour and voice on one model; there is no
+  second unit type.
+* A unit's temperament is fixed by its roster id; a mission has the same
+  cast every time.
+* `tools/dev/bot_check.gd` reaches into private members of the units and the
+  director.
+
 ## 5. Starting M5.3
 
 1. ~~One complete acceptance pass of the default branch.~~ Withdrawn by the

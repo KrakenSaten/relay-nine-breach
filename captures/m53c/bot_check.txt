@@ -1,0 +1,27 @@
+-- difficulty: what the three levels change
+   RECRUIT   charge 0.62 s, aim frozen for the last 30 %, error x1.40, 2 fire at once, senses x0.70, reload rush 0.0 s, health floor 60, caches x1.25
+   OPERATOR  charge 0.48 s, aim frozen for the last 18 %, error x1.00, 3 fire at once, senses x1.00, reload rush 2.6 s, health floor 40, caches x1.00
+   VETERAN   charge 0.40 s, aim frozen for the last 10 %, error x0.72, 3 fire at once, senses x1.35, reload rush 3.4 s, health floor 30, caches x0.80
+PASS  the levels differ in behaviour, not in the units' health
+PASS  a badly hurt operator faces one shooter fewer, except on VETERAN   [OPERATOR 3 -> 2, VETERAN 3]
+-- the cast of this mission
+   roster: { "skirmisher": 4, "marksman": 2, "line": 15, "aggressor": 7 }
+PASS  every temperament is in the roster   [["skirmisher", "marksman", "line", "aggressor"]]
+PASS  a unit's temperament follows from its id
+PASS  the four show four optics colours   [["ff2e0d", "ff6b0a", "bfe6ff", "b8ff2e"]]
+-- corrected behaviour
+PASS  a flanker out of sight stays in the fight while a squadmate sees the target
+PASS  and gives up when the whole squad has lost the target
+PASS  a room-entry plan is dropped when the unit goes back to its round
+PASS  a unit that leaves cover gives the cover point back   [1 -> 0]
+-- the charge: aim follows, then commits
+PASS  the aim follows a strafing target early in the charge   [0.75 m]
+PASS  and stays put once the unit has committed   [0.0000 m over the last 86 ms]
+-- overcharge rush
+PASS  a nearly destroyed aggressor stops shooting and runs at the target   [from 9.1 m]
+PASS  and its capacitor goes when it arrives   [1.7 m from the operator]
+-- wrecks
+PASS  the unit is destroyed
+PASS  a wreck stops simulating after its last sparks   [after 21 s]
+   2 units powered down in their bays, looked at 8 times a second instead of 120
+RESULT PASS (0 failed)

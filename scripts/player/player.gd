@@ -37,7 +37,8 @@ const STEP_HEIGHT := 0.4
 const MANTLE_MIN := 0.55
 const MANTLE_MAX := 1.35
 const MANTLE_REACH := 0.7
-## Health a restart from a checkpoint never goes below.
+## Health a restart from a checkpoint never goes below, on the standard
+## difficulty (Difficulty.health_floor sets it per level).
 const RESTORE_MIN_HEALTH := 40.0
 const LEAN_ANGLE := 0.24
 const LEAN_SHIFT := 0.2
@@ -548,7 +549,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		nv_battery = minf(1.0, nv_battery + NV_RECHARGE * delta)
 	# Regen
-	if _time - _last_damage_t > 6.0 and health < 100.0:
+	if _time - _last_damage_t > float(Difficulty.cur().regen_delay) and health < 100.0:
 		health = minf(100.0, health + 7.0 * delta)
 
 
@@ -922,7 +923,7 @@ func save_state() -> Dictionary:
 func load_state(s: Dictionary) -> void:
 	if s.is_empty():
 		return
-	health = clampf(maxf(float(s.get("health", health)), RESTORE_MIN_HEALTH), 1.0, 100.0)
+	health = clampf(maxf(float(s.get("health", health)), float(Difficulty.cur().health_floor)), 1.0, 100.0)
 	shields_left = maxi(0, int(s.get("shields", shields_left)))
 	nv_battery = clampf(float(s.get("nv_battery", nv_battery)), 0.0, 1.0)
 	_last_damage_t = _time

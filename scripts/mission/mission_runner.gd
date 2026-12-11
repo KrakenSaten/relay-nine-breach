@@ -159,6 +159,7 @@ func spawn(id: String, pos_override = null, dormant_override = null) -> Teslabot
 		pts.append(director.snap(p))
 	b.patrol_points = pts
 	b.spawn_id = id
+	b.hunter = bool(s.get("hunt", false))
 	b.dormant = s.dormant if dormant_override == null else dormant_override
 	var pos: Vector3 = s.pos if pos_override == null else pos_override
 	if s.leash > 0.0:
@@ -470,6 +471,7 @@ func _restore_ammo(p: Player, saved: Array) -> void:
 	for i in mini(saved.size(), p.weapons.size()):
 		var w = p.weapons[i]
 		var least: int = def.restore_min_ammo[i] if i < def.restore_min_ammo.size() else 0
+		least = int(round(least * float(Difficulty.cur().ammo_floor)))
 		w.ammo = clampi(saved[i][0], 0, w.stats.mag)
 		w.reserve = clampi(saved[i][1], 0, int(w.def.reserve))
 		if w.ammo + w.reserve < least:

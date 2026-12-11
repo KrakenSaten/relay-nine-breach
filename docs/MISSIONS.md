@@ -123,6 +123,14 @@ no facility position at all.
 definition or the level does not have. `--rv_mission_def` runs it on the
 shipped mission and on five deliberately broken copies.
 
+## Who the units are
+
+A unit's temperament (line unit, aggressor, marksman, skirmisher) is not in
+the definition: it follows from the unit's roster id, its leash and its
+`hunt` flag (`BotProfile.pick`). Posted units become marksmen or line units,
+hunters lean toward aggressors and skirmishers. Renaming a roster entry can
+therefore change who it is; `tools/dev/bot_check.gd` prints the cast.
+
 ## A mission that is not Substation 9-B
 
 To offer a mission in the main menu, add its definition to the `missions`
