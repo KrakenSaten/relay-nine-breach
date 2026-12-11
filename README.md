@@ -83,7 +83,7 @@ project and are stored in Git.
 Install the official Godot 4.7.2 export templates, then:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File toolsuild_release.ps1
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1
 ```
 
 This exports `dist/BREACH_<version>/Breach.exe` and writes the licence notices
