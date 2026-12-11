@@ -1,63 +1,210 @@
-# BREACH — technical architecture (Vertical Slice 0.1)
+# BREACH: technical architecture
 
-> **Out of date in places.** This describes the first vertical slice. The room
-> list, mission flow, some AI numbers and the file list have changed since; the
-> 0.4.5 audit (`docs/AUDIT_0.4.5.md`, section 2) lists the differences. It will be
-> rewritten at the end of the M5.2 migration (`docs/PLAN_M52.md`, stage 5).
+How the game is put together after the M5 foundation work (M5.1 stability,
+M5.2 stages 0 to 4). The first half of this document was rewritten at the end
+of M5.2 and describes the structure as it is. The second half, "Gameplay
+systems", is carried over from the first vertical slice; its descriptions
+still hold, but its numbers were not re-verified in M5.
 
-## Engine decision
+Engine: Godot 4.7.2, Forward+ (Vulkan). Reference machine: Intel Arc B580,
+Ryzen 7 9700X, 32 GB, Windows 11.
 
-The brief preferred Unreal Engine 5. The machine has no Unreal install, no
-Epic launcher and no Visual Studio C++ toolchain, and installing Unreal needs
-an Epic account sign-in. With the owner's approval the slice is built on
-**Godot 4.7.2** (MIT, Forward+ Vulkan renderer). Godot covers what this slice
-needs: PBR, SDFGI, SSR/SSAO/SSIL, volumetric fog, clustered lights with soft
-shadows, GPU particles, decals, runtime navmesh baking, Jolt-class physics
-queries and a fixed-step physics loop.
+## The shape of it
 
-Hardware during development: Intel Arc B580, Ryzen 7 9700X, 32 GB RAM, Windows 11.
+```
+GameRoot (scenes/game.tscn)
+ ├─ WorldEnvironment            the look: tonemap, glow, fog, exposure
+ ├─ Loading                     progress while the level loads; freed after
+ ├─ Level                       a scene: rooms, components, markers
+ ├─ Mission (MissionRunner)     plays a MissionDef in that level
+ │   └─ Logic (MissionScript)   the mission's own set pieces
+ ├─ Director                    squad coordination
+ ├─ Player
+ ├─ HUD, Menus
+ └─ units, effect pools         created at run time
+```
+
+Services (autoloads, in this order): `Settings`, `MatLib`, `Sfx`, `Fx`,
+`Game`. They hold no level and no mission.
+
+## Layers
+
+| Layer | Owns | May depend on | Must not know about |
+|---|---|---|---|
+| Services | settings, materials, sound, effects, game state and events | nothing above | levels, missions |
+| Components (`scenes/components/`, `scripts/level/`) | one interactable's behaviour, signals and checkpoint state | services | the mission, other components |
+| Level (`Level`, `BakedLevel`) | rooms, geometry, navigation, markers, spawn points, component instances | components, services | the mission |
+| Mission (`scripts/mission/` + a definition and script beside the level) | stages, objectives, roster, waves, checkpoints | the Level contract, components' signals | coordinates, node paths inside rooms |
+| Director, Teslabot (`scripts/ai/`) | squad behaviour | the Level contract (cover, doors, navigation) | the mission |
+| GameRoot (`scripts/game_root.gd`) | loading a level and a mission; player, HUD, menus | everything above | any facility |
+
+Two rules follow and are checked:
+
+1. `scripts/mission/`, `scripts/core/` and `scripts/game_root.gd` contain no
+   facility position, and `game_root.gd` names no room, door or station
+   (`--rv_gameroot` reads the source).
+2. Code outside `scripts/level/` reaches the level through the contract
+   below, not through how its nodes are arranged.
+
+Known exceptions, all in the interface: the briefing and tactical map
+(`scripts/ui/briefing.gd`, `briefing_intel.gd`) and one HUD lookup are still
+written for Substation 9-B and its mission.
 
 ## Project layout
 
 ```
-project.godot            autoloads, physics tick (120 Hz), layer names
-scenes/main.tscn         single root node -> scripts/main.gd
+project.godot                 autoloads, 120 Hz physics, layers, main scene
+scenes/
+  game.tscn                   GameRoot: environment, loading screen
+  levels/substation_9b/
+    substation_9b.tscn        the level: 13 room instances, markers, cover,
+                              spawn points, ambience
+    rooms/<room>.tscn         one scene per room
+    materials/                materials the scenes share
+    substation_9b_mission.tres   the mission (MissionDef)
+    substation_9b_mission.gd     its set pieces (MissionScript)
+  components/                 17 scenes: doors, panels, breakers, console,
+                              caches, capacitor stack, blast door, lamps
+  test/mission_fixture/       a one-room level and a two-stage mission;
+                              validation builds only
 scripts/
-  core/settings.gd       input map, graphics presets (Low..Ultra), persistence
-  core/matlib.gd         triplanar PBR material library + glTF material remap
-  core/sfx.gd            pooled 2D/3D audio, variant selection, loops
-  core/game.gd           mission state machine, noise events, rooms/lighting, stats
-  fx/fx.gd               pooled sparks/dust/smoke, decals, tracers, lightning, flashes
-  player/player.gd       CharacterBody3D controller, lean/crouch/sprint, interaction
-  player/weapon.gd       viewmodel, attachments, firing, recoil, reload choreography
-  player/weapon_defs.gd  data: weapons, attachment slots and stat modifiers
-  ai/teslabot.gd         robot agent: perception, state machine, attacks, damage, animation
-  ai/director.gd         squad coordinator: alerts, attack tokens, roles, cover, flanks
-  level/level_builder.gd builds "Substation 9-B": geometry, props, lights, signage, spawns
-  level/door.gd          hinged doors: open/close, robot use, breach (kick)
-  level/breaker.gd       breaker panels: cut a room's lights
-  level/relay_console.gd objective: hold-to-connect, defend upload, jamming
-  level/deploy_shield.gd deployable ballistic shield
-  level/terminal.gd      readable logs; level/armory.gd loadout station
-  ui/hud.gd              tactical HUD, vignette shader, damage direction, FPS
-  ui/menus.gd            briefing, pause, settings, loadout, end screens
-  test/autopilot.gd      automated tests, captures, video, benchmark (--autotest)
+  game_root.gd                GameRoot
+  core/                       settings, matlib, sfx, game, legal, spring_math
+  fx/fx.gd                    pooled effects
+  level/                      level.gd (contract), baked_level.gd,
+                              room_volume.gd, components/, objects/, door.gd …
+  mission/                    mission_def, _stage, _trigger, _spawn, _wave,
+                              _checkpoint, mission_runner, mission_script
+  ai/                         teslabot, director, bot_anim
+  player/                     player, weapon, weapon_defs
+  ui/                         hud, menus, briefing, loading_screen
+  test/                       the validation harness; validation builds only
 tools/
-  build_models.py        Blender script: all meshes -> assets/models/*.glb
-  synth_audio.py         DSP synthesis: all sounds -> assets/audio/*.wav
+  validate.ps1                runs a validation set and judges it
+  build_release.ps1           exports, with build identity and licence notices
+  export_audit/               what the export carries and whether it is reachable
+  legacy_level/               the code that built the facility before M5.2,
+                              and the tool that wrote the scenes from it;
+                              never exported
+validation/                   reference fingerprints, captures and dumps
+docs/                         reports per milestone; LEVEL_EDITING, MISSIONS,
+                              DEV_JOURNAL
 ```
 
-Autoload order: Settings, MatLib, Sfx, Fx, Game. Everything else is created
-by `main.gd`. The level is authored in code (boxes + Blender props), which keeps
-the slice diffable and lets the layout, navmesh and cover data be rebuilt from
-one source.
+## Start-up and restart
+
+`GameRoot._ready`:
+
+1. reads the mission definition named by the scene (`mission_path`), or by
+   `--mission=` in a validation run;
+2. asks for the definition's level scene on a loader thread and shows the
+   loading screen with the loader's progress;
+3. when the scene is in memory: instantiates it, lets it adopt its nodes
+   (`Level.build`), creates the mission runner (which applies a pending
+   checkpoint's world state), the level's effects, navigation, the director,
+   the player, HUD and menus, then the units;
+4. warms the shaders up for two frames behind the loading screen;
+5. opens the briefing, or resumes from the checkpoint.
+
+If the definition or the scene is missing or of the wrong kind, the loading
+screen says so; a validation run ends with exit code 3.
+
+"Restart" and "restart from checkpoint" reload `game.tscn`. `Game.checkpoint`
+survives the reload; nothing else of the run does: the root clears the
+service's references to the player and director on entry and frees the
+level's ambience loop on exit.
+
+## The Level contract
+
+`scripts/level/level.gd`, on the level root. What the rest of the game uses:
+
+| | |
+|---|---|
+| `door(id)`, `doors` | hinged doors by id |
+| `station(id)` | a mission object: `console`, `lockdown_panel`, `breakers/0` …, or any node tagged `station/<id>` |
+| `area(id)` | a volume the mission watches |
+| `marker(id)`, `has_marker`, `marker_info`, `marker_series` | named places and what they carry |
+| `spawn_point(id)` | where a unit of a roster stands: position, facing, patrol |
+| `player_start`, `extraction_pos` | the two places every level has |
+| `nav`, `bake_nav()`, `nav_block_door(id)`, `nav_unblock…`, `rebake()` | navigation, baked at load from the static colliders |
+| `build_cover_points()`, `cover_sources()` | cover for the squad AI |
+| `bounds()`, `room_names()` | extents |
+| `ambience_loop`, `ambience_db` | the level's overall ambience |
+| `components()`, `save_components()`, `load_components()` | checkpoint state of every object that has `save_state()`/`load_state()` |
+
+`BakedLevel` fills all of it from what the scenes hold: `RoomVolume`,
+`LevelMarker`, `SpawnPoint`, `CoverSource`, `AudioBed`, `LightFixture`
+nodes, and nodes tagged with `level_refs`. `docs/LEVEL_EDITING.md` is the
+guide to editing a level; `scenes/components/README.md` lists the components.
+
+Substation 9-B has 13 rooms and 12 doors (`D1` … `D11`, `D9b`).
+
+## Missions
+
+A mission is a `MissionDef` resource, an optional `MissionScript`, and the
+`MissionRunner` that plays any definition. A mission moves by triggers:
+stages complete on them, waves and checkpoints follow them. The level owns
+every coordinate; a mission names places. `docs/MISSIONS.md` is the guide.
+
+## Checkpoints
+
+`MissionRunner.save_checkpoint` stores, in `Game.checkpoint`: the stage, the
+mission's variables, which goals of the stage have fired, the respawn
+transform, the player's loadout and ammunition, the living units, the
+statistics, and `Level.save_components()`. On a restart the level's objects
+restore themselves, the mission script puts back what belongs to no single
+object, and the runner respawns the units and the player. What is and is not
+restored is unchanged from 0.5.1 (`docs/REPORT_M52_STAGE2.md`, section 6).
+Checkpoints live in memory only.
+
+## Validation
+
+`scripts/test/` is a harness inside the game (`--autotest` plus a mode
+flag); `tools/validate.ps1` runs sets of modes and judges each run on its
+exit code **and** its verdict:
+
+| Exit | Verdict | Meaning |
+|---|---|---|
+| 0 | PASS, NO_CHECKS | every condition held; or a capture-only mode |
+| 1 | FAIL | a condition of the game failed |
+| 2 | INVALID | the machine could not run the test fairly |
+| 3 | INCOMPLETE | no verdict was reached |
+
+The regression set compares the loaded level with stored references: a
+**fingerprint** (every collider, mesh, light, door, room, probe, marker,
+the mission's roster; rounded to 1 mm), **18 fixed captures**, the **state
+of every scripted node**, and **dumps of what each checkpoint restores**.
+It also plays the mission by script, tests navigation, checkpoints, doors
+and the crawlway, runs deliberate changes that must be caught, and checks
+the mission definition, the test mission and the GameRoot.
+`validation/README.md` describes the references, including why captures are
+kept per graphics driver and when references may be recorded again.
+
+An exported build is validated only if its `BUILD_INFO.json` ties it to the
+commit being validated.
+
+## Legacy
+
+`tools/legacy_level/` holds the three builders that created Substation 9-B
+in code, the tool that converted their result to scenes, and the table of
+places the mission uses. `--level=procedural` loads the level built in code,
+from the editor only, so it can be compared with the scenes. None of it is
+exported. It stays until two further milestones have passed on the scenes
+(`docs/PLAN_M52.md`, stage 5).
+
+---
+
+# Gameplay systems
+
+Carried over from the vertical-slice document. Structure and intent are as
+described; numbers may have drifted.
 
 ## Frame flow
 
 * **Physics (120 Hz):** player movement and weapon logic, robot perception
   (every 0.15 s, staggered), robot decisions (every 0.35 s), steering and
   procedural animation, doors.
-* **Process:** HUD, FX timers, light flicker, extraction timer.
+* **Process:** HUD, effect timers, light flicker, mission events.
 * Hit detection is hitscan via `PhysicsDirectSpaceState3D.intersect_ray`.
 
 ## Collision layers
@@ -68,7 +215,7 @@ one source.
 | 2 player | player capsule (robot arcs test it) |
 | 3 enemy | robot capsules (movement only) |
 | 4 hitbox | robot damage zones (`Area3D`, follow animated bones) |
-| 5 interact | reserved |
+| 12 nav block | navigation-only blockers at sealed doors; nothing else sees them |
 
 ## Player and weapons
 
@@ -138,21 +285,6 @@ shoulders, elbows, hips, knees, ankles, core, muzzle).
 Below 50% HP robots spark and smoke from damaged zones, and the eye flickers
 when blinded. Heavy hit bursts or door breaches stagger them and cancel charges.
 
-## Level: Substation 9-B
-
-Seven rooms: dock (start and extraction), service corridor, security office,
-crouch-only shutter passage (robots cannot path through it, so it is a
-player-only flank), turbine hall (9 m high, machinery hard cover), data
-centre (rack aisles) and relay control. There are seven doors; D6 stays
-sealed until the upload completes. Four breaker panels black out their room,
-and three terminals plus signage carry the story. The mission runs:
-infiltrate → hold F to connect → defend a 40 s upload against 4
-reinforcement waves (any robot within 3 m jams it) → D6 unseals → two units
-ambush the dock → extract on the lift (4 s).
-
-The navmesh is baked at load from static colliders (agent radius 0.5 m,
-height 2 m). Doors sit outside the nav region, so paths run through doorways.
-
 ## Rendering and scalability
 
 `Settings.apply()` maps the presets to concrete features:
@@ -168,17 +300,3 @@ height 2 m). Doors sit outside the nav region, so paths run through doorways.
 Render scale (50–100%, FSR2), FOV, sensitivity, volume, VSync and the FPS
 counter are user settings, saved to `user://settings.cfg`. Lights use
 distance fade, and only about a dozen cast shadows.
-
-## Verification tooling
-
-`scripts/test/autopilot.gd` drives the real build through the normal player
-controller (scripted inputs and look direction, god mode):
-
-* `--autotest`: captures every area and runs AI combat exposure with
-  metrics, scripted engagement and kills, a core overload, then the full
-  objective chain (connect, upload, unlock, extract, COMPLETE) and menus.
-  Teleports and the one upload time skip are written to the log.
-* `--showcase`: robot and weapon close-ups, damage states.
-* `--video` with `--write-movie`: a 15 s scripted combat clip.
-* `--bench`: a 24 s fly-through with live AI per preset; reports average FPS,
-  p95/p99 frame time and 1% lows.

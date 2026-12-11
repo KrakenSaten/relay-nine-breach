@@ -55,6 +55,7 @@ func _ready() -> void:
 	# A reload must not leave anything pointing into the scene before it.
 	Game.player = null
 	Game.director = null
+	Game.state = Game.State.BRIEFING     # nothing is in play while loading
 	Game.set_meta("load_started_ms", Time.get_ticks_msec())
 	env = world_environment.environment
 	Settings.register(env, get_viewport())

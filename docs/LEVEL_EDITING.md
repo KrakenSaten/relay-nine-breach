@@ -88,6 +88,15 @@ node `Level.station("<id>")`, and `area/<id>` makes an `Area3D`
 
 The order of the children of `Cover` and `Spawns` is the order the game uses.
 
+Three things the game itself reads from a level (`GameRoot`), so that it
+needs to know no facility:
+
+| What | Where | Meaning |
+|---|---|---|
+| `ambience_loop`, `ambience_db` | properties of the level root | a looping sound heard everywhere, and its volume |
+| marker `fx/debris_field` | `Markers/FxDebrisField` | the volume in which debris particles land on floors and props: the marker is its centre, `data.size` its extent. Without it, the bounds of all rooms are used |
+| markers `dust/0`, `dust/1` … | `Markers/Dust*` | dust in the air of a large room: the marker is the centre, `data.size` the volume, `data.amount` the particle count |
+
 ## Rules the checks enforce
 
 * **No packed arrays on nodes.** Do not give a node's script a stored
