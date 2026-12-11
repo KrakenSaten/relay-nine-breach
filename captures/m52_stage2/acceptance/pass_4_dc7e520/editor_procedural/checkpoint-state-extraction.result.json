@@ -1,0 +1,80 @@
+{
+  "checks": [
+    {
+      "detail": "extraction",
+      "name": "phase A: checkpoint 'extraction' saved",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage extract",
+      "name": "restored from checkpoint 'extraction'",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_extraction_fingerprint.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'extraction': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_extraction_state.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'extraction': restored state holds what 0.5.1 restored (every reference line present; 17 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 6,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 50.0,
+    "degraded": false,
+    "export_build": false,
+    "frames": 1153,
+    "level_mode": "procedural",
+    "level_ready_ms": 1294.6,
+    "renderer": "vulkan",
+    "slow_frames": 2,
+    "slow_share": 0.0017,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2051.6,
+    "window": "1920x1080",
+    "worst_frame_ms": 152.1
+  },
+  "exit_code": 0,
+  "metrics": {
+    "component_state_lines": 375,
+    "lines_not_in_reference_checkpoint_extraction_fingerprint_lineage_diff": 13,
+    "lines_not_in_reference_checkpoint_extraction_state_lineage_diff": 17
+  },
+  "mode": "--autotest --level=procedural --rv_cpstate=extraction --lineage_dir=<work>/p4/validation/baseline/substation_9b/checkpoint_0_5_1",
+  "reason": "6 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 25.4
+}

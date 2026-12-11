@@ -1,0 +1,78 @@
+[   3.79] M4 MISSION TEST: scripted run with real interactions, god mode. Teleports between objectives are logged.
+[   5.85] start: stage=infiltrate D5=true D6=true D11=true bots=17 (dormant 2)
+[   5.85] console prompt before power: 'CONSOLE UNPOWERED - CLOSE BOTH MAIN BREAKERS (SWITCHGEAR HALL)'
+[   5.85] nav dock->console while sealed: gap=6.9 (blocked as intended)
+[   5.85]   CHECK ok: start: control wing sealed (D5, D6, D11 locked, no path to the console)
+[  10.86] TELEPORT player -> (3.6, 0.05, -11.75)
+[  14.47] LOCKDOWN: flag=true D5=false D6=false D11=false objective='LOCKDOWN RELEASED   |   MAIN POWER 0/2: SWITCHGEAR HALL'
+[  15.08]   navmesh rebake finished (waited 0.0 s)
+[  15.08] nav dock->console after release: len=56.4 gap=0.40 OK
+[  15.08]   CHECK ok: objective 01: lockdown released (flag set, D5/D6/D11 unlocked)
+[  15.08]   CHECK ok: objective 01: navmesh opens a path dock -> console  [gap 0.40 m]
+[  15.67] capture <work>/out/p4/exe_baked/m4mission/m4_01_lockdown_released.png
+[  15.67] TELEPORT player -> (41.0, 0.05, -3.35)
+[  15.69]   HITCH 607 ms
+[  18.14] BREAKER A: power=1 thrown=true
+[  18.14]   CHECK ok: objective 02: breaker A closed  [power=1]
+[  18.79] capture <work>/out/p4/exe_baked/m4mission/m4_02_breaker_a.png
+[  18.79] TELEPORT player -> (48.75, 4.25, -20.0)
+[  18.81]   HITCH 675 ms
+[  19.73]   HITCH 99 ms
+[  21.24] BREAKER B: power=2 stage=upload console powered=true objective='CONNECT THE OVERRIDE AT RELAY CONTROL'
+[  21.24]   CHECK ok: objective 02: main power restored, console powered, stage 'upload'  [power=2 stage=upload]
+[  22.75] checkpoint: objectives
+[  22.75]   CHECK ok: checkpoint 'objectives' saved  [objectives]
+[  22.75] TELEPORT player -> (27.0, 0.05, -35.6)
+[  25.78] UPLOAD: uploading=true state=HACK
+[  25.78]   CHECK ok: objective 03: upload started (state HACK)  [HACK]
+[  30.43] capture <work>/out/p4/exe_baked/m4mission/m4_03_upload_defend.png
+[  30.43] TIME SKIP: console progress forced to 0.98 to reach the complication
+[  30.45]   HITCH 679 ms
+[  31.38] COMPLICATION: stage=core state=CORE emergency=true alarms=6
+[  31.38]   CHECK ok: objective 03: upload complete -> complication (stage 'core', state CORE, emergency on)  [stage=core state=CORE]
+[  31.97] capture <work>/out/p4/exe_baked/m4mission/m4_04_complication_control.png
+[  31.99]   HITCH 608 ms
+[  32.90]   D3 locked=true reason='SEALED - RELAY COUNTERMEASURE'  d1 dormant=true d2 dormant=true  core defenders=[true, true, true]
+[  33.50]   navmesh rebake finished (waited 0.0 s)
+[  33.50] TELEPORT player -> (15.5, 0.05, -33.2)
+[  35.71]   blast door opened=true
+[  35.71]   CHECK ok: complication: D3 sealed and blast door open
+[  36.24] capture <work>/out/p4/exe_baked/m4mission/m4_05_blast_door_open.png
+[  36.24] nav servers->core: len=17.1 gap=0.40 OK
+[  36.24]   CHECK ok: complication: navmesh opens a path servers -> core  [gap 0.40 m]
+[  36.24] nav corridor->hall with D3 sealed: len=40.3 (detour expected, direct ~13 m)
+[  36.26]   HITCH 553 ms
+[  38.73] checkpoint: objectives
+[  38.73] TELEPORT player -> (16.3, 0.05, -41.2)
+[  40.15]   capacitor 0 dead=true caps=[true, false, false]
+[  40.15]   CHECK ok: core: capacitor stack 0 destroyed by gunfire
+[  40.15] TELEPORT player -> (24.0, 0.05, -44.3)
+[  45.11]   capacitor 1 dead=true caps=[true, true, false]
+[  45.11]   CHECK ok: core: capacitor stack 1 destroyed by gunfire
+[  45.11] TELEPORT player -> (26.6, 0.05, -58.2)
+[  46.50]   capacitor 2 dead=true caps=[true, true, true]
+[  46.50]   CHECK ok: core: capacitor stack 2 destroyed by gunfire
+[  47.52] capture <work>/out/p4/exe_baked/m4mission/m4_06_core_overload.png
+[  47.54]   HITCH 631 ms
+[  52.91] CORE DOWN: stage=extract state=EXTRACT hall lit=false dock lit=true lift panel active=true objective='EXTRACT: CALL FREIGHT LIFT 2 (DOCK)'
+[  52.91]   CHECK ok: core down: stage 'extract', state EXTRACT, lift panel active  [stage=extract state=EXTRACT]
+[  53.41] capture <work>/out/p4/exe_baked/m4mission/m4_07_core_dead.png
+[  53.43]   HITCH 521 ms
+[  56.91] checkpoint: relay core  alive units: ["c1", "d1", "d2", "g1", "g2", "g3", "h1", "h2", "h3", "h4", "k1", "k2", "k4", "o1", "o2", "p1", "p2", "s1", "s2", "u1", "x1", "x2", "x3"]
+[  56.91]   CHECK ok: checkpoint 'relay core' saved  [relay core]
+[  56.91] TELEPORT player -> (1.25, 0.05, 8.6)
+[  60.01] LIFT CALLED: stage=lift lift_t=24.3
+[  60.01]   CHECK ok: objective 04: lift called (stage 'lift', countdown running)  [stage=lift lift_t=24.3]
+[  65.39] capture <work>/out/p4/exe_baked/m4mission/m4_08_hold_the_dock.png
+[  65.40] TIME SKIP: lift countdown forced to 1 s
+[  65.42]   HITCH 402 ms
+[  66.62] LIFT ARRIVED: stage=board objective='BOARD FREIGHT LIFT 2'
+[  66.62]   CHECK ok: objective 04: lift arrived (stage 'board')  [stage=board]
+[  66.62] TELEPORT player -> (3.0, 0.1, 11.8)
+[  69.63] BOARDED: state=COMPLETE stage=done checkpoint cleared=true
+[  69.64]   CHECK ok: mission complete: state COMPLETE, stage 'done', checkpoint cleared  [state=COMPLETE stage=done]
+[  70.25] capture <work>/out/p4/exe_baked/m4mission/m4_09_extracted.png
+[  70.25] M4 MISSION TEST done. stats { "shots": 53, "hits": 11, "kills": 1, "head_hits": 2, "core_hits": 0, "core_kills": 0, "damage_taken": 0, "time": 0.0, "god_absorbed": 1202.77183460876 }, elapsed 67 s (includes time skips)
+[  70.25] ENVIRONMENT { "degraded": false, "frames": 7878, "slow_frames": 10, "slow_share": 0.0013, "avg_real_fps": 119.5, "worst_frame_ms": 679.1, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.2, "video_mem_mb": 2040.6, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 748.9 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --m4mission - 18 checks held
+VALIDATION checks: 18 recorded, 0 failed

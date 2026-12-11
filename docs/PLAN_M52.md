@@ -212,8 +212,8 @@ Acceptance:
 
 ### Stage 2: rooms and components become the source
 
-**Implemented, not yet accepted: there is no clean acceptance pass of the
-final code. See `docs/REPORT_M52_STAGE2.md`, sections 9a and 10.** Where the implementation departs
+**Done; see `docs/REPORT_M52_STAGE2.md` (acceptance pass 4, section 10).**
+Where the implementation departs
 from the outline below: the component scenes were produced by extending the
 conversion tool, not by a separate editor script; lamps became fixture scenes
 with a small `LightFixture` script; cover sources, garrison posts, room

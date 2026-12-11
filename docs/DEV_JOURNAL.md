@@ -23,6 +23,24 @@ holds the state of the work between them.
 
 ---
 
+## 2026-12-11 (2): stage 2 accepted
+
+* Load time, stage 1 against stage 2 in one session: exported 720 and
+  727 ms, editor 1256 and 1346 ms.
+* Editor screenshots taken from inside the editor (a temporary plugin saves
+  the editor window's own viewport; no screen capture):
+  `captures/m52_stage2/editor/`.
+* **Acceptance pass 4, `dc7e520`, fresh clone: 33/33 exported, 41/41 editor,
+  29/29 legacy level, no engine error, no session change.** Evidence in
+  `captures/m52_stage2/acceptance/pass_4_dc7e520/`.
+* Report, plan and evidence index updated; PR #4 marked ready for review.
+
+Next step: stage 3 on `m52-stage3-mission-data` (branched from the accepted
+stage 2 head). Code is written and parses; nothing has been run yet. First
+runs: `--rv_mission_def`, the mission fixture, `--m4mission`, then the
+references of the scene-based level have to be recorded again (the level
+gained 45 marker nodes) and the full regression set run.
+
 ## 2026-12-11 (1): stage 2 open defects
 
 State at start: `b4d0734`, clean, PR #4 draft; no clean acceptance pass.
