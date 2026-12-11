@@ -13,32 +13,36 @@ var _flicker := []
 var _end_t := -1.0
 
 
-## The facility as scenes (written by tools/level_baker.gd). `--level=baked`
-## loads it; the default, `--level=procedural`, builds it in code.
+## The facility: Godot scenes, edited in the editor. This is what the game loads.
 const BAKED_LEVEL := "res://scenes/levels/substation_9b/substation_9b.tscn"
-const LEVEL_BAKER := "res://tools/level_baker.gd"
+## Legacy tooling, present in the project but never in an export: the code
+## that originally built the facility (`--level=procedural`, for comparison
+## with the scenes) and the tool that wrote the scenes from it (`--bake-level`).
+const LEGACY_BUILDER := "res://tools/legacy_level/level_builder.gd"
+const LEVEL_BAKER := "res://tools/legacy_level/level_baker.gd"
 
 
 func _ready() -> void:
 	_setup_env()
 	var args := OS.get_cmdline_user_args()
-	var baking := "--bake-level" in args and ResourceLoader.exists(LEVEL_BAKER)
-	var mode := "procedural"
+	var legacy := ResourceLoader.exists(LEGACY_BUILDER)
+	var baking := "--bake-level" in args and legacy and ResourceLoader.exists(LEVEL_BAKER)
+	var mode := "baked"
 	for a in args:
 		if a.begins_with("--level="):
 			mode = a.get_slice("=", 1)
+	if (mode == "procedural" or "--bake-level" in args) and not legacy:
+		push_error("the legacy level builder is not part of this build; only the scene-based level can be loaded")
+		get_tree().quit(3)
+		return
 	var t0 := Time.get_ticks_usec()
-	if mode == "baked" and not baking:
-		if not ResourceLoader.exists(BAKED_LEVEL):
-			push_error("--level=baked: %s does not exist" % BAKED_LEVEL)
-			get_tree().quit(3)
-			return
-		level = (load(BAKED_LEVEL) as PackedScene).instantiate()
-	else:
+	if mode == "procedural" or baking:
 		mode = "procedural"
-		var builder := LevelBuilder.new()
-		builder.reference_build = baking
-		level = builder
+		level = load(LEGACY_BUILDER).new()
+		level.set("reference_build", baking)
+	else:
+		mode = "baked"
+		level = (load(BAKED_LEVEL) as PackedScene).instantiate()
 	level.name = "Level"
 	add_child(level)
 	level.build()
@@ -47,7 +51,7 @@ func _ready() -> void:
 	if baking:
 		# Developer tool, not part of play: write the level out as scenes and quit.
 		var baker = load(LEVEL_BAKER).new()
-		var code: int = baker.bake(level as LevelBuilder, BAKED_LEVEL)
+		var code: int = baker.bake(level, BAKED_LEVEL)
 		get_tree().quit(code)
 		return
 	mission = Mission.new()

@@ -1,0 +1,3 @@
+terminal Dynamic/TerminalDesk: title 'SEC LOG' -> 'DUTY ROSTER', lines replaced
+lamp Fixtures/TrofferLight: rotated 28 degrees about Z
+prop Static/server_rack and its collider: moved by (0.0, 0.0, 1.2)

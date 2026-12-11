@@ -2,10 +2,23 @@ extends StaticBody3D
 ## Wall breaker panel. Shoot it or switch it off to black out its room:
 ## robots' sight range drops sharply in the dark (room-clearing opportunity).
 
+## The room (a RoomVolume's room_name) this panel switches.
 @export var room := ""
 var hp := 50.0
 var dead := false
 @export var led: MeshInstance3D
+## The plate above the panel; shows the room name.
+@export var label: Label3D
+
+
+func _ready() -> void:
+	refresh()
+
+
+## Show what the properties say (the room name on the plate).
+func refresh() -> void:
+	if label:
+		label.text = "BREAKER " + room.to_upper()
 
 
 func get_prompt(_p: Node) -> String:

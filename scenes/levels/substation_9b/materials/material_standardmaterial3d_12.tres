@@ -1,15 +1,21 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="1_ftbgh"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_unsyo"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/albedo.jpg" id="1_unsyo"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/normal.jpg" id="2_7oyrs"]
+[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/arm.jpg" id="3_02tex"]
 
 [resource]
-albedo_color = Color(0.5, 0.39, 0.26, 1)
-roughness = 1.148
-roughness_texture = ExtResource("2_unsyo")
+albedo_color = Color(0.306, 0.378, 0.27, 1.8)
+metallic = 0.3
+roughness = 0.62
+roughness_texture = ExtResource("3_02tex")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_scale = 0.5
-normal_texture = ExtResource("1_ftbgh")
-uv1_scale = Vector3(2, 2, 2)
+normal_scale = 0.6
+normal_texture = ExtResource("2_7oyrs")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = ExtResource("1_unsyo")
+detail_normal = ExtResource("2_7oyrs")
+uv1_scale = Vector3(0.8, 0.8, 0.8)
 uv1_triplanar = true

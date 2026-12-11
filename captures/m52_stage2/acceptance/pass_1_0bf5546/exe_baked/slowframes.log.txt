@@ -1,0 +1,13 @@
+[   3.55] SLOW-FRAME TEST: 150 ms added to every frame during live combat (god mode)
+[   3.69] TELEPORT player -> (13.2, 0.05, -2.6)
+[  74.06]   slow spell: 40 game-seconds, real 5.8 FPS average, 100 % of frames past the engine cap, 24 attack wind-ups seen, 238 hit reactions applied, 5 units in combat at the end
+[  76.91]   CHECK ok: precondition: frames really were slower than the engine cap  [100 % of spell frames]
+[  76.91]   CHECK ok: precondition: robots attacked during the slow spell (stiffest springs exercised)  [24 wind-ups]
+[  76.91]   CHECK ok: precondition: robots took hit reactions during the slow spell  [238 hit reactions]
+[  76.91]   CHECK ok: renderer reported no non-finite transforms during or after the slow spell  [0 errors]
+[  76.91]   CHECK ok: every robot bone transform is finite after pacing recovers  [0 non-finite bones]
+[  76.91]   CHECK ok: no robot needed its non-finite recovery path  [0 resets]
+[  76.91] SLOW-FRAME TEST done
+[  76.91] ENVIRONMENT { "degraded": true, "frames": 788, "slow_frames": 402, "slow_share": 0.5102, "avg_real_fps": 10.7, "worst_frame_ms": 187.5, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.2, "video_mem_mb": 2045.9, "version": "0.5.1", "export_build": true, "level_mode": "baked", "level_ready_ms": 716.5 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --rv_slowframes - 6 checks held; machine was degraded (51 % of frames slower than 68 ms, 10.7 real FPS), timing-related observations are not representative
+VALIDATION checks: 6 recorded, 0 failed

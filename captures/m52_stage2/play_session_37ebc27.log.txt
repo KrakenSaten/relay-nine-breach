@@ -1,0 +1,401 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.359 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) B580 Graphics
+
+ERROR: The axis Vector3 (0.0, 0.999494, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+ERROR: The axis Vector3 (0.0, 0.999494, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+ERROR: The axis Vector3 (0.0, 0.999494, 0.0) must be normalized.
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+       [0] _steer (res://scripts/ai/teslabot.gd:1084)
+       [1] _physics_process (res://scripts/ai/teslabot.gd:772)
+   at: set_axis_angle (core/math/basis.cpp:844)
+   GDScript backtrace (most recent call first):
+[... the same error and backtrace, 2373 times in total ...]

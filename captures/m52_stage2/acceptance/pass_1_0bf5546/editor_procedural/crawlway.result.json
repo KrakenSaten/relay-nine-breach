@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "detail": "4.9 s, longest stall 0.0 s",
+      "name": "crawlway leg: dock mouth -> corner (E-W leg)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "2.7 s, longest stall 0.0 s",
+      "name": "crawlway leg: corner -> pump mouth (N-S leg)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "2.6 s, longest stall 0.0 s",
+      "name": "crawlway leg: pump mouth -> corner (reverse)",
+      "ok": true,
+      "timing_sensitive": true
+    },
+    {
+      "detail": "4.7 s, longest stall 0.0 s",
+      "name": "crawlway leg: corner -> dock mouth (reverse)",
+      "ok": true,
+      "timing_sensitive": true
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 4,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 223.5,
+    "degraded": false,
+    "export_build": false,
+    "frames": 4231,
+    "level_mode": "procedural",
+    "level_ready_ms": 1494.0,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1783.6,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2034.7,
+    "window": "1920x1080",
+    "worst_frame_ms": 61.5
+  },
+  "exit_code": 0,
+  "metrics": {},
+  "mode": "--autotest --level=procedural --rv_crawl",
+  "reason": "4 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 19.1
+}

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ism1asrfuxei"]
+
+[ext_resource type="Script" uid="uid://c1u2wqw27swb7" path="res://scripts/level/components/light_fixture.gd" id="1_i2inf"]
+[ext_resource type="ArrayMesh" uid="uid://chp12fk0lm8wi" path="res://assets/models/meshes/env_kit/env_kit_light_panel.res" id="2_shabb"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_f2f7ffff_0_00_0_30_d9ebffff_5_00.tres" id="3_4aj3t"]
+[ext_resource type="ArrayMesh" uid="uid://degph7oyaa3g5" path="res://assets/models/meshes/env_kit/env_kit_troffer_body.res" id="4_toogh"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_2.tres" id="5_si7iq"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="6_1rh4f"]
+
+[node name="TrofferLight" type="Node3D" unique_id=782402112]
+script = ExtResource("1_i2inf")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1300830812 groups=["room_switched"]]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+light_color = Color(0.82, 0.9, 1, 1)
+light_energy = 6.0
+light_volumetric_fog_energy = 1.4
+light_size = 0.15
+shadow_enabled = true
+shadow_blur = 1.5
+distance_fade_enabled = true
+spot_range = 6.5
+spot_angle = 78.0
+spot_angle_attenuation = 0.8
+
+[node name="Housing" type="Node3D" parent="." unique_id=61627147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07999992, 0)
+
+[node name="light_panel" type="MeshInstance3D" parent="Housing" unique_id=1939847764 groups=["room_switched"]]
+cast_shadow = 0
+mesh = ExtResource("2_shabb")
+surface_material_override/0 = ExtResource("3_4aj3t")
+
+[node name="troffer_body" type="MeshInstance3D" parent="Housing" unique_id=2095439046]
+cast_shadow = 0
+mesh = ExtResource("4_toogh")
+surface_material_override/0 = ExtResource("5_si7iq")
+surface_material_override/1 = ExtResource("6_1rh4f")

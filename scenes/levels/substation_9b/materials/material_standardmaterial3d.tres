@@ -1,13 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/albedo.jpg" id="1_5s6qr"]
-[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/normal.jpg" id="2_d3o6u"]
-[ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/arm.jpg" id="3_h4rsd"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/albedo.jpg" id="1_5s6qr"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/normal.jpg" id="2_d3o6u"]
+[ext_resource type="Texture2D" path="res://assets/textures/metal_plate_02/arm.jpg" id="3_h4rsd"]
 
 [resource]
-albedo_color = Color(0.306, 0.378, 0.27, 1.8)
-metallic = 0.3
-roughness = 0.62
+albedo_color = Color(0.23399998, 0.252, 0.27, 1.8)
+metallic = 0.4
+roughness = 0.55
 roughness_texture = ExtResource("3_h4rsd")
 roughness_texture_channel = 1
 normal_enabled = true
@@ -17,5 +17,4 @@ detail_enabled = true
 detail_blend_mode = 3
 detail_albedo = ExtResource("1_5s6qr")
 detail_normal = ExtResource("2_d3o6u")
-uv1_scale = Vector3(0.8, 0.8, 0.8)
 uv1_triplanar = true

@@ -4,13 +4,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_mr8in"]
 
 [resource]
-albedo_color = Color(0.07, 0.075, 0.08, 1)
-metallic = 0.85
-roughness = 0.588
+albedo_color = Color(0.5, 0.39, 0.26, 1)
+roughness = 1.148
 roughness_texture = ExtResource("2_mr8in")
 roughness_texture_channel = 1
 normal_enabled = true
 normal_scale = 0.5
 normal_texture = ExtResource("1_8oc4i")
-uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_scale = Vector3(2, 2, 2)
 uv1_triplanar = true

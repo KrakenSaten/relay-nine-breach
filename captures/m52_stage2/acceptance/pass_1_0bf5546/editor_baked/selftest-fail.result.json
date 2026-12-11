@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "detail": "expected: this run must exit 1",
+      "name": "self-test: a deliberately unmet required condition",
+      "ok": false,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 1,
+  "checks_total": 1,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 17.1,
+    "degraded": false,
+    "export_build": false,
+    "frames": 1,
+    "level_mode": "baked",
+    "level_ready_ms": 1319.7,
+    "renderer": "vulkan",
+    "slow_frames": 0,
+    "slow_share": 0.0,
+    "texture_mem_mb": 1240.3,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 1437.3,
+    "window": "1920x1080",
+    "worst_frame_ms": 58.3
+  },
+  "exit_code": 1,
+  "metrics": {},
+  "mode": "--autotest --rv_selftest=fail",
+  "reason": "1 timing-independent check(s) failed",
+  "verdict": "FAIL",
+  "wall_seconds": 0.2
+}

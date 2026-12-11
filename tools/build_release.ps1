@@ -63,6 +63,10 @@ if ($python) {
     if ($LASTEXITCODE -ne 0) { Fail 'texture import settings do not follow the policy (run tools/texture_import_policy.py).' }
     & $python.Source -I (Join-Path $root 'tools\build_credits.py') --check
     if ($LASTEXITCODE -ne 0) { Fail 'legal/THIRD_PARTY_ASSETS.txt is stale (run tools/build_credits.py).' }
+    # The export leaves out files the game cannot reach. It must not leave out one it can.
+    & $python.Source -I (Join-Path $root 'tools\export_audit\export_audit.py') --godot $godot
+    if ($LASTEXITCODE -eq 1) { Fail 'the export filter excludes something the game can reach (see the audit output above).' }
+    if ($LASTEXITCODE -ne 0) { Write-Host 'WARNING: the export audit could not run.' }
 } else {
     Write-Host 'WARNING: Python not found; texture policy and asset notice were not re-checked.'
 }

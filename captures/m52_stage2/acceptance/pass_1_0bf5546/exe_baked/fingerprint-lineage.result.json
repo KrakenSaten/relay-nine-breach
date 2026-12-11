@@ -1,0 +1,108 @@
+{
+  "checks": [
+    {
+      "detail": "reference 670.0, now 847.0",
+      "name": "structural line census 'Level|Node3D' differs by exactly 177",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 0.0, now 28.0",
+      "name": "structural line census 'Level|Marker3D' differs by exactly 28",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "fingerprint holds everything the reference has (every reference line present; 13 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 3,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 7.8,
+    "degraded": false,
+    "export_build": true,
+    "frames": 4,
+    "level_mode": "baked",
+    "level_ready_ms": 734.0,
+    "renderer": "vulkan",
+    "slow_frames": 2,
+    "slow_share": 0.5,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2033.1,
+    "window": "1920x1080",
+    "worst_frame_ms": 408.2
+  },
+  "exit_code": 0,
+  "metrics": {
+    "fingerprint_sections": {
+      "audio": 9,
+      "census": 17,
+      "colliders": 340,
+      "cover": 327,
+      "decals": 31,
+      "doors": 12,
+      "environment": 98,
+      "interactables": 37,
+      "labels": 100,
+      "lights": 97,
+      "markers": 22,
+      "materials": 118,
+      "meshes": 1634,
+      "mission_spawns": 29,
+      "multimeshes": 1,
+      "navigation": 16,
+      "particles": 6,
+      "probes": 13,
+      "reverb": 13,
+      "rooms": 13
+    },
+    "fingerprint_sha256": "68f7eba3ceaa20f1bf7f2452215b06dd1a98d49e3d8c0654e4511bf2be47eb13",
+    "fingerprint_structural": [
+      {
+        "expected_delta": 177.0,
+        "key": "Level|Node3D",
+        "now": 847.0,
+        "reference": 670.0,
+        "section": "census"
+      },
+      {
+        "expected_delta": 28.0,
+        "key": "Level|Marker3D",
+        "now": 28.0,
+        "reference": 0.0,
+        "section": "census"
+      }
+    ],
+    "lines_not_in_reference_fingerprint_lineage_diff": 13,
+    "resource_sharing": {
+      "distinct_material_contents": 117,
+      "distinct_materials": 122,
+      "distinct_meshes": 683,
+      "distinct_shapes": 251,
+      "materials_inside_model_mesh_files": 0,
+      "mesh_instances": 1634,
+      "their_distinct_contents": 0
+    }
+  },
+  "mode": "--autotest --rv_fingerprint --reference_is_subset --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table",
+  "reason": "3 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 0.7
+}

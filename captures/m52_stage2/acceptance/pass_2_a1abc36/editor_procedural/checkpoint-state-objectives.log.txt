@@ -1,0 +1,11 @@
+[  12.40] CHECKPOINT STATE 'objectives' phase B: restored level
+[  12.78]   CHECK ok: restored from checkpoint 'objectives'  [stage upload]
+[  12.92]   375 state lines
+[  12.92]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_objectives_fingerprint.txt)  [<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  12.93]   CHECK ok: checkpoint 'objectives': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)  [0 reference lines missing or changed]
+[  12.93]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_objectives_state.txt)  [<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  12.94]   CHECK ok: checkpoint 'objectives': restored state holds what 0.5.1 restored (every reference line present; 17 lines the reference does not have)  [0 reference lines missing or changed]
+[  12.94] CHECKPOINT STATE done
+[  12.94] ENVIRONMENT { "degraded": false, "frames": 315, "slow_frames": 2, "slow_share": 0.0063, "avg_real_fps": 66.1, "worst_frame_ms": 219.4, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2035.1, "version": "0.5.1", "export_build": false, "level_mode": "procedural", "level_ready_ms": 1364.5 }
+VALIDATION RESULT: PASS (exit 0) mode=--autotest --level=procedural --rv_cpstate=objectives --lineage_dir=<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1 - 6 checks held
+VALIDATION checks: 6 recorded, 0 failed

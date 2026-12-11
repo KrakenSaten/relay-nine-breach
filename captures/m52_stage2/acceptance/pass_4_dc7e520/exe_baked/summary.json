@@ -1,0 +1,299 @@
+[
+    {
+        "Run":  "stability",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "14 checks held"
+    },
+    {
+        "Run":  "mouse",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "3 checks held"
+    },
+    {
+        "Run":  "legal",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    },
+    {
+        "Run":  "selftest-pass",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 checks held"
+    },
+    {
+        "Run":  "selftest-fail",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "selftest-env",
+        "Exit":  2,
+        "Verdict":  "INVALID",
+        "Expected":  "2 INVALID",
+        "Machine":  "degraded",
+        "Result":  "as expected",
+        "Reason":  "1 timing-dependent check(s) failed while the machine was degraded (forced by the harness self-test); rerun on a healthy machine"
+    },
+    {
+        "Run":  "selftest-incomplete",
+        "Exit":  3,
+        "Verdict":  "INCOMPLETE",
+        "Expected":  "3 INCOMPLETE",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "run started; no verdict yet"
+    },
+    {
+        "Run":  "slowframes",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "degraded",
+        "Result":  "as expected",
+        "Reason":  "6 checks held; machine was degraded (56 % of frames slower than 68 ms, 9.8 real FPS), timing-related observations are not representative"
+    },
+    {
+        "Run":  "m4mission",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "18 checks held"
+    },
+    {
+        "Run":  "fingerprint-comparer",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "9 checks held"
+    },
+    {
+        "Run":  "component-state",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 checks held"
+    },
+    {
+        "Run":  "fingerprint-1",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "21 checks held"
+    },
+    {
+        "Run":  "fingerprint-2",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "21 checks held"
+    },
+    {
+        "Run":  "golden-1",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "18 checks held"
+    },
+    {
+        "Run":  "golden-2",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "18 checks held"
+    },
+    {
+        "Run":  "fingerprint-lineage",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "3 checks held"
+    },
+    {
+        "Run":  "golden-lineage",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "16 checks held"
+    },
+    {
+        "Run":  "checkpoint-state-objectives",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "12 checks held"
+    },
+    {
+        "Run":  "checkpoint-state-relay_core",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "12 checks held"
+    },
+    {
+        "Run":  "checkpoint-state-extraction",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "12 checks held"
+    },
+    {
+        "Run":  "detect-fingerprint-prop_shift",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-fingerprint-mesh_hide",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-fingerprint-light_dim",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-fingerprint-collider_shift",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-golden-prop_shift",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-golden-mesh_hide",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "detect-golden-light_dim",
+        "Exit":  1,
+        "Verdict":  "FAIL",
+        "Expected":  "1 FAIL",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "3 timing-independent check(s) failed"
+    },
+    {
+        "Run":  "navigation",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "15 checks held"
+    },
+    {
+        "Run":  "checkpoint",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "9 checks held"
+    },
+    {
+        "Run":  "checkpoint-ammo",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    },
+    {
+        "Run":  "checkpoint-extraction",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    },
+    {
+        "Run":  "doors",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "1 checks held"
+    },
+    {
+        "Run":  "crawlway",
+        "Exit":  0,
+        "Verdict":  "PASS",
+        "Expected":  "0 PASS",
+        "Machine":  "healthy",
+        "Result":  "as expected",
+        "Reason":  "4 checks held"
+    }
+]

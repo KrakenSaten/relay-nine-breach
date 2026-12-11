@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cagatfv37hhqu"]
+
+[ext_resource type="Script" uid="uid://dta7jgbuf8gwr" path="res://scripts/level/armory.gd" id="1_n5yga"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jf4ou"]
+size = Vector3(0.9, 0.9, 1.3)
+
+[node name="ArmoryCase" type="StaticBody3D" unique_id=1232027578]
+script = ExtResource("1_n5yga")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=267935702]
+shape = SubResource("BoxShape3D_jf4ou")

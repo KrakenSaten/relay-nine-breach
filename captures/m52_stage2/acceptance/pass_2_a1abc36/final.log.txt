@@ -1,0 +1,25 @@
+import: errors=0 uidwarn=0 tree=0
+build validation exit=0
+exe baked exit=1
+editor baked exit=1
+editor procedural exit=1
+exe baked 1 [   3.69]   before the capture profile: 1 frames drawn, 3687 ms since start, level 'baked' ready in 719 ms
+editor baked 1 [   5.96]   before the capture profile: 1 frames drawn, 5961 ms since start, level 'baked' ready in 1510 ms
+editor procedural 1 [   5.87]   before the capture profile: 1 frames drawn, 5869 ms since start, level 'procedural' ready in 1588 ms
+exe baked 2 [   3.69]   before the capture profile: 1 frames drawn, 3691 ms since start, level 'baked' ready in 755 ms
+editor baked 2 [   5.71]   before the capture profile: 1 frames drawn, 5708 ms since start, level 'baked' ready in 1366 ms
+editor procedural 2 [   5.93]   before the capture profile: 1 frames drawn, 5928 ms since start, level 'procedural' ready in 1652 ms
+exe baked 3 [   3.77]   before the capture profile: 1 frames drawn, 3767 ms since start, level 'baked' ready in 743 ms
+editor baked 3 [   5.61]   before the capture profile: 1 frames drawn, 5613 ms since start, level 'baked' ready in 1360 ms
+editor procedural 3 [   5.85]   before the capture profile: 1 frames drawn, 5849 ms since start, level 'procedural' ready in 1586 ms
+exe baked 4 [   3.63]   before the capture profile: 2 frames drawn, 3633 ms since start, level 'baked' ready in 720 ms
+editor baked 4 [   5.62]   before the capture profile: 1 frames drawn, 5622 ms since start, level 'baked' ready in 1392 ms
+editor procedural 4 [   5.84]   before the capture profile: 1 frames drawn, 5843 ms since start, level 'procedural' ready in 1602 ms
+exe baked 5 [   3.70]   before the capture profile: 1 frames drawn, 3696 ms since start, level 'baked' ready in 749 ms
+editor baked 5 [   5.70]   before the capture profile: 1 frames drawn, 5697 ms since start, level 'baked' ready in 1370 ms
+editor procedural 5 [   5.72]   before the capture profile: 1 frames drawn, 5724 ms since start, level 'procedural' ready in 1565 ms
+tree: 0 change(s); head a1abc36
+build release exit=0
+535497520 dist/BREACH_0.5.1/Breach.exe
+535696152 dist_validation/Breach_validation.exe
+tree after: 0

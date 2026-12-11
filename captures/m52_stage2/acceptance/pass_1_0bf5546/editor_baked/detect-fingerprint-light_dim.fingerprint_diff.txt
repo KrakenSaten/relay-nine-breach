@@ -1,0 +1,3 @@
+## lights: baseline 97 entries, candidate 97; 1 only in baseline, 1 only in candidate
+- Level|OmniLight3D|room=dock|shadow=false|vis=true|flicker=false|bfd1ffff|bake2	8.000,2.500,7.000,0.000,0.000,0.000,0.800,1.000,1.000,0.500,35.000,8.000,12.000,1.400
++ Level|OmniLight3D|room=dock|shadow=false|vis=true|flicker=false|bfd1ffff|bake2	8.000,2.500,7.000,0.000,0.000,0.000,0.640,1.000,1.000,0.500,35.000,8.000,12.000,1.400

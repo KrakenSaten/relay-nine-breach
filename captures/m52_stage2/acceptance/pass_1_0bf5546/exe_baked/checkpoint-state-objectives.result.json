@@ -1,0 +1,139 @@
+{
+  "checks": [
+    {
+      "detail": "objectives",
+      "name": "phase A: checkpoint 'objectives' saved",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "stage upload",
+      "name": "restored from checkpoint 'objectives'",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint",
+      "name": "checkpoint reference exists (checkpoint_objectives_fingerprint.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "2973 lines",
+      "name": "checkpoint 'objectives': restored fingerprint matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_objectives_fingerprint.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 670.0, now 847.0",
+      "name": "structural line census 'Level|Node3D' differs by exactly 177",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "reference 0.0, now 28.0",
+      "name": "structural line census 'Level|Marker3D' differs by exactly 28",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'objectives': restored fingerprint holds what 0.5.1 restored (every reference line present; 13 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint",
+      "name": "checkpoint reference exists (checkpoint_objectives_state.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "629 lines",
+      "name": "checkpoint 'objectives': restored state matches the reference",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1",
+      "name": "0.5.1 checkpoint reference exists (checkpoint_objectives_state.txt)",
+      "ok": true,
+      "timing_sensitive": false
+    },
+    {
+      "detail": "0 reference lines missing or changed",
+      "name": "checkpoint 'objectives': restored state holds what 0.5.1 restored (every reference line present; 268 lines the reference does not have)",
+      "ok": true,
+      "timing_sensitive": false
+    }
+  ],
+  "checks_failed": 0,
+  "checks_total": 12,
+  "engine_errors": {
+    "non_finite": 0,
+    "other": 0,
+    "samples": [],
+    "script": 0
+  },
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "avg_real_fps": 83.7,
+    "degraded": false,
+    "export_build": true,
+    "frames": 406,
+    "level_mode": "baked",
+    "level_ready_ms": 919.7,
+    "renderer": "vulkan",
+    "slow_frames": 2,
+    "slow_share": 0.0049,
+    "texture_mem_mb": 1784.0,
+    "thresholds": {
+      "max_slow_share": 0.2,
+      "min_avg_fps": 20.0,
+      "slow_frame_ms": 68.0
+    },
+    "version": "0.5.1",
+    "video_mem_mb": 2034.5,
+    "window": "1920x1080",
+    "worst_frame_ms": 226.2
+  },
+  "exit_code": 0,
+  "metrics": {
+    "component_state_lines": 626,
+    "fingerprint_structural": [
+      {
+        "expected_delta": 177.0,
+        "key": "Level|Node3D",
+        "now": 847.0,
+        "reference": 670.0,
+        "section": "census"
+      },
+      {
+        "expected_delta": 28.0,
+        "key": "Level|Marker3D",
+        "now": 28.0,
+        "reference": 0.0,
+        "section": "census"
+      }
+    ],
+    "lines_not_in_reference_checkpoint_objectives_fingerprint_lineage_diff": 13,
+    "lines_not_in_reference_checkpoint_objectives_state_lineage_diff": 268,
+    "lines_not_judged": [
+      {
+        "key": "level|Node3D|0.000,0.000,0.000|var bed_table",
+        "same": false,
+        "section": "state"
+      }
+    ]
+  },
+  "mode": "--autotest --rv_cpstate=objectives --baseline_dir=<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint --lineage_dir=<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1 --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table",
+  "reason": "12 checks held",
+  "verdict": "PASS",
+  "wall_seconds": 6.6
+}

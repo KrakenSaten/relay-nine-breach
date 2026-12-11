@@ -61,31 +61,22 @@ $godot = .\Play_BREACH.cmd --find-godot
 Force a graphics preset with `.\Play_BREACH.cmd --quality=0` (Low) through `3`
 (Ultra), or set it in Settings. To edit, open `project.godot` in the Godot 4.7.2 editor.
 
-## The level: code or scenes
+## The level
 
-The facility exists in two equivalent forms:
+Substation 9-B is a set of Godot scenes: `scenes/levels/substation_9b/`
+(the level and its 13 rooms) and `scenes/components/` (doors, terminals,
+panels, lamps and the other reusable objects). Open
+`scenes/levels/substation_9b/substation_9b.tscn` in the Godot editor to see
+and edit the facility. How to work with it: [docs/LEVEL_EDITING.md](docs/LEVEL_EDITING.md).
 
-* `--level=procedural` (default): built in code by `scripts/level/level_builder.gd`.
-* `--level=baked`: loaded from `scenes/levels/substation_9b/substation_9b.tscn`
-  and its 13 room scenes. Open that scene in the Godot editor to see and edit
-  the facility.
-
-```powershell
-.\Play_BREACH.cmd --level=baked
-```
-
-The scenes are written from the code-built level by the bake tool (needs a
-window, so not `--headless`):
-
-```powershell
-$godot = powershell -ExecutionPolicy Bypass -File toolsind_godot.ps1 -Console
-& $godot --path . -- --bake-level
-```
+The code that originally built the level lives on under `tools/legacy_level/`
+as a reference. It is not part of an export. From the editor,
+`--level=procedural` builds the level with it, for comparison with the scenes.
 
 Meshes and materials of the level's model files live in
 `assets/models/meshes/` and `assets/models/materials/`. The importer writes
 them (set up by `tools/glb_external_resources.gd`); they are part of the
-project and are stored in Git. See [docs/REPORT_M52_STAGE1.md](docs/REPORT_M52_STAGE1.md).
+project and are stored in Git.
 
 ## Build (Windows export)
 
@@ -113,7 +104,7 @@ exits non-zero unless every run ends as expected. Each run reports PASS, FAIL
 (application), INVALID (machine too slow to judge) or INCOMPLETE; only PASS
 counts. Add `-Exe <path>` to check an exported validation build.
 
-`-Set regression` (about 25 minutes; add `-Level baked` for the scene-based level) adds the level safety net: the level
+`-Set regression` (about 35 minutes) adds the level safety net: the level
 fingerprint and fixed-pose captures compared with `validation/baseline/`, runs
 with a deliberate change that must be caught, and the navigation, checkpoint,
 door and crawlway tests. See [validation/README.md](validation/README.md).
@@ -138,6 +129,8 @@ door and crawlway tests. See [validation/README.md](validation/README.md).
 * [docs/REPORT_M51.md](docs/REPORT_M51.md): M5.1 foundation and stability; [docs/PLAN_M52.md](docs/PLAN_M52.md): scene and mission-data migration plan
 * [docs/REPORT_M52_STAGE0.md](docs/REPORT_M52_STAGE0.md): M5.2 stage 0, the level fingerprint and reference captures
 * [docs/REPORT_M52_STAGE1.md](docs/REPORT_M52_STAGE1.md): M5.2 stage 1, the facility as Godot scenes
+* [docs/REPORT_M52_STAGE2.md](docs/REPORT_M52_STAGE2.md): M5.2 stage 2, the scenes as the source of the level; component scenes
+* [docs/LEVEL_EDITING.md](docs/LEVEL_EDITING.md): how to edit the level in the Godot editor
 * [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): systems and design as of the first vertical slice (partly out of date, see its header)
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes

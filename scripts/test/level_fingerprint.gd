@@ -11,8 +11,8 @@ extends RefCounted
 ## exactly what moved.
 ##
 ## Sections: environment, rooms, colliders, meshes, multimeshes, materials,
-## lights, probes, doors, interactables, labels, decals, audio, particles,
-## markers, mission_spawns, cover, navigation, census.
+## lights, probes, doors, interactables, labels, decals, audio, reverb,
+## particles, markers, mission_spawns, cover, navigation, census.
 
 const FORMAT := 2
 const STEP := 0.001
@@ -274,6 +274,12 @@ func _node(n: Node, scope: String) -> void:
 		# continuous emitters only: dust volumes and level effects, not pooled one-shots
 		var gp: GPUParticles3D = n
 		_add("particles", "%s|emitter|n%d" % [scope, gp.amount], v3(gp.global_position) + aabb6(gp.visibility_aabb) + [gp.lifetime])
+	if in_level and n is Area3D and (n as Area3D).reverb_bus_enabled:
+		# Added in M5.2 stage 2: the editor cannot keep a reverb zone's bus name
+		# across a save (the buses exist only while the game runs), and no
+		# section recorded it.
+		var rz: Area3D = n
+		_add("reverb", "%s|bus=%s" % [scope, rz.reverb_bus_name], v3(rz.global_position) + [rz.reverb_bus_amount, rz.reverb_bus_uniformity])
 	if in_level and n.has_method("get_prompt") and n is Node3D:
 		var groups := PackedStringArray()
 		for g in n.get_groups():

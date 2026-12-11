@@ -1,0 +1,35 @@
+{
+  "environment": {
+    "adapter": "Intel(R) Arc(TM) B580 Graphics",
+    "api_version": "1.4.335",
+    "capture_size": "1920x1080",
+    "engine": "4.7.2",
+    "renderer": "vulkan",
+    "window_mode": 0
+  },
+  "format": 1,
+  "game_version": "0.5.1",
+  "level_seed": 9,
+  "poses": [
+    "g01_dock",
+    "g02_dock_crawl_mouth",
+    "g03_corridor",
+    "g04_office",
+    "g05_passage_to_hall",
+    "g06_hall_deep",
+    "g07_servers",
+    "g08_control",
+    "g09_pump_from_gallery",
+    "g10_pump_floor",
+    "g11_tunnel",
+    "g12_crawlway",
+    "g13_switchgear_from_gallery",
+    "g14_switchgear_aisle",
+    "g15_blast_door",
+    "g16_antechamber",
+    "g17_core_from_entry",
+    "g18_core_corner"
+  ],
+  "settle_frames": 150,
+  "stored_size": "960x540"
+}

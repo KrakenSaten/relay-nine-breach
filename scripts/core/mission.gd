@@ -70,12 +70,7 @@ func setup(m: Node, lvl: Level) -> void:
 	ex.lift_panel.done.connect(_on_lift_called)
 	restoring = Game.checkpoint.get("pending", false)
 	if restoring:
-		_apply_world(Game.checkpoint.flags)
-		var cs: Array = Game.checkpoint.get("caches", [])
-		for i in mini(cs.size(), ex.caches.size()):
-			ex.caches[i].rifle = cs[i][0]
-			ex.caches[i].pistol = cs[i][1]
-			ex.caches[i].refresh()
+		_apply_world(Game.checkpoint)
 
 
 # ------------------------------------------------------------------ encounters
@@ -600,36 +595,32 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"loadout": p.loadout.duplicate(), "bots": bl, "stats": Game.stats.duplicate(), "elapsed": Game.elapsed(),
 		"state": Game.state, "pending": false,
 		"ammo": p.weapons.map(func(w): return [w.ammo, w.reserve]),
-		"caches": ex.caches.map(func(c): return [c.rifle, c.pistol])}
+		"components": level.save_components()}
 	Game.say("CHECKPOINT - " + cp_name.to_upper(), 2.0)
 
 
 ## World state that must exist before the navmesh bake (doors, blast door, lights).
-func _apply_world(f: Dictionary) -> void:
-	flags = f.duplicate(true)
+##
+## Each object of the level restores itself from what it saved (doors, the
+## lockdown panel, breakers, the console, the blast door, capacitor stacks,
+## ammunition caches: Level.load_components). What is left here belongs to no
+## single object: navigation blockers, the lockdown display, the D3 leaf
+## position, and the lighting states of the complication and the dead core.
+func _apply_world(cp: Dictionary) -> void:
+	flags = cp.flags.duplicate(true)
+	level.load_components(cp.get("components", {}))
 	if flags.lockdown:
 		ex.set_lockdown_released()
-		ex.lockdown_panel._done = true
 		for id in ["D5", "D6", "D11"]:
-			level.doors[id].set_locked(false)
 			level.nav_unblock_door(id)
-	for i in flags.power:
-		ex.breakers[i].throw_now(true)
-	if flags.lockdown and flags.power >= 2:
-		level.console.powered = true
-	if flags.upload:
-		level.console.done = true
-		level.console.progress = 1.0
-		if level.console.screen_light:
-			level.console.screen_light.light_color = Color(1.0, 0.15, 0.08)
 	if flags.complication:
-		_seal_d3(true)
+		var d3: Door = level.doors.D3
+		d3.target = 0.0
+		d3.speed = 9.0
+		d3.open_angle = 0.0
+		level.nav_block_door("D3")
 		level.nav_unblock("blast")
-		ex.blast_door.open_now(true)
 		_emergency_lighting(true)
-	for i in ex.capacitors.size():
-		if flags.caps[i]:
-			ex.capacitors[i].destroy(true)
 	if flags.core:
 		if ex.core_glow:
 			ex.core_glow.visible = false

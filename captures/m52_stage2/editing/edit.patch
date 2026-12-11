@@ -1,0 +1,42 @@
+diff --git a/scenes/levels/substation_9b/rooms/office.tscn b/scenes/levels/substation_9b/rooms/office.tscn
+index 29299e4..f982039 100644
+--- a/scenes/levels/substation_9b/rooms/office.tscn
++++ b/scenes/levels/substation_9b/rooms/office.tscn
+@@ -458,7 +458,7 @@ metadata/surface = "metal"
+ shape = SubResource("BoxShape3D_6hbal")
+ 
+ [node name="server_rack" type="Node3D" parent="Static" unique_id=1814500516]
+-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.3, 0, -12.2)
++transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.3, 0, -11)
+ 
+ [node name="server_rack_body" type="MeshInstance3D" parent="Static/server_rack" unique_id=2094813579]
+ mesh = ExtResource("19_fsr7o")
+@@ -480,7 +480,7 @@ mesh = ExtResource("23_nfbof")
+ surface_material_override/0 = ExtResource("13_wm34y")
+ 
+ [node name="server_rack_Collider" type="StaticBody3D" parent="Static" unique_id=775321602]
+-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2905, 1, -12.2)
++transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2905, 1, -11)
+ collision_mask = 0
+ metadata/surface = "metal"
+ 
+@@ -629,8 +629,8 @@ shape = SubResource("BoxShape3D_ydsn7")
+ 
+ [node name="TerminalDesk" parent="Dynamic" unique_id=1468451444 instance=ExtResource("38_x4wm2")]
+ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.5, 0.95, -9.85)
+-title = "SEC LOG"
+-lines = Array[String](["SEC-4: Units T-04 through T-11 re-tasked by RELAY NINE.", "Weak point: rear capacitor stack. Optic cluster blinds them.", "They hear gunfire through walls. Kill the lights if you can."])
++title = "DUTY ROSTER"
++lines = Array[String](["Night shift: two technicians, one guard.", "Day shift cancelled until Relay Nine is back in sync."])
+ 
+ [node name="RoomBreaker" parent="Dynamic" unique_id=2036707509 instance=ExtResource("39_k10n0")]
+ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.75, 1.5, -4)
+@@ -836,7 +836,7 @@ metadata/reverb_bus = "Rev_Small"
+ shape = SubResource("BoxShape3D_toq0o")
+ 
+ [node name="TrofferLight" parent="Fixtures" unique_id=782402112 instance=ExtResource("53_7m1ku")]
+-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 3.5, -8)
++transform = Transform3D(0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, 0, 0, 0, 1, -2, 3.5, -8)
+ room = "office"
+ 
+ [node name="TrofferLight2" parent="Fixtures" unique_id=647969987 instance=ExtResource("53_7m1ku")]

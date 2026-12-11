@@ -1,0 +1,281 @@
+{
+  "components": {
+    "ammo_cache": {
+      "instances": 3,
+      "instances_with_differences_inside": 2,
+      "properties_that_differ_inside": [
+        "CollisionShape3D:shape",
+        "CollisionShape3D:transform",
+        "Label3D:transform",
+        "Label3D_2:transform",
+        "MeshInstance3D:transform",
+        "MeshInstance3D_2:transform",
+        "MeshInstance3D_3:transform",
+        "MeshInstance3D_4:transform",
+        "OmniLight3D:transform"
+      ],
+      "scene": "res://scenes/components/ammo_cache.tscn"
+    },
+    "armory_case": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/armory_case.tscn"
+    },
+    "blast_door": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/blast_door.tscn"
+    },
+    "capacitor_stack": {
+      "instances": 3,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/capacitor_stack.tscn"
+    },
+    "door": {
+      "instances": 12,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/door.tscn"
+    },
+    "globe_lamp": {
+      "instances": 11,
+      "instances_with_differences_inside": 8,
+      "properties_that_differ_inside": [
+        "OmniLight3D:light_color",
+        "OmniLight3D:light_energy",
+        "OmniLight3D:metadata/flicker",
+        "OmniLight3D:omni_range",
+        "OmniLight3D:omni_shadow_mode",
+        "OmniLight3D:shadow_enabled"
+      ],
+      "scene": "res://scenes/components/globe_lamp.tscn"
+    },
+    "highbay_light": {
+      "instances": 24,
+      "instances_with_differences_inside": 22,
+      "properties_that_differ_inside": [
+        "Housing:transform",
+        "SpotLight3D:light_color",
+        "SpotLight3D:light_energy",
+        "SpotLight3D:light_volumetric_fog_energy",
+        "SpotLight3D:metadata/flicker",
+        "SpotLight3D:shadow_enabled",
+        "SpotLight3D:spot_angle",
+        "SpotLight3D:spot_range"
+      ],
+      "scene": "res://scenes/components/highbay_light.tscn"
+    },
+    "lift_panel": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/lift_panel.tscn"
+    },
+    "lockdown_panel": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/lockdown_panel.tscn"
+    },
+    "main_breaker": {
+      "instances": 2,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/main_breaker.tscn"
+    },
+    "relay_console": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/relay_console.tscn"
+    },
+    "room_breaker": {
+      "instances": 7,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/room_breaker.tscn"
+    },
+    "steam_valve": {
+      "instances": 1,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/steam_valve.tscn"
+    },
+    "terminal_desk": {
+      "instances": 2,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/terminal_desk.tscn"
+    },
+    "terminal_wall": {
+      "instances": 3,
+      "instances_with_differences_inside": 0,
+      "properties_that_differ_inside": [],
+      "scene": "res://scenes/components/terminal_wall.tscn"
+    },
+    "troffer_light": {
+      "instances": 6,
+      "instances_with_differences_inside": 5,
+      "properties_that_differ_inside": [
+        "SpotLight3D:light_energy",
+        "SpotLight3D:shadow_enabled",
+        "SpotLight3D:spot_angle",
+        "SpotLight3D:spot_range"
+      ],
+      "scene": "res://scenes/components/troffer_light.tscn"
+    },
+    "wall_lamp": {
+      "instances": 6,
+      "instances_with_differences_inside": 5,
+      "properties_that_differ_inside": [
+        "Bracket:mesh",
+        "Bracket:transform",
+        "Bracket_2:mesh",
+        "Bracket_2:transform",
+        "OmniLight3D:light_color",
+        "OmniLight3D:light_energy",
+        "OmniLight3D:omni_range"
+      ],
+      "scene": "res://scenes/components/wall_lamp.tscn"
+    }
+  },
+  "counts": {
+    "generated_meshes": 0,
+    "materials": 92,
+    "model_mesh_references": 868,
+    "primitive_meshes_after": 373,
+    "primitive_meshes_before": 576,
+    "shaders": 2,
+    "shapes_after": 246,
+    "shapes_before": 312
+  },
+  "embedded_array_meshes": 0,
+  "level": "res://scenes/levels/substation_9b/substation_9b.tscn",
+  "notes": [],
+  "problems": [],
+  "references_moved_between_rooms": 0,
+  "rooms": {
+    "antechamber": {
+      "component_instances": 2,
+      "dynamic": 1,
+      "fixtures": 5,
+      "nodes": 42,
+      "primitive_meshes": 11,
+      "shapes": 4,
+      "static": 19
+    },
+    "control": {
+      "component_instances": 6,
+      "dynamic": 5,
+      "fixtures": 45,
+      "nodes": 232,
+      "primitive_meshes": 16,
+      "shapes": 14,
+      "static": 46
+    },
+    "core": {
+      "component_instances": 7,
+      "dynamic": 0,
+      "fixtures": 42,
+      "nodes": 188,
+      "primitive_meshes": 26,
+      "shapes": 16,
+      "static": 53
+    },
+    "corridor": {
+      "component_instances": 9,
+      "dynamic": 4,
+      "fixtures": 63,
+      "nodes": 259,
+      "primitive_meshes": 35,
+      "shapes": 17,
+      "static": 59
+    },
+    "crawl": {
+      "component_instances": 0,
+      "dynamic": 0,
+      "fixtures": 11,
+      "nodes": 66,
+      "primitive_meshes": 19,
+      "shapes": 11,
+      "static": 29
+    },
+    "dock": {
+      "component_instances": 7,
+      "dynamic": 4,
+      "fixtures": 63,
+      "nodes": 299,
+      "primitive_meshes": 32,
+      "shapes": 35,
+      "static": 92
+    },
+    "hall": {
+      "component_instances": 9,
+      "dynamic": 3,
+      "fixtures": 145,
+      "nodes": 743,
+      "primitive_meshes": 68,
+      "shapes": 37,
+      "static": 201
+    },
+    "office": {
+      "component_instances": 7,
+      "dynamic": 4,
+      "fixtures": 17,
+      "nodes": 183,
+      "primitive_meshes": 18,
+      "shapes": 17,
+      "static": 52
+    },
+    "passage": {
+      "component_instances": 1,
+      "dynamic": 0,
+      "fixtures": 4,
+      "nodes": 33,
+      "primitive_meshes": 9,
+      "shapes": 4,
+      "static": 17
+    },
+    "pump": {
+      "component_instances": 16,
+      "dynamic": 2,
+      "fixtures": 76,
+      "nodes": 358,
+      "primitive_meshes": 54,
+      "shapes": 32,
+      "static": 101
+    },
+    "servers": {
+      "component_instances": 7,
+      "dynamic": 3,
+      "fixtures": 34,
+      "nodes": 351,
+      "primitive_meshes": 24,
+      "shapes": 18,
+      "static": 104
+    },
+    "switchgear": {
+      "component_instances": 11,
+      "dynamic": 5,
+      "fixtures": 125,
+      "nodes": 435,
+      "primitive_meshes": 36,
+      "shapes": 24,
+      "static": 132
+    },
+    "tunnel": {
+      "component_instances": 3,
+      "dynamic": 1,
+      "fixtures": 15,
+      "nodes": 71,
+      "primitive_meshes": 10,
+      "shapes": 4,
+      "static": 18
+    }
+  },
+  "scene_bytes": 951719,
+  "seed": 9
+}

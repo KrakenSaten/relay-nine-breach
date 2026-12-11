@@ -479,3 +479,31 @@ powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set regression -Lev
 # re-bake the scenes from the code-built level (not headless)
 & $godot --path . -- --bake-level
 ```
+
+## Acceptance and correction (added 2026-12-10, with stage 2)
+
+Nothing above this line was changed after the stage 1 review, and the
+evidence in `captures/m52_stage1/` is as it was delivered.
+
+**Accepted.** Stage 1 was accepted by the project owner on 2026-12-10 with
+two documented deviations:
+
+1. the shadow-atlas allocation differences in the four golden poses
+   `g05_passage_to_hall`, `g06_hall_deep`, `g09_pump_from_gallery` and
+   `g13_switchgear_from_gallery` (section "The four golden poses and the
+   shadow atlas");
+2. the level-load time from the editor binary, 1198 ms against 1150 ms for
+   the level built in code, 48 ms slower (section "Loading time"); in the
+   exported build the scene-based level was the faster of the two.
+
+**Correction.** The section "Export size" explains the 13.4 MiB growth by
+saying that the level's model meshes exist twice in the export, as separate
+files and inside the imported model scenes. That is wrong. Measured during
+stage 2 on the stage 1 export: the imported model scenes are 1 to 5 KB each
+and refer to the mesh files; the meshes are not in them. The whole export
+contains one pair of byte-identical files (a 1.3 MiB texture). The growth
+came from the mesh data now being stored as separate, uncompressed resource
+files (32 MiB) where it had been stored compressed inside the imported
+scenes. The measured sizes in that section are correct; the explanation was
+not checked before it was written. `docs/REPORT_M52_STAGE2.md` has the
+measurement.

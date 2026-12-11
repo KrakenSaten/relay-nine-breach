@@ -45,3 +45,12 @@ func hold(_p: Node, delta: float) -> float:
 
 func reset_done() -> void:
 	_done = false
+
+
+## Checkpoint state: whether the station has been used.
+func save_state() -> Dictionary:
+	return {"done": _done}
+
+
+func load_state(s: Dictionary) -> void:
+	_done = s.get("done", _done)

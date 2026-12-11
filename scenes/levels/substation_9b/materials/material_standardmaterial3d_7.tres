@@ -1,21 +1,16 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/albedo.jpg" id="1_qbmdy"]
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/normal.jpg" id="2_hshml"]
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/arm.jpg" id="3_ge4bx"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="1_18m8c"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_qbmdy"]
 
 [resource]
-albedo_color = Color(0.648, 0.666, 0.666, 1.8)
-metallic = 0.3
-roughness = 0.58
-roughness_texture = ExtResource("3_ge4bx")
+albedo_color = Color(0.7, 0.52, 0.06, 1)
+metallic = 0.1
+roughness = 0.84
+roughness_texture = ExtResource("2_qbmdy")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_scale = 0.6
-normal_texture = ExtResource("2_hshml")
-detail_enabled = true
-detail_blend_mode = 3
-detail_albedo = ExtResource("1_qbmdy")
-detail_normal = ExtResource("2_hshml")
-uv1_scale = Vector3(0.8, 0.8, 0.8)
+normal_scale = 0.5
+normal_texture = ExtResource("1_18m8c")
+uv1_scale = Vector3(1.6, 1.6, 1.6)
 uv1_triplanar = true

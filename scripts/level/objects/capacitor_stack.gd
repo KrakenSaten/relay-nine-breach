@@ -42,3 +42,14 @@ func destroy(silent := false) -> void:
 	Sfx.play_3d("capacitor_destroyed" if ResourceLoader.exists("res://assets/audio/capacitor_destroyed.wav") else "robot_death", c, 4.0, 0.0, 12.0)
 	Game.emit_noise(c, 30.0, Game.player)
 	destroyed.emit()
+
+
+## Checkpoint state: whether the stack has been destroyed. A destroyed stack
+## comes back destroyed, without the explosion.
+func save_state() -> Dictionary:
+	return {"dead": dead}
+
+
+func load_state(s: Dictionary) -> void:
+	if s.get("dead", false):
+		destroy(true)

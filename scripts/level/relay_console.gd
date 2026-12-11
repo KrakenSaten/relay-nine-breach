@@ -18,6 +18,24 @@ var jammed := false
 @export var unpowered_text := "CONSOLE UNPOWERED"
 var _tick := 0.0
 
+## Screen colour once the upload has finished (Relay Nine rejects the override).
+const REJECTED_COLOR := Color(1.0, 0.15, 0.08)
+
+
+## Checkpoint state: whether the console has power, and whether the upload
+## finished. An upload in progress is not kept.
+func save_state() -> Dictionary:
+	return {"powered": powered, "done": done}
+
+
+func load_state(s: Dictionary) -> void:
+	powered = s.get("powered", powered)
+	if s.get("done", false):
+		done = true
+		progress = 1.0
+		if screen_light:
+			screen_light.light_color = REJECTED_COLOR
+
 
 func get_prompt(_p: Node) -> String:
 	if done:

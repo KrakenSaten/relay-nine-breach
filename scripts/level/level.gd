@@ -3,13 +3,16 @@ extends Node3D
 ## A loaded facility: the one surface the mission, the squad AI, the player and
 ## the tests use, whichever way the level came to exist.
 ##
-##   LevelBuilder   builds Substation 9-B in code (scripts/level/level_builder.gd)
-##   BakedLevel     the same facility loaded from scenes/levels/ (baked_level.gd)
+##   BakedLevel     the facility as Godot scenes (scenes/levels/, baked_level.gd).
+##                  This is the level the game ships and the one to edit.
+##   LevelBuilder   the code that originally built Substation 9-B, kept under
+##                  tools/legacy_level/ for comparison. Not part of an export.
 ##
 ## This class holds what both share: the references and data other systems
 ## read, navigation (bake, door blockers, rebake), cover-point generation,
-## room ambience, and the small geometry helper the mission still uses for its
-## emergency beacons. It contains no facility-specific values.
+## room ambience, component state for checkpoints, and the small geometry
+## helper the mission still uses for its emergency beacons. It contains no
+## facility-specific values.
 ##
 ## Contract for code outside scripts/level/: use the accessors at the bottom
 ## (door, station, marker, ...) or the fields declared here. Nothing outside
@@ -21,11 +24,14 @@ const RUNTIME_ONLY := "runtime_only"
 var nav: NavigationRegion3D
 var dyn: Node3D
 var doors := {}
-@export_storage var cover_props: Array = []   # AABBs for cover generation
-@export_storage var spawns: Array = []        # {pos, yaw, patrol, group}
+## Filled at load: by BakedLevel from the CoverSource, SpawnPoint, AudioBed
+## and LevelMarker nodes of the scenes, by the legacy builder in code.
+var cover_props: Array = []   # AABBs for cover generation
+var spawns: Array = []        # {pos, patrol, group}
+var markers := {}             # id -> Transform3D (see marker())
 var console: Node3D
-@export var player_start := Transform3D(Basis(), Vector3(8, 0.05, 11))
-@export var extraction_pos := Vector3(3.0, 0, 11.8)
+var player_start := Transform3D(Basis(), Vector3(8, 0.05, 11))
+var extraction_pos := Vector3(3.0, 0, 11.8)
 var extraction_area: Area3D
 var beacon: OmniLight3D
 var room_lights := {}
@@ -41,7 +47,7 @@ var rng := RandomNumberGenerator.new()
 ## the player, the robots and every gameplay ray ignore them.
 const NAV_BLOCK_LAYER := 1 << 11
 ## Room ambience table (see _spawn_beds).
-@export_storage var bed_table := {}
+var bed_table := {}
 ## Baked levels collect navigation geometry by group, because their static
 ## geometry is spread over room scenes; the procedural level keeps the
 ## original "children of the region" rule. Empty = children of `nav`.
@@ -289,6 +295,8 @@ func station(id: String) -> Node:
 
 ## A named place: "player_start", "extraction", "core_center", "alarm/<n>".
 func marker(id: String) -> Transform3D:
+	if markers.has(id):
+		return markers[id]
 	match id:
 		"player_start":
 			return player_start
@@ -329,3 +337,52 @@ func bounds() -> AABB:
 		out = Game.rooms[name].aabb if first else out.merge(Game.rooms[name].aabb)
 		first = false
 	return out
+
+
+# ------------------------------------------------------------------ component state
+## Every object of the level that keeps state across a checkpoint, by id:
+## "door/D3", "console", "lockdown_panel", "breakers/0", "capacitors/2",
+## "caches/1", "blast_door" ... An object takes part by having save_state()
+## and load_state(); what each one saves is its own business.
+func components() -> Dictionary:
+	var out := {}
+	for id in doors:
+		_add_component(out, "door/" + id, doors[id])
+	_add_component(out, "console", console)
+	if expansion:
+		for p in expansion.get_property_list():
+			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
+				continue
+			var v = expansion.get(p.name)
+			if v is Node:
+				_add_component(out, p.name, v)
+			elif v is Array:
+				for i in v.size():
+					if v[i] is Node:
+						_add_component(out, "%s/%d" % [p.name, i], v[i])
+	return out
+
+
+func _add_component(out: Dictionary, id: String, n: Node) -> void:
+	if n and n.has_method("save_state") and n.has_method("load_state"):
+		out[id] = n
+
+
+## State of every component, for a checkpoint: id -> what save_state() gave.
+func save_components() -> Dictionary:
+	var out := {}
+	var all := components()
+	for id in all:
+		var s: Dictionary = all[id].save_state()
+		if not s.is_empty():
+			out[id] = s
+	return out
+
+
+## Put components back into a saved state. Ids the level no longer has are
+## skipped; components the save does not mention keep their loaded state.
+func load_components(states: Dictionary) -> void:
+	var all := components()
+	for id in states:
+		if all.has(id):
+			all[id].load_state(states[id])

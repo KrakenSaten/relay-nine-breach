@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://cu84l11fcnsdc"]
+
+[ext_resource type="Script" uid="uid://bdhph2llola5n" path="res://scripts/level/terminal.gd" id="1_vet8y"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_050d0dff_0_00_0_20_4dbf99ff_1_80.tres" id="2_l404b"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_0d0d0eff_0_30_0_50_000000ff_0_00.tres" id="3_g178f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_31myy"]
+size = Vector3(0.6, 0.4, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1pyqa"]
+size = Vector3(0.55, 0.36, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5w72t"]
+size = Vector3(0.62, 0.42, 0.085)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c4sgs"]
+size = Vector3(0.05, 0.3, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bx0b0"]
+size = Vector3(0.24, 0.012, 0.17)
+
+[node name="TerminalDesk" type="StaticBody3D" unique_id=1468451444 node_paths=PackedStringArray("label")]
+script = ExtResource("1_vet8y")
+label = NodePath("Label3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1648556259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_31myy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=325436661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+material_override = ExtResource("2_l404b")
+mesh = SubResource("BoxMesh_1pyqa")
+
+[node name="MeshInstance3D_2" type="MeshInstance3D" parent="." unique_id=723907017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0.0175)
+material_override = ExtResource("3_g178f")
+mesh = SubResource("BoxMesh_5w72t")
+
+[node name="MeshInstance3D_3" type="MeshInstance3D" parent="." unique_id=542312639]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0.045)
+material_override = ExtResource("3_g178f")
+mesh = SubResource("BoxMesh_c4sgs")
+
+[node name="MeshInstance3D_4" type="MeshInstance3D" parent="." unique_id=53576921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.189, 0.045)
+material_override = ExtResource("3_g178f")
+mesh = SubResource("BoxMesh_bx0b0")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=833650889]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.22, -0.035)
+pixel_size = 0.0022
+modulate = Color(0.55, 1, 0.8, 1)
+text = "LOG
+> _"
+font_size = 18

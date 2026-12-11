@@ -7,6 +7,9 @@
   result.json (see scripts/test/validation.gd):
       0 PASS / NO_CHECKS    1 FAIL (application)    2 INVALID (machine)    3 INCOMPLETE
   A run that leaves no result.json, or leaves it INCOMPLETE, is never a pass.
+  Nor is a run during which the Windows session state changed (lock, unlock,
+  display or lid): it is listed as NOT ACCEPTED and the set ends with exit 2.
+  The display and the machine are kept awake while the set runs.
 
   The harness self-tests are expected to end 1, 2 and 3: they prove that the
   harness can report failure at all. The "detect-" runs of the regression set
@@ -23,20 +26,22 @@
                checkpoint, door and crawlway tests.
 
 .PARAMETER Level
-  procedural (default)   the facility built in code
-  baked                  the facility loaded from scenes/levels/ (--level=baked).
-                         The same references are used. The fingerprint runs
-                         additionally require the one known structural
-                         difference: 52 more plain grouping nodes. Four golden
-                         poses are reported instead of judged against the
-                         stored set, and three extra runs compare baked with
-                         procedural pose by pose (see the comment in the
-                         regression set below).
+  baked (default)   the facility as the game ships it: the scenes under
+                    scenes/levels/ and scenes/components/. Compared with its
+                    own references (validation/baseline/substation_9b/scene_level)
+                    and, as a lineage check, with the frozen stage 0 references.
+                    From the editor it is also compared directly with the
+                    level built in code.
+  procedural        the level built in code by tools/legacy_level/ (legacy
+                    tooling; editor only, it is not part of an export),
+                    against the frozen stage 0 references.
 
 .PARAMETER RecordBaseline
-  Do not validate: overwrite validation/baseline/ with the fingerprint, golden
-  captures and door audit of the current build. See validation/README.md for
-  when that is legitimate.
+  Do not validate: overwrite the references of the scene-based level
+  (validation/baseline/substation_9b/scene_level) with the fingerprint, golden
+  captures, component state and checkpoint dumps of the current build. See
+  validation/README.md for when that is legitimate. The stage 0 references
+  are frozen and are never written.
 
 .PARAMETER Exe
   Run an exported validation build instead of the editor binary.
@@ -58,12 +63,16 @@ param(
     [int]$TimeoutSec = 600,
     [switch]$RecordBaseline,
     [switch]$AllowUnverifiedExe,
-    [ValidateSet('procedural', 'baked')] [string]$Level = 'procedural'
+    [ValidateSet('procedural', 'baked')] [string]$Level = 'baked',
+    # Run only the runs whose name matches this wildcard (for repeating one run
+    # after a machine problem). The summary of a partial set says so.
+    [string]$Only = ''
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $Out) { $Out = Join-Path $root 'captures\_validate' }
 
+if ($Exe -and $Level -eq 'procedural') { Write-Host 'The level built in code is legacy tooling and is not part of an export: -Level procedural runs from the editor only.'; exit 2 }
 if ($Exe) {
     $bin = (Resolve-Path $Exe).Path
     $pre = @()
@@ -114,27 +123,69 @@ if ($Set -in 'full', 'regression') {
     $runs += ,@('m4mission', @('--m4mission'), 0, 'PASS')
 }
 if ($Set -eq 'regression') {
-    $base = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
-    $fp = @('--rv_fingerprint', "--baseline=$base/fingerprint.txt")
-    $gold = @('--rv_golden', "--golden=$base/golden")
-    if ($Level -eq 'baked') {
-        # Four poses in the three large halls differ from the stored references
-        # because of how the renderer hands out shadow-map slots, not because
-        # the level differs (docs/REPORT_M52_STAGE1.md). They are reported, not
-        # judged, against the stored set; the cross-mode runs below judge every
-        # pose, baked against procedural, with equal shadow slots.
-        $gold += '--golden_known=g05_passage_to_hall,g06_hall_deep,g09_pump_from_gallery,g13_switchgear_from_gallery'
-        $xref = ((Join-Path $Out 'golden-cross-procedural') -replace [regex]::Escape([string][char]92), '/') + '/reference'
-        $runs += ,@('golden-cross-procedural', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xref"), 0, 'NO_CHECKS')
-        $runs += ,@('golden-cross-baked-1', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xref"), 0, 'PASS')
-        $runs += ,@('golden-cross-baked-2', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xref"), 0, 'PASS')
-    }
+    # Two sets of references:
+    #   $ref0   recorded from the level built in code (stage 0, plus the stage 1
+    #           component state and the 0.5.1 checkpoint dumps). Frozen: nothing
+    #           in this script writes there.
+    #   $ref    recorded from the scene-based level, which is the level the game
+    #           ships (validation/baseline/substation_9b/scene_level).
+    $ref0 = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
+    $ref = "$ref0/scene_level"
+    # Node-count lines of the census that differ between the two levels for
+    # structural reasons, with the exact difference each must show, and the one
+    # state line that differs by design (docs/REPORT_M52_STAGE2.md, section 4).
+    $lineage = @('--reference_is_subset', '--fp_structural=census:Level|Node3D:177', '--fp_structural=census:Level|Marker3D:28',
+                 '--fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table')
     $runs += ,@('fingerprint-comparer', @('--rv_fingerprint_selftest'), 0, 'PASS')
-    $runs += ,@('component-state', @('--rv_state', "--baseline=$base/component_state.txt"), 0, 'PASS')
-    $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
-    $runs += ,@('fingerprint-2', $fp, 0, 'PASS')
-    $runs += ,@('golden-1', $gold, 0, 'PASS')
-    $runs += ,@('golden-2', $gold, 0, 'PASS')
+    if ($Level -eq 'baked') {
+        $fp = @('--rv_fingerprint', "--baseline=$ref/fingerprint.txt")
+        $gold = @('--rv_golden', "--golden=$ref/golden")
+        if (-not $Exe) {
+            $runs += ,@('scene-lint', @('--rv_scene_lint'), 0, 'PASS')
+            $runs += ,@('detect-scene-lint', @('--rv_scene_lint', '--lint_dir=res://validation/fixtures/scene_lint'), 1, 'FAIL')
+        }
+        $runs += ,@('component-state', @('--rv_state', "--baseline=$ref/component_state.txt"), 0, 'PASS')
+        $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
+        $runs += ,@('fingerprint-2', $fp, 0, 'PASS')
+        $runs += ,@('golden-1', $gold, 0, 'PASS')
+        $runs += ,@('golden-2', $gold, 0, 'PASS')
+        # Against the frozen stage 0 references: the fingerprint must hold every
+        # stage 0 line apart from the structural ones; the captures must match in
+        # 15 poses, and the three that depend on shadow-slot allocation are
+        # reported, not judged (docs/REPORT_M52_STAGE1.md and _STAGE2.md).
+        $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage), 0, 'PASS')
+        $runs += ,@('golden-lineage', @('--rv_golden', "--golden=$ref0/golden", '--golden_known=g05_passage_to_hall,g06_hall_deep,g09_pump_from_gallery'), 0, 'PASS')
+        if (-not $Exe) {
+            # The legacy builder is not in an export, so these run from the
+            # editor only: the scene-based level against the level built in
+            # code, in the same session. Captures with equal shadow slots for
+            # every light (all 18 poses judged); component state line by line.
+            $xdir = ((Join-Path $Out 'cross-procedural') -replace [regex]::Escape([string][char]92), '/')
+            $runs += ,@('cross-procedural-golden', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xdir/golden"), 0, 'NO_CHECKS')
+            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden"), 0, 'PASS')
+            $runs += ,@('cross-procedural-state', @('--level=procedural', '--rv_state', "--write_baseline=$xdir/component_state.txt"), 0, 'NO_CHECKS')
+            $runs += ,@('cross-state', (@('--rv_state', "--baseline=$xdir/component_state.txt") + $lineage), 0, 'PASS')
+            $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS')
+            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2]), 0, 'PASS')
+        }
+        foreach ($cp in 'objectives', 'relay core', 'extraction') {
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..3]), 0, 'PASS')
+        }
+    } else {
+        # The level built in code (legacy tooling, editor only), against the
+        # frozen references it was recorded from. Variables added to scripts
+        # since then appear as extra lines, which the lineage rule reports.
+        # The fingerprint gained a section (reverb zones) in stage 2, so the
+        # stage 0 file is compared as "nothing of it missing or changed".
+        $fp = @('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt", '--reference_is_subset')
+        $gold = @('--rv_golden', "--golden=$ref0/golden")
+        $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt") + '--reference_is_subset'), 0, 'PASS')
+        $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
+        $runs += ,@('golden-1', $gold, 0, 'PASS')
+        foreach ($cp in 'objectives', 'relay core', 'extraction') {
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", @("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1"), 0, 'PASS')
+        }
+    }
     foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim', 'collider_shift') {
         $runs += ,@("detect-fingerprint-$k", ($fp + "--perturb=$k"), 1, 'FAIL')
     }
@@ -145,22 +196,41 @@ if ($Set -eq 'regression') {
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')
     $runs += ,@('checkpoint-ammo', @('--rv_ammocp'), 0, 'PASS')
     $runs += ,@('checkpoint-extraction', @('--rv_cpx'), 0, 'PASS')
-    $runs += ,@('doors', @('--rv_doors', "--baseline=$base/doors_audit.txt"), 0, 'PASS')
+    $runs += ,@('doors', @('--rv_doors', "--baseline=$ref0/doors_audit.txt"), 0, 'PASS')
     $runs += ,@('crawlway', @('--rv_crawl'), 0, 'PASS')
 }
 
 if ($RecordBaseline) {
-    # Replaces the stored references with what the current build produces.
-    # Only for an intended, reviewed change to the level; see validation/README.md.
-    $base = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
+    # Replaces the references of the scene-based level with what the current
+    # build produces. Only for an intended, reviewed change to the level; see
+    # validation/README.md. The stage 0 references are never written.
+    if ($Level -ne 'baked') { Write-Host 'References are recorded from the scene-based level only (-Level baked).'; exit 2 }
+    $ref = (Join-Path $root 'validation/baseline/substation_9b/scene_level').Replace([char]92, [char]47)
     $runs = @(
-        @('record-fingerprint', @('--rv_fingerprint', "--write_baseline=$base/fingerprint.txt"), 0, 'NO_CHECKS'),
-        @('record-golden',      @('--rv_golden', "--write_golden=$base/golden"),                0, 'NO_CHECKS'),
-        @('record-doors',       @('--rv_doors', "--write_baseline=$base/doors_audit.txt"),      0, 'NO_CHECKS'),
-        @('record-state',       @('--rv_state', "--write_baseline=$base/component_state.txt"),  0, 'NO_CHECKS')
+        @('record-fingerprint', @('--rv_fingerprint', "--write_baseline=$ref/fingerprint.txt"), 0, 'NO_CHECKS'),
+        @('record-golden',      @('--rv_golden', "--write_golden=$ref/golden"),                0, 'NO_CHECKS'),
+        @('record-state',       @('--rv_state', "--write_baseline=$ref/component_state.txt"),  0, 'NO_CHECKS'),
+        @('record-checkpoint-objectives', @('--rv_cpstate=objectives', "--write_baseline_dir=$ref/checkpoint"), 0, 'PASS'),
+        @('record-checkpoint-relay_core', @('--rv_cpstate=relay core', "--write_baseline_dir=$ref/checkpoint"), 0, 'PASS'),
+        @('record-checkpoint-extraction', @('--rv_cpstate=extraction', "--write_baseline_dir=$ref/checkpoint"), 0, 'PASS')
     )
 }
 
+# Keep the display and the machine awake for the length of the set, and note
+# every change of the Windows session state (lock, unlock, display or lid
+# state: Kernel-Power event 566) that falls inside a run. One acceptance pass
+# of M5.2 stage 2 had a run end without a verdict and a capture run that did
+# not repeat, both within minutes of such a change and nowhere else; a run it
+# falls in is therefore not accepted as evidence, whatever it reports.
+try {
+    Add-Type -Namespace Rnb -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint f);' -ErrorAction Stop
+    $null = [Rnb.Power]::SetThreadExecutionState([uint32]2147483651)   # continuous | system required | display required
+} catch { Write-Host 'Could not ask Windows to stay awake; continuing.' }
+function Get-SessionChanges([datetime]$since) {
+    try { @(Get-WinEvent -FilterHashtable @{ LogName = 'System'; Id = 566; StartTime = $since } -ErrorAction Stop).Count } catch { 0 }
+}
+
+if ($Only) { $runs = @($runs | Where-Object { $_[0] -like $Only }); if ($runs.Count -eq 0) { Write-Host "No run of this set matches '$Only'."; exit 2 } }
 $rows = @()
 $bad = 0
 foreach ($r in $runs) {
@@ -169,13 +239,11 @@ foreach ($r in $runs) {
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
     New-Item -ItemType Directory -Force $dir | Out-Null
     $shots = ($dir -replace '\\', '/')
-    if ($Level -eq 'baked') {
-        if (-not ($uargs | Where-Object { $_ -like '--level=*' })) { $uargs = @('--level=baked') + $uargs }
-        if ($uargs -contains '--rv_fingerprint') { $uargs += '--fp_structural=census:Level|Node3D:52' }
-    }
+    if ($Level -eq 'procedural' -and -not ($uargs | Where-Object { $_ -like '--level=*' })) { $uargs = @('--level=procedural') + $uargs }
     $argv = $pre + @('--') + @('--autotest') + $uargs + @("--shots=$shots")
     # Start-Process joins arguments with spaces and does not quote them.
     $argv = $argv | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
+    $started = Get-Date
     $p = Start-Process -FilePath $bin -ArgumentList $argv -PassThru `
         -RedirectStandardOutput (Join-Path $dir 'stdout.txt') -RedirectStandardError (Join-Path $dir 'stderr.txt')
     $null = $p.Handle   # Windows PowerShell 5.1 loses ExitCode unless the handle is read first
@@ -198,10 +266,16 @@ foreach ($r in $runs) {
         if ($res.environment.degraded) { $env = 'degraded' } else { $env = 'healthy' }
     }
     $ok = ($code -eq $wantCode) -and ($verdict -eq $wantVerdict)
+    $result = $(if ($ok) { 'as expected' } else { 'UNEXPECTED' })
+    $changes = Get-SessionChanges $started
+    if ($changes -gt 0) {
+        $env = "$env, session changed".TrimStart(',', ' ')
+        if ($ok) { $ok = $false; $result = 'NOT ACCEPTED (session changed)' }
+    }
     if (-not $ok) { $bad++ }
     $rows += [pscustomobject]@{
         Run = $name; Exit = $code; Verdict = $verdict; Expected = "$wantCode $wantVerdict"
-        Machine = $env; Result = $(if ($ok) { 'as expected' } else { 'UNEXPECTED' }); Reason = $reason
+        Machine = $env; Result = $result; Reason = $reason
     }
 }
 $rows | Format-Table -AutoSize -Wrap | Out-String -Width 220 | Write-Host
@@ -210,9 +284,10 @@ if ($Exe) { $exeIdentity | ConvertTo-Json | Set-Content (Join-Path $Out 'executa
 if ($bad -gt 0) {
     Write-Host "VALIDATION SET '$Set' (level: $Level): $bad of $($runs.Count) run(s) did not end as expected."
     # A machine problem is reported as such, never as a pass.
+    # So is a run during which the Windows session state changed: repeat it.
     $appFail = @($rows | Where-Object { $_.Result -eq 'UNEXPECTED' -and $_.Verdict -ne 'INVALID' }).Count
     if ($appFail -eq 0) { exit 2 }
     exit 1
 }
-Write-Host "VALIDATION SET '$Set' (level: $Level): all $($runs.Count) runs ended as expected."
+Write-Host "VALIDATION SET '$Set' (level: $Level)$(if ($Only) { ", ONLY '$Only'" }): all $($runs.Count) runs ended as expected."
 exit 0

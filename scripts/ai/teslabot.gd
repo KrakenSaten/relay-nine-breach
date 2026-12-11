@@ -1032,6 +1032,21 @@ func _think_cover(p: Player) -> void:
 		_cover = {}
 
 
+## One step of the turn from `from` toward `to` (both unit length, horizontal).
+## The turn is finished outright once less than a twelfth of a degree is left.
+## Without that, a unit standing still keeps halving the remaining angle until
+## the cross product of the two directions is a subnormal number, at which
+## point Vector3.slerp() can no longer normalise its rotation axis and the
+## engine reports "The axis ... must be normalized" on every physics tick from
+## then on (about 12 s after the unit last turned, for a post that faces along
+## a world axis).
+static func turn_toward(from: Vector3, to: Vector3, weight: float) -> Vector3:
+	var d := from.dot(to)
+	if d <= -0.99 or d >= 0.999999:
+		return to
+	return from.slerp(to, weight).normalized()
+
+
 func _steer(dt: float) -> void:
 	var desired := Vector3.ZERO
 	var spd := _move_speed * (1.0 - 0.45 * limp)
@@ -1081,7 +1096,7 @@ func _steer(dt: float) -> void:
 		face = debug_face
 	face.y = 0
 	if face.length() > 0.01:
-		_face_dir = _face_dir.slerp(face.normalized(), 1.0 - exp(-4.0 * dt)).normalized() if _face_dir.dot(face.normalized()) > -0.99 else face.normalized()
+		_face_dir = turn_toward(_face_dir, face.normalized(), 1.0 - exp(-4.0 * dt))
 		look_at(global_position + _face_dir, Vector3.UP)
 	# Stuck detection over 0.6 s windows (per-frame movement at 120 Hz is
 	# ~1.4 cm when walking, so a per-frame threshold flagged every walker).

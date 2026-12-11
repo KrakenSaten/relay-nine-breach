@@ -1,0 +1,20 @@
+## probes: baseline 13 entries, candidate 13; 2 only in baseline, 2 only in candidate
+- Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	7.500,1.700,-15.000,3.000,6.000,30.000,0.000,0.300,0.000,1.000,40.000
+- Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	8.000,1.702,7.000,16.000,8.000,14.000,0.000,1.300,0.000,1.000,40.000
++ Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	7.500,1.704,-15.000,3.000,6.000,30.000,0.000,0.300,0.000,1.000,40.000
++ Level|update0|interior=true|box=true|shadows=false|ambient1|cull1	8.000,1.700,7.000,16.000,8.000,14.000,0.000,1.300,0.000,1.000,40.000
+
+## reverb: baseline 0 entries, candidate 13; 0 only in baseline, 13 only in candidate
++ Level|bus=Rev_Dock	8.000,3.000,7.000,1.000,0.600
++ Level|bus=Rev_Hall	-15.000,4.500,-16.500,1.000,0.600
++ Level|bus=Rev_Hall	20.500,4.500,-14.000,1.000,0.600
++ Level|bus=Rev_Hall	22.000,6.000,-52.000,1.000,0.600
++ Level|bus=Rev_Hall	41.100,5.000,-16.000,1.000,0.600
++ Level|bus=Rev_Servers	15.000,2.000,-32.000,1.000,0.600
++ Level|bus=Rev_Small	-5.600,0.500,0.100,1.000,0.600
++ Level|bus=Rev_Small	0.000,1.500,-28.500,1.000,0.600
++ Level|bus=Rev_Small	0.000,2.000,-8.000,1.000,0.600
++ Level|bus=Rev_Small	13.250,2.000,-1.000,1.000,0.600
++ Level|bus=Rev_Small	17.000,1.500,-40.000,1.000,0.600
++ Level|bus=Rev_Small	27.000,2.500,-33.000,1.000,0.600
++ Level|bus=Rev_Small	7.500,2.000,-15.000,1.000,0.600

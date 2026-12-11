@@ -213,20 +213,11 @@ func fingerprint() -> void:
 	var tol := float(_arg("--fp_tol=")) if _arg("--fp_tol=") != "" else 0.0
 	var base: Dictionary = Fingerprint.parse(FileAccess.get_file_as_string(base_path))
 	var cand: Dictionary = Fingerprint.parse(text)
-	# A line that is expected to differ by a known amount for a structural
-	# reason (--fp_structural=<section>:<key>:<delta>): checked against that
-	# exact amount, reported as its own condition, then left out of the
-	# section comparison. Used for one line only, see docs/REPORT_M52_STAGE1.md.
-	for a in OS.get_cmdline_user_args():
-		if a.begins_with("--fp_structural="):
-			var spec := a.substr(16).rsplit(":", true, 1)
-			var sk := spec[0].split(":", true, 1)
-			var want := float(spec[1])
-			var bl := _take_line(base, sk[0], sk[1])
-			var cl := _take_line(cand, sk[0], sk[1])
-			var got: float = cl - bl
-			req("structural line %s '%s' differs by exactly %s" % [sk[0], sk[1], spec[1]], is_equal_approx(got, want), "reference %s, now %s" % [bl, cl])
-			ap.validation.metric("fingerprint_structural", {"section": sk[0], "key": sk[1], "reference": bl, "now": cl, "expected_delta": want})
+	if "--reference_is_subset" in OS.get_cmdline_user_args():
+		# An older reference: every one of its lines must still be there.
+		_compare_text("fingerprint holds everything the reference has", FileAccess.get_file_as_string(base_path), text, "fingerprint_lineage_diff.txt")
+		return
+	_structural_lines(base, cand)
 	var diff: Dictionary = Fingerprint.compare(base, cand, tol)
 	var names := {}
 	for n in base:
@@ -251,6 +242,52 @@ func fingerprint() -> void:
 
 
 ## Removes the line with this key from a parsed section and returns its (first) number.
+## A line that is expected to differ by a known amount for a structural
+## reason (--fp_structural=<section>:<key>:<delta>, any number of them):
+## checked against that exact amount, reported as its own condition, then
+## left out of the section comparison. A line one side does not have counts
+## as 0 there. Used for node-count lines of the census only; the reasons are
+## in docs/REPORT_M52_STAGE1.md and docs/REPORT_M52_STAGE2.md.
+func _structural_lines(base: Dictionary, cand: Dictionary) -> void:
+	var seen: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fp_structural="):
+			var spec := a.substr(16).rsplit(":", true, 1)
+			var sk := spec[0].split(":", true, 1)
+			if not base.has(sk[0]) and not cand.has(sk[0]):
+				continue   # this text has no such section (a state dump has no census)
+			var want := float(spec[1])
+			var bl := _take_line(base, sk[0], sk[1])
+			var cl := _take_line(cand, sk[0], sk[1])
+			var got: float = cl - bl
+			req("structural line %s '%s' differs by exactly %s" % [sk[0], sk[1], spec[1]], is_equal_approx(got, want), "reference %s, now %s" % [bl, cl])
+			seen.append({"section": sk[0], "key": sk[1], "reference": bl, "now": cl, "expected_delta": want})
+	if not seen.is_empty():
+		ap.validation.metric("fingerprint_structural", seen)
+	# --fp_ignore=<section>:<key>: a line known to differ by design. Taken out
+	# of both sides before the comparison and reported with both values.
+	var ignored: Array = []
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--fp_ignore="):
+			var sk := a.substr(12).split(":", true, 1)
+			if not base.has(sk[0]) and not cand.has(sk[0]):
+				continue
+			var pair := []
+			for side in [base, cand]:
+				var lines: Array = side.get(sk[0], [])
+				var found := ""
+				for i in lines.size():
+					if String(lines[i]).begins_with(sk[1] + "\t"):
+						found = lines[i]
+						lines.remove_at(i)
+						break
+				pair.append(found)
+			L("  KNOWN DIFFERENCE (reported, not judged) %s '%s': %s" % [sk[0], sk[1], "same on both sides" if pair[0] == pair[1] else "differs"])
+			ignored.append({"section": sk[0], "key": sk[1], "same": pair[0] == pair[1]})
+	if not ignored.is_empty():
+		ap.validation.metric("lines_not_judged", ignored)
+
+
 func _take_line(secs: Dictionary, section: String, key: String) -> float:
 	var lines: Array = secs.get(section, [])
 	for i in lines.size():
@@ -258,7 +295,7 @@ func _take_line(secs: Dictionary, section: String, key: String) -> float:
 		if l.begins_with(key + "\t"):
 			lines.remove_at(i)
 			return l.get_slice("\t", l.get_slice_count("\t") - 1).get_slice(",", 0).to_float()
-	return NAN
+	return 0.0
 
 
 ## How many distinct resource objects the level's geometry uses. Sharing is
@@ -422,6 +459,29 @@ func _capture_environment() -> Dictionary:
 	}
 
 
+## Where the reference set of the current graphics driver is kept when `dir`
+## holds a set recorded with another one.
+func _driver_dir(dir: String, env: Dictionary) -> String:
+	var tag := ("%s_%s" % [env.adapter, env.api_version]).to_lower()
+	var slug := ""
+	for i in tag.length():
+		var c := tag[i]
+		slug += c if (c >= "a" and c <= "z") or (c >= "0" and c <= "9") or c == "." else "_"
+	while slug.contains("__"):
+		slug = slug.replace("__", "_")
+	return dir.trim_suffix("/") + "_drivers/" + slug
+
+
+func _same_driver(dir: String, env: Dictionary) -> bool:
+	var meta_path := dir.path_join("golden.json")
+	if not FileAccess.file_exists(meta_path):
+		return true      # nothing recorded there: the usual "reference exists" check reports it
+	var meta = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
+	if not (meta is Dictionary) or not meta.has("environment"):
+		return true
+	return str(meta.environment.get("adapter", "")) == str(env.adapter) and str(meta.environment.get("api_version", "")) == str(env.api_version)
+
+
 func golden() -> void:
 	L("GOLDEN CAPTURES: %d level-only poses, deterministic profile, %d settle frames each" % [POSES.size(), SETTLE_FRAMES])
 	var write_dir := _arg("--write_golden=")
@@ -437,6 +497,17 @@ func golden() -> void:
 	if not sized:
 		ap.validation.invalidate("the game window could not be set to %dx%d (got %s); golden captures need that size" % [CAPTURE_SIZE.x, CAPTURE_SIZE.y, env.capture_size])
 	var base_meta := {}
+	# Captures are comparable only with a reference from the same graphics
+	# driver. A reference set recorded with another driver is never judged
+	# against and never overwritten: the set for this driver, if one was
+	# recorded, lives beside it in <dir>_drivers/<adapter and driver>/.
+	if base_dir != "" and not _same_driver(base_dir, env) and FileAccess.file_exists(_driver_dir(base_dir, env).path_join("golden.json")):
+		base_dir = _driver_dir(base_dir, env)
+		L("  reference set for this graphics driver: %s" % base_dir)
+	if write_dir != "" and FileAccess.file_exists(write_dir.path_join("golden.json")) and not _same_driver(write_dir, env):
+		write_dir = _driver_dir(write_dir, env)
+		L("  the existing reference set is from another graphics driver and is kept; writing %s" % write_dir)
+	ap.validation.metric("golden_reference_dir", base_dir)
 	if base_dir != "":
 		var meta_path := base_dir.path_join("golden.json")
 		if not FileAccess.file_exists(meta_path):
@@ -445,7 +516,7 @@ func golden() -> void:
 		base_meta = JSON.parse_string(FileAccess.get_file_as_string(meta_path))
 		for k in ["adapter", "api_version", "renderer", "engine", "capture_size"]:
 			if str(base_meta.environment.get(k, "")) != str(env[k]):
-				ap.validation.invalidate("golden reference was recorded with %s '%s'; this run has '%s'. Reference images are only comparable on the same graphics adapter, driver, renderer, engine and size" % [k, base_meta.environment.get(k, ""), env[k]])
+				ap.validation.invalidate("golden reference was recorded with %s '%s'; this run has '%s'. Reference images are only comparable on the same graphics adapter, driver, renderer, engine and size (validation/README.md: a new graphics driver)" % [k, base_meta.environment.get(k, ""), env[k]])
 	var comparable: bool = sized and ap.validation.d.invalid.is_empty()
 	# Poses whose difference from the stored reference is known and explained
 	# (--golden_known=a,b,...): measured and reported, not judged. Every other
@@ -514,6 +585,154 @@ func component_state() -> void:
 	L("COMPONENT STATE")
 	Settings.set_quality(2, false)
 	await _frames(4)
+	var text := _state_text()
+	_store(ap.out_dir.path_join("component_state.txt"), text)
+	var write_to := _arg("--write_baseline=")
+	if write_to != "":
+		_store(write_to, text)
+		L("  reference written: %s (no comparison in this run)" % write_to)
+		return
+	var base_path := _arg("--baseline=")
+	if base_path == "" or not FileAccess.file_exists(base_path):
+		req("component state reference exists", base_path == "", base_path)
+		return
+	_compare_text("component state matches the reference", FileAccess.get_file_as_string(base_path), text, "component_state_diff.txt")
+	L("COMPONENT STATE done")
+
+
+## Compare two fingerprint-format texts exactly; one check, and a diff file on
+## a mismatch. --fp_structural lines are handled as in the fingerprint run.
+## With --reference_is_subset the check is that nothing of the reference is
+## missing or changed: lines the reference does not have are counted and
+## reported, not judged. That is for comparing with a reference recorded
+## before variables or node kinds were added, never for a regression check.
+func _compare_text(label: String, base_text: String, text: String, diff_name: String, lineage := false) -> bool:
+	var base: Dictionary = Fingerprint.parse(base_text)
+	var cand: Dictionary = Fingerprint.parse(text)
+	if lineage or "--reference_is_subset" in OS.get_cmdline_user_args():
+		_structural_lines(base, cand)     # lines known to differ from an older reference
+	var diff: Dictionary = Fingerprint.compare(base, cand)
+	if diff.is_empty():
+		return req(label, true, "%d lines" % text.count("\n"))
+	var missing := 0
+	var extra := 0
+	for name in diff:
+		missing += diff[name].missing.size()
+		extra += diff[name].extra.size()
+	_store(ap.out_dir.path_join(diff_name), Fingerprint.diff_text(diff, 100000))
+	if lineage or "--reference_is_subset" in OS.get_cmdline_user_args():
+		ap.validation.metric("lines_not_in_reference_" + diff_name.get_basename(), extra)
+		return req(label + " (every reference line present; %d lines the reference does not have)" % extra, missing == 0, "%d reference lines missing or changed" % missing)
+	return req(label, false, "%d only in reference, %d only now" % [missing, extra])
+
+
+## --rv_cpstate=<objectives|relay core|extraction>: what a restart from that
+## checkpoint restores. Phase A plays the mission's own events up to the
+## checkpoint (with two ammunition caches partly and fully emptied first),
+## dies and restarts. Phase B, in the reloaded scene, writes the level
+## fingerprint and the component state of the restored level and compares
+## them with stored references (--baseline_dir=, --write_baseline_dir=).
+func checkpoint_state() -> void:
+	var which := _arg("--rv_cpstate=")
+	var slug := which.replace(" ", "_")
+	var m = main.mission
+	var lv = main.level
+	if Game.checkpoint.has("rv_cpstate"):
+		Game.checkpoint.erase("rv_cpstate")
+		L("CHECKPOINT STATE '%s' phase B: restored level" % which)
+		var guard := 0
+		while Game.checkpoint.get("pending", false) and guard < 600:
+			await _frames(1)
+			guard += 1
+		Settings.set_quality(2, false)
+		await _frames(6)
+		req("restored from checkpoint '%s'" % which, m.stage == {"objectives": "upload", "relay core": "core", "extraction": "extract"}.get(which, "?"), "stage %s" % m.stage)
+		# The alarm pulses the emergency beacons every frame. Stop it and put the
+		# beacons at the level a restore sets, so the dump does not depend on timing.
+		m.set_process(false)
+		if Game.emergency:
+			m._emergency_lighting(true)
+		# After a lighting change the mission nudges each reflection probe by
+		# 2 mm, one every 0.12 s, to make it capture again, and a probe can be
+		# nudged more than once. How far each has moved by now is a matter of
+		# timing; put them back on the centimetre the level has them at.
+		for rp in lv.find_children("*", "ReflectionProbe", true, false):
+			var y: float = rp.position.y
+			if absf(y - snappedf(y, 0.01)) < 0.0049:
+				rp.position.y = snappedf(y, 0.01)
+		var fp = Fingerprint.capture(main)
+		var texts := {
+			"fingerprint": fp.to_text({"level": "substation_9b", "checkpoint": which}),
+			"state": _state_text(),
+		}
+		var write_dir := _arg("--write_baseline_dir=")
+		var base_dir := _arg("--baseline_dir=")
+		# --lineage_dir=: an older reference (recorded before variables or node
+		# kinds were added). Compared as well, with "nothing of the reference
+		# missing or changed" as the rule; see _compare_text.
+		var lineage_dir := _arg("--lineage_dir=")
+		for kind in texts:
+			var fname := "checkpoint_%s_%s.txt" % [slug, kind]
+			_store(ap.out_dir.path_join(fname), texts[kind])
+			if write_dir != "":
+				DirAccess.make_dir_recursive_absolute(write_dir)
+				_store(write_dir.path_join(fname), texts[kind])
+				L("  reference written: %s" % write_dir.path_join(fname))
+				continue
+			if base_dir != "":
+				if req("checkpoint reference exists (%s)" % fname, FileAccess.file_exists(base_dir.path_join(fname)), base_dir):
+					_compare_text("checkpoint '%s': restored %s matches the reference" % [which, kind], FileAccess.get_file_as_string(base_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_diff.txt"))
+			if lineage_dir != "":
+				if req("0.5.1 checkpoint reference exists (%s)" % fname, FileAccess.file_exists(lineage_dir.path_join(fname)), lineage_dir):
+					_compare_text("checkpoint '%s': restored %s holds what 0.5.1 restored" % [which, kind], FileAccess.get_file_as_string(lineage_dir.path_join(fname)), texts[kind], fname.replace(".txt", "_lineage_diff.txt"), true)
+		L("CHECKPOINT STATE done")
+		return
+	L("CHECKPOINT STATE '%s' phase A: play to the checkpoint, die, restart" % which)
+	await ap._wait(3.0)
+	var caches: Array = m.ex.caches
+	caches[0].rifle = 37
+	caches[0].pistol = 11
+	caches[0].refresh()
+	caches[2].rifle = 0
+	caches[2].pistol = 0
+	caches[2].refresh()
+	# As a completed hold leaves a station: marked used, then the signal.
+	m.ex.lockdown_panel._done = true
+	m.ex.lockdown_panel.done.emit()
+	m.ex.breakers[0].done.emit()
+	m.ex.breakers[1].done.emit()
+	if which != "objectives":
+		await ap._wait(1.2)
+		lv.console.uploading = true
+		lv.console.connected.emit()
+		lv.console.progress = 0.995
+		var t0 := 0.0
+		while m.stage != "core" and t0 < 15.0:
+			await ap._wait(0.25)
+			t0 += 0.25
+		if which == "extraction":
+			await ap._wait(4.0)
+			for c in m.ex.capacitors:
+				c.destroy()
+	var t := 0.0
+	while Game.checkpoint.get("name", "") != which and t < 30.0:
+		await ap._wait(0.25)
+		t += 0.25
+	if not req("phase A: checkpoint '%s' saved" % which, Game.checkpoint.get("name", "") == which, str(Game.checkpoint.get("name", "none"))):
+		return
+	Game.checkpoint["rv_cpstate"] = true
+	# No units in the restored scene: they open doors and would make the level
+	# state depend on how long the dump takes. What is compared is the level.
+	Game.checkpoint["bots"] = []
+	player.bot_input.god = false
+	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
+	await ap._wait(2.5)
+	ap._write_log_named("rv_cpstate_phaseA.txt")
+	main.menus._restart_checkpoint()
+	Game.set_meta("rv_reload_pending", true)
+
+
+func _state_text() -> String:
 	var lines: Array = []
 	var nodes: Array = main.level.find_children("*", "", true, false)
 	nodes.push_front(main.level)
@@ -528,7 +747,7 @@ func component_state() -> void:
 		for p in n.get_property_list():
 			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):
 				continue
-			if n == main.level and p.name in ["rng", "_beds", "props_root", "_kit_root", "reference_build", "nav_source_group", "matlib_materials"]:
+			if n == main.level and p.name in ["rng", "_beds", "props_root", "_kit_root", "reference_build", "nav_source_group", "matlib_materials", "_fixture_seq"]:
 				continue   # builder-only or baked-only fields, run-time ambience players, the navigation source rule (different by design)
 			if p.name == "_breach_t":
 				continue   # a running timer
@@ -547,26 +766,9 @@ func component_state() -> void:
 			lines.append("expansion|var %s\t%s" % [p.name, _describe(ex.get(p.name))])
 	lines.sort()
 	var text := "# Relay Nine: BREACH component state (scripted level nodes after load)\n\n## state (%d)\n%s\n" % [lines.size(), "\n".join(PackedStringArray(lines))]
-	_store(ap.out_dir.path_join("component_state.txt"), text)
 	ap.validation.metric("component_state_lines", lines.size())
-	L("  %d lines" % lines.size())
-	var write_to := _arg("--write_baseline=")
-	if write_to != "":
-		_store(write_to, text)
-		L("  reference written: %s (no comparison in this run)" % write_to)
-		return
-	var base_path := _arg("--baseline=")
-	if base_path == "" or not FileAccess.file_exists(base_path):
-		req("component state reference exists", base_path == "", base_path)
-		return
-	var diff: Dictionary = Fingerprint.compare(Fingerprint.parse(FileAccess.get_file_as_string(base_path)), Fingerprint.parse(text))
-	if diff.is_empty():
-		req("component state matches the reference", true, "%d lines" % lines.size())
-	else:
-		var d: Dictionary = diff["state"]
-		req("component state matches the reference", false, "%d only in reference, %d only now" % [d.missing.size(), d.extra.size()])
-		_store(ap.out_dir.path_join("component_state_diff.txt"), Fingerprint.diff_text(diff))
-	L("COMPONENT STATE done")
+	L("  %d state lines" % lines.size())
+	return text
 
 
 ## A value as text that does not depend on node names or resource files.
@@ -623,3 +825,66 @@ func fingerprint_selftest() -> void:
 	req("stored text parses the same with Windows line endings", parsed.has("s") and parsed.s == ["k\t1.000", "k2\t"])
 	req("negative zero prints as zero", Fingerprint.num(-0.0001) == "0.000" and Fingerprint.num(-0.0006) == "-0.001")
 	L("FINGERPRINT COMPARER SELF-TEST done")
+
+
+# ------------------------------------------------------------------ scene lint
+## --rv_scene_lint: what the level's scene files store, read from the files
+## themselves (no level is needed for it):
+##   * no packed array (PackedStringArray, PackedVector3Array, ...) on a node,
+##     as a property value, as a meta, or as a stored variable of a node's
+##     script. Godot 4.7.2 drops packed-array script properties of nodes when
+##     an export converts a text scene to binary; a typed Array survives.
+##   * every scene loads.
+## Editor only: an export has no scene files to read.
+func scene_lint() -> void:
+	L("SCENE LINT")
+	var files: Array = []
+	var dirs: Array = ["res://scenes/levels", "res://scenes/components"]
+	if _arg("--lint_dir=") != "":
+		dirs = [_arg("--lint_dir=")]     # the runner points this at a scene that must fail
+	for dir in dirs:
+		_scene_files(dir, files)
+	files.sort()
+	var bad: Array = []
+	var unloadable: Array = []
+	var nodes := 0
+	var checked_scripts := {}
+	for f in files:
+		var ps := load(f) as PackedScene
+		if ps == null:
+			unloadable.append(f)
+			continue
+		var st := ps.get_state()
+		for i in st.get_node_count():
+			nodes += 1
+			for j in st.get_node_property_count(i):
+				var pname := String(st.get_node_property_name(i, j))
+				var v = st.get_node_property_value(i, j)
+				if _is_packed(typeof(v)):
+					bad.append("%s: node '%s' stores %s as a packed array" % [f.get_file(), st.get_node_name(i), pname])
+				if pname == "script" and v is Script and not checked_scripts.has(v.resource_path):
+					checked_scripts[v.resource_path] = true
+					for p in (v as Script).get_script_property_list():
+						if (p.usage & PROPERTY_USAGE_STORAGE) and (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) and _is_packed(p.type):
+							bad.append("%s: stored variable '%s' is a packed array (used in %s)" % [v.resource_path.get_file(), p.name, f.get_file()])
+	for b in bad:
+		L("  " + b)
+	req("every level and component scene loads", unloadable.is_empty(), ", ".join(PackedStringArray(unloadable)))
+	req("no packed array is stored on a node in the level and component scenes", bad.is_empty(), "%d found in %d scenes, %d nodes, %d scripts" % [bad.size(), files.size(), nodes, checked_scripts.size()])
+	ap.validation.metric("scene_lint", {"scenes": files.size(), "nodes": nodes, "scripts": checked_scripts.size(), "packed_arrays": bad.size()})
+	L("SCENE LINT done")
+
+
+func _is_packed(t: int) -> bool:
+	return t >= TYPE_PACKED_BYTE_ARRAY and t <= TYPE_PACKED_VECTOR4_ARRAY
+
+
+func _scene_files(dir: String, out: Array) -> void:
+	var d := DirAccess.open(dir)
+	if d == null:
+		return
+	for f in d.get_files():
+		if f.ends_with(".tscn"):
+			out.append(dir.path_join(f))
+	for s in d.get_directories():
+		_scene_files(dir.path_join(s), out)

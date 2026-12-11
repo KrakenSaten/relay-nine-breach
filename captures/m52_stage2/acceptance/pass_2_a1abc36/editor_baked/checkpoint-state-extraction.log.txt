@@ -1,0 +1,20 @@
+[  30.80] CHECKPOINT STATE 'extraction' phase B: restored level
+[  31.10]   CHECK ok: restored from checkpoint 'extraction'  [stage extract]
+[  31.25]   626 state lines
+[  31.25]   CHECK ok: checkpoint reference exists (checkpoint_extraction_fingerprint.txt)  [<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint]
+[  31.26]   CHECK NOT MET: checkpoint 'extraction': restored fingerprint matches the reference  [2 only in reference, 2 only now]
+[  31.26]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_extraction_fingerprint.txt)  [<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  31.27]   CHECK ok: structural line census 'Level|Node3D' differs by exactly 177  [reference 676.0, now 853.0]
+[  31.27]   CHECK ok: structural line census 'Level|Marker3D' differs by exactly 28  [reference 0.0, now 28.0]
+[  31.27]   CHECK NOT MET: checkpoint 'extraction': restored fingerprint holds what 0.5.1 restored (every reference line present; 15 lines the reference does not have)  [2 reference lines missing or changed]
+[  31.27]   CHECK ok: checkpoint reference exists (checkpoint_extraction_state.txt)  [<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint]
+[  31.28]   CHECK ok: checkpoint 'extraction': restored state matches the reference  [629 lines]
+[  31.28]   CHECK ok: 0.5.1 checkpoint reference exists (checkpoint_extraction_state.txt)  [<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1]
+[  31.29]   KNOWN DIFFERENCE (reported, not judged) state 'level|Node3D|0.000,0.000,0.000|var bed_table': differs
+[  31.29]   CHECK ok: checkpoint 'extraction': restored state holds what 0.5.1 restored (every reference line present; 268 lines the reference does not have)  [0 reference lines missing or changed]
+[  31.29] CHECKPOINT STATE done
+[  31.29] ENVIRONMENT { "degraded": false, "frames": 1179, "slow_frames": 2, "slow_share": 0.0017, "avg_real_fps": 50.7, "worst_frame_ms": 198.5, "thresholds": { "slow_frame_ms": 68.0, "max_slow_share": 0.2, "min_avg_fps": 20.0 }, "adapter": "Intel(R) Arc(TM) B580 Graphics", "renderer": "vulkan", "window": "1920x1080", "texture_mem_mb": 1784.0, "video_mem_mb": 2051.0, "version": "0.5.1", "export_build": false, "level_mode": "baked", "level_ready_ms": 1551.4 }
+VALIDATION RESULT: FAIL (exit 1) mode=--autotest --rv_cpstate=extraction --baseline_dir=<work>/f3/validation/baseline/substation_9b/scene_level/checkpoint --lineage_dir=<work>/f3/validation/baseline/substation_9b/checkpoint_0_5_1 --fp_structural=census:Level|Node3D:177 --fp_structural=census:Level|Marker3D:28 --fp_ignore=state:level|Node3D|0.000,0.000,0.000|var bed_table - 2 timing-independent check(s) failed
+VALIDATION checks: 12 recorded, 2 failed
+  FAILED CHECK: checkpoint 'extraction': restored fingerprint matches the reference  [2 only in reference, 2 only now]
+  FAILED CHECK: checkpoint 'extraction': restored fingerprint holds what 0.5.1 restored (every reference line present; 15 lines the reference does not have)  [2 reference lines missing or changed]
