@@ -234,7 +234,7 @@ func _deploy() -> void:
 
 
 func _pause() -> void:
-	_kicker("OPERATION SUSPENDED")
+	_kicker("OPERATION SUSPENDED   //   DIFFICULTY  " + Difficulty.level_name())
 	_title("PAUSED", 76)
 	_rule()
 	_spacer(6)
@@ -365,7 +365,7 @@ func _has_checkpoint() -> bool:
 
 func _end(win: bool) -> void:
 	var s := Game.stats
-	_kicker("OPERATION DEADBAND" if win else "SIGNAL LOST", ACCENT if win else UIKit.RED)
+	_kicker(("OPERATION DEADBAND" if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
 	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 76, UIKit.INK if win else UIKit.RED)
 	_rule()
 	_spacer(6)
