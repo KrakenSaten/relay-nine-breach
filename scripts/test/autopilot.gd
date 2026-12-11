@@ -63,6 +63,11 @@ func run(m: Node) -> void:
 	var m4 = load("res://scripts/test/m4_tests.gd").new(self)
 	if "--rv_mission_fixture" in args:
 		await load("res://scripts/test/mission_tests.gd").new(self).fixture()
+	elif "--rv_gameroot" in args:
+		await load("res://scripts/test/gameroot_tests.gd").new(self).gameroot()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return
 	elif "--rv_mission_def" in args:
 		await load("res://scripts/test/mission_tests.gd").new(self).definition()
 	elif "--m4mission" in args:

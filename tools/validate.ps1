@@ -213,6 +213,11 @@ if ($Set -eq 'regression') {
     if ($Level -eq 'baked') {
         $runs += ,@('mission-fixture', @('--mission=res://scenes/test/mission_fixture/fixture_mission.tres', '--rv_mission_fixture'), 0, 'PASS')
     }
+    # The GameRoot (stage 4): what the root scene is, three restarts in a row,
+    # and a mission definition that does not exist, which must end the run
+    # (exit 3, nothing written) instead of leaving a window open.
+    $runs += ,@('gameroot', @('--rv_gameroot'), 0, 'PASS')
+    $runs += ,@('gameroot-missing-mission', @('--mission=res://scenes/test/no_such_mission.tres', '--rv_gameroot'), 3, 'MISSING')
     $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')
     $runs += ,@('checkpoint-ammo', @('--rv_ammocp'), 0, 'PASS')
