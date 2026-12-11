@@ -49,11 +49,12 @@ func _static_checks() -> void:
 	req("the root scene is scenes/game.tscn with a GameRoot", main is GameRoot and main.scene_file_path == "res://scenes/game.tscn", main.scene_file_path)
 	req("the loading screen is gone once the game is ready", main.get_node_or_null("Loading") == null or main.get_node("Loading").is_queued_for_deletion())
 	req("the environment comes from the scene", main.env == main.world_environment.environment and main.env != null)
-	req("the mission is named by the scene or the command line, not by the script", (main.get_script() as Script).get_property_default_value("mission_path") == "")
 	req("level effects come from the level: one debris field, a dust volume per 'dust' marker", main.find_children("*", "GPUParticlesCollisionHeightField3D", false, false).size() == 1)
 	if not OS.has_feature("editor"):
 		L("  (script source is not readable in an export: the source checks run from the editor only)")
 		return
+	# (An exported script does not carry its default values either.)
+	req("the mission is named by the scene or the command line, not by the script", (main.get_script() as Script).get_property_default_value("mission_path") == "")
 	var src := FileAccess.get_file_as_string("res://scripts/game_root.gd")
 	var rx := RegEx.new()
 	rx.compile("Vector[23]i?\\(\\s*-?[0-9.]")
