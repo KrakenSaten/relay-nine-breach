@@ -1,0 +1,151 @@
+# Builds the Windows x64 and Windows ARM64 packages with tools/build_release.ps1.
+#
+# Both packages are exported on an x64 runner by the x64 editor, from one
+# import, so their game data is identical; only the export template differs.
+# (The native ARM64 editor must not be used: it imports textures as ETC2/ASTC
+# only, which the packages cannot load. See docs/WINDOWS_ARM64.md.)
+# The ARM64 package is then started natively on a Windows ARM64 runner.
+#
+#   workflow_dispatch   build both packages; download them from the run's artifacts
+#   push of a v* tag    build both and attach them to a DRAFT release.
+#                       Nothing becomes public until a maintainer publishes the draft.
+#
+# GitHub-hosted runners have no GPU: the rendering validation (tools/validate.ps1)
+# is not run here and still has to be done on real hardware.
+name: Windows builds
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+env:
+  GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+
+jobs:
+  build:
+    name: Build x64 + ARM64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false   # LFS holds only videos under captures/, which are not exported
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Cache Godot editor and templates
+        id: godot-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/godot
+          key: godot-4.7.2-stable-win64-x64-arm64-v1
+
+      - name: Download Godot (official build, SHA-512 checked)
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          $dl = Join-Path $env:RUNNER_TEMP 'godot_dl'; New-Item -ItemType Directory -Force $dl | Out-Null
+          $files = @('SHA512-SUMS.txt', 'Godot_v4.7.2-stable_win64.exe.zip', 'Godot_v4.7.2-stable_export_templates.tpz')
+          foreach ($f in $files) { Invoke-WebRequest -Uri "$env:GODOT_URL/$f" -OutFile (Join-Path $dl $f) }
+          $sums = Get-Content (Join-Path $dl 'SHA512-SUMS.txt')
+          foreach ($f in $files[1..2]) {
+            $hash = (Get-FileHash (Join-Path $dl $f) -Algorithm SHA512).Hash.ToLower()
+            if (-not ($sums | Where-Object { $_ -eq "$hash  $f" })) { throw "SHA-512 mismatch: $f" }
+          }
+          # Self-contained editor (_sc_): settings and templates live beside it.
+          $gd = Join-Path $env:RUNNER_TEMP 'godot'
+          Expand-Archive (Join-Path $dl $files[1]) $gd -Force
+          New-Item -ItemType File -Force (Join-Path $gd '_sc_') | Out-Null
+          $tdir = Join-Path $gd 'editor_data\export_templates\4.7.2.stable'
+          New-Item -ItemType Directory -Force $tdir | Out-Null
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $z = [IO.Compression.ZipFile]::OpenRead((Join-Path $dl $files[2]))
+          try {
+            foreach ($e in $z.Entries | Where-Object { $_.FullName -match '^templates/(windows_(debug|release)_(x86_64|arm64)(_console)?\.exe|version\.txt)$' }) {
+              [IO.Compression.ZipFileExtensions]::ExtractToFile($e, (Join-Path $tdir $e.Name), $true)
+            }
+          } finally { $z.Dispose() }
+          Remove-Item $dl -Recurse -Force
+
+      - name: Put Godot on PATH
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $env:RUNNER_TEMP 'godot')
+
+      - name: Build x64
+        shell: pwsh
+        run: ./tools/build_release.ps1 -Arch x64
+
+      - name: Build ARM64 (same import)
+        shell: pwsh
+        run: ./tools/build_release.ps1 -Arch arm64 -SkipImport
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Select-String -LiteralPath project.godot -Pattern '^config/version="(.+)"$').Matches[0].Groups[1].Value
+          New-Item -ItemType Directory -Force packages | Out-Null
+          foreach ($a in 'x64', 'arm64') {
+            $src = if ($a -eq 'arm64') { "dist/BREACH_${version}_arm64" } else { "dist/BREACH_$version" }
+            $zip = "packages/Relay_Nine_BREACH_${version}_windows_$a.zip"
+            Compress-Archive -Path "$src/*" -DestinationPath $zip
+            $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+            Set-Content -Path "$zip.sha256" -Value "$hash  $(Split-Path -Leaf $zip)" -Encoding ascii
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-packages
+          path: packages/
+          if-no-files-found: error
+
+  arm64-startup:
+    name: Start ARM64 package natively
+    needs: build
+    runs-on: windows-11-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-packages
+          path: packages
+      - name: Start-up check
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Get-ChildItem packages -Filter '*_windows_arm64.zip' | Select-Object -First 1
+          Expand-Archive $zip.FullName arm64 -Force
+          $fs = [IO.File]::OpenRead((Resolve-Path arm64/Breach.exe)); $br = New-Object IO.BinaryReader($fs)
+          $fs.Position = 0x3C; $fs.Position = $br.ReadInt32() + 4; $m = $br.ReadUInt16(); $fs.Dispose()
+          if ($m -ne 0xAA64) { throw ('Breach.exe is not ARM64 (machine 0x{0:X})' -f $m) }
+          # Breach.exe is a GUI-subsystem program: wait for it explicitly.
+          $p = Start-Process -FilePath (Resolve-Path arm64/Breach.exe) -ArgumentList '--headless', '--quit' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Breach.exe (ARM64) did not start: exit $($p.ExitCode)" }
+          Write-Host 'ARM64 package starts natively.'
+
+  draft-release:
+    name: Draft release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, arm64-startup]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-packages
+          path: packages
+      - name: Create draft release (not published)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" packages/* \
+            --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
+            --title "Relay Nine: BREACH $GITHUB_REF_NAME" \
+            --notes "Windows x64 and Windows ARM64 packages. Draft: review, then publish manually."

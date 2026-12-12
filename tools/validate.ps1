@@ -88,12 +88,12 @@ if ($Exe) {
     if (Test-Path -LiteralPath $infoPath) { $info = Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json } else { $problems += 'no BUILD_INFO.json beside the executable' }
     if ($info) {
         if ($info.sha256 -ne $exeHash) { $problems += 'the executable is not the file BUILD_INFO.json describes (SHA-256 differs)' }
-        if ($info.preset -ne 'Windows Validation') { $problems += "built with preset '$($info.preset)', not 'Windows Validation'" }
+        if ($info.preset -notin @('Windows Validation', 'Windows Validation ARM64')) { $problems += "built with preset '$($info.preset)', not 'Windows Validation' or 'Windows Validation ARM64'" }
         if (-not $info.tree_clean) { $problems += 'built from a tree with uncommitted changes' }
         if ($info.commit -ne $head) { $problems += "built from commit $($info.commit), but this repository is at $head" }
     }
     if ($treeNow.Count -gt 0) { $problems += "this working tree has $($treeNow.Count) uncommitted change(s)" }
-    $exeIdentity = [ordered]@{ executable = (Split-Path -Leaf $bin); sha256 = $exeHash; commit = $(if ($info) { $info.commit } else { 'unknown' }); repository_head = $head; verified = ($problems.Count -eq 0); problems = $problems }
+    $exeIdentity = [ordered]@{ executable = (Split-Path -Leaf $bin); architecture = $(if ($info -and $info.architecture) { $info.architecture } else { 'x64' }); sha256 = $exeHash; commit = $(if ($info) { $info.commit } else { 'unknown' }); repository_head = $head; verified = ($problems.Count -eq 0); problems = $problems }
     if ($problems.Count -gt 0) {
         Write-Host 'The executable cannot be tied to the code being validated:'
         $problems | ForEach-Object { Write-Host "  - $_" }
