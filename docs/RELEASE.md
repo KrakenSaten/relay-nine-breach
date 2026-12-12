@@ -45,7 +45,9 @@ exported build and is never shipped. `-SkipImport` reuses the existing import.
 `-Arch arm64` builds the native Windows on ARM package instead, from the
 presets "Windows Release ARM64" / "Windows Validation ARM64", into
 `dist/BREACH_<version>_arm64/` (or `dist_validation/arm64/`). The two packages
-are separate downloads; the game data in them is the same. The script checks
+are separate downloads; the game data in them is the same. The ARM64 package
+starts on Direct3D 12 (feature tag `windows_arm64`, Vulkan as fallback); the
+x64 package stays on Vulkan. The script checks
 the executable's PE machine type, and skips the start-up check (with a
 warning) when an ARM64 build is made on an x64 machine. See
 [WINDOWS_ARM64.md](WINDOWS_ARM64.md).

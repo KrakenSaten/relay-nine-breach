@@ -149,7 +149,7 @@ if ($LASTEXITCODE -ne 0) { Fail "licence notices could not be written (see $outD
 if ($Arch -eq 'arm64') {
     # Same player README; only the line that names the platform differs.
     $readme = [IO.File]::ReadAllText((Join-Path $root 'tools\release\README.txt'))
-    $armLine = 'Windows 11 on ARM (ARM64), a GPU with current Vulkan drivers.'
+    $armLine = 'Windows 11 on ARM (ARM64), current Direct3D 12 (or Vulkan) drivers.'
     $patched = $readme.Replace('Windows 10/11 x64, a GPU with current Vulkan drivers.', $armLine)
     if ($patched -eq $readme) { Fail 'tools/release/README.txt no longer has the platform line this build replaces.' }
     [IO.File]::WriteAllText((Join-Path $outDir 'README.txt'), $patched, (New-Object Text.UTF8Encoding $false))
