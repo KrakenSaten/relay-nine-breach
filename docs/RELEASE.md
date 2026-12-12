@@ -106,4 +106,7 @@ These are not done by any script:
 * A run on at least one GPU from another vendor. Every recorded result so far
   is from one machine (Intel Arc B580).
 * The D3D12 fallback is not bundled; a system without working Vulkan drivers
-  cannot start the game.
+  cannot start the game. (On the one Windows on ARM machine tested, the game
+  did start and run with `--rendering-driver d3d12` using the system Direct3D
+  12, without the Agility SDK DLLs; see [WINDOWS_ARM64.md](WINDOWS_ARM64.md).
+  The automatic fallback itself was not tested.)
