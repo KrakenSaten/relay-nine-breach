@@ -172,3 +172,7 @@ reason alone. That is the moment to retire them: remove those runs from the
 regression set in `tools/validate.ps1` in the same pull request as the edit,
 say so in its description, and leave the frozen files in place as history.
 Until then they stay, because they are what proves the conversion.
+
+Alternatively an approved edit can be excused exactly, so the lineage keeps
+judging everything else: see [lineage_exceptions/](lineage_exceptions/README.md).
+The door-frame correction of 12 December 2026 is handled that way.

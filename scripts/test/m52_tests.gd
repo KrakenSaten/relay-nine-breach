@@ -286,6 +286,47 @@ func _structural_lines(base: Dictionary, cand: Dictionary) -> void:
 			ignored.append({"section": sk[0], "key": sk[1], "same": pair[0] == pair[1]})
 	if not ignored.is_empty():
 		ap.validation.metric("lines_not_judged", ignored)
+	# --fp_changed=<file>: lines changed on purpose by an approved level edit
+	# made after the reference was recorded (validation/lineage_exceptions/).
+	# Each entry names one exact reference line and the exact line that must
+	# replace it now. Both must be found, or the check fails; a pair found is
+	# taken out of both sides. Anything else that differs is judged as usual.
+	for a in OS.get_cmdline_user_args():
+		if not a.begins_with("--fp_changed="):
+			continue
+		var path := a.substr(13)
+		if not FileAccess.file_exists(path):
+			req("approved-change list exists (%s)" % path.get_file(), false, path)
+			continue
+		var pairs: Array = []
+		var section := ""
+		var old_line := ""
+		for raw in FileAccess.get_file_as_string(path).split("\n"):
+			var l := raw.trim_suffix("\r")
+			if l.begins_with("section "):
+				section = l.substr(8).strip_edges()
+			elif l.begins_with("- "):
+				old_line = l.substr(2)
+			elif l.begins_with("+ ") and old_line != "":
+				pairs.append([section, old_line, l.substr(2)])
+				old_line = ""
+		var applicable := 0
+		var found := 0
+		for p in pairs:
+			if not base.has(p[0]) and not cand.has(p[0]):
+				continue   # this text has no such section (a state dump has no meshes)
+			applicable += 1
+			var b: Array = base.get(p[0], [])
+			var c: Array = cand.get(p[0], [])
+			var bi := b.find(p[1])
+			var ci := c.find(p[2])
+			if bi >= 0 and ci >= 0:
+				b.remove_at(bi)
+				c.remove_at(ci)
+				found += 1
+		if applicable > 0:
+			req("approved level changes in %s: every documented line changed exactly as documented" % path.get_file(), found == applicable, "%d of %d found" % [found, applicable])
+			ap.validation.metric("approved_changes_" + path.get_file().get_basename(), {"pairs": applicable, "found": found})
 
 
 func _take_line(secs: Dictionary, section: String, key: String) -> float:
@@ -615,7 +656,9 @@ func golden() -> void:
 	ap.validation.metric("golden", results)
 	if not known.is_empty():
 		ap.validation.metric("golden_not_judged", Array(known))
-		req("every pose named in --golden_known exists (%d named)" % known.size(), known_seen == known.size() or base_dir == "", "%d found" % known_seen)
+		# Only where the reference is comparable at all: elsewhere the run is
+		# INVALID already and no pose is judged or excused.
+		req("every pose named in --golden_known exists (%d named)" % known.size(), known_seen == known.size() or base_dir == "" or not comparable, "%d found" % known_seen)
 	ap.validation.metric("golden_worst", {"mean": worst_mean, "tile": worst_tile})
 	if write_dir != "":
 		var meta := {
