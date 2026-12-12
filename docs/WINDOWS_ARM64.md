@@ -117,20 +117,63 @@ uses the system Direct3D 12).
   difference at most 0.26 of 255, at most 0.21 % of pixels differ by more
   than 8 levels. Against the stored Intel Arc references, Direct3D 12 is
   closer than NVIDIA Vulkan in 17 of the 18 captures.
-* **One defect:** in `g03_corridor`, the closed door at (9.0, 0, -11.71) on
-  the corridor's right wall renders partly in the wall's colour, as if the
-  wall showed through the leaf. The Intel reference and NVIDIA Vulkan both
-  show the dark leaf. It repeats exactly in a second run. Not yet explained;
-  coplanar door and wall faces (z-fighting resolved differently by the two
-  APIs) is the likely cause and would be a content fix.
+* **One visible difference, explained:** in `g03_corridor`, a strip beside
+  door D3 (9.0, 0, -11.71) is light concrete under Direct3D 12 and dark steel
+  under Vulkan (NVIDIA and the Intel reference alike). It repeats exactly.
 
-So the project stays on Vulkan for both packages. Revisit Direct3D 12 for
-ARM64 once that door is understood: its frame pacing was much better (table
-above), and the setting can be limited to ARM64 with one line in
-`project.godot`, `rendering_device/driver.arm64="d3d12"` under
-`[rendering]`. (Godot splits override names on every dot and treats each tag
-separately, so `driver.windows.arm64` would also hit x64 Windows. This
-one-line override is untested.)
+#### Cause: every door frame is coplanar with its wall opening
+
+The strip is not the door. The env-kit door frame
+(`assets/models/meshes/env_kit/env_kit_door_frame_body.res`) has its jamb
+faces at local x = +-0.750 m, facing into the opening, and every opening in
+the level is exactly 1.50 m wide. So each jamb face lies in the same plane, and
+faces the same way, as the end face of the wall box beside it. Two coplanar
+surfaces give the depth test a tie; Vulkan happens to draw the frame and
+Direct3D 12 the wall. A scan of the room scenes finds this at all 12 frames
+(24 jamb/wall pairs, offset 0.0000 m); only D3's is in a golden pose.
+
+How it was established (temporary capture flags, not committed):
+
+| Test | Vulkan | Direct3D 12 |
+| --- | --- | --- |
+| Reveal brightness, normal capture | 0.147 | 0.240 |
+| Positional shadows off | 0.161 | 0.253 |
+| Shadow bias x2 (Vulkan) / x0.5 (D3D12) | 0.147 | 0.240 |
+| Fog, probes, SSAO, SSR, glow off; only lamp (7.5, 3.3, -9) on | 0.007 | 0.201 |
+| Wall ends pulled back 1 cm at D3 only | 0.147 | 0.147 |
+| All 12 frames 1 % narrower across the opening | 0.147 | 0.147 |
+
+Not shadows, not shadow-slot allocation (uniform slots and reversed light
+order change nothing), not a renderer fault: the strip is a different
+surface on each API.
+
+#### Fix (prepared, not applied)
+
+Scale each of the 12 door-frame nodes to 0.99 along its local X, so the jambs
+stand 7.5 mm proud of the walls. Frames are fixtures: no collider or
+navigation change. Result: no coplanar pairs left; Direct3D 12 and Vulkan
+agree on the doorway; the corridor capture goes from PSNR 48.7 to 54.3 dB
+between the APIs, the other 17 are unchanged. Under Vulkan it changes pixels
+only where a frame is in view (corridor capture: 0.3 % of pixels by more than
+8 levels), and it looks as before: the dark steel jamb.
+
+It is a level change, so `fingerprint-1` fails on exactly those 12 mesh
+entries (as the safety net should), the scene-level references must be
+re-recorded with `-RecordBaseline`, the golden references were recorded on an
+Intel Arc B580, and the frozen stage 0 lineage check needs a documented
+exception. That is a decision for the level's owner, so the fix is kept out of
+this branch as a separate patch (12 one-line transform changes in 7 room
+scenes).
+
+#### Direct3D 12 for the ARM64 package
+
+With the frame fix in place, nothing found so far argues against Direct3D 12
+on ARM64, and its frame pacing was much better (table above). The setting can
+be limited to ARM64 with one line in `project.godot`,
+`rendering_device/driver.arm64="d3d12"` under `[rendering]`. (Godot splits
+override names on every dot and treats each tag separately, so
+`driver.windows.arm64` would also hit x64 Windows. This one-line override is
+untested.) Until then the project stays on Vulkan for both packages.
 
 Benchmarks need the machine to themselves. A four-preset Direct3D 12 run
 made while another program used 75 % of the GPU's 3D engine and a full CPU
