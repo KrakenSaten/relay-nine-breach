@@ -6,7 +6,8 @@
 # only, which the packages cannot load. See docs/WINDOWS_ARM64.md.)
 # The ARM64 package is then started natively on a Windows ARM64 runner.
 #
-#   workflow_dispatch   build both packages; download them from the run's artifacts
+#   pull_request        build both packages and start the ARM64 one (no release)
+#   workflow_dispatch   the same, on demand; download the packages from the run's artifacts
 #   push of a v* tag    build both and attach them to a DRAFT release.
 #                       Nothing becomes public until a maintainer publishes the draft.
 #
@@ -15,6 +16,7 @@
 name: Windows builds
 
 on:
+  pull_request:
   workflow_dispatch:
   push:
     tags: ['v*']
