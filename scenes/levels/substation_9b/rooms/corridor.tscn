@@ -978,7 +978,7 @@ surface_material_override/1 = ExtResource("12_3a6qg")
 surface_material_override/2 = ExtResource("11_4xtr2")
 
 [node name="door_frame" type="Node3D" parent="Fixtures" unique_id=1418200572]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
+transform = Transform3D(0.99, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 0)
 
 [node name="door_frame_body" type="MeshInstance3D" parent="Fixtures/door_frame" unique_id=1595822128]
 mesh = ExtResource("28_krbqf")
@@ -1062,7 +1062,7 @@ surface_material_override/3 = ExtResource("12_3a6qg")
 surface_material_override/4 = ExtResource("13_47gkm")
 
 [node name="door_frame_2" type="Node3D" parent="Fixtures" unique_id=553576767]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 0, -11)
+transform = Transform3D(-4.3e-08, 0, 1, 0, 1, 0, -0.99, 0, -4.4e-08, 9, 0, -11)
 
 [node name="door_frame_body" type="MeshInstance3D" parent="Fixtures/door_frame_2" unique_id=310720409]
 mesh = ExtResource("28_krbqf")
@@ -1109,7 +1109,7 @@ surface_material_override/3 = ExtResource("12_3a6qg")
 surface_material_override/4 = ExtResource("13_47gkm")
 
 [node name="door_frame_3" type="Node3D" parent="Fixtures" unique_id=1786025115]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9, 0, -29)
+transform = Transform3D(-4.3e-08, 0, 1, 0, 1, 0, -0.99, 0, -4.4e-08, 9, 0, -29)
 
 [node name="door_frame_body" type="MeshInstance3D" parent="Fixtures/door_frame_3" unique_id=82936177]
 mesh = ExtResource("28_krbqf")
