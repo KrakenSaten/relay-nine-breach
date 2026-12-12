@@ -135,6 +135,29 @@ The sets for `intel_r_arc_tm_b580_graphics_1.4.359` were recorded this way on
 11 December 2026; a further run of the stage 0 code matched each with a worst
 mean of 0.0002 or less.
 
+### Supplementary sets: NVIDIA RTX Spark N1X (12 December 2026)
+
+Recorded on the Windows ARM64 test machine (ASUS ProArt P14, NVIDIA driver
+621.14) after the door-frame correction (commit `7a376c3`), with
+`-RecordBaseline` from validation builds of commit `302f800`:
+
+| Set | Renderer | Package that uses it |
+| --- | --- | --- |
+| `scene_level/golden_drivers/nvidia_rtx_spark_n1x_6144_core_blackwell_rtx_gpu_12_0/` | Direct3D 12 | Windows ARM64 (default renderer) |
+| `scene_level/golden_drivers/nvidia_rtx_spark_n1x_6144_core_blackwell_rtx_gpu_1.4.357/` | Vulkan 1.4.357 | Windows x64 (under emulation there) |
+
+They supplement the Intel sets and replace nothing. There are no NVIDIA sets
+for the stage 0 references (`golden_drivers/`, `golden_uniform_drivers/`),
+so on NVIDIA `golden-lineage` ends INVALID.
+
+**Needs the Intel Arc B580:** the Intel sets of `scene_level/` (`golden/`,
+`golden_drivers/intel_r_arc_tm_b580_graphics_1.4.359/`) were recorded before
+the door-frame correction. On that machine `golden-1`, `golden-2` and
+`golden-late-start` will fail on the poses that show a door frame until the
+set for its driver is recorded again there (`-RecordBaseline`, which writes the
+set of the driver it runs on). `golden-lineage` on that machine judges 13 of
+18 poses (see [lineage_exceptions/](lineage_exceptions/README.md)).
+
 ### What the capture harness had to learn (stage 3)
 
 Three things made a capture depend on how the game happened to start, each
