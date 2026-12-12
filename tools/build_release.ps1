@@ -18,32 +18,55 @@
   Release      -> dist/BREACH_<version>/Breach.exe            (what players get)
   Validation   -> dist_validation/Breach_validation.exe       (adds the test harness; never shipped)
 
+.PARAMETER Arch
+  x64 (default)  the presets above, unchanged.
+  arm64          native Windows on ARM: presets "Windows Release ARM64" and
+                 "Windows Validation ARM64", written to
+                 dist/BREACH_<version>_arm64/ and dist_validation/arm64/.
+  The executable's PE machine type is checked against the architecture asked
+  for. The start-up check needs a machine that can run it: an ARM64 build made
+  on an x64 machine is not started (the build says so); an ARM64 machine runs
+  both.
+
 .EXAMPLE
   pwsh tools/build_release.ps1
   pwsh tools/build_release.ps1 -Preset Validation
+  pwsh tools/build_release.ps1 -Arch arm64
 #>
 param(
     [ValidateSet('Release', 'Validation')] [string]$Preset = 'Release',
+    [ValidateSet('x64', 'arm64')] [string]$Arch = 'x64',
     [switch]$SkipImport
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 function Fail($msg) { Write-Host "BUILD FAILED: $msg"; exit 1 }
+# PE/COFF machine field of an executable: 0x8664 x64, 0xAA64 ARM64.
+function Get-PEMachine([string]$path) {
+    $fs = [IO.File]::OpenRead($path)
+    try {
+        $br = New-Object IO.BinaryReader($fs)
+        $fs.Position = 0x3C; $fs.Position = $br.ReadInt32() + 4
+        switch ($br.ReadUInt16()) { 0x8664 { 'x64' } 0xAA64 { 'arm64' } default { 'other' } }
+    } finally { $fs.Dispose() }
+}
 
 $godot = & (Join-Path $PSScriptRoot 'find_godot.ps1') -Console
 if (-not $godot) { Fail 'Godot 4.7.2 (standard build) not found. See README.' }
 
 $version = (Select-String -LiteralPath (Join-Path $root 'project.godot') -Pattern '^config/version="(.+)"$').Matches[0].Groups[1].Value
+$suffix = if ($Arch -eq 'arm64') { ' ARM64' } else { '' }
 if ($Preset -eq 'Release') {
-    $presetName = 'Windows Release'
-    $outDir = Join-Path $root "dist\BREACH_$version"
+    $presetName = "Windows Release$suffix"
+    $outDir = Join-Path $root "dist\BREACH_$version$(if ($Arch -eq 'arm64') { '_arm64' })"
     $exe = Join-Path $outDir 'Breach.exe'
 } else {
-    $presetName = 'Windows Validation'
-    $outDir = Join-Path $root 'dist_validation'
+    $presetName = "Windows Validation$suffix"
+    $outDir = Join-Path $root "dist_validation$(if ($Arch -eq 'arm64') { '\arm64' })"
     $exe = Join-Path $outDir 'Breach_validation.exe'
 }
-Write-Host "Building '$presetName' $version -> $outDir"
+$hostArm64 = @(Get-CimInstance Win32_Processor | Where-Object { $_.Architecture -eq 12 }).Count -gt 0
+Write-Host "Building '$presetName' $version ($Arch) with $godot -> $outDir"
 
 # What is being built: the commit, and whether the working tree differs from it.
 $buildStart = Get-Date
@@ -78,6 +101,23 @@ New-Item -ItemType Directory -Force $outDir | Out-Null
 $ErrorActionPreference = 'Continue'
 if (-not $SkipImport) {
     & $godot --headless --path $root --import *> (Join-Path $outDir 'import.log')
+    if ($LASTEXITCODE -ne 0) {
+        # Seen once on Windows on ARM: the x64 editor under emulation crashed
+        # (0xC0000005) part-way through a first full import; a second run
+        # continued and completed it.
+        Write-Host "WARNING: the import ended with exit code $LASTEXITCODE; running it once more."
+        & $godot --headless --path $root --import *> (Join-Path $outDir 'import.log')
+        if ($LASTEXITCODE -ne 0) { $ErrorActionPreference = 'Stop'; Fail "the import ended with exit code $LASTEXITCODE twice (see $outDir\import.log)." }
+    }
+}
+# Every preset ships S3TC/BPTC textures only. An editor whose host prefers
+# ETC2/ASTC (the native Windows ARM64 editor) imports ASTC alone, and the
+# export then succeeds but the game cannot load any of those textures.
+$astcOnly = @(Get-ChildItem -LiteralPath $root -Recurse -Filter '*.import' -File | Where-Object { $_.FullName -notmatch '\\(captures|\.godot)\\' } |
+    Select-String -SimpleMatch '"imported_formats": ["etc2_astc"]' | ForEach-Object { $_.Path })
+if ($astcOnly.Count -gt 0) {
+    $ErrorActionPreference = 'Stop'
+    Fail "$($astcOnly.Count) texture(s) were imported as ETC2/ASTC only (first: $($astcOnly[0])). Build with the x64 editor (see docs/WINDOWS_ARM64.md) and restore the .import files with git."
 }
 if (Test-Path -LiteralPath $exe) { Remove-Item -LiteralPath $exe -Force }
 & $godot --headless --path $root --export-release $presetName $exe *> (Join-Path $outDir 'export.log')
@@ -91,14 +131,31 @@ if ($exportErrors.Count -gt 0) {
     $exportErrors | Select-Object -First 10 | ForEach-Object { Write-Host "  $_" }
     Fail "the export logged $($exportErrors.Count) error(s) (see $outDir\export.log)."
 }
+$exeArch = Get-PEMachine $exe
+if ($exeArch -ne $Arch) { Fail "the executable is $exeArch, not $Arch (wrong export template?)." }
 # The executable carries the whole game: it must end with a readable pack.
-& $exe --headless --quit *> (Join-Path $outDir 'smoke.log')
-if ($LASTEXITCODE -ne 0) { Fail "the built executable does not start (exit $LASTEXITCODE; see $outDir\smoke.log)." }
+if ($Arch -eq 'arm64' -and -not $hostArm64) {
+    Write-Host 'WARNING: ARM64 build on an x64 machine; the start-up check was not run. Run it on Windows on ARM.'
+    $smoked = $false
+} else {
+    & $exe --headless --quit *> (Join-Path $outDir 'smoke.log')
+    if ($LASTEXITCODE -ne 0) { Fail "the built executable does not start (exit $LASTEXITCODE; see $outDir\smoke.log)." }
+    $smoked = $true
+}
 
 # 3. Notices
 & $godot --headless --path $root --script res://tools/dump_licences.gd -- ($outDir -replace '\\', '/') *> (Join-Path $outDir 'licences.log')
 if ($LASTEXITCODE -ne 0) { Fail "licence notices could not be written (see $outDir\licences.log)." }
-Copy-Item -LiteralPath (Join-Path $root 'tools\release\README.txt') -Destination (Join-Path $outDir 'README.txt') -Force
+if ($Arch -eq 'arm64') {
+    # Same player README; only the line that names the platform differs.
+    $readme = [IO.File]::ReadAllText((Join-Path $root 'tools\release\README.txt'))
+    $armLine = 'Windows 11 on ARM (ARM64), current Direct3D 12 (or Vulkan) drivers.'
+    $patched = $readme.Replace('Windows 10/11 x64, a GPU with current Vulkan drivers.', $armLine)
+    if ($patched -eq $readme) { Fail 'tools/release/README.txt no longer has the platform line this build replaces.' }
+    [IO.File]::WriteAllText((Join-Path $outDir 'README.txt'), $patched, (New-Object Text.UTF8Encoding $false))
+} else {
+    Copy-Item -LiteralPath (Join-Path $root 'tools\release\README.txt') -Destination (Join-Path $outDir 'README.txt') -Force
+}
 
 # 4. Verify
 $required = @{
@@ -124,6 +181,8 @@ $hash = (Get-FileHash -LiteralPath $exe -Algorithm SHA256).Hash.ToLower()
     tree_changes = $dirty
     built_utc   = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ')
     executable  = (Split-Path -Leaf $exe)
+    architecture = $exeArch
+    startup_checked = $smoked
     bytes       = (Get-Item -LiteralPath $exe).Length
     sha256      = $hash
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $outDir 'BUILD_INFO.json') -Encoding UTF8

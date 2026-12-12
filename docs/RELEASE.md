@@ -7,8 +7,13 @@ ignores. The record of the first exported build (0.2.0) is kept in
 
 ## Requirements
 
-* Windows x64, Godot 4.7.2-stable (standard build) where `tools/find_godot.ps1`
-  can see it: `..\tools\godot\`, PATH, or winget.
+* Windows x64 or Windows on ARM, Godot 4.7.2-stable (standard build, the x64
+  editor `Godot_v4.7.2-stable_win64.exe`) where `tools/find_godot.ps1` can see
+  it: `..\tools\godot\`, PATH, or winget. On Windows on ARM the x64 editor runs
+  under emulation. Do not build with the native ARM64 editor: it re-imports the
+  textures as ETC2/ASTC only, which the packages cannot load (see
+  [WINDOWS_ARM64.md](WINDOWS_ARM64.md)). The editor's architecture does not
+  decide the package's: the x64 editor exports the ARM64 package too.
 * The official Godot 4.7.2 export templates, installed for the same Windows
   user that runs the build (Editor -> Manage Export Templates).
 * PowerShell 5.1 or 7. Python 3 is optional; without it two source checks are
@@ -37,6 +42,20 @@ The script:
 the same game plus the test harness (`scripts/test/`). It is for checking an
 exported build and is never shipped. `-SkipImport` reuses the existing import.
 
+`-Arch arm64` builds the native Windows on ARM package instead, from the
+presets "Windows Release ARM64" / "Windows Validation ARM64", into
+`dist/BREACH_<version>_arm64/` (or `dist_validation/arm64/`). The two packages
+are separate downloads; the game data in them is the same. The ARM64 package
+starts on Direct3D 12 (feature tag `windows_arm64`, Vulkan as fallback); the
+x64 package stays on Vulkan. The script checks
+the executable's PE machine type, and skips the start-up check (with a
+warning) when an ARM64 build is made on an x64 machine. See
+[WINDOWS_ARM64.md](WINDOWS_ARM64.md).
+
+`.github/workflows/windows-builds.yml` builds both packages on GitHub-hosted
+runners of each architecture (manually, or on a `v*` tag, which also creates a
+draft release that a maintainer must publish by hand).
+
 The plain Godot export command still works, but produces only the exe. A
 folder made that way must not be distributed, because the notice files are
 missing (the notices are also inside the game, under Credits in the main
@@ -56,6 +75,13 @@ menu, but the build script is the supported route).
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -Preset Validation
 powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set full -Exe dist_validation\Breach_validation.exe
+```
+
+For the ARM64 build, on a Windows on ARM machine:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\build_release.ps1 -Preset Validation -Arch arm64
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set full -Exe dist_validation\arm64\Breach_validation.exe
 ```
 
 `tools/validate.ps1` runs each test in its own process and judges it on its
@@ -82,4 +108,7 @@ These are not done by any script:
 * A run on at least one GPU from another vendor. Every recorded result so far
   is from one machine (Intel Arc B580).
 * The D3D12 fallback is not bundled; a system without working Vulkan drivers
-  cannot start the game.
+  cannot start the game. (On the one Windows on ARM machine tested, the game
+  did start and run with `--rendering-driver d3d12` using the system Direct3D
+  12, without the Agility SDK DLLs; see [WINDOWS_ARM64.md](WINDOWS_ARM64.md).
+  The automatic fallback itself was not tested.)

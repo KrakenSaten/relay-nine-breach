@@ -1,0 +1,41 @@
+# Approved level change: door frames no longer coplanar with their openings
+#
+# Approved by the project owner on 2026-12-12 (ARM64 integration). Commit
+# 7a376c3 scaled each of the 12 env-kit door frame nodes to 0.99 along its
+# local X axis, so the jamb faces stand 7.5 mm proud of the wall ends instead
+# of lying in the same plane (a depth tie that Vulkan and Direct3D 12 resolved
+# differently). The frames are visual fixtures: no collider, no navigation.
+#
+# Used by tools/validate.ps1 (--fp_changed=) where the shipped level is
+# compared with references recorded before that commit: the stage 0 lineage,
+# the 0.5.1 checkpoint lineage and, from the editor, the level built in code.
+# Each pair: the exact reference line, then the exact line that must replace
+# it. A pair not found exactly fails the run; nothing else is excused.
+#
+# Format: "section <name>", then "- <reference line>" / "+ <line now>" pairs.
+
+section meshes
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	-6.168,0.000,-29.350,-5.834,2.300,-27.650,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	-6.168,0.000,-29.341,-5.834,2.300,-27.659,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	-6.168,0.000,-7.850,-5.834,2.300,-6.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	-6.168,0.000,-7.842,-5.834,2.300,-6.158,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	13.150,0.000,-26.168,14.850,2.300,-25.834,0.000,0.000,0.000,1.000
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	13.158,0.000,-26.168,14.842,2.300,-25.834,0.000,0.000,0.000,1.000
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	20.832,0.000,-32.850,21.166,2.300,-31.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	20.832,0.000,-32.841,21.166,2.300,-31.159,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	27.150,0.000,-26.168,28.850,2.300,-25.834,0.000,0.000,0.000,1.000
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	27.159,0.000,-26.168,28.841,2.300,-25.834,0.000,0.000,0.000,1.000
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	31.832,0.000,-18.850,32.166,2.300,-17.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	31.832,0.000,-18.841,32.166,2.300,-17.159,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	32.832,0.000,-28.850,33.166,2.300,-27.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	32.832,0.000,-28.841,33.166,2.300,-27.159,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	5.832,0.000,-29.350,6.166,2.300,-27.650,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	5.832,0.000,-29.341,6.166,2.300,-27.659,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	5.832,0.000,-9.350,6.166,2.300,-7.650,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	5.832,0.000,-9.342,6.166,2.300,-7.658,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	6.650,0.000,-0.168,8.350,2.300,0.166,0.000,0.000,0.000,1.000
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	6.658,0.000,-0.168,8.342,2.300,0.166,0.000,0.000,0.000,1.000
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	8.832,0.000,-11.850,9.165,2.300,-10.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	8.832,0.000,-11.842,9.165,2.300,-10.158,0.000,0.707,0.000,0.707
+- Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	8.832,0.000,-29.850,9.165,2.300,-28.150,0.000,0.707,0.000,0.707
++ Level|ArrayMesh:4:5634:1.700,2.300,0.334|e4c60f45a6+0d24a0fd9c+f217a7c52f+d021e58553|shadow1|vis=true|layers1|gi1|range=0.000	8.832,0.000,-29.841,9.165,2.300,-28.159,0.000,0.707,0.000,0.707

@@ -53,12 +53,18 @@
 .PARAMETER AllowUnverifiedExe
   Run an executable that fails the check above. The summary says so.
 
+.PARAMETER RenderingDriver
+  Start every run with --rendering-driver <name> (vulkan or d3d12) instead of
+  the project's default. Each run's result.json records the driver that was
+  actually used.
+
 .EXAMPLE
   pwsh tools/validate.ps1 -Set full
 #>
 param(
     [ValidateSet('quick', 'full', 'regression')] [string]$Set = 'quick',
     [string]$Exe = '',
+    [ValidateSet('', 'vulkan', 'd3d12')] [string]$RenderingDriver = '',
     [string]$Out = '',
     [int]$TimeoutSec = 600,
     [switch]$RecordBaseline,
@@ -88,12 +94,12 @@ if ($Exe) {
     if (Test-Path -LiteralPath $infoPath) { $info = Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json } else { $problems += 'no BUILD_INFO.json beside the executable' }
     if ($info) {
         if ($info.sha256 -ne $exeHash) { $problems += 'the executable is not the file BUILD_INFO.json describes (SHA-256 differs)' }
-        if ($info.preset -ne 'Windows Validation') { $problems += "built with preset '$($info.preset)', not 'Windows Validation'" }
+        if ($info.preset -notin @('Windows Validation', 'Windows Validation ARM64')) { $problems += "built with preset '$($info.preset)', not 'Windows Validation' or 'Windows Validation ARM64'" }
         if (-not $info.tree_clean) { $problems += 'built from a tree with uncommitted changes' }
         if ($info.commit -ne $head) { $problems += "built from commit $($info.commit), but this repository is at $head" }
     }
     if ($treeNow.Count -gt 0) { $problems += "this working tree has $($treeNow.Count) uncommitted change(s)" }
-    $exeIdentity = [ordered]@{ executable = (Split-Path -Leaf $bin); sha256 = $exeHash; commit = $(if ($info) { $info.commit } else { 'unknown' }); repository_head = $head; verified = ($problems.Count -eq 0); problems = $problems }
+    $exeIdentity = [ordered]@{ executable = (Split-Path -Leaf $bin); architecture = $(if ($info -and $info.architecture) { $info.architecture } else { 'x64' }); sha256 = $exeHash; commit = $(if ($info) { $info.commit } else { 'unknown' }); repository_head = $head; verified = ($problems.Count -eq 0); problems = $problems }
     if ($problems.Count -gt 0) {
         Write-Host 'The executable cannot be tied to the code being validated:'
         $problems | ForEach-Object { Write-Host "  - $_" }
@@ -107,6 +113,7 @@ if ($Exe) {
     if (-not $bin) { Write-Host 'Godot 4.7.2 not found (see README).'; exit 3 }
     $pre = @('--path', $root)
 }
+if ($RenderingDriver) { $pre += @('--rendering-driver', $RenderingDriver); Write-Host "Rendering driver forced: $RenderingDriver" }
 
 # name, user args, expected exit code, expected verdict
 $runs = @(
@@ -153,6 +160,15 @@ if ($Set -eq 'regression') {
         'hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done', 'hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done',
         'relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed', 'relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected'
     ) | ForEach-Object { "--fp_ignore=state:$_" }
+    # The approved door-frame correction (commit 7a376c3, 2026-12-12) changed 12
+    # mesh lines on purpose. Against references recorded before it, exactly
+    # those lines must have changed exactly as listed; nothing else is excused.
+    # The same edit moves five uniform-shadow captures past the limits (measured
+    # against a pre-correction set on the same adapter and driver): reported,
+    # not judged, against the stage 0 captures and the level built in code.
+    # See validation/lineage_exceptions/README.md.
+    $frameFix = '--fp_changed=' + (Join-Path $root 'validation/lineage_exceptions/2026-12-12_door_frames.txt').Replace([char]92, [char]47)
+    $frameFixPoses = '--golden_known=g01_dock,g03_corridor,g04_office,g10_pump_floor,g11_tunnel'
     $runs += ,@('fingerprint-comparer', @('--rv_fingerprint_selftest'), 0, 'PASS')
     if ($Level -eq 'baked') {
         $fp = @('--rv_fingerprint', "--baseline=$ref/fingerprint.txt")
@@ -174,8 +190,8 @@ if ($Set -eq 'regression') {
         # poses, with every light given the same-sized shadow slot on both sides
         # (the reference set recorded that way by the stage 0 code; see
         # validation/README.md and docs/REPORT_M52_STAGE3.md, section 4a).
-        $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage), 0, 'PASS')
-        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform"), 0, 'PASS')
+        $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage + $frameFix), 0, 'PASS')
+        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform", $frameFixPoses), 0, 'PASS')
         if (-not $Exe) {
             # The legacy builder is not in an export, so these run from the
             # editor only: the scene-based level against the level built in
@@ -183,14 +199,14 @@ if ($Set -eq 'regression') {
             # every light (all 18 poses judged); component state line by line.
             $xdir = ((Join-Path $Out 'cross-procedural') -replace [regex]::Escape([string][char]92), '/')
             $runs += ,@('cross-procedural-golden', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xdir/golden"), 0, 'NO_CHECKS')
-            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden"), 0, 'PASS')
+            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden", $frameFixPoses), 0, 'PASS')
             $runs += ,@('cross-procedural-state', @('--level=procedural', '--rv_state', "--write_baseline=$xdir/component_state.txt"), 0, 'NO_CHECKS')
             $runs += ,@('cross-state', (@('--rv_state', "--baseline=$xdir/component_state.txt") + $lineage), 0, 'PASS')
             $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS')
-            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2]), 0, 'PASS')
+            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2] + $frameFix), 0, 'PASS')
         }
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..4] + $rewired), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..4] + $rewired + $frameFix), 0, 'PASS')
         }
     } else {
         # The level built in code (legacy tooling, editor only), against the

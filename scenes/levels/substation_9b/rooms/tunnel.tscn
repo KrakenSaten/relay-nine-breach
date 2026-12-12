@@ -307,7 +307,7 @@ surface_material_override/3 = ExtResource("13_otexs")
 surface_material_override/4 = ExtResource("12_eeljn")
 
 [node name="door_frame" type="Node3D" parent="Fixtures" unique_id=209072984]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6, 0, -28.5)
+transform = Transform3D(-4.3e-08, 0, 1, 0, 1, 0, -0.99, 0, -4.4e-08, 6, 0, -28.5)
 
 [node name="door_frame_body" type="MeshInstance3D" parent="Fixtures/door_frame" unique_id=1270345142]
 mesh = ExtResource("29_7e73s")

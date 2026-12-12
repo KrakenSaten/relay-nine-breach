@@ -9,8 +9,8 @@ temperaments, readable attacks, difficulty levels).
 
 ## Requirements
 
-* Windows x64
-* Godot 4.7.2-stable, standard build (not .NET)
+* Windows x64, or Windows 11 on ARM (the x64 editor runs under emulation there)
+* Godot 4.7.2-stable, standard build (not .NET), the x64 editor
 * Git LFS (`git lfs install`) for the capture videos
 * Optional, for asset generators in `tools/`: Python 3.12+
 
@@ -102,6 +102,9 @@ this script, not the bare Godot export command, for anything that leaves your
 machine. Builds in `dist/` are not stored in Git. See [docs/RELEASE.md](docs/RELEASE.md)
 and [docs/LICENSING.md](docs/LICENSING.md).
 
+`-Arch arm64` builds the separate native Windows on ARM package,
+`dist/BREACH_<version>_arm64/`. See [docs/WINDOWS_ARM64.md](docs/WINDOWS_ARM64.md).
+
 ## Validate
 
 ```powershell
@@ -162,6 +165,7 @@ Settings, Controls, with a second key or mouse button per action.
 * [docs/MISSIONS.md](docs/MISSIONS.md): how a mission is written as data (definition, triggers, script)
 * [docs/DEV_JOURNAL.md](docs/DEV_JOURNAL.md): state of the work in progress and where to continue
 * [docs/RELEASE.md](docs/RELEASE.md), [docs/LICENSING.md](docs/LICENSING.md): build process, licence obligations, open decisions
+* [docs/WINDOWS_ARM64.md](docs/WINDOWS_ARM64.md): the native Windows on ARM package, how to build it, and what was verified
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the game is put together: layers, start-up, the level contract, missions, validation
 * [docs/REPORT_M4.md](docs/REPORT_M4.md), [docs/REVIEW_M43.md](docs/REVIEW_M43.md), [docs/REVIEW_M44_AMBIENCE.md](docs/REVIEW_M44_AMBIENCE.md), [docs/REVIEW_M45_BRIEFING.md](docs/REVIEW_M45_BRIEFING.md): M4 mission and 0.4.x passes
 * [docs/REPORT_M3.md](docs/REPORT_M3.md): M3 animation, environment, effects, performance, v0.3.0
