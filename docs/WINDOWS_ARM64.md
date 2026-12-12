@@ -101,10 +101,41 @@ to the process up to 2.8 GB in both.
 | Direct3D 12 (`--rendering-driver d3d12`) | 94.5 | 15.8 ms | 18.5 ms | 40.3 FPS | 11 |
 
 The game's own profiling shows about 1 to 4 ms of script work in the slow
-frames, so the spikes are in the engine or the driver. Direct3D 12 started
-and ran without the Agility SDK DLLs (Godot uses the system Direct3D 12). Its
-rendering has not been compared with Vulkan's, and the cause of the Vulkan
-spikes is not established.
+frames, so the spikes are in the engine or the driver. Their cause is not
+established. Direct3D 12 started and ran without the Agility SDK DLLs (Godot
+uses the system Direct3D 12).
+
+### Direct3D 12 on ARM64: checked, not adopted
+
+`tools/validate.ps1 -RenderingDriver d3d12` runs the checks with Direct3D 12
+(commit `230f973`):
+
+* `-Set full`: all 9 runs as expected; M4 mission 18 of 18 checks, no engine
+  or script errors; every run reported `renderer: d3d12`.
+* Level fingerprint and game-state dump: identical to Vulkan.
+* 18 fixed-pose captures against the Vulkan ones: PSNR 48.7 to 81 dB, mean
+  difference at most 0.26 of 255, at most 0.21 % of pixels differ by more
+  than 8 levels. Against the stored Intel Arc references, Direct3D 12 is
+  closer than NVIDIA Vulkan in 17 of the 18 captures.
+* **One defect:** in `g03_corridor`, the closed door at (9.0, 0, -11.71) on
+  the corridor's right wall renders partly in the wall's colour, as if the
+  wall showed through the leaf. The Intel reference and NVIDIA Vulkan both
+  show the dark leaf. It repeats exactly in a second run. Not yet explained;
+  coplanar door and wall faces (z-fighting resolved differently by the two
+  APIs) is the likely cause and would be a content fix.
+
+So the project stays on Vulkan for both packages. Revisit Direct3D 12 for
+ARM64 once that door is understood: its frame pacing was much better (table
+above), and the setting can be limited to ARM64 with one line in
+`project.godot`, `rendering_device/driver.arm64="d3d12"` under
+`[rendering]`. (Godot splits override names on every dot and treats each tag
+separately, so `driver.windows.arm64` would also hit x64 Windows. This
+one-line override is untested.)
+
+Benchmarks need the machine to themselves. A four-preset Direct3D 12 run
+made while another program used 75 % of the GPU's 3D engine and a full CPU
+core gave 28 to 45 FPS; it was discarded. Check the GPU engine counters for
+other processes before measuring.
 
 ## Not verified
 
