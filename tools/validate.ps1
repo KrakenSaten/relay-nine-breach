@@ -53,12 +53,18 @@
 .PARAMETER AllowUnverifiedExe
   Run an executable that fails the check above. The summary says so.
 
+.PARAMETER RenderingDriver
+  Start every run with --rendering-driver <name> (vulkan or d3d12) instead of
+  the project's default. Each run's result.json records the driver that was
+  actually used.
+
 .EXAMPLE
   pwsh tools/validate.ps1 -Set full
 #>
 param(
     [ValidateSet('quick', 'full', 'regression')] [string]$Set = 'quick',
     [string]$Exe = '',
+    [ValidateSet('', 'vulkan', 'd3d12')] [string]$RenderingDriver = '',
     [string]$Out = '',
     [int]$TimeoutSec = 600,
     [switch]$RecordBaseline,
@@ -107,6 +113,7 @@ if ($Exe) {
     if (-not $bin) { Write-Host 'Godot 4.7.2 not found (see README).'; exit 3 }
     $pre = @('--path', $root)
 }
+if ($RenderingDriver) { $pre += @('--rendering-driver', $RenderingDriver); Write-Host "Rendering driver forced: $RenderingDriver" }
 
 # name, user args, expected exit code, expected verdict
 $runs = @(
