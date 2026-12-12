@@ -16,6 +16,14 @@ extends "res://scripts/level/objects/hold_station.gd"
 
 func _ready() -> void:
 	super._ready()
+	# The difficulty sets how much a cache holds (a checkpoint then restores
+	# what was left of it).
+	var k: float = Difficulty.cur().cache
+	if not is_equal_approx(k, 1.0):
+		rifle = int(round(rifle * k))
+		pistol = int(round(pistol * k))
+		rifle_max = int(round(rifle_max * k))
+		pistol_max = int(round(pistol_max * k))
 	once = false
 	done.connect(func(): take(Game.player))
 	refresh()

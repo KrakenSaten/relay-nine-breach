@@ -43,6 +43,8 @@ var _title_box: Control
 var _entries: VBoxContainer
 var _ops: Control
 var _ops_begin: Button
+var _diff_row: HBoxContainer
+var _diff_text: Label
 var _confirm: Control
 var _confirm_yes: Button
 var _settings: SettingsScreen
@@ -77,7 +79,7 @@ func _ready() -> void:
 	_show("home")
 	_intro()
 	for a in args:
-		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL]]:
+		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL], ["--bot_check=", "res://tools/dev/bot_check.gd"]]:
 			if a.begins_with(pair[0]) and ResourceLoader.exists(pair[1]):
 				var tool: Node = load(pair[1]).new()
 				get_tree().root.add_child.call_deferred(tool)
@@ -339,7 +341,16 @@ func _build_ops() -> void:
 		v.add_child(UIKit.label("PRIMARY OBJECTIVE", "mono", 13, UIKit.MUTED))
 		v.add_child(UIKit.label(Briefing.PRIMARY, "title", 18, UIKit.INK, true))
 		break       # one operation exists; the panel shows it in full
-	v.add_child(UIKit.spacer(10))
+	v.add_child(UIKit.spacer(4))
+	v.add_child(UIKit.label("DIFFICULTY", "mono", 13, UIKit.MUTED))
+	_diff_row = HBoxContainer.new()
+	_diff_row.add_theme_constant_override("separation", 8)
+	v.add_child(_diff_row)
+	_diff_text = UIKit.label("", "body", 16, UIKit.BODY, true)
+	_diff_text.custom_minimum_size = Vector2(700, 66)
+	v.add_child(_diff_text)
+	_refresh_difficulty()
+	v.add_child(UIKit.spacer(6))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
@@ -354,6 +365,23 @@ func _build_ops() -> void:
 	back.focus_neighbor_left = back.get_path_to(_ops_begin)
 	if _mission == "":
 		v.add_child(UIKit.label("NO OPERATION IS AVAILABLE IN THIS BUILD.", "mono", 14, UIKit.RED))
+
+
+## The difficulty buttons of the operations panel, and what the chosen level
+## changes. The choice is a setting: it is kept for the next start.
+func _refresh_difficulty() -> void:
+	for c in _diff_row.get_children():
+		_diff_row.remove_child(c)
+		c.queue_free()
+	for i in Difficulty.LEVELS.size():
+		var lvl: int = i
+		var b := UIKit.button(Difficulty.LEVELS[i].name, func():
+			Settings.difficulty = lvl
+			Settings.mark()
+			_refresh_difficulty(), Settings.difficulty == i, 17)
+		b.custom_minimum_size = Vector2(150, 42)
+		_diff_row.add_child(b)
+	_diff_text.text = Difficulty.LEVELS[clampi(Settings.difficulty, 0, 2)].summary
 
 
 func _build_confirm() -> void:

@@ -113,9 +113,12 @@ func alert(source: Node, pos: Vector3) -> void:
 
 func _on_reload_heard(pos: Vector3) -> void:
 	# A reload is an opening: units that hear it push hard for a moment.
+	var secs: float = Difficulty.cur().reload_push
+	if secs <= 0.0:
+		return
 	for b in engaged():
-		if b.global_position.distance_to(pos) < 14.0:
-			b.push(2.6)
+		if b.global_position.distance_to(pos) < 14.0 and b.persona != "marksman":
+			b.push(secs * (1.3 if b.persona == "aggressor" else 1.0))
 
 
 # ------------------------------------------------------------------ roles
@@ -126,7 +129,16 @@ func assign_role(bot: Node) -> String:
 	for b in others:
 		if b.role == "flanker": has_flanker = true
 		if b.role == "cover": covers += 1
-	if others.size() >= 1 and not has_flanker and not bot.limp > 0.0:
+	# A unit's temperament decides when the squad leaves it a choice: the
+	# first to engage, or a job already filled.
+	var want: String = bot.profile.role
+	if want == "flanker" and not has_flanker and bot.limp <= 0.0 and others.size() >= 1:
+		return "flanker"
+	if want == "assault" and (has_flanker or others.is_empty()):
+		return "assault"
+	if want == "cover" and covers <= others.size() / 2 + 1:
+		return "cover"
+	if others.size() >= 1 and not has_flanker and not bot.limp > 0.0 and want != "cover":
 		return "flanker"
 	if covers <= others.size() / 2:
 		return "cover"
@@ -158,7 +170,7 @@ func _squad_plan() -> void:
 	if hidden_for < 1.0 or eng.size() < 2:
 		for b in eng:
 			if b.role in ["overwatch", "pusher"] and any_visible:
-				b.role = assign_role(b)
+				b.set_role(assign_role(b))
 		return
 	# One overwatch: the unit nearest the last known position with a clear
 	# line to it holds that angle. Everyone else pushes from distinct bearings.
@@ -167,18 +179,25 @@ func _squad_plan() -> void:
 	var best := INF
 	for b in eng:
 		var d: float = b.global_position.distance_to(target)
-		if d < best and _ray_clear(b.eye_pos(), target + Vector3.UP * 1.2):
+		# Marksmen are the squad's overwatch when one can see the place.
+		if b.persona == "marksman":
+			d -= 12.0
+		elif b.persona == "aggressor":
+			d += 8.0
+		if d < best and b._rush_t < 0.0 and _ray_clear(b.eye_pos(), target + Vector3.UP * 1.2):
 			best = d
 			ow = b
 	if ow == null:
 		ow = eng[0]
 	var k := 0
 	for b in eng:
+		if b._rush_t >= 0.0:
+			continue
 		if b == ow:
-			b.role = "overwatch"
+			b.set_role("overwatch")
 			continue
 		if b.role != "pusher":
-			b.role = "pusher"
+			b.set_role("pusher")
 			var ang := (1.2 if k % 2 == 0 else -1.2) * (1.0 + 0.4 * float(k / 2))
 			b.set_push_target(_bearing_point(target, b.global_position, ang, 4.0))
 			k += 1
@@ -197,14 +216,26 @@ func request_attack_token(bot: Node) -> bool:
 	_tokens = _tokens.filter(func(b): return is_instance_valid(b) and b.state != Teslabot.S.DEAD)
 	if bot in _tokens:
 		return true
-	if _tokens.size() >= MAX_SHOOTERS:
+	if _tokens.size() >= max_shooters():
 		return false
 	# Stagger charge starts so telegraphs arrive as a readable rhythm.
-	if now() - _last_windup < WINDUP_SPACING:
+	if now() - _last_windup < float(Difficulty.cur().spacing):
 		return false
 	_tokens.append(bot)
 	_last_windup = now()
 	return true
+
+
+## How many units may charge at once: the difficulty's number, one fewer
+## while the operator is badly hurt (not on the hardest level), so a fight
+## that is going wrong slows down instead of ending in one volley.
+func max_shooters() -> int:
+	var d: Dictionary = Difficulty.cur()
+	var n: int = d.shooters
+	var p: Node = Game.player
+	if d.mercy and p and p.alive and p.health < 35.0:
+		n -= 1
+	return maxi(1, n)
 
 
 func release_attack_token(bot: Node) -> void:
@@ -218,15 +249,15 @@ func on_bot_died(bot: Node) -> void:
 	for b in bots:
 		if b != bot and b.state == Teslabot.S.COMBAT and b.global_position.distance_to(bot.global_position) < 15.0:
 			b.suppress(bot.global_position, 0.5)   # a squadmate dropping makes them cautious
-			if b.role == "assault" and randf() < 0.5:
-				b.role = "cover"
+			if b.role == "assault" and b.persona != "aggressor" and randf() < 0.5:
+				b.set_role("cover")
 
 
 ## A unit got pinned: a free squadmate moves to flank (fire and maneuver).
 func on_suppressed(bot: Node) -> void:
 	for b in engaged():
-		if b != bot and b.role in ["assault", "cover"] and b.suppression < 0.3:
-			b.role = "flanker"
+		if b != bot and b.role in ["assault", "cover"] and b.suppression < 0.3 and b.persona != "marksman" and b.limp <= 0.0:
+			b.set_role("flanker")
 			return
 
 

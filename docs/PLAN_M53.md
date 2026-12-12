@@ -27,6 +27,10 @@ plan had put off to M6.
 | 3.7 viewmodel lighting | M5.3B: a neutral light on the viewmodel layer |
 | 4.4 objective marker arrow | M5.3B: done (the distance was already shown) |
 | 4.5 damage direction indicator | M5.3B: done |
+| 2.6 flankers abandon the fight | M5.3C: done |
+| 2.7 stale room-entry state | M5.3C: done |
+| 2.9 corpses simulate forever | M5.3C: done; dormant units thinned too |
+| difficulty levels, unit temperaments (not in this plan) | M5.3C, on the owner's instruction |
 | everything else | open |
 
 The `--rv_settings` check named in 1.1 was not written: the owner asked for

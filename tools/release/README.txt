@@ -3,8 +3,8 @@ Singleplayer close-quarters tactical FPS. Development build, not a finished game
 
 RUN
   Breach.exe          Windows 10/11 x64, a GPU with current Vulkan drivers.
-  Nothing to install. The game starts at its main menu; DEPLOY starts the
-  mission. Display, graphics, audio and key bindings are under SETTINGS.
+  Nothing to install. The game starts at its main menu; DEPLOY opens the
+  operation, where you choose the difficulty and start the mission. Display, graphics, audio and key bindings are under SETTINGS.
   Settings are saved under
   %APPDATA%\Godot\app_userdata\Relay Nine- BREACH\
   (delete settings.cfg there to return to the defaults).

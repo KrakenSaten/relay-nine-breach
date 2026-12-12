@@ -324,6 +324,27 @@ preset selected the renderer receives exactly the values of the table above.
 
 Lights use distance fade, and only about a dozen cast shadows.
 
+## Difficulty and temperament
+
+Two tables, both plain data:
+
+* `Difficulty` (`scripts/core/difficulty.gd`): the three levels. A level is a
+  dictionary of behaviour and forgiveness values (charge time, how long the
+  aim follows, error, shooters at once, senses, reload rush, health and
+  ammunition floors, cache stock). `Difficulty.cur()` is the level in play:
+  `Settings.difficulty`, or OPERATOR in a validation run. Units read it when
+  they are made; the director, the player and the caches read it as needed.
+  Nothing in it changes a unit's health.
+* `BotProfile` (`scripts/ai/bot_profile.gd`): the temperaments. A unit's is
+  picked from its roster id (`BotProfile.pick`), so a mission has a fixed
+  cast. `Teslabot.set_persona` applies it: multipliers on speed, charge,
+  error and suppression, a preferred distance and squad job, and the colour
+  and pitch it is recognised by.
+
+The squad jobs (assault, flanker, cover, overwatch, pusher) are still the
+director's; a temperament only decides when the director leaves a choice. A
+job is changed through `Teslabot.set_role`, which gives a cover point back.
+
 ## Ticks and frames
 
 The simulation runs on physics ticks, 120 a second: the player's body, the

@@ -119,6 +119,26 @@ var _tick_n := 0
 var _ai_every := 1
 var _skip_dt := 0.0
 var _door_ray_n := 0
+# M5.3C: temperament, difficulty, readable state
+var persona := "line"           # BotProfile.TYPES key
+var profile: Dictionary = BotProfile.TYPES["line"]
+var hunter := false             # the mission sends it looking for the player
+var _diff: Dictionary = {}      # Difficulty.cur() when the unit was made
+var _eye_col := Color(1.0, 0.18, 0.05)
+var _led_mat: StandardMaterial3D
+var _eye_now := Color(1.0, 0.18, 0.05)
+var _committed := false         # the charge has stopped following the target
+var _relocate := false          # move before the next shot (skirmishers)
+var _fell_back := false         # has already retreated to cover once, hurt
+var _rush_t := -1.0             # >= 0 during an overcharge rush
+var _rush_checked := false
+var _settled_t := 0.0           # seconds the wreck has lain still
+var _asleep := false            # a wreck that no longer simulates
+var _dorm_n := 0
+var _glance_t := 5.0
+var _glance_on := false
+var _glance_yaw := 0.0
+var _patrol_dir := 1
 
 
 func _ready() -> void:
@@ -173,7 +193,11 @@ func _ready() -> void:
 	eye_light.light_volumetric_fog_energy = 0.6
 	bones.head.add_child(eye_light)
 	eye_light.position = Vector3(0, 0.1, -0.22)
+	_diff = Difficulty.cur()
+	set_persona(BotProfile.pick(spawn_id, leash > 0.0, hunter))
 	hum = Sfx.loop_3d("robot_idle_loop", self, -14.0, 2.0)
+	if hum:
+		hum.pitch_scale = profile.pitch
 	for z in ZONE_HP:
 		zone_hp[z] = ZONE_HP[z]
 	_face_dir = -global_transform.basis.z
@@ -299,6 +323,62 @@ func _setup_hitboxes() -> void:
 
 
 # ------------------------------------------------------------------ perception
+## Give the unit a temperament (BotProfile): numbers for its behaviour, and
+## the optics colour and voice pitch a player can tell it by.
+func set_persona(id: String) -> void:
+	persona = id if BotProfile.TYPES.has(id) else "line"
+	profile = BotProfile.TYPES[persona]
+	_eye_col = profile.eye
+	_eye_now = _eye_col
+	for m in eye_mats:
+		m.emission = _eye_col
+		m.albedo_color = _eye_col
+	if eye_light:
+		eye_light.light_color = _eye_col.lerp(Color(1.0, 0.25, 0.12), 0.35)
+	# The status lamps on the body carry the same colour: they are what is
+	# seen of a unit from across a hall, long before its optics.
+	if _led_mat == null:
+		_led_mat = MatLib.flat(_eye_col, 0.0, 0.3, _eye_col, 5.0).duplicate()
+		for mi in model.find_children("*", "MeshInstance3D", true, false):
+			var n := String(mi.name)
+			if n.begins_with("led") or n.ends_with("_leds"):
+				for i in (mi as MeshInstance3D).mesh.get_surface_count():
+					(mi as MeshInstance3D).set_surface_override_material(i, _led_mat)
+	_led_mat.albedo_color = _eye_col
+	_led_mat.emission = _eye_col
+	if hum:
+		hum.pitch_scale = profile.pitch
+
+
+func _run() -> float:
+	return RUN * float(profile.speed)
+
+
+func _walk() -> float:
+	return WALK * float(profile.speed)
+
+
+func _windup() -> float:
+	return float(_diff.windup) * float(profile.windup) * (1.35 if arm_damaged else 1.0)
+
+
+## A sound in this unit's voice.
+func _voice(snd: String, at: Vector3, db: float, unit := 6.0) -> void:
+	Sfx.play_3d(snd, at, db, 0.03, unit, float(profile.pitch))
+
+
+## Take a job in the squad. Leaving cover gives the cover point back.
+func set_role(r: String) -> void:
+	if r == role:
+		return
+	if role in ["cover", "overwatch"] and not (r in ["cover", "overwatch"]):
+		_cover = {}
+		_cover_phase = ""
+		if director:
+			director.release_cover(self)
+	role = r
+
+
 func eye_pos() -> Vector3:
 	return bones.head.global_position + Vector3(0, 0.1, 0)
 
@@ -346,6 +426,7 @@ func _sense(dt: float) -> void:
 			gain *= 0.5
 		if state in [S.COMBAT, S.SEARCH, S.INVESTIGATE] or director.alert_level > 0.5:
 			gain *= 3.0
+		gain *= float(_diff.sense) * float(profile.sense)
 		awareness = minf(awareness + gain * dt, 1.5)
 		stimulus = p.global_position
 		if awareness >= 1.0:
@@ -365,6 +446,7 @@ func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
 	if state == S.DEAD or is_dormant():
 		return
 	var d := global_position.distance_to(pos)
+	radius *= float(_diff.hearing)
 	if d > radius:
 		return
 	var loud := 1.0 - d / radius
@@ -373,7 +455,7 @@ func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
 			last_known = pos
 		return
 	stimulus = pos
-	if radius > 20.0:
+	if radius > 20.0 * float(_diff.hearing):
 		# Gunfire or a breach: go investigate immediately, high suspicion.
 		awareness = maxf(awareness, 0.85)
 		last_known = pos
@@ -395,8 +477,8 @@ func alert_to(pos: Vector3) -> void:
 	stimulus = pos
 	awareness = maxf(awareness, 0.9)
 	_set_state(S.SEARCH)
-	_search_t = 28.0
-	_go(pos, RUN)
+	_search_t = 28.0 * float(_diff.search)
+	_go(pos, _run())
 
 
 func _enter_combat() -> void:
@@ -404,9 +486,13 @@ func _enter_combat() -> void:
 	_set_state(S.COMBAT)
 	if first and not _alerted_once:
 		_alerted_once = true
-		Sfx.play_3d("robot_alert", eye_pos(), 0.0, 0.03, 8.0)
+		_voice("robot_alert", eye_pos(), 0.0, 8.0)
 		director.alert(self, last_known)
-	role = director.assign_role(self)
+	if first and anim:
+		# Contact: the head and gun arm snap up.
+		anim.impulse("head", Vector3(-4.0, 0, 0))
+		anim.impulse("shoulder_R", Vector3(-5.0, 0, 0))
+	set_role(director.assign_role(self))
 
 
 func _set_state(s: int) -> void:
@@ -417,13 +503,43 @@ func _set_state(s: int) -> void:
 		_cover = {}
 		_cover_phase = ""
 		director.release_cover(self)
+	# A room-entry plan belongs to the state that made it. Kept across a
+	# change, it left the unit facing its doorway for seconds.
+	if not _entry.is_empty() and s != state and not (s in [S.COMBAT, S.SEARCH]):
+		director.entry_done(_entry.door, self)
+		_entry = {}
+	if s != state:
+		_react(state, s)
 	if s == S.SUSPICIOUS:
 		_has_move = false
 		_wait = 2.5
 	if s == S.INVESTIGATE:
-		_go(last_known if last_known != Vector3.ZERO else stimulus, RUN * 0.75)
+		_go(last_known if last_known != Vector3.ZERO else stimulus, _run() * 0.75)
 		_search_t = 9.0
 	state = s
+
+
+## What a change of state looks and sounds like, so the player can read it:
+## a short servo query when something catches its attention, a hydraulic
+## sigh when it gives up and goes back to its round.
+func _react(from: int, to: int) -> void:
+	if anim == null or not is_inside_tree() or is_dormant():
+		return
+	var head: Vector3 = bones.head.global_position
+	match to:
+		S.SUSPICIOUS:
+			_voice("robot_servo_short" if ResourceLoader.exists("res://assets/audio/robot_servo_short_0.wav") else "robot_servo", head, -4.0, 5.0)
+			anim.impulse("head", Vector3(3.0, 0, 0))
+		S.INVESTIGATE:
+			if from in [S.PATROL, S.SUSPICIOUS]:
+				_voice("robot_servo", head, -3.0, 6.0)
+				anim.impulse("torso", Vector3(2.0, 0, 0))
+		S.SEARCH:
+			if from == S.COMBAT:
+				_voice("robot_hydraulic", head, -6.0, 6.0)
+		S.PATROL:
+			if from in [S.SEARCH, S.INVESTIGATE]:
+				_voice("robot_hydraulic_hiss" if ResourceLoader.exists("res://assets/audio/robot_hydraulic_hiss_0.wav") else "robot_hydraulic", head, -8.0, 5.0)
 
 
 # ------------------------------------------------------------------ suppression / squad hooks
@@ -434,7 +550,7 @@ func suppress(from: Vector3, amount: float) -> void:
 	if state == S.DEAD:
 		return
 	var before := suppression
-	suppression = minf(1.0, suppression + amount)
+	suppression = minf(1.0, suppression + amount * float(profile.pinned))
 	var guess := from + Vector3(randf_range(-2.5, 2.5), 0, randf_range(-2.5, 2.5))
 	if state != S.COMBAT:
 		last_known = guess
@@ -447,10 +563,10 @@ func suppress(from: Vector3, amount: float) -> void:
 	if suppression > 0.55:
 		if _attack_t >= 0.0 and _attack_t < WINDUP * 0.5:
 			_cancel_attack()
-		if role != "cover" and role != "overwatch":
-			role = "cover"
+		if role != "cover" and role != "overwatch" and _rush_t < 0.0:
+			set_role("cover")
 			_cover = {}
-		if before <= 0.55 and director:
+		if before <= 0.55 and director and _diff.flank:
 			director.on_suppressed(self)
 
 
@@ -461,7 +577,7 @@ func push(t: float) -> void:
 
 func set_push_target(pos: Vector3) -> void:
 	_push_target = pos
-	_go(pos, RUN)
+	_go(pos, _run())
 
 
 func visited_recently(pt: Vector3) -> bool:
@@ -492,6 +608,9 @@ func take_damage(amount: float, zone: String, pos: Vector3, dir: Vector3, normal
 		if not _cap_warned and hp < MAX_HP * 0.4 and hp > 0.0:
 			_cap_warned = true
 			Sfx.play_3d("robot_capacitor_whine", bones.core.global_position, 0.0, 0.0, 6.0)
+	# A hit that hurts is heard: a metallic knock, louder on the weak points.
+	if dmg > 20.0 and ResourceLoader.exists("res://assets/audio/robot_hit.wav"):
+		_voice("robot_hit", pos, -7.0 if not res.weak else -3.0, 5.0)
 	Fx.impact(pos, normal, "weak" if zone == "core" or (zone == "head" and not blinded) else "robot")
 	# Visible component damage: plates come off as their zone takes punishment.
 	_armor_damage(zone, dmg, dir)
@@ -539,11 +658,18 @@ func _break_zone(zone: String, pos: Vector3) -> void:
 			arm_damaged = true
 			Fx.mini_arcs(pos, 4, 0.35)
 			Sfx.play_3d("robot_zap", pos, -2.0)
+			_cancel_attack()                      # the charge is lost with the arm
+			if anim:
+				anim.impulse("shoulder_R", Vector3(9.0, 0, 4.0))
+			Fx.smoke(pos)
 		"leg_L", "leg_R":
 			if limp < 0.5:
 				limp = 1.0
 				Sfx.play_3d("robot_zap", pos, -2.0)
 				Fx.mini_arcs(pos, 3, 0.3)
+				_stagger(0.55)                        # the leg gives: it stumbles
+				if role in ["flanker", "pusher", "assault"] and _rush_t < 0.0:
+					set_role("cover")                 # a unit that cannot run stops trying to
 
 
 func _stagger(dur: float) -> void:
@@ -581,12 +707,13 @@ func _die(dir: Vector3, overload: bool) -> void:
 	collision_mask = 1
 	for a in hitboxes:
 		a.collision_layer = 0
-	for m in eye_mats:
-		m.emission_energy_multiplier = 0.0
+	# The optics do not cut out: they stutter and fade (see _animate_death).
 	eye_light.visible = false
 	if hum:
 		hum.stop()
-	Sfx.play_3d("robot_death", global_position + Vector3.UP, 2.0, 0.05, 8.0)
+	_voice("robot_death", global_position + Vector3.UP, 2.0, 8.0)
+	_rush_t = -1.0
+	_settled_t = 0.0
 	for i in (6 if overload else 3):
 		var zones := ["core", "torso"] if overload else ["torso", "arm_R", "arm_L", "head", "leg_L", "leg_R"]
 		_pop_plate(zones[randi() % zones.size()], dir + Vector3(randf_range(-0.6, 0.6), 0.8, randf_range(-0.6, 0.6)))
@@ -603,8 +730,10 @@ func _die(dir: Vector3, overload: bool) -> void:
 		if p and p.global_position.distance_to(core_pos) < 3.5:
 			p.take_damage(35.0 * (1.0 - p.global_position.distance_to(core_pos) / 3.5) + 5.0, core_pos)
 		Game.emit_noise(core_pos, 30.0, self)
+		Fx.shockwave(core_pos, 4.5, 0.35)
 	else:
 		Fx.mini_arcs(core_pos, 4, 0.5)
+		Fx.smoke(core_pos)
 	if core_mat:
 		core_mat.emission_energy_multiplier = 0.6
 
@@ -625,7 +754,9 @@ func _release_token() -> void:
 
 func _start_attack() -> void:
 	_attack_t = 0.0
-	Sfx.play_3d("tesla_charge", bones.muzzle.global_position, -2.0, 0.05, 5.0)
+	_committed = false
+	# The charge is the warning: its pitch says how long this unit takes.
+	Sfx.play_3d("tesla_charge", bones.muzzle.global_position, -2.0, 0.03, 5.0, clampf(WINDUP / _windup(), 0.75, 1.3))
 	_aim_point = Game.player.get_chest_point()
 
 
@@ -633,7 +764,9 @@ func _cancel_attack() -> void:
 	if _attack_t >= 0.0:
 		_attack_t = -1.0
 		_attack_cd = randf_range(0.6, 1.0)
+		_committed = false
 		charge_light.light_energy = 0.0
+		charge_light.light_color = Color(0.5, 0.75, 1.0)
 		if tip_mat:
 			tip_mat.emission_energy_multiplier = 2.0
 		_release_token()
@@ -641,24 +774,38 @@ func _cancel_attack() -> void:
 
 func _update_attack(dt: float) -> void:
 	var p: Player = Game.player
-	var windup := WINDUP * (1.35 if arm_damaged else 1.0)
+	var windup := _windup()
 	_attack_t += dt
 	var k := clampf(_attack_t / windup, 0.0, 1.0)
 	charge_light.light_energy = k * k * 4.0
+	charge_light.omni_range = 4.0 + k * 2.0
 	if tip_mat:
 		tip_mat.emission_energy_multiplier = 2.0 + k * 14.0
 	if randf() < dt * 14.0:
 		Fx.arc(bones.muzzle.global_position, bones.muzzle.global_position + Vector3(randf_range(-0.3, 0.3), randf_range(-0.3, 0.3), randf_range(-0.3, 0.3)), 0.01, 0.05, 0, false)
 	# Tracking lags behind the target: strafing during the windup can dodge.
-	var track := 4.6 if not blinded else 2.0
-	_aim_point = _aim_point.lerp(p.get_chest_point(), 1.0 - exp(-track * dt))
+	# For the last part of the charge the unit is committed: the aim stays
+	# where it was, the light turns white and the capacitor clicks. A player
+	# who moves on that cue is missed.
+	if k < 1.0 - float(_diff.commit):
+		var track: float = float(_diff.track) if not blinded else 2.0
+		_aim_point = _aim_point.lerp(p.get_chest_point(), 1.0 - exp(-track * dt))
+	elif not _committed:
+		_committed = true
+		charge_light.light_color = Color(0.95, 0.97, 1.0)
+		charge_light.light_energy = 6.0
+		_voice("robot_servo_short" if ResourceLoader.exists("res://assets/audio/robot_servo_short_0.wav") else "robot_servo", bones.muzzle.global_position, 0.0, 6.0)
 	if _attack_t >= windup:
 		_fire_arc()
 		_attack_t = -1.0
+		_committed = false
 		charge_light.light_energy = 0.0
+		charge_light.light_color = Color(0.5, 0.75, 1.0)
+		charge_light.omni_range = 4.0
 		if tip_mat:
 			tip_mat.emission_energy_multiplier = 2.0
-		_attack_cd = randf_range(0.85, 1.45) * (1.25 if arm_damaged else 1.0)
+		_attack_cd = randf_range(0.85, 1.45) * (1.25 if arm_damaged else 1.0) * float(_diff.cooldown) * float(profile.cooldown)
+		_relocate = bool(profile.relocate)
 		_release_token()
 
 
@@ -672,6 +819,7 @@ func _fire_arc() -> void:
 	err += suppression * 0.35
 	var lat := Vector2(p.velocity.x, p.velocity.z).length()
 	err += lat * 0.05
+	err *= float(_diff.err) * float(profile.err)
 	var off := Vector3(randf_range(-1, 1), randf_range(-0.6, 0.8), randf_range(-1, 1)).normalized() * randf() * err
 	var target := _aim_point + off
 	var dir := (target - from).normalized()
@@ -683,7 +831,7 @@ func _fire_arc() -> void:
 		end = hit.position
 		var c: Object = hit.collider
 		if c == p:
-			p.take_damage(ARC_DAMAGE * randf_range(0.9, 1.1), from)
+			p.take_damage(float(_diff.arc_damage) * randf_range(0.9, 1.1), from)
 		elif c.has_method("take_hit"):
 			c.take_hit(ARC_DAMAGE, hit.position, dir, hit.normal)
 		elif c is Teslabot:
@@ -723,6 +871,13 @@ func _physics_process(dt: float) -> void:
 	if director == null:
 		return
 	if is_dormant():
+		# A unit asleep in its bay does nothing: it is looked at eight times a
+		# second until it starts to wake.
+		if dormant and not _waking and dormant_k >= 1.0 and is_on_floor():
+			_dorm_n += 1
+			if _dorm_n % 15 != 0:
+				return
+			dt *= 15.0
 		_update_dormant(dt)
 		return
 	# AI LOD: units far from the player and not fighting tick at 40 Hz
@@ -850,9 +1005,13 @@ func _think() -> void:
 					_wait -= 0.35
 					_stop()
 				else:
-					_patrol_i = (_patrol_i + 1) % patrol_points.size()
-					_go(patrol_points[_patrol_i], WALK)
-					_wait = randf_range(1.5, 3.5)
+					# A round is not a clock: now and then a unit turns back the way
+					# it came, or lingers.
+					if not Game.autotest and patrol_points.size() > 2 and randf() < 0.18:
+						_patrol_dir = -_patrol_dir
+					_patrol_i = posmod(_patrol_i + _patrol_dir, patrol_points.size())
+					_go(patrol_points[_patrol_i], _walk())
+					_wait = randf_range(1.5, 3.5) if (Game.autotest or randf() < 0.75) else randf_range(4.0, 7.0)
 		S.SUSPICIOUS:
 			_stop()
 			_wait -= 0.35
@@ -895,14 +1054,27 @@ func _think_combat(p: Player) -> void:
 	var since := _t - last_seen_t
 	if target_visible:
 		last_known = p.global_position
-	var hold_limit := 8.0 if role in ["overwatch", "pusher"] else 4.0
+	# A flanker is out of sight of the target on purpose. While the squad still
+	# has contact it keeps its job; it used to give up after four seconds of
+	# not seeing the target itself, usually half way round.
+	var hold_limit := (8.0 if role in ["overwatch", "pusher"] else 4.0) * float(_diff.hold)
+	if role == "flanker" or _rush_t >= 0.0:
+		since = minf(since, director.since_seen())
+		hold_limit = maxf(hold_limit, 10.0)
 	if since > hold_limit:
 		# Lost contact: search where the target was last known.
 		_set_state(S.SEARCH)
-		_search_t = 14.0
-		_go(director.shared_last_known(last_known), RUN * 0.8)
+		_search_t = 14.0 * float(_diff.search)
+		_go(director.shared_last_known(last_known), _run() * 0.8)
 		return
 	var d := global_position.distance_to(p.global_position)
+	if _think_rush(p, d):
+		return
+	# Hurt past its nerve, a unit breaks off for cover, once.
+	if not _fell_back and float(profile.nerve) > 0.0 and hp < MAX_HP * float(profile.nerve):
+		_fell_back = true
+		set_role("cover")
+		_cover = {}
 	# Attack decision (suppressed units hold fire unless the target is close)
 	var pinned := suppression > 0.7 and d > 6.0
 	if target_visible and not pinned and _attack_t < 0.0 and _attack_cd <= 0.0 and d < 30.0:
@@ -921,12 +1093,23 @@ func _think_combat(p: Player) -> void:
 		_entry = {}
 	# Reload/opening push: close the distance hard.
 	if _push_t > 0.0:
-		_go(director.snap(p.global_position if target_visible else director.predicted_position()), RUN)
+		_go(director.snap(p.global_position if target_visible else director.predicted_position()), _run())
+		return
+	# A skirmisher does not shoot twice from one place.
+	if _relocate:
+		_relocate = false
+		var to_p := (p.global_position - global_position)
+		to_p.y = 0.0
+		var side := to_p.normalized().cross(Vector3.UP) * (1.0 if randf() < 0.5 else -1.0)
+		_go(director.snap(global_position + side * randf_range(3.0, 5.0) - to_p.normalized() * randf_range(-1.0, 1.5)), _run())
 		return
 	match role:
 		"flanker":
-			if not _has_move or agent.is_navigation_finished() or randf() < 0.12:
-				_go(director.flank_position(self, last_known), RUN)
+			if agent.is_navigation_finished() and _has_move and not target_visible:
+				# At the flank and still blind to the target: come in on it.
+				_go(director.snap(director.predicted_position()), _run() * 0.85)
+			elif not _has_move or randf() < 0.12:
+				_go(director.flank_position(self, last_known), _run())
 			if d < 6.0 and target_visible:
 				_stop()
 		"cover":
@@ -938,7 +1121,7 @@ func _think_combat(p: Player) -> void:
 					var c: Dictionary = director.find_cover(self, last_known + Vector3.UP * 1.4)
 					if not c.is_empty():
 						_cover = c
-						_go(c.peek, RUN)
+						_go(c.peek, _run())
 					else:
 						_go(director.snap(last_known.lerp(global_position, 0.6)), WALK * 1.5)
 			else:
@@ -946,19 +1129,48 @@ func _think_combat(p: Player) -> void:
 		"pusher":
 			if agent.is_navigation_finished() or not _has_move:
 				# Arrived at the bearing: sweep into the predicted position.
-				_go(director.predicted_position(), RUN * 0.8)
+				_go(director.predicted_position(), _run() * 0.8)
 		_:
 			# Assault: hold a preferred band; close in when the target hides.
-			var pref := 9.0
+			var pref: float = profile.band
 			if not target_visible or d > 16.0:
-				_go(director.snap(director.predicted_position()), RUN)
-			elif d < 4.5:
+				_go(director.snap(director.predicted_position()), _run())
+			elif d < minf(4.5, pref * 0.6):
 				var away := (global_position - p.global_position).normalized()
 				_go(director.snap(global_position + away * 3.0 + away.cross(Vector3.UP) * randf_range(-2, 2)), WALK * 1.4)
 			elif d > pref + 3.0 or randf() < 0.3:
 				# Strafe across the target's line instead of standing in the open.
 				var side := (p.global_position - global_position).normalized().cross(Vector3.UP) * randf_range(-3.5, 3.5)
 				_go(director.snap(global_position + side + (p.global_position - global_position).normalized() * 1.5), WALK * 1.6)
+
+
+## Overcharge rush: an aggressor that is nearly destroyed stops shooting,
+## overcharges its capacitor and runs at the target. It announces it (the
+## capacitor whine, a pulsing core, sparks) and it can be stopped: destroy it,
+## take a leg, or keep away for a few seconds and the capacitor goes on its
+## own. If it arrives, it is the same overload as a destroyed core.
+func _think_rush(p: Player, d: float) -> bool:
+	if _rush_t < 0.0:
+		if _rush_checked or not profile.rush or not _diff.rush or hp > MAX_HP * 0.28 or limp > 0.5:
+			return false
+		_rush_checked = true
+		if absi(hash(spawn_id + "rush")) % 100 >= 65:
+			return false
+		_rush_t = 0.0
+		_cancel_attack()
+		set_role("assault")
+		Sfx.play_3d("robot_capacitor_whine", bones.core.global_position, 3.0, 0.0, 10.0)
+		_voice("robot_alert", eye_pos(), 2.0, 9.0)
+		if anim:
+			anim.impulse("torso", Vector3(-5.0, 0, 0))
+	_rush_t += 0.35
+	_go(director.snap(p.global_position), _run() * 1.25)
+	if limp > 0.5:
+		_rush_t += 0.35               # a broken leg: the capacitor wins the race
+	if d < 2.4 or _rush_t > 5.0:
+		Game.stats.kills += 1
+		_die((global_position - p.global_position).normalized(), true)
+	return true
 
 
 ## Stack on the near side of a doorway into the target's room, wait for a
@@ -973,7 +1185,7 @@ func _try_entry(target: Vector3) -> bool:
 	if _entry.is_empty() or _entry.door != plan.door:
 		_entry = plan
 		_entry.phase = "moving"
-		_go(plan.stack, RUN * 0.9)
+		_go(plan.stack, _run() * 0.9)
 		return true
 	_entry.t = _entry.get("t", 0.0) + 0.35
 	if (_entry.phase == "moving" and _entry.t > 6.0) or (_entry.phase == "entering" and _entry.t > 4.5):
@@ -994,7 +1206,7 @@ func _try_entry(target: Vector3) -> bool:
 					dn.bot_open(self)
 				_entry.phase = "entering"
 				_entry.t = 0.0
-				_go(_entry.inside, RUN)
+				_go(_entry.inside, _run())
 		"entering":
 			if agent.is_navigation_finished() or global_position.distance_to(_entry.inside) < 1.0:
 				director.entry_done(_entry.door, self)
@@ -1008,10 +1220,10 @@ func _think_cover(p: Player) -> void:
 	if _cover.is_empty():
 		_cover = director.find_cover(self, p.get_chest_point())
 		if _cover.is_empty():
-			role = "assault"
+			set_role("assault")
 			return
 		_cover_phase = "hide"
-		_go(_cover.pos, RUN)
+		_go(_cover.pos, _run())
 		return
 	if _cover_phase == "hide":
 		if agent.is_navigation_finished():
@@ -1082,7 +1294,7 @@ func _steer(dt: float) -> void:
 	var p: Player = Game.player
 	if state == S.COMBAT and p and (target_visible or _attack_t >= 0.0):
 		face = (p.global_position - global_position)
-	elif not _entry.is_empty() and _entry.phase == "stacked":
+	elif not _entry.is_empty() and _entry.phase == "stacked" and state in [S.COMBAT, S.SEARCH]:
 		face = _entry.look - global_position
 	elif state == S.COMBAT and role == "overwatch":
 		face = last_known - global_position
@@ -1091,7 +1303,14 @@ func _steer(dt: float) -> void:
 	elif hv.length() > 0.3:
 		face = hv
 	elif state == S.PATROL and post_face != Vector3.ZERO:
-		face = post_face
+		# A posted unit watches its arc, and now and then looks somewhere else
+		# for a few seconds: it cannot be timed like a turret.
+		_glance_t -= dt
+		if _glance_t <= 0.0:
+			_glance_on = not _glance_on and not Game.autotest
+			_glance_t = randf_range(2.0, 4.0) if _glance_on else randf_range(6.0, 14.0)
+			_glance_yaw = randf_range(0.5, 1.1) * (1.0 if randf() < 0.5 else -1.0)
+		face = post_face.rotated(Vector3.UP, _glance_yaw) if _glance_on else post_face
 	if debug_face != Vector3.ZERO:
 		face = debug_face
 	face.y = 0
@@ -1202,11 +1421,31 @@ func _animate(dt: float) -> void:
 	# Eye brightness follows awareness (readable alert state).
 	if not blinded:
 		var e := 5.0 + 10.0 * clampf(awareness, 0.0, 1.0)
+		# The optics say what the unit is doing: its own colour on its round, a
+		# slow amber pulse while it wonders, hard red in a fight, a quick
+		# flicker while it searches.
+		var col := _eye_col
 		if state == S.COMBAT:
 			e = 16.0
+			col = _eye_col.lerp(Color(1.0, 0.1, 0.03), 0.7)
+		elif state == S.SUSPICIOUS:
+			col = Color(1.0, 0.62, 0.08)
+			e *= 0.7 + 0.5 * (0.5 + 0.5 * sin(_t * 5.0))
+		elif state in [S.SEARCH, S.INVESTIGATE]:
+			col = _eye_col.lerp(Color(1.0, 0.5, 0.06), 0.5)
+			e *= 0.75 + 0.35 * (0.5 + 0.5 * sin(_t * 11.0))
+		_eye_now = _eye_now.lerp(col, 1.0 - exp(-8.0 * dt))
 		for m in eye_mats:
 			m.emission_energy_multiplier = e
+			m.emission = _eye_now
 		eye_light.light_energy = 0.4 + clampf(awareness, 0.0, 1.0) * 0.9
+	# An overcharging core pulses faster and faster, and throws sparks.
+	if _rush_t >= 0.0 and core_mat:
+		var beat := 6.0 + _rush_t * 5.0
+		core_mat.emission_energy_multiplier = 8.0 + 14.0 * (0.5 + 0.5 * sin(_t * beat))
+		core_mat.emission = Color(1.0, 0.75, 0.5)
+		if randf() < dt * 9.0:
+			Fx.mini_arcs(bones.core.global_position, 2, 0.5)
 	# Quick servo whirs on snappy aim changes
 	_servo_cd -= dt
 	if _servo_cd <= 0.0 and absf(anim._sp.torso_yaw[1]) > 2.2:
@@ -1258,11 +1497,32 @@ func _animate_death(dt: float) -> void:
 	_death_t += dt
 	var t := _death_t
 	anim.update_death(dt)
-	if not is_on_floor():
-		velocity.y -= 12.0 * dt
-	velocity.x = move_toward(velocity.x, 0, dt * 6)
-	velocity.z = move_toward(velocity.z, 0, dt * 6)
-	move_and_slide()
+	# The optics stutter out over the first second.
+	if t < 1.2:
+		var k := maxf(0.0, 1.0 - t / 1.0)
+		var flick := 1.0 if fmod(t, 0.13) > 0.05 else 0.15
+		for m in eye_mats:
+			m.emission_energy_multiplier = 14.0 * k * k * flick
+	# A wreck is moved only until it lies still, and after its last sparks it
+	# stops simulating altogether (it used to slide and collide for ever).
+	if _settled_t < 0.75:
+		if not is_on_floor():
+			velocity.y -= 12.0 * dt
+		velocity.x = move_toward(velocity.x, 0, dt * 6)
+		velocity.z = move_toward(velocity.z, 0, dt * 6)
+		move_and_slide()
+		_settled_t = _settled_t + dt if (t > 2.5 and is_on_floor() and velocity.length() < 0.6) else 0.0
+		if _settled_t >= 0.75 and t < 9.0:
+			Fx.smoke_column(bones.core.global_position)
+	if t > 21.0:
+		for m in eye_mats:
+			m.emission_energy_multiplier = 0.0
+		if core_mat:
+			core_mat.emission_energy_multiplier = 0.0
+		_asleep = true
+		set_physics_process(false)
+		set_process(false)
+		return
 	# Residual sparks from the wreck for a while
 	if t < 20.0:
 		_spark_t -= dt

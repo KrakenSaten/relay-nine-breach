@@ -79,7 +79,7 @@ func stream(name: String) -> AudioStream:
 	return _cache[pick]
 
 
-func play_3d(name: String, pos: Vector3, volume_db := 0.0, pitch_var := 0.06, unit := 6.0) -> void:
+func play_3d(name: String, pos: Vector3, volume_db := 0.0, pitch_var := 0.06, unit := 6.0, pitch := 1.0) -> void:
 	var s := stream(name)
 	if s == null:
 		return
@@ -89,7 +89,7 @@ func play_3d(name: String, pos: Vector3, volume_db := 0.0, pitch_var := 0.06, un
 	p.global_position = pos
 	p.volume_db = volume_db
 	p.unit_size = unit
-	p.pitch_scale = 1.0 + randf_range(-pitch_var, pitch_var)
+	p.pitch_scale = pitch * (1.0 + randf_range(-pitch_var, pitch_var))
 	p.play()
 
 
