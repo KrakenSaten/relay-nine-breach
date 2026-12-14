@@ -1,4 +1,5 @@
-# Builds the Windows x64 and Windows ARM64 packages with tools/build_release.ps1.
+# Checks the repository, runs the GPU-independent test suite headless, and
+# builds the Windows x64 and Windows ARM64 packages with tools/build_release.ps1.
 #
 # Both packages are exported on an x64 runner by the x64 editor, from one
 # import, so their game data is identical; only the export template differs.
@@ -6,103 +7,190 @@
 # only, which the packages cannot load. See docs/WINDOWS_ARM64.md.)
 # The ARM64 package is then started natively on a Windows ARM64 runner.
 #
-#   pull_request        build both packages and start the ARM64 one (no release)
-#   workflow_dispatch   the same, on demand; download the packages from the run's artifacts
-#   push of a v* tag    build both and attach them to a DRAFT release.
-#                       Nothing becomes public until a maintainer publishes the draft.
+#   pull_request              all of the below; no release
+#   push to m43-quality-pass  the same, for every change that lands on the default branch
+#   workflow_dispatch         the same, on demand; the packages are the run's artifacts
+#   push of a v* tag          the same, then a DRAFT release with the packages.
+#                             Nothing becomes public until a maintainer publishes the draft.
 #
-# GitHub-hosted runners have no GPU: the rendering validation (tools/validate.ps1)
-# is not run here and still has to be done on real hardware.
+# GitHub-hosted runners have no GPU. What runs here is the "logic" set of
+# tools/validate.ps1 in headless mode (dummy renderer): game logic, level and
+# checkpoint state, navigation, mission flow. Rendering (golden captures),
+# frame-time and input-device runs, and gameplay acceptance still have to be
+# done on real hardware; the job summary lists nothing of them as passed.
+#
+# Supply chain: every action is pinned to a full commit SHA (the comment names
+# its release); the Godot downloads are checked against SHA-512 values
+# committed in tools/release/godot-4.7.2-stable.sha512 on every run, cached or
+# not; the token is read-only except in the tag-only draft-release job; the
+# packages ship with SHA-256 checksums and a provenance record. The packages
+# are not code-signed.
 name: Windows builds
 
 on:
   pull_request:
-  workflow_dispatch:
   push:
+    branches: [m43-quality-pass]
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push to the same pull request makes the older run pointless.
+concurrency:
+  group: windows-builds-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   GODOT_URL: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable
+  GODOT_SUMS: tools/release/godot-4.7.2-stable.sha512
 
 jobs:
-  build:
-    name: Build x64 + ARM64
-    runs-on: windows-latest
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          lfs: false
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.13'
+      - name: Release metadata (one version in project.godot and every preset)
+        run: python -I tools/release/check_release_metadata.py
+      - name: Workflow pinning and private paths
+        run: python -I tools/release/check_repository.py
+      - name: Unit tests of the release and audit tools
+        run: python -I -m unittest discover -s tools/tests -t tools/tests -v
+
+  build:
+    name: Build x64 + ARM64, headless logic tests
+    needs: checks
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           lfs: false   # LFS holds only videos under captures/, which are not exported
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.13'
 
-      - name: Cache Godot editor and templates
+      # The archives are cached as downloaded and verified again below on every
+      # run: a cache entry is never trusted on its own.
+      - name: Cache Godot downloads
         id: godot-cache
-        uses: actions/cache@v4
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
-          path: ${{ runner.temp }}/godot
-          key: godot-4.7.2-stable-win64-x64-arm64-v1
+          path: ${{ runner.temp }}/godot_dl
+          key: godot-dl-${{ hashFiles('tools/release/godot-4.7.2-stable.sha512') }}
 
-      - name: Download Godot (official build, SHA-512 checked)
+      - name: Download Godot (official build)
         if: steps.godot-cache.outputs.cache-hit != 'true'
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $ProgressPreference = 'SilentlyContinue'
           $dl = Join-Path $env:RUNNER_TEMP 'godot_dl'; New-Item -ItemType Directory -Force $dl | Out-Null
-          $files = @('SHA512-SUMS.txt', 'Godot_v4.7.2-stable_win64.exe.zip', 'Godot_v4.7.2-stable_export_templates.tpz')
-          foreach ($f in $files) { Invoke-WebRequest -Uri "$env:GODOT_URL/$f" -OutFile (Join-Path $dl $f) }
-          $sums = Get-Content (Join-Path $dl 'SHA512-SUMS.txt')
-          foreach ($f in $files[1..2]) {
-            $hash = (Get-FileHash (Join-Path $dl $f) -Algorithm SHA512).Hash.ToLower()
-            if (-not ($sums | Where-Object { $_ -eq "$hash  $f" })) { throw "SHA-512 mismatch: $f" }
+          foreach ($line in Get-Content $env:GODOT_SUMS) {
+            $f = ($line -split '\s+', 2)[1].Trim()
+            Invoke-WebRequest -Uri "$env:GODOT_URL/$f" -OutFile (Join-Path $dl $f)
+          }
+
+      - name: Verify (SHA-512, committed values) and install Godot
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dl = Join-Path $env:RUNNER_TEMP 'godot_dl'
+          $files = @()
+          foreach ($line in Get-Content $env:GODOT_SUMS) {
+            $want, $f = $line -split '\s+', 2; $f = $f.Trim()
+            $got = (Get-FileHash (Join-Path $dl $f) -Algorithm SHA512).Hash.ToLower()
+            if ($got -ne $want) { throw "SHA-512 mismatch for $f (cache hit: ${{ steps.godot-cache.outputs.cache-hit }}): expected $want, got $got" }
+            Write-Host "verified $f"
+            $files += $f
           }
           # Self-contained editor (_sc_): settings and templates live beside it.
           $gd = Join-Path $env:RUNNER_TEMP 'godot'
-          Expand-Archive (Join-Path $dl $files[1]) $gd -Force
+          Expand-Archive (Join-Path $dl ($files | Where-Object { $_ -like '*win64.exe.zip' })) $gd -Force
           New-Item -ItemType File -Force (Join-Path $gd '_sc_') | Out-Null
           $tdir = Join-Path $gd 'editor_data\export_templates\4.7.2.stable'
           New-Item -ItemType Directory -Force $tdir | Out-Null
           Add-Type -AssemblyName System.IO.Compression.FileSystem
-          $z = [IO.Compression.ZipFile]::OpenRead((Join-Path $dl $files[2]))
+          $z = [IO.Compression.ZipFile]::OpenRead((Join-Path $dl ($files | Where-Object { $_ -like '*.tpz' })))
           try {
             foreach ($e in $z.Entries | Where-Object { $_.FullName -match '^templates/(windows_(debug|release)_(x86_64|arm64)(_console)?\.exe|version\.txt)$' }) {
               [IO.Compression.ZipFileExtensions]::ExtractToFile($e, (Join-Path $tdir $e.Name), $true)
             }
           } finally { $z.Dispose() }
-          Remove-Item $dl -Recurse -Force
+          Add-Content -Path $env:GITHUB_PATH -Value $gd
 
-      - name: Put Godot on PATH
-        shell: pwsh
-        run: Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $env:RUNNER_TEMP 'godot')
-
-      - name: Build x64
+      - name: Build x64 (import, export audit, export)
         shell: pwsh
         run: ./tools/build_release.ps1 -Arch x64
+
+      - name: Headless logic tests (GPU-independent)
+        shell: pwsh
+        run: ./tools/validate.ps1 -Set logic -Headless -TimeoutSec 480 -Out "$env:RUNNER_TEMP/validation"
+
+      - name: Test summary
+        if: always()
+        shell: pwsh
+        run: |
+          $md = Join-Path $env:RUNNER_TEMP 'validation/summary.md'
+          if (Test-Path $md) {
+            Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value '### Headless logic tests (no GPU: rendering, frame-time and gameplay acceptance are not covered)'
+            Get-Content $md | Add-Content -Path $env:GITHUB_STEP_SUMMARY
+          } else {
+            Add-Content -Path $env:GITHUB_STEP_SUMMARY -Value '### Headless logic tests: no summary was written (the set did not run)'
+          }
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: headless-logic-results
+          path: ${{ runner.temp }}/validation
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Build ARM64 (same import)
         shell: pwsh
         run: ./tools/build_release.ps1 -Arch arm64 -SkipImport
 
-      - name: Package
+      - name: Package (zip, SHA-256, provenance)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $version = (Select-String -LiteralPath project.godot -Pattern '^config/version="(.+)"$').Matches[0].Groups[1].Value
           New-Item -ItemType Directory -Force packages | Out-Null
+          $sums = @()
+          $pkgs = [ordered]@{}
           foreach ($a in 'x64', 'arm64') {
             $src = if ($a -eq 'arm64') { "dist/BREACH_${version}_arm64" } else { "dist/BREACH_$version" }
             $zip = "packages/Relay_Nine_BREACH_${version}_windows_$a.zip"
             Compress-Archive -Path "$src/*" -DestinationPath $zip
             $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
             Set-Content -Path "$zip.sha256" -Value "$hash  $(Split-Path -Leaf $zip)" -Encoding ascii
+            $sums += "$hash  $(Split-Path -Leaf $zip)"
+            $pkgs[$a] = [ordered]@{ zip = (Split-Path -Leaf $zip); zip_sha256 = $hash; build_info = (Get-Content "$src/BUILD_INFO.json" -Raw | ConvertFrom-Json) }
           }
+          Set-Content -Path packages/SHA256SUMS.txt -Value $sums -Encoding ascii
+          # Unsigned, informal provenance: which commit and run made these files.
+          [ordered]@{
+            repository = $env:GITHUB_REPOSITORY; commit = $env:GITHUB_SHA; ref = $env:GITHUB_REF
+            event = $env:GITHUB_EVENT_NAME; workflow = $env:GITHUB_WORKFLOW_REF
+            run_id = $env:GITHUB_RUN_ID; run_attempt = $env:GITHUB_RUN_ATTEMPT
+            godot_archives_sha512 = (Get-Content $env:GODOT_SUMS)
+            code_signed = $false; packages = $pkgs
+          } | ConvertTo-Json -Depth 6 | Set-Content -Path packages/PROVENANCE.json -Encoding utf8
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: windows-packages
           path: packages/
@@ -112,8 +200,9 @@ jobs:
     name: Start ARM64 package natively
     needs: build
     runs-on: windows-11-arm
+    timeout-minutes: 15
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: windows-packages
           path: packages
@@ -122,24 +211,35 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $zip = Get-ChildItem packages -Filter '*_windows_arm64.zip' | Select-Object -First 1
+          # The package is the one the build job hashed.
+          $want = ((Get-Content "$($zip.FullName).sha256") -split '\s+')[0]
+          $got = (Get-FileHash $zip.FullName -Algorithm SHA256).Hash.ToLower()
+          if ($got -ne $want) { throw "SHA-256 of $($zip.Name) does not match the build job's: $got vs $want" }
           Expand-Archive $zip.FullName arm64 -Force
           $fs = [IO.File]::OpenRead((Resolve-Path arm64/Breach.exe)); $br = New-Object IO.BinaryReader($fs)
           $fs.Position = 0x3C; $fs.Position = $br.ReadInt32() + 4; $m = $br.ReadUInt16(); $fs.Dispose()
           if ($m -ne 0xAA64) { throw ('Breach.exe is not ARM64 (machine 0x{0:X})' -f $m) }
+          $info = Get-Content arm64/BUILD_INFO.json -Raw | ConvertFrom-Json
+          $fv = (Get-Item arm64/Breach.exe).VersionInfo.FileVersion
+          Write-Host "Breach.exe (ARM64): file version $fv, game version $($info.version), commit $($info.commit)"
+          if ("$fv".Trim() -ne "$($info.version).0") { throw "Breach.exe (ARM64) reports file version $fv, not $($info.version).0" }
           # Breach.exe is a GUI-subsystem program: wait for it explicitly.
+          # A headless start proves the executable and its pack load; it proves
+          # nothing about rendering, input or gameplay.
           $p = Start-Process -FilePath (Resolve-Path arm64/Breach.exe) -ArgumentList '--headless', '--quit' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "Breach.exe (ARM64) did not start: exit $($p.ExitCode)" }
-          Write-Host 'ARM64 package starts natively.'
+          Write-Host 'ARM64 package starts natively (headless start-up only).'
 
   draft-release:
     name: Draft release
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [build, arm64-startup]
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
         with:
           name: windows-packages
           path: packages
@@ -147,7 +247,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          (cd packages && sha256sum -c SHA256SUMS.txt)
           gh release create "$GITHUB_REF_NAME" packages/* \
             --repo "$GITHUB_REPOSITORY" --draft --verify-tag \
             --title "Relay Nine: BREACH $GITHUB_REF_NAME" \
-            --notes "Windows x64 and Windows ARM64 packages. Draft: review, then publish manually."
+            --notes "Windows x64 and Windows ARM64 packages. Not code-signed. Draft: review, then publish manually."
