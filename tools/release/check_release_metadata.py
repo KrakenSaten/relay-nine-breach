@@ -80,8 +80,10 @@ def check(root):
     problems = []
     notes = []
     try:
-        project = open(os.path.join(root, 'project.godot'), encoding='utf-8').read()
-        cfg = parse_cfg(open(os.path.join(root, 'export_presets.cfg'), encoding='utf-8').read())
+        with open(os.path.join(root, 'project.godot'), encoding='utf-8') as f:
+            project = f.read()
+        with open(os.path.join(root, 'export_presets.cfg'), encoding='utf-8') as f:
+            cfg = parse_cfg(f.read())
     except OSError as e:
         return None, ['cannot read project files: %s' % e], []
 
