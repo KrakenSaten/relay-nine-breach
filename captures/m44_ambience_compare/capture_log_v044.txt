@@ -47,7 +47,7 @@ Movie Maker mode enabled, recording movie in 1920×1080 @ 60 FPS...
 [ 475.36] SEGMENT 130.23 tunnel | turn
 [ 495.24] SEGMENT 136.55 END
 --------------------------------------------------------------------------------
-Done recording movie at path: C:/Users/ANDRWG~1/AppData/Local/Temp/claude/b311ff6e8b6989af/db5045a3-b1be-4e92-b09f-074a6e848497/scratchpad/amb/new2/amb.avi
+Done recording movie at path: <scratch>/amb/new2/amb.avi
 8194 frames at 60 FPS (movie length: 00:02:16:34), recorded in 00:08:15 (27% of real-time speed).
 CPU render time: 15.09 seconds (average: 1.84 ms/frame)
 GPU render time: 128.86 seconds (average: 15.73 ms/frame)
