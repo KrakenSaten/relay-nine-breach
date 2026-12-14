@@ -1,8 +1,11 @@
 # Licensing: obligations met, and decisions still open
 
-Status as of v0.5.1 (M5.1). This file records what the project must do for the
-software and assets it uses, how the build does it, and which decisions only
-the owner can make. It is an engineering record, not legal advice.
+Status as of v0.5.1 (M5.1), reviewed in M6.0 (0.5.5). This file records what
+the project must do for the software and assets it uses, how the build does
+it, and which decisions only the owner can make. It is an engineering record,
+not legal advice. The open owner decisions and what each one blocks (internal
+alpha, public demo, contributions, commercial release) are summarised in
+[OWNER_DECISIONS.md](OWNER_DECISIONS.md).
 
 ## What a distributed build must carry
 
@@ -37,7 +40,7 @@ documented command shipped with no Godot notice.
 
 ## Open decisions (owner)
 
-Nothing below has been decided or assumed in M5.1.
+Nothing below has been decided or assumed in M5.1, nor in M6.0.
 
 1. **Project licence.** The repository has no `LICENSE` file, so by default all
    rights are reserved and nobody else may copy, modify or redistribute the
@@ -64,8 +67,9 @@ Nothing below has been decided or assumed in M5.1.
 5. **Unused third-party files in the repository.** The Poly Haven
    `korean_fire_extinguisher_01` model and the `book_pattern` texture set are
    committed but not placed in the level. They are CC0, so this is a tidiness
-   question, not a compliance one. The model is still exported (the preset
-   exports all resources).
+   question, not a compliance one. Both are excluded from the export by the
+   presets' exclude filters (corrected in M6.0: this item used to say the
+   model was still exported).
 6. **Authorship statement.** If any code, art or audio was produced with
    generative tools, store pages and some publishers ask for that to be
    declared. The repository does not say either way.

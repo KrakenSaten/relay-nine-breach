@@ -2,6 +2,13 @@
 
 Direction only. Scope, order and sizes are proposals for the owner to cut.
 
+> **Since the 2026-12-14 audit** the owner sequences M6 as M6.0 Engineering
+> Foundation, M6.1 Gameplay & Immersion, M6.2 Visual Excellence and M6.3
+> DEADBAND Demo. M6.0 is recorded in
+> [milestones/M6.0_ENGINEERING_FOUNDATION.md](milestones/M6.0_ENGINEERING_FOUNDATION.md);
+> the audit's backlog ([PRIORITIZED_BACKLOG.md](audits/2026-12-14/PRIORITIZED_BACKLOG.md))
+> refines the tracks below. The tracks are kept as written.
+
 After M5 the game has one mission, one enemy, two guns and a foundation that
 can finally take more. M6 spends that foundation on four things, in this
 order of value: how the game looks, how it sounds and feels to be inside,

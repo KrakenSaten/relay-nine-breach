@@ -4,15 +4,19 @@ Singleplayer close-quarters tactical FPS set in the Relay Nine universe, built i
 Godot 4.7.2 (Forward+). Development baseline: 0.5.2, tag `v0.5.2` (M4 mission; M5 foundation:
 stability, the facility as Godot scenes, the mission as data, a generic game root).
 0.5.3 added the main menu, settings and key bindings (M5.3A); 0.5.4, tag `v0.5.4`, movement,
-camera, viewmodel and combat feedback (M5.3B). In development: 0.5.5 (M5.3C: robot
-temperaments, readable attacks, difficulty levels).
+camera, viewmodel and combat feedback (M5.3B). 0.5.5 (not tagged) added robot
+temperaments, readable attacks and difficulty levels (M5.3C) and a native Windows ARM64
+package; M6.0 (engineering foundation: CI, release integrity, checkpoint fidelity,
+optional local telemetry) keeps that version.
 
 ## Requirements
 
 * Windows x64, or Windows 11 on ARM (the x64 editor runs under emulation there)
 * Godot 4.7.2-stable, standard build (not .NET), the x64 editor
 * Git LFS (`git lfs install`) for the capture videos
-* Optional, for asset generators in `tools/`: Python 3.12+
+* Python 3.12+: required for a Release build (`tools/build_release.ps1` runs the
+  release-metadata, texture-policy, asset-notice and export-audit checks with it),
+  and for the asset generators in `tools/`
 
 ## Setup
 
@@ -117,11 +121,21 @@ exits non-zero unless every run ends as expected. Each run reports PASS, FAIL
 (application), INVALID (machine too slow to judge) or INCOMPLETE; only PASS
 counts. Add `-Exe <path>` to check an exported validation build.
 
-`-Set regression` (about 30 minutes) adds the level safety net: the level
+`-Set regression` (about 20 minutes) adds the level safety net: the level
 fingerprint and fixed-pose captures compared with `validation/baseline/`, runs
 with a deliberate change that must be caught, the mission definition and a
 test mission, the game root (restarts, the briefing flow), and the navigation,
 checkpoint, door and crawlway tests. See [validation/README.md](validation/README.md).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\validate.ps1 -Set logic -Headless
+```
+
+runs the GPU-independent part of the regression set (game logic, level and
+checkpoint state, navigation, the scripted mission) without a window or a GPU;
+CI runs it on every pull request and every push to the default branch. Runs
+that need a GPU (fixed-pose captures, frame-time and input runs) are reported
+SKIPPED, never passed; a headless run is not GPU validation.
 
 `tools\acceptance_pass.ps1 -WorkDir <new folder>` runs a whole acceptance pass
 of the pushed branch from a fresh clone: import, validation export, and the
@@ -148,7 +162,11 @@ Settings, Controls, with a second key or mouse button per action.
 
 ## Docs
 
-* [docs/REPORT_M53C.md](docs/REPORT_M53C.md): M5.3C, robot AI and the combat experience (in development)
+* [docs/milestones/M6.0_ENGINEERING_FOUNDATION.md](docs/milestones/M6.0_ENGINEERING_FOUNDATION.md): M6.0, CI, release integrity, checkpoint fidelity, telemetry; the audit remediation matrix
+* [docs/audits/2026-12-14/](docs/audits/2026-12-14/EXECUTIVE_SUMMARY.md): independent audit of 0.5.5 (historical record of commit `a52121a`)
+* [docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md): open owner decisions (licence, rights holder, names, signing) and what they block
+* [docs/TELEMETRY.md](docs/TELEMETRY.md): the optional, local-only gameplay telemetry and its privacy rules
+* [docs/REPORT_M53C.md](docs/REPORT_M53C.md): M5.3C, robot AI and the combat experience
 * [docs/REPORT_M53B.md](docs/REPORT_M53B.md): M5.3B, gameplay and immersion
 * [docs/REPORT_M53A.md](docs/REPORT_M53A.md): M5.3A, main menu and PC settings
 * [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md): open defects, debt and validation gaps at the 0.5.2 baseline
