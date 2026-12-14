@@ -6,7 +6,19 @@
   Each run is judged on BOTH its process exit code and the verdict in its
   result.json (see scripts/test/validation.gd):
       0 PASS / NO_CHECKS    1 FAIL (application)    2 INVALID (machine)    3 INCOMPLETE
+      4 SKIPPED (the mode needs a rendering device this process does not have)
   A run that leaves no result.json, or leaves it INCOMPLETE, is never a pass.
+
+  Every run belongs to one category:
+      logic      GPU-independent: game logic, level and checkpoint state,
+                 navigation, mission flow. Runs headless (no GPU, no window).
+                 Captures such a run takes for a person to look at are not
+                 taken headless; result.json lists them ("captures_skipped").
+      rendering  judged on rendered pictures (golden captures). Needs a GPU.
+      machine    judged on this machine's frame times, window or input
+                 device. Needs a real display and GPU.
+  Manual gameplay acceptance (playing the mission, judging look, sound and
+  feel) is not automated by any set.
   Nor is a run during which the Windows session state changed (lock, unlock,
   display or lid): it is listed as NOT ACCEPTED and the set ends with exit 2.
   The display and the machine are kept awake while the set runs.
@@ -24,6 +36,16 @@
                (each twice, to show the result repeats), seven runs with a
                deliberate change that must be caught, and the navigation,
                checkpoint, door and crawlway tests.
+  logic   every run of the regression set in the "logic" category, and
+          nothing else: the GPU-independent suite. With -Headless it is what
+          CI runs on every pull request and every push to the default branch.
+
+.PARAMETER Headless
+  Start every run with --headless (dummy renderer, no window, no GPU work).
+  Runs of the "rendering" and "machine" categories are then not started: the
+  summary lists them as SKIPPED with the reason, they never count as passed,
+  and the set ends with exit code 4 if any was skipped. Headless runs are not
+  GPU validation. References are never recorded headless.
 
 .PARAMETER Level
   baked (default)   the facility as the game ships it: the scenes under
@@ -58,11 +80,23 @@
   the project's default. Each run's result.json records the driver that was
   actually used.
 
+.PARAMETER TimeoutSec
+  Longest a single run may take. The game's own watchdog is set 30 s shorter
+  (--timeout), so a run that hangs normally ends INCOMPLETE with its log
+  written; if it does not, the process is killed and the run is INCOMPLETE.
+
+.EXIT CODES
+  0 every run ended as expected; 1 a run did not (application); 2 the only
+  problems were machine problems (INVALID, session change), or nothing was
+  run; 3 Godot not found; 4 every run that ran ended as expected, but some
+  runs were skipped (not run: they need a rendering device).
+
 .EXAMPLE
   pwsh tools/validate.ps1 -Set full
+  pwsh tools/validate.ps1 -Set logic -Headless
 #>
 param(
-    [ValidateSet('quick', 'full', 'regression')] [string]$Set = 'quick',
+    [ValidateSet('quick', 'full', 'regression', 'logic')] [string]$Set = 'quick',
     [string]$Exe = '',
     [ValidateSet('', 'vulkan', 'd3d12')] [string]$RenderingDriver = '',
     [string]$Out = '',
@@ -72,13 +106,16 @@ param(
     [ValidateSet('procedural', 'baked')] [string]$Level = 'baked',
     # Run only the runs whose name matches this wildcard (for repeating one run
     # after a machine problem). The summary of a partial set says so.
-    [string]$Only = ''
+    [string]$Only = '',
+    [switch]$Headless
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $Out) { $Out = Join-Path $root 'captures\_validate' }
 
 if ($Exe -and $Level -eq 'procedural') { Write-Host 'The level built in code is legacy tooling and is not part of an export: -Level procedural runs from the editor only.'; exit 2 }
+if ($Headless -and $RecordBaseline) { Write-Host 'References are never recorded headless: the dummy renderer draws nothing. Record them on the reference machine.'; exit 2 }
+if ($Headless -and $RenderingDriver) { Write-Host '-Headless and -RenderingDriver exclude each other.'; exit 2 }
 if ($Exe) {
     $bin = (Resolve-Path $Exe).Path
     $pre = @()
@@ -114,22 +151,25 @@ if ($Exe) {
     $pre = @('--path', $root)
 }
 if ($RenderingDriver) { $pre += @('--rendering-driver', $RenderingDriver); Write-Host "Rendering driver forced: $RenderingDriver" }
+if ($Headless) { $pre = @('--headless') + $pre; Write-Host 'Headless: dummy renderer, no window. Runs that need a rendering device are listed as SKIPPED and not started.' }
 
-# name, user args, expected exit code, expected verdict
+# name, user args, expected exit code, expected verdict[, category]
+# The category is "logic" unless it is named (see the description above).
 $runs = @(
     @('stability',           @('--rv_stability'),             0, 'PASS'),
-    @('mouse',               @('--rv_mouse'),                 0, 'PASS'),
+    @('mouse',               @('--rv_mouse'),                 0, 'PASS', 'machine'),
     @('legal',               @('--rv_legal'),                 0, 'PASS'),
     @('selftest-pass',       @('--rv_selftest=pass'),         0, 'PASS'),
     @('selftest-fail',       @('--rv_selftest=fail'),         1, 'FAIL'),
     @('selftest-env',        @('--rv_selftest=env'),          2, 'INVALID'),
-    @('selftest-incomplete', @('--rv_selftest=incomplete'),   3, 'INCOMPLETE')
+    @('selftest-incomplete', @('--rv_selftest=incomplete'),   3, 'INCOMPLETE'),
+    @('selftest-skip',       @('--rv_selftest=skip'),         4, 'SKIPPED')
 )
-if ($Set -in 'full', 'regression') {
-    $runs += ,@('slowframes', @('--rv_slowframes'), 0, 'PASS')
+if ($Set -in 'full', 'regression', 'logic') {
+    $runs += ,@('slowframes', @('--rv_slowframes'), 0, 'PASS', 'machine')
     $runs += ,@('m4mission', @('--m4mission'), 0, 'PASS')
 }
-if ($Set -eq 'regression') {
+if ($Set -in 'regression', 'logic') {
     # Two sets of references:
     #   $ref0   recorded from the level built in code (stage 0, plus the stage 1
     #           component state and the 0.5.1 checkpoint dumps). Frozen: nothing
@@ -180,30 +220,37 @@ if ($Set -eq 'regression') {
         $runs += ,@('component-state', @('--rv_state', "--baseline=$ref/component_state.txt"), 0, 'PASS')
         $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
         $runs += ,@('fingerprint-2', $fp, 0, 'PASS')
-        $runs += ,@('golden-1', $gold, 0, 'PASS')
-        $runs += ,@('golden-2', $gold, 0, 'PASS')
+        $runs += ,@('golden-1', $gold, 0, 'PASS', 'rendering')
+        $runs += ,@('golden-2', $gold, 0, 'PASS', 'rendering')
         # The captures must not depend on how long the game took to start: the
         # same comparison with 60 more frames drawn before the capture profile.
-        $runs += ,@('golden-late-start', ($gold + '--golden_pre_frames=60'), 0, 'PASS')
+        $runs += ,@('golden-late-start', ($gold + '--golden_pre_frames=60'), 0, 'PASS', 'rendering')
         # Against the stage 0 references: the fingerprint must hold every stage 0
         # line apart from the structural ones; the captures must match in all 18
         # poses, with every light given the same-sized shadow slot on both sides
         # (the reference set recorded that way by the stage 0 code; see
         # validation/README.md and docs/REPORT_M52_STAGE3.md, section 4a).
         $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage + $frameFix), 0, 'PASS')
-        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform", $frameFixPoses), 0, 'PASS')
+        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform", $frameFixPoses), 0, 'PASS', 'rendering')
         if (-not $Exe) {
             # The legacy builder is not in an export, so these run from the
             # editor only: the scene-based level against the level built in
             # code, in the same session. Captures with equal shadow slots for
             # every light (all 18 poses judged); component state line by line.
             $xdir = ((Join-Path $Out 'cross-procedural') -replace [regex]::Escape([string][char]92), '/')
-            $runs += ,@('cross-procedural-golden', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xdir/golden"), 0, 'NO_CHECKS')
-            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden", $frameFixPoses), 0, 'PASS')
+            # Made here, not by the first run that writes into it: headless, the
+            # golden run that used to create it is not started.
+            New-Item -ItemType Directory -Force $xdir | Out-Null
+            $runs += ,@('cross-procedural-golden', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xdir/golden"), 0, 'NO_CHECKS', 'rendering')
+            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden", $frameFixPoses), 0, 'PASS', 'rendering')
             $runs += ,@('cross-procedural-state', @('--level=procedural', '--rv_state', "--write_baseline=$xdir/component_state.txt"), 0, 'NO_CHECKS')
             $runs += ,@('cross-state', (@('--rv_state', "--baseline=$xdir/component_state.txt") + $lineage), 0, 'PASS')
-            $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS')
-            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2] + $frameFix), 0, 'PASS')
+            # The level built in code fills its MultiMesh through the renderer,
+            # which alone keeps the instances: headless (dummy renderer) its
+            # bounds cannot be read back (the same reason tools/legacy_level's
+            # baker refuses --headless). So this pair needs a renderer.
+            $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS', 'rendering')
+            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2] + $frameFix), 0, 'PASS', 'rendering')
         }
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
             $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..4] + $rewired + $frameFix), 0, 'PASS')
@@ -218,7 +265,7 @@ if ($Set -eq 'regression') {
         $gold = @('--rv_golden', "--golden=$ref0/golden")
         $runs += ,@('component-state', (@('--rv_state', "--baseline=$ref0/component_state.txt", '--reference_is_subset') + $rewired), 0, 'PASS')
         $runs += ,@('fingerprint-1', $fp, 0, 'PASS')
-        $runs += ,@('golden-1', $gold, 0, 'PASS')
+        $runs += ,@('golden-1', $gold, 0, 'PASS', 'rendering')
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
             $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--lineage_dir=$ref0/checkpoint_0_5_1", $lineage[3]) + $rewired), 0, 'PASS')
         }
@@ -227,7 +274,7 @@ if ($Set -eq 'regression') {
         $runs += ,@("detect-fingerprint-$k", ($fp + "--perturb=$k"), 1, 'FAIL')
     }
     foreach ($k in 'prop_shift', 'mesh_hide', 'light_dim') {
-        $runs += ,@("detect-golden-$k", ($gold + "--perturb=$k"), 1, 'FAIL')
+        $runs += ,@("detect-golden-$k", ($gold + "--perturb=$k"), 1, 'FAIL', 'rendering')
     }
     # The mission as data (stage 3): the shipped definition against its level,
     # and the same runner on a level and a mission that are not Substation 9-B.
@@ -240,8 +287,10 @@ if ($Set -eq 'regression') {
     # (exit 3, nothing written) instead of leaving a window open.
     $runs += ,@('gameroot', @('--rv_gameroot'), 0, 'PASS')
     # The start as a player gets it: loading screen, briefing, DEPLOY, a restart
-    # from a checkpoint and a restart of the mission, driven with real input events.
-    $runs += ,@('briefing-flow', @('--ui_flow', '--rv_briefing'), 0, 'PASS')
+    # from a checkpoint and a restart of the mission, driven with real input
+    # events. It needs a real window: pointer hover, mouse capture and the
+    # transitions are judged, so it cannot pass headless.
+    $runs += ,@('briefing-flow', @('--ui_flow', '--rv_briefing'), 0, 'PASS', 'machine')
     $runs += ,@('gameroot-missing-mission', @('--mission=res://scenes/test/no_such_mission.tres', '--rv_gameroot'), 3, 'MISSING')
     $runs += ,@('navigation', @('--m4nav'), 0, 'PASS')
     $runs += ,@('checkpoint', @('--m4cp'), 0, 'PASS')
@@ -249,6 +298,9 @@ if ($Set -eq 'regression') {
     $runs += ,@('checkpoint-extraction', @('--rv_cpx'), 0, 'PASS')
     $runs += ,@('doors', @('--rv_doors', "--baseline=$ref0/doors_audit.txt"), 0, 'PASS')
     $runs += ,@('crawlway', @('--rv_crawl'), 0, 'PASS')
+}
+if ($Set -eq 'logic') {
+    $runs = @($runs | Where-Object { $_.Count -lt 5 -or $_[4] -eq 'logic' })
 }
 
 if ($RecordBaseline) {
@@ -282,40 +334,64 @@ function Get-SessionChanges([datetime]$since) {
 }
 
 if ($Only) { $runs = @($runs | Where-Object { $_[0] -like $Only }); if ($runs.Count -eq 0) { Write-Host "No run of this set matches '$Only'."; exit 2 } }
+New-Item -ItemType Directory -Force $Out | Out-Null
+# The game's own watchdog ends a run that takes too long with its log written;
+# the kill below is only for a process that does not even do that.
+$watchdog = [math]::Max(30, $TimeoutSec - 30)
 $rows = @()
 $bad = 0
+$skipped = 0
 foreach ($r in $runs) {
-    $name, $uargs, $wantCode, $wantVerdict = $r
+    $name, $uargs, $wantCode, $wantVerdict = $r[0..3]
+    $category = $(if ($r.Count -ge 5) { $r[4] } else { 'logic' })
     $dir = Join-Path $Out $name
     if (Test-Path $dir) { Remove-Item -Recurse -Force $dir }
     New-Item -ItemType Directory -Force $dir | Out-Null
+    if ($Headless -and $category -ne 'logic') {
+        # Not started: a headless process cannot judge it. Never a pass.
+        $skipped++
+        $rows += [pscustomobject]@{
+            Run = $name; Category = $category; Exit = '-'; Verdict = 'SKIPPED'; Expected = "$wantCode $wantVerdict"
+            Machine = 'headless'; Result = 'SKIPPED (not run)'; Seconds = 0; Captures = '-'
+            Reason = "needs a rendering device and a display ($category); headless runs cannot judge it"
+        }
+        continue
+    }
     $shots = ($dir -replace '\\', '/')
     if ($Level -eq 'procedural' -and -not ($uargs | Where-Object { $_ -like '--level=*' })) { $uargs = @('--level=procedural') + $uargs }
-    $argv = $pre + @('--') + @('--autotest') + $uargs + @("--shots=$shots")
+    $argv = $pre + @('--') + @('--autotest') + $uargs + @("--shots=$shots", "--timeout=$watchdog")
     # Start-Process joins arguments with spaces and does not quote them.
     $argv = $argv | ForEach-Object { if ($_ -match '\s') { '"' + $_ + '"' } else { $_ } }
     $started = Get-Date
     $p = Start-Process -FilePath $bin -ArgumentList $argv -PassThru `
         -RedirectStandardOutput (Join-Path $dir 'stdout.txt') -RedirectStandardError (Join-Path $dir 'stderr.txt')
     $null = $p.Handle   # Windows PowerShell 5.1 loses ExitCode unless the handle is read first
+    $killed = $false
     if (-not $p.WaitForExit($TimeoutSec * 1000)) {
         # Hung or far too slow: kill it. It is INCOMPLETE, whatever it wrote.
         Stop-Process -Id $p.Id -Force
         $p.WaitForExit()
         $code = 3
+        $killed = $true
     } else {
         $code = $p.ExitCode
     }
+    $secs = [math]::Round(((Get-Date) - $started).TotalSeconds)
     $verdict = 'MISSING'
     $reason = 'no result.json was written'
     $env = ''
+    $captures = 0
+    $failedChecks = @()
     $resFile = Join-Path $dir 'result.json'
     if (Test-Path $resFile) {
         $res = Get-Content $resFile -Raw | ConvertFrom-Json
         $verdict = $res.verdict
         $reason = $res.reason
         if ($res.environment.degraded) { $env = 'degraded' } else { $env = 'healthy' }
+        if ($res.captures_skipped) { $captures = @($res.captures_skipped).Count }
+        $failedChecks = @($res.checks | Where-Object { -not $_.ok } | ForEach-Object { "$($_.name) [$($_.detail)]" })
     }
+    if ($killed) { $reason = "killed after $TimeoutSec s without exiting (the game's watchdog did not end it); last verdict on disk: $verdict" ; $verdict = 'INCOMPLETE' }
     $ok = ($code -eq $wantCode) -and ($verdict -eq $wantVerdict)
     $result = $(if ($ok) { 'as expected' } else { 'UNEXPECTED' })
     $changes = Get-SessionChanges $started
@@ -323,22 +399,39 @@ foreach ($r in $runs) {
         $env = "$env, session changed".TrimStart(',', ' ')
         if ($ok) { $ok = $false; $result = 'NOT ACCEPTED (session changed)' }
     }
-    if (-not $ok) { $bad++ }
+    if (-not $ok) {
+        $bad++
+        # Enough to see why without opening the run's folder.
+        Write-Host "---- $name ended $code $verdict, expected $wantCode ${wantVerdict}: $reason"
+        $failedChecks | Select-Object -First 8 | ForEach-Object { Write-Host "     failed check: $_" }
+        $so = Join-Path $dir 'stdout.txt'
+        if (Test-Path $so) { Get-Content $so -Tail 25 | ForEach-Object { Write-Host "     | $_" } }
+    }
     $rows += [pscustomobject]@{
-        Run = $name; Exit = $code; Verdict = $verdict; Expected = "$wantCode $wantVerdict"
-        Machine = $env; Result = $result; Reason = $reason
+        Run = $name; Category = $category; Exit = $code; Verdict = $verdict; Expected = "$wantCode $wantVerdict"
+        Machine = $env; Result = $result; Seconds = $secs; Captures = $(if ($captures) { "$captures not taken" } else { '' })
+        Reason = $reason
     }
 }
-$rows | Format-Table -AutoSize -Wrap | Out-String -Width 220 | Write-Host
+$rows | Format-Table Run, Category, Exit, Verdict, Expected, Machine, Result, Seconds, Captures, Reason -AutoSize -Wrap | Out-String -Width 260 | Write-Host
 $rows | ConvertTo-Json | Set-Content (Join-Path $Out 'summary.json')
+# The same table as Markdown (CI shows it as the job summary).
+$md = @("| Run | Category | Exit | Verdict | Expected | Result | s | Captures | Reason |", "|---|---|---|---|---|---|---|---|---|")
+$md += $rows | ForEach-Object { "| $($_.Run) | $($_.Category) | $($_.Exit) | $($_.Verdict) | $($_.Expected) | $($_.Result) | $($_.Seconds) | $($_.Captures) | $(("$($_.Reason)" -replace '\|', '/')) |" }
+$ran = $runs.Count - $skipped
+$headline = "VALIDATION SET '$Set' (level: $Level$(if ($Headless) { ', headless' }))$(if ($Only) { ", ONLY '$Only'" }): $($ran - $bad) of $ran run(s) ended as expected; $bad did not; $skipped not run (SKIPPED)."
+Set-Content -Path (Join-Path $Out 'summary.md') -Value (@("**$headline**", '') + $md) -Encoding UTF8
 if ($Exe) { $exeIdentity | ConvertTo-Json | Set-Content (Join-Path $Out 'executable.json') }
+Write-Host $headline
 if ($bad -gt 0) {
-    Write-Host "VALIDATION SET '$Set' (level: $Level): $bad of $($runs.Count) run(s) did not end as expected."
     # A machine problem is reported as such, never as a pass.
     # So is a run during which the Windows session state changed: repeat it.
-    $appFail = @($rows | Where-Object { $_.Result -eq 'UNEXPECTED' -and $_.Verdict -ne 'INVALID' }).Count
+    $appFail = @($rows | Where-Object { $_.Result -eq 'UNEXPECTED' -and $_.Verdict -notin @('INVALID', 'SKIPPED') }).Count
     if ($appFail -eq 0) { exit 2 }
     exit 1
 }
-Write-Host "VALIDATION SET '$Set' (level: $Level)$(if ($Only) { ", ONLY '$Only'" }): all $($runs.Count) runs ended as expected."
+if ($skipped -gt 0) {
+    Write-Host "$skipped run(s) were not run here and are not passed: run them on a machine with a GPU and a display."
+    exit 4
+}
 exit 0

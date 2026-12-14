@@ -552,7 +552,11 @@ func code_label(code: int) -> String:
 			MOUSE_BUTTON_XBUTTON1: return "MOUSE 4"
 			MOUSE_BUTTON_XBUTTON2: return "MOUSE 5"
 		return "MOUSE %d" % -code
-	var kc := DisplayServer.keyboard_get_keycode_from_physical(code as Key)
+	# The headless display server (validation runs without a window) has no
+	# keyboard layout: asking it raises an engine error every time, which the
+	# HUD's prompts did on every physics tick. There the physical key's own
+	# name is used, as it is whenever the layout has no mapping.
+	var kc := KEY_NONE if DisplayServer.get_name() == "headless" else DisplayServer.keyboard_get_keycode_from_physical(code as Key)
 	var s := OS.get_keycode_string(kc if kc != KEY_NONE else (code as Key)).to_upper()
 	match s:
 		"ESCAPE": return "ESC"

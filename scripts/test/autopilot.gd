@@ -4,7 +4,7 @@ extends Node
 ##   --bench --shots=<dir>      fly-through frame-time benchmark for all presets
 ##   --m4mission / --m4cp / --m4nav / --m4ai / --m4spots / --m4video  (see m4_tests.gd)
 ##   --rv_fingerprint / --rv_golden [--perturb=<kind>]  (see m52_tests.gd)
-##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete>  (see m51_tests.gd)
+##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete|skip>  (see m51_tests.gd)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
 ##
@@ -274,12 +274,47 @@ func _wait(t: float) -> void:
 	await get_tree().create_timer(t, true, false, true).timeout
 
 
+## Longest wait for a drawn frame before a capture is given up.
+const CAPTURE_TIMEOUT_S := 10.0
+
+
+## Save the frame as <out_dir>/<name>.png: evidence for a person to look at,
+## not a check. Without a rendering device (--headless) no frame is ever
+## drawn, so the capture is not attempted: it is listed as skipped in
+## result.json and the test goes on. With a renderer, a frame that does not
+## arrive within CAPTURE_TIMEOUT_S is a failed (timing-dependent) check
+## instead of a run that waits for ever.
 func shot(name: String) -> void:
-	await RenderingServer.frame_post_draw
-	var img := get_viewport().get_texture().get_image()
+	var img := await grab_frame(get_viewport(), name)
+	if img == null:
+		return
 	var p := out_dir.path_join(name + ".png")
 	img.save_png(p)
 	L("capture " + p)
+
+
+## The next drawn frame of `vp`, taken at the moment the renderer finishes it
+## (as `await RenderingServer.frame_post_draw` did), or null if this process
+## draws no frames or none arrives in time. `capture_name` labels the record.
+func grab_frame(vp: Viewport, capture_name: String, timeout_s := CAPTURE_TIMEOUT_S) -> Image:
+	if not validation.rendering_available():
+		validation.capture_skipped(capture_name, "no rendering device: " + validation.rendering_description())
+		L("capture %s not taken: no rendering device (%s)" % [capture_name, validation.rendering_description()])
+		return null
+	var box := {"done": false, "img": null}
+	var take := func() -> void:
+		box.img = vp.get_texture().get_image()
+		box.done = true
+	RenderingServer.frame_post_draw.connect(take, CONNECT_ONE_SHOT)
+	var t0 := Time.get_ticks_msec()
+	while not box.done:
+		if Time.get_ticks_msec() - t0 > timeout_s * 1000.0:
+			if RenderingServer.frame_post_draw.is_connected(take):
+				RenderingServer.frame_post_draw.disconnect(take)
+			require("capture '%s': a drawn frame arrived within %.0f s" % [capture_name, timeout_s], false, validation.rendering_description())
+			return null
+		await get_tree().process_frame
+	return box.img
 
 
 func teleport(pos: Vector3, look_at_pos: Vector3) -> void:

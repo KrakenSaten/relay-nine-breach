@@ -72,6 +72,40 @@ static func world_aabb(xf: Transform3D, local: AABB) -> AABB:
 	return xf * local
 
 
+## The local bounds of a MultiMesh, as the renderer reports them.
+##
+## Narrow exception for headless runs (M6.0, audit BR-42): the dummy renderer
+## of `--headless` keeps a MultiMesh's instance buffer but implements neither
+## get_aabb() (it returns an empty box) nor get_instance_transform() (identity),
+## so the line came out as a point at the node's origin and every headless
+## fingerprint differed from the references in exactly this one line. There,
+## and only there, the bounds are rebuilt from the instance buffer the way the
+## renderers build them: the union of the mesh's box under every instance
+## transform (a custom AABB, if set, wins, as it does in the renderers). This
+## reproduces the recorded reference to the millimetre. With a real renderer
+## the reported value is used unchanged; nothing else in the fingerprint is
+## treated differently in a headless run.
+static func multimesh_aabb(mm: MultiMesh) -> AABB:
+	if DisplayServer.get_name() != "headless":
+		return mm.get_aabb()
+	if mm.custom_aabb.size != Vector3.ZERO:
+		return mm.custom_aabb
+	if mm.mesh == null or mm.instance_count <= 0 or mm.transform_format != MultiMesh.TRANSFORM_3D:
+		return mm.get_aabb()
+	var buf := mm.buffer
+	var stride := 12 + (4 if mm.use_colors else 0) + (4 if mm.use_custom_data else 0)
+	if buf.size() < mm.instance_count * stride:
+		return mm.get_aabb()   # no instance data to rebuild from: report what the renderer says
+	var local := mm.mesh.get_aabb()
+	var box := AABB()
+	for i in mm.instance_count:
+		# A 3D instance is stored as the rows of its 3x4 matrix.
+		var o := i * stride
+		var t := Transform3D(Basis(Vector3(buf[o], buf[o + 4], buf[o + 8]), Vector3(buf[o + 1], buf[o + 5], buf[o + 9]), Vector3(buf[o + 2], buf[o + 6], buf[o + 10])), Vector3(buf[o + 3], buf[o + 7], buf[o + 11]))
+		box = (t * local) if i == 0 else box.merge(t * local)
+	return box
+
+
 func _add(section: String, key: String, values: Array = []) -> void:
 	if not sections.has(section):
 		sections[section] = []
@@ -234,7 +268,7 @@ func _node(n: Node, scope: String) -> void:
 		var mm: MultiMeshInstance3D = n
 		if mm.multimesh:
 			_add("multimeshes", "%s|%s|%s|n%d|shadow%d|vis=%s" % [scope, _mesh_sig(mm.multimesh.mesh), _surface_materials(mm, mm.multimesh.mesh), mm.multimesh.instance_count, mm.cast_shadow, mm.is_visible_in_tree()],
-				aabb6(world_aabb(mm.global_transform, mm.multimesh.get_aabb())))
+				aabb6(world_aabb(mm.global_transform, multimesh_aabb(mm.multimesh))))
 	elif n is MeshInstance3D and in_level:
 		var mi: MeshInstance3D = n
 		if mi.mesh:
