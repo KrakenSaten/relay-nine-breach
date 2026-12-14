@@ -51,7 +51,7 @@ Vulkan 1.4.335 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) B580 Graph
 [  21.20]   expected after restore: { "stage": "core", "alive": ["d1", "d2", "g1", "g2", "g3", "h2", "h3", "h4", "k1", "k2", "k3", "k4", "o1", "o2", "p1", "p2", "s1", "s2", "u1"], "kills": 2, "respawn": (25.0, 0.05, -29.0) }
 [mission] event 12.0s fired at 22.51
 [  24.21]   player alive=false state=FAILED
-[  24.98] capture C:/Users/ANDRWG~1/AppData/Local/Temp/claude/b311ff6e8b6989af/db5045a3-b1be-4e92-b09f-074a6e848497/scratchpad/stab/val/cp/m4_cp_failed_screen.png
+[  24.98] capture <scratch>/stab/val/cp/m4_cp_failed_screen.png
 [  24.98] restarting from checkpoint (scene reload)
 [mission] queued probe at 27.83 (+0.1 s)
 [mission] queued probe at 27.83 (+0.2 s)
@@ -112,7 +112,7 @@ Vulkan 1.4.335 - Forward+ - Using Device #0: Intel - Intel(R) Arc(TM) B580 Graph
 [  30.31]   units alive=["d1", "d2", "g1", "g2", "g3", "h2", "h3", "h4", "k1", "k2", "k3", "k4", "o1", "o2", "p1", "p2", "s1", "s2", "u1"] match=true
 [  30.31]   dormant left=0  kills=2 (expect 2)  player at (25.0, 0.0, -29.0) (respawn (25.0, 0.05, -29.0)) alive=true
 [  30.31]   nav servers->core after restore: gap=0.40 OK
-[  30.87] capture C:/Users/ANDRWG~1/AppData/Local/Temp/claude/b311ff6e8b6989af/db5045a3-b1be-4e92-b09f-074a6e848497/scratchpad/stab/val/cp/m4_cp_restored.png
+[  30.87] capture <scratch>/stab/val/cp/m4_cp_restored.png
 [  30.87] CHECKPOINT RESTORE PASS
 WARNING: 7 RIDs of type "Texture" were leaked.
    at: finalize (servers/rendering/rendering_device.cpp:8900)

@@ -1,5 +1,15 @@
 # Known issues and technical debt at 0.5.2
 
+> **M6.0 update (2026-12-14).** This file was written at the 0.5.2 baseline
+> and is kept as that record; items M6.0 changed are marked in place.
+> Corrected: D6 (stage clock and timer triggers are checkpointed), D7 (the
+> mission definition is validated when it loads), doors keep their leaf
+> position across a checkpoint restart, and the personal path in five
+> committed capture logs (section 4, Repository). CI now runs the
+> GPU-independent test suite headless on every pull request and every push
+> to the default branch. The full record, with what is still open:
+> `docs/milestones/M6.0_ENGINEERING_FOUNDATION.md`.
+
 The state of the game and of its validation when M5.2 (stages 2, 3 and 4) was
 merged as the 0.5.2 development baseline. 0.5.2 is an internal baseline, not
 a release: it was accepted on a manual play session and on the validation
@@ -76,8 +86,8 @@ stage reports but missing from the repository until M5.3A added them
 | D3 | `slowframes` ended without a verdict once in stage 2 | Unknown | Not seen again |
 | D4 | `Parameter "scenario" is null` logged once per binary in one stage 2 pass | Engine message at scene free | Not reproduced; the runs passed |
 | D5 | A run during which the Windows session state changes may capture differently | Harness / machine | Mechanism not established; such a run is reported NOT ACCEPTED |
-| D6 | `TIMER` triggers and stage timers are not stored in a checkpoint | Game | A restart from a checkpoint starts the stage clock again (not changed by M5.3B) |
-| D7 | A wrong mission definition is reported at the point of use, not at start | Game | `MissionRunner.validate()` runs only in the tests |
+| D6 | `TIMER` triggers and stage timers are not stored in a checkpoint | Game | **Corrected in M6.0**: the stage clock and the fired timer and unit-count triggers are saved; `--rv_cpfidelity` tests two restores in a row |
+| D7 | A wrong mission definition is reported at the point of use, not at start | Game | **Corrected in M6.0**: `MissionRunner.validate()` runs when the mission loads (error in development builds, warning in release builds; never fatal) |
 
 ## 4. Technical debt
 
@@ -121,6 +131,10 @@ Repository:
 * Commit `d5593c0` contains a local temporary path with the short form of a
   Windows user name in an evidence file. The file was corrected in a later
   commit; removing the path from history needs a rewrite, which was not done.
+  *M6.0:* five more committed capture logs still held a user-profile path
+  (audit BR-15); they were scrubbed, and CI now refuses any tracked file
+  with one (`tools/release/check_repository.py`). History still holds the
+  old versions; a rewrite is an owner decision (`docs/OWNER_DECISIONS.md`).
 * The default branch is still named `m43-quality-pass`.
 * The stage branches were kept after the merge.
 
@@ -143,7 +157,8 @@ Gameplay (added by M5.3B, `docs/REPORT_M53B.md`):
 * Mantling lets the operator stand on anything up to 1.35 m; the level was
   not explored for routes this opens. `no_mantle` on a collider excludes it.
 * Only the player's view is drawn between physics ticks; units are not.
-* Doors return closed after a restart from a checkpoint.
+* ~~Doors return closed after a restart from a checkpoint.~~ Corrected in
+  M6.0: a checkpoint keeps where each door leaf stood.
 * `tools/dev/play_check.gd` reaches into private members of the player, the
   HUD and the mission.
 

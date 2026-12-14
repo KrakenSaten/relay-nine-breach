@@ -62,6 +62,28 @@ none and does not move or resize the window, so a run does not depend on what
 the player of that machine has chosen (before M5.3A a run read the player's
 field of view, sensitivity and quality).
 
+## Headless runs (M6.0)
+
+`tools/validate.ps1 -Set logic -Headless` compares the level fingerprint, the
+component state and the checkpoint dumps with these references without a GPU
+(the dummy renderer of `--headless`), and CI does so on every pull request.
+Two things differ from a run with a renderer, and nothing else:
+
+* **MultiMesh bounds.** The dummy renderer keeps a MultiMesh's instance
+  buffer but reports no bounds, so every headless fingerprint used to differ
+  from the references in the one `multimeshes` line (audit BR-42). Headless,
+  and only headless, the fingerprint rebuilds those bounds from the instance
+  buffer as the renderers do; the result matches the recorded references to
+  the millimetre. A level built in code (`-Level procedural`) fills its
+  MultiMesh through the renderer only, so its fingerprint cannot be taken
+  headless: those runs are in the "rendering" category.
+* **No pictures.** Golden captures are not taken (the runs are listed as
+  SKIPPED and never count as passed), and a logic test's incidental
+  captures are listed under `captures_skipped` in its `result.json`.
+
+References are never recorded headless (`-RecordBaseline -Headless` is
+refused), and a headless pass is not GPU validation.
+
 ## `fixtures/`
 
 Small inputs for runs that must fail. `scene_lint/` holds a scene whose node

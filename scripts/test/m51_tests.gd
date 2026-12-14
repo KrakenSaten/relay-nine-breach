@@ -9,6 +9,7 @@ extends RefCounted
 ##                          fail        -> FAIL, exit 1
 ##                          env         -> INVALID, exit 2
 ##                          incomplete  -> process ends early, exit 3, result.json stays INCOMPLETE
+##                          skip        -> SKIPPED, exit 4 (a skipped run is never a pass)
 ## None of these depend on frame rate, so their checks are recorded as
 ## timing-independent: they fail the run even on a degraded machine.
 
@@ -301,6 +302,11 @@ func selftest() -> bool:
 			ap._finished = true
 			ap.get_tree().quit(3)
 			return true
+		"skip":
+			# A held condition plus a skip: the verdict must still be SKIPPED,
+			# never PASS, because the mode did not do what it is for.
+			req("self-test: a condition that holds in a run that is then skipped", true)
+			ap.validation.skip("self-test: deliberately skipped; this run must exit 4")
 		_:
 			req("self-test: unknown kind '%s'" % kind, false)
 	return false

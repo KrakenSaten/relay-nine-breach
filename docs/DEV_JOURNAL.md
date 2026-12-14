@@ -6,37 +6,63 @@ holds the state of the work between them.
 
 ## How to continue (always current)
 
-* State: M5.2 stages 2, 3 and 4 are merged into the default branch
-  `m43-quality-pass` (pull requests #4, #5, #6, merge commits, in that
-  order). The merge of #6 is tagged `v0.5.2`: the consolidated development
-  baseline. No release was published.
-* M5.3A, the PC experience, is merged (pull request #7, merge commit
-  `471e6c3`, version 0.5.3; played and accepted by the owner). Report:
-  `docs/REPORT_M53A.md`.
-* M5.3B, gameplay and immersion, is merged (pull request #8, merge commit
-  `fdd10b5`, tag `v0.5.4`: the development baseline; played and accepted by
-  the owner). Report: `docs/REPORT_M53B.md`.
-* In progress: M5.3C, robot AI and the combat experience, on `m53c-robot-ai`
-  (version 0.5.5, one pull request, not merged). Report:
-  `docs/REPORT_M53C.md`. Plan for the rest of M5.3: `docs/PLAN_M53.md`. Open
-  defects, debt and the validation that was not done:
-  `docs/KNOWN_ISSUES.md`.
+* State: the default branch `m43-quality-pass` holds M5.2 (pull requests #4
+  to #6, tag `v0.5.2`), M5.3A (#7, 0.5.3), M5.3B (#8, tag `v0.5.4`), M5.3C
+  robot AI (#9) and the native Windows ARM64 package (#10), both at version
+  0.5.5 (no tag), the independent audit (#11,
+  `docs/audits/2026-12-14/`) and the SILENT OUTBREAK concept (#12,
+  `docs/concepts/SILENT_OUTBREAK.md`, not authorised for implementation).
+  No release was published.
+* In progress: **M6.0 engineering foundation** on
+  `m6.0-engineering-foundation` (one draft pull request, not merged):
+  headless CI, release integrity, checkpoint fidelity, optional local
+  telemetry, repository hygiene. Record and audit remediation:
+  `docs/milestones/M6.0_ENGINEERING_FOUNDATION.md`. Version stays 0.5.5.
+* Open defects, debt and validation gaps: `docs/KNOWN_ISSUES.md` (the 0.5.2
+  record, with M6.0 corrections marked) and the M6.0 document. Owner
+  decisions (licence, rights holder, names, signing): `docs/OWNER_DECISIONS.md`.
 * Policy (owner, 11 December 2026): no complete acceptance pass is required
-  before or during M5.3A, M5.3B or M5.3C, and the full suites are not to be
-  run for them.
-  Targeted functional tests and visual inspection instead. The gaps and the
-  risk are recorded in `docs/KNOWN_ISSUES.md`, section 0.
+  before or during M5.3; the full suites are not run for it. Since M6.0 the
+  GPU-independent suite runs in CI on every pull request and every push to
+  the default branch (`tools/validate.ps1 -Set logic -Headless`). The
+  GPU-dependent runs (golden captures, frame-time and input runs, a
+  graphical run of the exported build) still need a GPU machine.
 * Rules that do not change: never weaken a check to pass; frozen references
   are never written; no force-push, no history rewrite; the legacy builders
   stay until stage 5; one GPU test at a time; `GameRoot.threaded_loading`
-  stays off.
-* Validation: `tools/validate.ps1 -Set regression` (editor),
+  stays off; references are never recorded headless.
+* Validation: `tools/validate.ps1 -Set logic -Headless` (any machine, no
+  GPU), `-Set regression` (editor, GPU machine),
   `-Exe dist_validation\Breach_validation.exe` (export, after
   `tools/build_release.ps1 -Preset Validation` from a clean tree),
   `-Level procedural` (legacy level). `-Only <wildcard>` repeats single runs.
   A whole pass from a fresh clone: `tools\acceptance_pass.ps1`.
 
 **Next step:** see the top entry below.
+
+---
+
+## 2026-12-14: M6.0, engineering foundation
+
+* Branch `m6.0-engineering-foundation` from `8979ba1`; one draft pull
+  request. Engineering only: no gameplay, level, visual or audio change.
+* Done: CI on pushes to the default branch; the GPU-independent suite runs
+  headless in CI (captures headless-safe, a SKIPPED verdict, a narrowly
+  scoped correction for the dummy renderer's MultiMesh bounds); release
+  metadata from one version (ARM64 presets corrected); Release builds
+  refuse a dirty tree, missing checks or tree drift; the export audit runs
+  after the import, follows string resource paths and tests itself;
+  actions pinned by SHA, Godot hashes committed and re-checked on every
+  run; checkpoints keep the stage clock, fired timers and door leaves;
+  mission definitions validated at load; optional local telemetry
+  (`docs/TELEMETRY.md`); personal paths scrubbed.
+* Not done, and why: everything that needs a GPU (golden captures, the
+  frame-time, input and briefing-flow runs, a graphical run of the exported
+  build, ARM64 on real hardware), the owner decisions, and BR-03/08/09
+  (deferred by scope). Details and the remediation matrix:
+  `docs/milestones/M6.0_ENGINEERING_FOUNDATION.md`.
+* Next: owner review of the pull request; the GPU validation pass on the
+  separate workstation; then M6.1.
 
 ---
 

@@ -25,12 +25,16 @@ var checkpoint := {}       # survives scene reloads; filled by Mission
 var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the game scene's own
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
+## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the
+## player opted in. Outlives scene reloads, like the checkpoint.
+var telemetry := Telemetry.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	autotest = "--autotest" in OS.get_cmdline_user_args() or "--bench" in OS.get_cmdline_user_args()
 	reset_stats()
+	telemetry.enabled = Settings.telemetry_enabled
 
 
 func reset_stats() -> void:

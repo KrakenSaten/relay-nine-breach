@@ -495,8 +495,9 @@ func _capture(cam: Camera3D, pose: Array) -> Image:
 	while Time.get_ticks_msec() - held_since < 800:
 		await _frames(1)
 	await _frames(12)
-	await RenderingServer.frame_post_draw
-	var img: Image = main.get_viewport().get_texture().get_image()
+	var img: Image = await ap.grab_frame(main.get_viewport(), String(pose[0]))
+	if img == null:
+		return null
 	img.convert(Image.FORMAT_RGB8)
 	if img.get_size() == CAPTURE_SIZE:
 		img.shrink_x2()
@@ -575,6 +576,13 @@ func _same_driver(dir: String, env: Dictionary) -> bool:
 
 func golden() -> void:
 	L("GOLDEN CAPTURES: %d level-only poses, deterministic profile, %d settle frames each" % [POSES.size(), SETTLE_FRAMES])
+	# Comparing pictures needs pictures. Without a rendering device the run
+	# judges nothing and says so (SKIPPED), instead of waiting for a frame
+	# that is never drawn.
+	if not ap.validation.rendering_available():
+		ap.validation.skip("golden captures need a rendering device; this process has %s" % ap.validation.rendering_description())
+		L("GOLDEN CAPTURES skipped: no rendering device")
+		return
 	var write_dir := _arg("--write_golden=")
 	var base_dir := _arg("--golden=")
 	L("  before the capture profile: %d frames drawn, %d ms since start, level '%s' ready in %.0f ms" % [Engine.get_frames_drawn(), Time.get_ticks_msec(), str(Game.get_meta("level_mode", "?")), float(Game.get_meta("level_build_ms", 0.0))])
@@ -626,6 +634,8 @@ func golden() -> void:
 	var worst_tile := 0.0
 	for pose in POSES:
 		var img: Image = await _capture(cam, pose)
+		if img == null:
+			return   # no frame arrived; grab_frame recorded the failed check
 		var name: String = pose[0]
 		img.save_webp(ap.out_dir.path_join(name + ".webp"), false)
 		if write_dir != "":
@@ -824,6 +834,13 @@ func checkpoint_state() -> void:
 	# No units in the restored scene: they open doors and would make the level
 	# state depend on how long the dump takes. What is compared is the level.
 	Game.checkpoint["bots"] = []
+	# For the same reason, no door leaf open at the save: since M6.0 a
+	# checkpoint keeps where each leaf stood, and whether a patrolling unit had
+	# pushed one open before the save is timing. The references were recorded
+	# with every leaf closed; the leaf restore itself is --rv_cpfidelity's.
+	for k in Game.checkpoint.get("components", {}):
+		if String(k).begins_with("door/"):
+			Game.checkpoint.components[k].erase("open")
 	player.bot_input.god = false
 	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
 	await ap._wait(2.5)

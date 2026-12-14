@@ -16,6 +16,17 @@ extends RefCounted
 ##   3  INCOMPLETE  the run did not reach its end (crash, kill, watchdog).
 ##                  result.json is written as INCOMPLETE at start and only
 ##                  replaced by finish(), so a run that dies cannot look green.
+##   4  SKIPPED     the mode needs something this process does not have (a
+##                  rendering device, for captures and frame-time
+##                  measurements) and judged nothing. Not a pass: a skipped
+##                  run is evidence of nothing.
+##
+## Captures taken along the way by a logic test (the scripted mission, the
+## checkpoint tests) are evidence for a person to look at, not checks. In a
+## process without a rendering device (--headless: the dummy renderer, which
+## never emits RenderingServer.frame_post_draw) they are not taken; result.json
+## lists each one under "captures_skipped", so a PASS of a logic test never
+## claims that its pictures exist.
 ##
 ## State lives in a Dictionary stored on the Game autoload, so it survives the
 ## scene reloads that the checkpoint tests perform.
@@ -24,6 +35,7 @@ const EXIT_PASS := 0
 const EXIT_FAIL := 1
 const EXIT_INVALID := 2
 const EXIT_INCOMPLETE := 3
+const EXIT_SKIPPED := 4
 
 ## A frame longer than this is one where the engine had to drop simulation
 ## time (physics is capped at 8 steps of 1/120 s per frame = 66.7 ms).
@@ -77,11 +89,35 @@ static func attach(mode: String, out_dir: String):
 		"mode": mode, "out_dir": out_dir, "perf_mode": false, "checks": [],
 		"frames": 0, "slow_frames": 0, "real_s": 0.0, "worst_ms": 0.0,
 		"force_degraded": false, "tap": tap, "started_ms": Time.get_ticks_msec(),
-		"invalid": [], "metrics": {},
+		"invalid": [], "metrics": {}, "skipped": [], "captures_skipped": [],
 	}
 	Game.set_meta(META, v.d)
 	v._write("INCOMPLETE", EXIT_INCOMPLETE, "run started; no verdict yet")
 	return v
+
+
+## True when this process draws frames: a real rendering driver behind a real
+## display server. False under --headless, where the dummy renderer draws
+## nothing, a viewport texture holds no picture and
+## RenderingServer.frame_post_draw is never emitted.
+static func rendering_available() -> bool:
+	return DisplayServer.get_name() != "headless" and RenderingServer.get_current_rendering_driver_name() not in ["", "dummy"]
+
+
+## What this process renders with, for messages: "headless (dummy)" or the driver.
+static func rendering_description() -> String:
+	return "%s (%s)" % [DisplayServer.get_name(), RenderingServer.get_current_rendering_driver_name()]
+
+
+## The mode cannot run here at all (for example golden captures without a
+## rendering device). The run ends SKIPPED unless something makes it a FAIL.
+func skip(reason: String) -> void:
+	d.skipped.append(reason)
+
+
+## A capture a logic test asked for was not taken. Recorded, never judged.
+func capture_skipped(capture_name: String, reason: String) -> void:
+	d.captures_skipped.append({"name": capture_name, "reason": reason})
 
 
 ## Record a required condition. `timing_sensitive` = false marks checks whose
@@ -158,6 +194,8 @@ func environment() -> Dictionary:
 		"thresholds": {"slow_frame_ms": SLOW_FRAME_S * 1000.0, "max_slow_share": MAX_SLOW_SHARE, "min_avg_fps": MIN_AVG_FPS},
 		"adapter": RenderingServer.get_video_adapter_name(),
 		"renderer": RenderingServer.get_current_rendering_driver_name(),
+		"display": DisplayServer.get_name(),
+		"rendering_available": rendering_available(),
 		"window": "%dx%d" % [DisplayServer.window_get_size().x, DisplayServer.window_get_size().y],
 		"texture_mem_mb": snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TEXTURE_MEM_USED) / 1048576.0, 0.1),
 		"video_mem_mb": snappedf(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED) / 1048576.0, 0.1),
@@ -189,6 +227,10 @@ func finish() -> int:
 		verdict = "FAIL"
 		code = EXIT_FAIL
 		reason = "%d check(s) failed on a healthy machine" % failed.size()
+	elif not d.skipped.is_empty():
+		verdict = "SKIPPED"
+		code = EXIT_SKIPPED
+		reason = "not run: " + "; ".join(PackedStringArray(d.skipped))
 	elif not d.invalid.is_empty():
 		verdict = "INVALID"
 		code = EXIT_INVALID
@@ -206,6 +248,8 @@ func finish() -> int:
 		reason = "mode ran to the end but records no checks (capture or measurement only)"
 	elif env.degraded:
 		reason += "; machine was degraded (%s), timing-related observations are not representative" % _degraded_why(env)
+	if not d.captures_skipped.is_empty() and code != EXIT_SKIPPED:
+		reason += "; %d capture(s) not taken (%s)" % [d.captures_skipped.size(), d.captures_skipped[0].reason]
 	_write(verdict, code, reason)
 	return code
 
@@ -229,6 +273,8 @@ func summary_lines(verdict: String, code: int, reason: String) -> PackedStringAr
 	out.append("VALIDATION checks: %d recorded, %d failed" % [d.checks.size(), failed.size()])
 	for c in failed:
 		out.append("  FAILED CHECK: %s%s" % [c.name, ("  [" + c.detail + "]") if c.detail != "" else ""])
+	if not d.captures_skipped.is_empty():
+		out.append("VALIDATION captures not taken: %d (%s)" % [d.captures_skipped.size(), d.captures_skipped[0].reason])
 	return out
 
 
@@ -240,6 +286,8 @@ func _write(verdict: String, code: int, reason: String) -> void:
 		"checks_failed": d.checks.filter(func(c): return not c.ok).size(),
 		"checks": d.checks,
 		"engine_errors": {"non_finite": tap.nonfinite, "script": tap.script_errors, "other": tap.other_errors, "samples": tap.samples},
+		"skipped": d.skipped,
+		"captures_skipped": d.captures_skipped,
 		"environment": environment(),
 		"metrics": d.metrics,
 		"wall_seconds": snappedf((Time.get_ticks_msec() - d.started_ms) / 1000.0, 0.1),

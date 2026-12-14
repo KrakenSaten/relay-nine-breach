@@ -36,14 +36,24 @@ func refresh() -> void:
 	_update_led()
 
 
-## Checkpoint state: whether the door is locked, and why. Whether the leaf
-## stood open is not kept; a restart finds every door closed.
+## Checkpoint state: whether the door is locked, and why, and where its leaf
+## stands (the swing it was opening or closing to, in radians; 0 = closed).
+## Until M6.0 the leaf was not kept and a restart found every door closed
+## (audit BR-43). The leaf is not navigation geometry (doors stand outside
+## the level's navigation source group), so restoring it does not change the
+## navigation mesh.
 func save_state() -> Dictionary:
-	return {"locked": locked, "lock_reason": lock_reason}
+	return {"locked": locked, "lock_reason": lock_reason, "open": target}
 
 
 func load_state(s: Dictionary) -> void:
 	set_locked(s.get("locked", locked), s.get("lock_reason", lock_reason))
+	if s.has("open"):
+		# Put the leaf where it was, at once (no swing, no sound, no noise).
+		target = float(s.open)
+		open_angle = target
+		if body:
+			body.rotation.y = open_angle
 
 
 ## Legacy builder only: assemble the leaf in code. A door in a level scene is

@@ -9,8 +9,8 @@ extends Control
 
 signal closed
 
-const TABS := ["DISPLAY", "GRAPHICS", "AUDIO", "CONTROLS"]
-const GROUPS := ["display", "graphics", "audio", "controls"]
+const TABS := ["DISPLAY", "GRAPHICS", "AUDIO", "CONTROLS", "DATA"]
+const GROUPS := ["display", "graphics", "audio", "controls", "data"]
 const DETAIL_TEXT := {
 	"shadows": ["Shadow quality", "Resolution and softness of the shadows cast by lamps. Ultra uses a larger shadow atlas."],
 	"ao": ["Ambient occlusion", "Contact shading in corners and under equipment."],
@@ -218,6 +218,7 @@ func _show_tab(i: int) -> void:
 		1: _tab_graphics()
 		2: _tab_audio()
 		3: _tab_controls()
+		4: _tab_data()
 	_reset.text = "RESET %s TO DEFAULTS" % TABS[tab]
 	_scroll.scroll_vertical = 0
 	_refresh()
@@ -345,6 +346,53 @@ func _tab_controls() -> void:
 
 
 # ------------------------------------------------------------------ rows
+## Local gameplay telemetry (docs/TELEMETRY.md): the opt-in, a readable
+## export and deletion. Nothing here sends anything anywhere.
+func _tab_data() -> void:
+	_header("LOCAL GAMEPLAY TELEMETRY")
+	var stored := func() -> String:
+		var n: int = Game.telemetry.record_count()
+		return "%s\n%d ATTEMPT%s STORED (%.1f KB)\nFOLDER: %s" % [
+			"RECORDING" if Settings.telemetry_enabled else "NOT RECORDING",
+			n, "" if n == 1 else "S", Game.telemetry.stored_bytes() / 1024.0,
+			ProjectSettings.globalize_path(Game.telemetry.dir)]
+	var rec := _toggle("Record mission attempts",
+		"Off unless you turn it on. Keeps a short record of each mission attempt on this computer only: mission, difficulty, how long it took, the stages reached, checkpoints, deaths and restarts, shots, hits and damage taken. No names, no device identifiers, no dates. Nothing is sent anywhere. It helps tune the difficulty and pacing.",
+		func(): return Settings.telemetry_enabled,
+		func(v): Settings.set_telemetry(v))
+	rec.extra = stored
+	var ex := _action("Export a readable copy",
+		"Writes everything recorded so far, as readable text (JSON), to telemetry_export.json in the folder below. Share it by hand if you want to.",
+		"EXPORT", func():
+			var p: String = Game.telemetry.export_copy(str(ProjectSettings.get_setting("application/config/version")))
+			_status.text = ("EXPORTED TO " + p) if p != "" else "EXPORT FAILED: " + Game.telemetry.last_error.to_upper()
+			_refresh())
+	ex.extra = stored
+	var armed := {"until": 0}
+	var del := _action("Delete stored data",
+		"Deletes everything recorded, the exported copy included. Press twice to confirm. Recording stays on or off as set above.",
+		"DELETE", func():
+			if Time.get_ticks_msec() > int(armed.until):
+				armed.until = Time.get_ticks_msec() + 4000
+				_status.text = "PRESS DELETE AGAIN TO REMOVE ALL TELEMETRY DATA"
+				return
+			armed.until = 0
+			_status.text = "TELEMETRY DATA DELETED" if Game.telemetry.delete_all() else "SOME TELEMETRY FILES COULD NOT BE DELETED"
+			_refresh())
+	del.extra = stored
+
+
+## A row that does one thing when chosen (Enter, or its button).
+func _action(title: String, desc: String, label: String, run: Callable) -> Row:
+	var r := _add_row(title, desc)
+	var b := UIKit.button(label, run, false, 15)
+	b.focus_mode = Control.FOCUS_NONE   # the row keeps the keyboard focus
+	r.widgets.add_child(b)
+	r.watch(b)
+	r.on_accept = run
+	return r
+
+
 func _add_row(title: String, desc: String) -> Row:
 	var r := Row.new()
 	r.setup(title, desc)

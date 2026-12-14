@@ -1,0 +1,24 @@
+# Export audit self-test (see export_audit.py): files the shipped game is
+# known to reach. Each must come out reachable on every audit run; if one does
+# not, the audit has lost the ability to follow that kind of reference and
+# its verdict is not trusted (exit 2). If a listed file is renamed or removed
+# on purpose, replace it with another example of the same kind of edge.
+
+# The game root names its mission as a string (GameRoot.mission_path), and the
+# mission names its level as a string (MissionDef.level_scene).
+res://scenes/game.tscn
+res://scenes/levels/substation_9b/substation_9b_mission.tres
+res://scenes/levels/substation_9b/substation_9b.tscn
+# Level scene -> room scene (external resource of a text scene).
+res://scenes/levels/substation_9b/rooms/control.tscn
+# Room scene -> binary mesh (.res) -> its material -> its textures.
+res://assets/models/meshes/SchoolChair_01/SchoolChair_01_Mesh.res
+res://assets/models/materials/SchoolChair_01/SchoolChair_01.tres
+res://assets/models/ph/SchoolChair_01_SchoolChair_01_diff_1k.jpg
+res://assets/models/ph/SchoolChair_01_SchoolChair_01_nor_gl_1k.jpg
+# A level decal (texture of a Decal node in a room scene).
+res://assets/decals/grime_streak_1.png
+# Paths the scripts build at run time from a folder and a name
+# (MatLib: textures/<set>/<map>.jpg; Sfx: audio/<name>.wav).
+res://assets/textures/concrete_floor_painted/albedo.jpg
+res://assets/audio/door_open.wav

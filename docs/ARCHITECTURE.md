@@ -70,11 +70,12 @@ scenes/
     substation_9b_mission.gd     its set pieces (MissionScript)
   components/                 17 scenes: doors, panels, breakers, console,
                               caches, capacitor stack, blast door, lamps
-  test/mission_fixture/       a one-room level and a two-stage mission;
-                              validation builds only
+  test/mission_fixture/       a one-room level, a two-stage mission and a
+                              checkpoint-fidelity variant; validation builds only
 scripts/
   game_root.gd                GameRoot
-  core/                       settings, matlib, sfx, game, legal, spring_math
+  core/                       settings, matlib, sfx, game, legal, spring_math,
+                              telemetry (opt-in, local only: docs/TELEMETRY.md)
   fx/fx.gd                    pooled effects
   level/                      level.gd (contract), baked_level.gd,
                               room_volume.gd, components/, objects/, door.gd …
@@ -90,13 +91,19 @@ tools/
   validate.ps1                runs a validation set and judges it
   build_release.ps1           exports, with build identity and licence notices
   export_audit/               what the export carries and whether it is reachable
+  release/                    release metadata and repository checks, the
+                              committed Godot hashes, the player README
+  tests/                      unit tests of the release and audit tools
   dev/ui_shots.gd             pictures every menu screen (developer tool)
   legacy_level/               the code that built the facility before M5.2,
                               and the tool that wrote the scenes from it;
                               never exported
 validation/                   reference fingerprints, captures and dumps
 docs/                         reports per milestone; LEVEL_EDITING, MISSIONS,
-                              DEV_JOURNAL
+                              DEV_JOURNAL, TELEMETRY, OWNER_DECISIONS;
+                              audits/ and milestones/
+.github/workflows/            CI: repository checks, headless logic tests,
+                              x64 and ARM64 packages (docs/RELEASE.md)
 ```
 
 ## Start-up and restart
@@ -169,13 +176,26 @@ every coordinate; a mission names places. `docs/MISSIONS.md` is the guide.
 ## Checkpoints
 
 `MissionRunner.save_checkpoint` stores, in `Game.checkpoint`: the stage, the
-mission's variables, which goals of the stage have fired, the respawn
-transform, the player's loadout and ammunition, the living units, the
-statistics, and `Level.save_components()`. On a restart the level's objects
-restore themselves, the mission script puts back what belongs to no single
-object, and the runner respawns the units and the player. What is and is not
-restored is unchanged from 0.5.1 (`docs/REPORT_M52_STAGE2.md`, section 6).
-Checkpoints live in memory only.
+mission's variables, which goals of the stage have fired, the stage clock and
+the timer and unit-count triggers of the stage that have fired (M6.0), the
+respawn transform, the player's loadout, ammunition, health, shields and
+night-vision battery, the living units, the statistics, and
+`Level.save_components()` (each object's own state; a door keeps its lock and,
+since M6.0, where its leaf stood). On a restart the level's objects restore
+themselves, the mission script puts back what belongs to no single object, and
+the runner respawns the units and the player.
+
+Deliberate recovery rules, kept: health comes back at no less than the
+difficulty's `health_floor`, ammunition at no less than the mission's
+`restore_min_ammo` times the difficulty's `ammo_floor`; units within 12 m of
+the respawn point go back to their posts and get a moment of grace; the
+operator starts with the carbine drawn. Not restored (limitations, not
+defects): a unit's damage (a restored unit is whole), waves or scripted
+events still queued at the save, an area hold in progress, steam in the
+air. `--rv_cpfidelity` tests two restores in a row from one checkpoint.
+`MissionRunner.validate()` runs when a mission loads and reports a definition
+that does not fit its level (an error in development builds, a warning in
+release builds). Checkpoints live in memory only.
 
 ## Validation
 
@@ -189,6 +209,18 @@ exit code **and** its verdict:
 | 1 | FAIL | a condition of the game failed |
 | 2 | INVALID | the machine could not run the test fairly |
 | 3 | INCOMPLETE | no verdict was reached |
+| 4 | SKIPPED | the mode needs a rendering device the process does not have |
+
+Each run is in one category: **logic** (GPU-independent; runs headless with
+the dummy renderer), **rendering** (judged on rendered pictures) or
+**machine** (frame times, the window, a real pointer). `-Set logic -Headless`
+is the GPU-independent suite CI runs; under `--headless` a capture is never
+waited for (`RenderingServer.frame_post_draw` is not emitted there): the
+logic test goes on and `result.json` lists the capture as not taken. With a
+renderer, a capture that does not arrive within 10 s is a failed check. The
+one headless-specific measurement rule: the dummy renderer reports no
+MultiMesh bounds, so the fingerprint rebuilds them from the instance buffer
+there, and only there (`Fingerprint.multimesh_aabb`).
 
 The regression set compares the loaded level with stored references: a
 **fingerprint** (every collider, mesh, light, door, room, probe, marker,
@@ -322,7 +354,9 @@ ambient occlusion, global illumination, reflections, fog, anti-aliasing);
 the player may set each option alone, which makes the preset "Custom". With a
 preset selected the renderer receives exactly the values of the table above.
 
-Lights use distance fade, and only about a dozen cast shadows.
+Lights use distance fade. 29 of the level's 97 lights cast shadows (counted
+from the level fingerprint reference in M6.0; this line used to say "about a
+dozen", audit BR-24).
 
 ## Difficulty and temperament
 
@@ -377,6 +411,12 @@ saves it:
   `Master <- Effects <- (Weapons, the room reverbs)`, `Ambience`,
   `Interface`. The room beds of a level stay on the bus the level gives them
   and take the ambience volume as a gain (`Level._process`).
+* **Data** (M6.0): the opt-in for local gameplay telemetry
+  (`telemetry_enabled`, `[privacy] local_telemetry`; off by default), with
+  export and deletion. `Game.telemetry` (`scripts/core/telemetry.gd`) records
+  one entry per mission attempt from hooks in `MissionRunner`; it writes
+  nothing unless the player turned it on, never sends anything, and cannot
+  stop the game. `docs/TELEMETRY.md`.
 * **Controls**: sensitivity, aiming multiplier, invert look, and the
   bindings: `ACTIONS` lists the rebindable actions, `DEFAULT_BINDS` their
   defaults; a binding is a physical key code or minus a mouse button, two per

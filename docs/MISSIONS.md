@@ -51,7 +51,11 @@ Open the `.tres` in the Godot inspector. Each list holds small resources.
 | `SCRIPT` | the script calls `runner.fire("<id>")` | |
 
 `stage` restricts a trigger to one stage; area holds, unit counts and timers
-need it.
+need it. A checkpoint keeps the stage clock and which timer and unit-count
+triggers of the stage have fired (since M6.0): after a restart a timer fires
+at its stage time, counted from when the stage was entered, and one that has
+fired does not fire again. Waves and checkpoints still queued (a `delay` not
+yet run out) at the save are not kept, so place a checkpoint after them.
 
 **Roster** (`MissionSpawn`): `id`, `point` (a spawn point of the level;
 defaults to the id), `at_start`, `leash` (holds its post within this many
@@ -120,8 +124,10 @@ no facility position at all.
 ## Checking a definition
 
 `MissionRunner.validate()` lists everything a definition refers to that the
-definition or the level does not have. `--rv_mission_def` runs it on the
-shipped mission and on five deliberately broken copies.
+definition or the level does not have. It runs every time a mission loads
+(since M6.0): a problem is an engine error in a development build and a
+warning in a release build, and the mission still starts. `--rv_mission_def`
+runs it on the shipped mission and on five deliberately broken copies.
 
 ## Who the units are
 
