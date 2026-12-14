@@ -8,6 +8,10 @@ RUN
   Settings are saved under
   %APPDATA%\Godot\app_userdata\Relay Nine- BREACH\
   (delete settings.cfg there to return to the defaults).
+  Local gameplay telemetry is off unless you turn it on (Settings, DATA).
+  If on, a short record of each mission attempt is kept in the telemetry
+  folder there; nothing is ever sent anywhere. Export or delete it in
+  Settings, DATA.
 
 CONTROLS (defaults; rebind them in Settings, Controls)
   Move / sprint / crouch / jump     WASD / Shift / Ctrl or C / Space

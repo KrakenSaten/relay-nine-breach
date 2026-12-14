@@ -111,6 +111,10 @@ var ads_sens_mult := 0.8
 var invert_y := false
 var binds := {}                  # action -> Array of codes, at most SLOTS
 
+## Local gameplay telemetry (docs/TELEMETRY.md). Off unless the player turns
+## it on; only an explicit `true` in the file opts in.
+var telemetry_enabled := false
+
 ## True in a validation run: defaults only, nothing read, written or resized.
 var sandboxed := false
 
@@ -191,6 +195,7 @@ func load_settings() -> void:
 	effects_volume = clampf(float(cfg.get_value("audio", "effects", effects_volume)), 0.0, 1.0)
 	ambience_volume = clampf(float(cfg.get_value("audio", "ambience", ambience_volume)), 0.0, 1.0)
 	interface_volume = clampf(float(cfg.get_value("audio", "interface", interface_volume)), 0.0, 1.0)
+	telemetry_enabled = typeof(cfg.get_value("privacy", "local_telemetry", false)) == TYPE_BOOL and cfg.get_value("privacy", "local_telemetry", false) == true
 	for row in ACTIONS:
 		var a: String = row[0]
 		if not cfg.has_section_key("keys", a):
@@ -229,6 +234,7 @@ func save_settings() -> void:
 	cfg.set_value("audio", "effects", effects_volume)
 	cfg.set_value("audio", "ambience", ambience_volume)
 	cfg.set_value("audio", "interface", interface_volume)
+	cfg.set_value("privacy", "local_telemetry", telemetry_enabled)
 	for a in binds:
 		cfg.set_value("keys", a, binds[a])
 	cfg.save(PATH)
@@ -275,7 +281,18 @@ func reset_group(group: String) -> void:
 			ads_sens_mult = 0.8
 			invert_y = false
 			reset_binds()
+		"data":
+			set_telemetry(false)   # recording off; what is stored stays until deleted
 	touch()
+
+
+## Turn local telemetry recording on or off (Settings, DATA).
+func set_telemetry(on: bool) -> void:
+	telemetry_enabled = on
+	var g = get_node_or_null("/root/Game")
+	if g:
+		g.telemetry.enabled = on
+	mark()
 
 
 ## Write a pending change now (a screen closes, the game quits).

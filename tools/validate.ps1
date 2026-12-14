@@ -298,6 +298,8 @@ if ($Set -in 'regression', 'logic') {
     $runs += ,@('checkpoint-extraction', @('--rv_cpx'), 0, 'PASS')
     $runs += ,@('doors', @('--rv_doors', "--baseline=$ref0/doors_audit.txt"), 0, 'PASS')
     $runs += ,@('crawlway', @('--rv_crawl'), 0, 'PASS')
+    # M6.0: the local telemetry store on synthetic events only.
+    $runs += ,@('telemetry', @('--rv_telemetry'), 0, 'PASS')
 }
 if ($Set -eq 'logic') {
     $runs = @($runs | Where-Object { $_.Count -lt 5 -or $_[4] -eq 'logic' })

@@ -62,6 +62,8 @@ func setup(m: Node, lvl: Level, definition: MissionDef) -> void:
 				push_error("mission '%s': trigger '%s' needs signal '%s' of station '%s', which the level does not have" % [def.id, t.id, t.signal_name, t.station])
 				continue
 			st.connect(t.signal_name, _on_station_signal.bind(t.id))
+	stage_changed.connect(_telemetry_stage)
+	Game.mission_state_changed.connect(_on_game_state)
 	restoring = Game.checkpoint.get("pending", false)
 	if restoring:
 		_apply_world(Game.checkpoint)
@@ -213,6 +215,7 @@ func alive(id: String) -> bool:
 
 # ------------------------------------------------------------------ flow
 func begin() -> void:
+	_telemetry_begin("")
 	enter_stage(def.first_stage)
 
 
@@ -246,6 +249,7 @@ func enter_stage(id: String) -> void:
 	logic.on_stage_entered(id)
 	if s.ends_mission:
 		Game.checkpoint = {}
+		Game.telemetry.end_attempt("completed", Game.stats, Game.now())
 		completed.emit()
 	_follow("stage:" + id)
 
@@ -426,6 +430,7 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		# The operator as they stood, and the rooms whose power is cut.
 		"player": p.save_state(),
 		"cut_rooms": _cut_rooms()}
+	Game.telemetry.checkpoint(cp_name)
 	Game.say("CHECKPOINT - " + cp_name.to_upper(), 2.0)
 
 
@@ -500,6 +505,7 @@ func resume() -> void:
 	Game.begin_mission()
 	Game.stats = cp.stats.duplicate()
 	Game.start_time -= cp.elapsed
+	_telemetry_begin(String(cp.name))
 	logic.on_resume(cp)
 	Game.set_state(cp.state)
 	var p: Player = Game.player
@@ -519,3 +525,26 @@ func resume() -> void:
 	Game.checkpoint.pending = false
 	Game.say("RESTARTED FROM CHECKPOINT - " + String(cp.name).to_upper(), 3.0)
 	stage_changed.emit(stage)
+
+# ------------------------------------------------------------------ local telemetry
+## Hooks for the opt-in local telemetry (docs/TELEMETRY.md). Each does nothing
+## unless the player turned recording on, and none can stop the game.
+func _telemetry_begin(from_checkpoint: String) -> void:
+	Game.telemetry.begin_attempt(def.id, Difficulty.level_name(), str(ProjectSettings.get_setting("application/config/version")), from_checkpoint, Game.stats, Game.now())
+
+
+func _telemetry_stage(id: String) -> void:
+	Game.telemetry.stage(id, Game.now())
+
+
+func _on_game_state(s: int) -> void:
+	if s == Game.State.FAILED:
+		Game.telemetry.end_attempt("died", Game.stats, Game.now())
+
+
+## The scene goes away with an attempt still open: a restart from a
+## checkpoint, or the player left the mission (main menu, restart, quit).
+func _exit_tree() -> void:
+	var g = get_node_or_null("/root/Game")
+	if g and g.telemetry.has_open_attempt():
+		g.telemetry.end_attempt("restarted" if g.checkpoint.get("pending", false) else "abandoned", g.stats, g.now())
