@@ -24,9 +24,10 @@ DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(_
 
 USES = re.compile(r'^\s*-?\s*uses:\s*([^\s#]+)\s*(#.*)?$')
 PINNED = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_./-]+@[0-9a-f]{40}$')
-# A user-profile path with a real name in it. The name segment must not start
-# like a placeholder (<user>, %USERNAME%, $env:..., ${...}, {user}).
-PROFILE = re.compile(r'(?i)(?:\b[a-z]:[\\/]{1,2}users[\\/]{1,2}|(?<![\w.])/home/|(?<![\w.])/users/)(?![<%${*])([^\\/\s"\'<>|:*?]+)')
+# A user-profile path with a real name in it: the name segment starts with a
+# letter or a digit, so placeholders (<user>, %USERNAME%, $env:..., ${...},
+# {user}) and this pattern's own source do not match.
+PROFILE = re.compile(r'(?i)(?:\b[a-z]:[\\/]{1,2}users[\\/]{1,2}|(?<![\w.])/home/|(?<![\w.])/users/)([a-z0-9][^\\/\s"\'<>|:*?]*)')
 # Generic accounts that are not a person.
 NOT_PERSONAL = {'public', 'default', 'all users', 'runneradmin', 'runner', 'user', 'username', 'name', 'you', 'example'}
 

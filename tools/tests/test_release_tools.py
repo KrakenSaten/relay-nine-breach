@@ -162,7 +162,8 @@ class RepositoryCheckTest(unittest.TestCase):
         self.assertTrue(repo.check_workflows(self.dir))
 
     def test_profile_path_is_found_and_redacted(self):
-        self.add('logs/run.txt', 'capture C:/Users/SomePerson/AppData/Local/Temp/x.png\n')
+        # Built at run time, so this file does not itself hold such a path.
+        self.add('logs/run.txt', 'capture C:/' + 'Users/SomePerson/AppData/Local/Temp/x.png\n')
         problems = repo.check_private_paths(self.dir)
         self.assertEqual(len(problems), 1)
         self.assertNotIn('SomePerson', problems[0])
