@@ -834,6 +834,13 @@ func checkpoint_state() -> void:
 	# No units in the restored scene: they open doors and would make the level
 	# state depend on how long the dump takes. What is compared is the level.
 	Game.checkpoint["bots"] = []
+	# For the same reason, no door leaf open at the save: since M6.0 a
+	# checkpoint keeps where each leaf stood, and whether a patrolling unit had
+	# pushed one open before the save is timing. The references were recorded
+	# with every leaf closed; the leaf restore itself is --rv_cpfidelity's.
+	for k in Game.checkpoint.get("components", {}):
+		if String(k).begins_with("door/"):
+			Game.checkpoint.components[k].erase("open")
 	player.bot_input.god = false
 	player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
 	await ap._wait(2.5)

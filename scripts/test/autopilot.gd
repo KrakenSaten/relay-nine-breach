@@ -5,7 +5,7 @@ extends Node
 ##   --m4mission / --m4cp / --m4nav / --m4ai / --m4spots / --m4video  (see m4_tests.gd)
 ##   --rv_fingerprint / --rv_golden [--perturb=<kind>]  (see m52_tests.gd)
 ##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete|skip>  (see m51_tests.gd)
-##   --rv_telemetry  (see m60_tests.gd)
+##   --rv_cpfidelity / --rv_telemetry  (see m60_tests.gd)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
 ##
@@ -120,6 +120,11 @@ func run(m: Node) -> void:
 		if Game.get_meta("rv_reload_pending", false):
 			Game.set_meta("rv_reload_pending", false)
 			return
+	elif "--rv_cpfidelity" in args:
+		await load("res://scripts/test/m60_tests.gd").new(self).cp_fidelity()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return   # scene is reloading; the next phase continues in the new autopilot
 	elif "--rv_telemetry" in args:
 		await load("res://scripts/test/m60_tests.gd").new(self).telemetry()
 	elif "--rv_traffic" in args:

@@ -62,6 +62,17 @@ func setup(m: Node, lvl: Level, definition: MissionDef) -> void:
 				push_error("mission '%s': trigger '%s' needs signal '%s' of station '%s', which the level does not have" % [def.id, t.id, t.signal_name, t.station])
 				continue
 			st.connect(t.signal_name, _on_station_signal.bind(t.id))
+	# A definition that does not fit its level is reported when the mission
+	# loads, not when the broken part is reached (audit BR-43, KNOWN_ISSUES D7).
+	# Reported, never fatal: an error in a development build, a warning in a
+	# release build. The validation harness reads the list from Game.
+	var problems := validate()
+	Game.set_meta("mission_problems", problems)
+	for p in problems:
+		if OS.is_debug_build():
+			push_error("mission '%s': %s" % [def.id, p])
+		else:
+			push_warning("mission '%s': %s" % [def.id, p])
 	stage_changed.connect(_telemetry_stage)
 	Game.mission_state_changed.connect(_on_game_state)
 	restoring = Game.checkpoint.get("pending", false)
@@ -427,6 +438,12 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"ammo": p.weapons.map(func(w): return [w.ammo, w.reserve]),
 		"components": level.save_components(),
 		"goals": _met.keys(),
+		# The stage clock and the timer and unit-count triggers of this stage
+		# that have already fired (M6.0, KNOWN_ISSUES D6): without them a
+		# restart ran the stage's timers again from zero, and a timer that had
+		# fired fired again, with its waves.
+		"stage_t": _stage_t,
+		"timed": _timed.keys(),
 		# The operator as they stood, and the rooms whose power is cut.
 		"player": p.save_state(),
 		"cut_rooms": _cut_rooms()}
@@ -462,6 +479,13 @@ func _apply_world(cp: Dictionary) -> void:
 	_met.clear()
 	for g in cp.get("goals", []):
 		_met[g] = true
+	# The stage clock goes on from where it stood; it only runs again once the
+	# mission is in play (resume()). A checkpoint saved before M6.0 has neither
+	# key: the clock then starts from zero, as it did.
+	_stage_t = float(cp.get("stage_t", 0.0))
+	_timed.clear()
+	for t in cp.get("timed", []):
+		_timed[t] = true
 	level.load_components(cp.get("components", {}))
 	# A room whose breaker panel was destroyed stays dark, and the panel stays
 	# dead. (Lighting the mission itself controls is the logic's, below.)

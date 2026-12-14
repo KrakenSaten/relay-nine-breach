@@ -298,7 +298,12 @@ if ($Set -in 'regression', 'logic') {
     $runs += ,@('checkpoint-extraction', @('--rv_cpx'), 0, 'PASS')
     $runs += ,@('doors', @('--rv_doors', "--baseline=$ref0/doors_audit.txt"), 0, 'PASS')
     $runs += ,@('crawlway', @('--rv_crawl'), 0, 'PASS')
-    # M6.0: the local telemetry store on synthetic events only.
+    # M6.0: what a restart from a checkpoint restores, twice in a row, on the
+    # test level (stage clock, timer triggers, door leaves, operator, units),
+    # and the local telemetry store on synthetic events only.
+    if ($Level -eq 'baked') {
+        $runs += ,@('checkpoint-fidelity', @('--mission=res://scenes/test/mission_fixture/fixture_checkpoint_mission.tres', '--rv_cpfidelity'), 0, 'PASS')
+    }
     $runs += ,@('telemetry', @('--rv_telemetry'), 0, 'PASS')
 }
 if ($Set -eq 'logic') {
