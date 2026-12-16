@@ -99,6 +99,7 @@ var fps_limit := 0
 var fov := 90.0
 var show_fps := false
 var difficulty := 1               # Difficulty.RECRUIT / OPERATOR / VETERAN
+var outbreak_difficulty := 1      # SILENT OUTBREAK: CAUTIOUS / QUIET / DEAD SILENT
 var view_bob := true             # the camera moves with the stride and leans into strafes
 
 var master_volume := 0.85
@@ -188,6 +189,7 @@ func load_settings() -> void:
 	show_fps = bool(cfg.get_value("view", "show_fps", show_fps))
 	view_bob = bool(cfg.get_value("view", "view_bob", view_bob))
 	difficulty = clampi(int(cfg.get_value("game", "difficulty", difficulty)), 0, 2)
+	outbreak_difficulty = clampi(int(cfg.get_value("game", "outbreak_difficulty", outbreak_difficulty)), 0, 2)
 	sensitivity = clampf(float(cfg.get_value("input", "sensitivity", sensitivity)), 0.0002, 0.02)
 	ads_sens_mult = clampf(float(cfg.get_value("input", "ads_multiplier", ads_sens_mult)), 0.2, 2.0)
 	invert_y = bool(cfg.get_value("input", "invert_y", invert_y))
@@ -227,6 +229,7 @@ func save_settings() -> void:
 	cfg.set_value("view", "show_fps", show_fps)
 	cfg.set_value("view", "view_bob", view_bob)
 	cfg.set_value("game", "difficulty", difficulty)
+	cfg.set_value("game", "outbreak_difficulty", outbreak_difficulty)
 	cfg.set_value("input", "sensitivity", sensitivity)
 	cfg.set_value("input", "ads_multiplier", ads_sens_mult)
 	cfg.set_value("input", "invert_y", invert_y)

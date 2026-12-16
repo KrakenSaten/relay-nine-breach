@@ -69,10 +69,16 @@ var _att_root: Node3D   # attachment templates (out of tree; freed in _exit_tree
 var _fitted: Array[Node3D] = []   # the attachment instances on the weapon now
 
 
-func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
+## `overrides` replaces keys of the weapon's definition for this one weapon
+## (MissionDef.kit "overrides": SILENT OUTBREAK's duty pistol takes a
+## suppressor in a muzzle slot).
+func setup(weapon_id: String, p: Node, att: Dictionary, overrides := {}) -> void:
 	id = weapon_id
 	player = p
 	def = WeaponDefs.WEAPONS[id]
+	if not overrides.is_empty():
+		def = def.duplicate()
+		def.merge(overrides, true)
 	auto_mode = def.auto
 	var scene: PackedScene = load(def.model)
 	model = scene.instantiate()
@@ -120,10 +126,15 @@ func apply_loadout(att: Dictionary) -> void:
 	for slot in def.slots:
 		var att_id: String = loadout.get(slot, "")
 		var sock: Node3D = model.find_child("sock_" + slot, true, false)
-		if sock == null or not _att_root.has_node(att_id):
+		if sock == null:
 			continue
-		var src: Node3D = _att_root.get_node(att_id)
-		var inst: Node3D = src.duplicate()
+		var inst: Node3D = null
+		if att_id == "pistol_suppressor":
+			inst = _pistol_can()
+		elif _att_root.has_node(att_id):
+			inst = (_att_root.get_node(att_id) as Node3D).duplicate()
+		else:
+			continue
 		inst.name = "att_" + att_id
 		inst.transform = Transform3D.IDENTITY
 		# Attachment children were authored relative to their empty; keep offsets.
@@ -176,10 +187,58 @@ func apply_loadout(att: Dictionary) -> void:
 		eye_local = _to_root(iron) + Vector3(0, 0.012 if has_optic == false and id == "rifle" else 0.0, 0.26)
 	if muzzle and loadout.get("muzzle", "") == "suppressor":
 		_flash.position = Vector3(0, 0, -0.18)
+	elif muzzle and loadout.get("muzzle", "") == "pistol_suppressor":
+		_flash.position = Vector3(0, 0, -PISTOL_CAN_LEN)
 	elif _flash:
 		_flash.position = Vector3.ZERO
 	ammo = mini(ammo, stats.mag) if ammo > 0 else ammo
 	ammo_changed.emit()
+
+
+## The pistol suppressor (SILENT OUTBREAK): a short matte-black can with a
+## knurled grip band, built here; the attachment library has only the
+## carbine's. Its origin is the muzzle; it extends along -Z.
+const PISTOL_CAN_LEN := 0.155
+
+
+func _pistol_can() -> Node3D:
+	var root := Node3D.new()
+	var body := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 0.0165
+	cyl.bottom_radius = 0.0165
+	cyl.height = PISTOL_CAN_LEN
+	cyl.radial_segments = 20
+	cyl.rings = 1
+	body.mesh = cyl
+	body.rotation.x = PI / 2.0
+	body.position.z = -PISTOL_CAN_LEN * 0.5 + 0.004
+	body.material_override = MatLib.flat(Color(0.045, 0.045, 0.05), 0.55, 0.42)
+	root.add_child(body)
+	for z in [0.03, 0.045, 0.06]:
+		var band := MeshInstance3D.new()
+		var t := CylinderMesh.new()
+		t.top_radius = 0.0172
+		t.bottom_radius = 0.0172
+		t.height = 0.006
+		t.radial_segments = 20
+		t.rings = 1
+		band.mesh = t
+		band.rotation.x = PI / 2.0
+		band.position.z = -z
+		band.material_override = MatLib.flat(Color(0.03, 0.03, 0.032), 0.7, 0.6)
+		root.add_child(band)
+	var cap := MeshInstance3D.new()
+	var c := CylinderMesh.new()
+	c.top_radius = 0.0045
+	c.bottom_radius = 0.0045
+	c.height = 0.004
+	cap.mesh = c
+	cap.rotation.x = PI / 2.0
+	cap.position.z = -PISTOL_CAN_LEN + 0.002
+	cap.material_override = MatLib.flat(Color(0.0, 0.0, 0.0), 0.0, 1.0)
+	root.add_child(cap)
+	return root
 
 
 ## Blender suffixes duplicate names (eye.001 -> eye_001); match by prefix.
@@ -345,7 +404,7 @@ func start_reload() -> void:
 	_reload_loaded = false
 	_reload_events = {}
 	# Reloading is audible to nearby units, who use it as an opening.
-	Game.emit_noise(player.global_position, 8.0, player)
+	Game.emit_noise(player.global_position, 8.0, player, "handling", 1.9)
 	Game.reload_heard.emit(player.global_position)
 
 
@@ -443,12 +502,15 @@ func _shoot() -> void:
 		else:
 			var surf: String = col.get_meta("surface", "concrete") if col is Object else "concrete"
 			Fx.impact(hit.position, hit.normal, surf)
+			# Where the round lands makes its own noise (heard by the infected
+			# only; the Teslabots never listened to impacts).
+			Game.emit_sound(hit.position, 2.7 if surf == "metal" else 1.7, "impact", player)
 		if randf() < 0.45:
 			Fx.tracer(muzzle_pos + dir * 0.5, hit.position)
 	# Presentation
 	var supp: bool = stats.suppressed
 	_shot_audio(supp)
-	Game.emit_noise(player.global_position, stats.noise, player)
+	Game.emit_noise(player.global_position, stats.noise, player, "gunshot", 2.1 if supp else 4.0)
 	_flash_t = 0.035 if not supp else 0.02
 	_flash.visible = stats.flash_mult > 0.5
 	_flash.rotation.z = randf() * TAU
@@ -900,6 +962,11 @@ func _shot_audio(supp: bool) -> void:
 	if rifle:
 		Sfx.weapon_layer("rifle_supp_close" if supp else "rifle_close", LV_SUPP if supp else LV_CLOSE, 0.025)
 		Sfx.weapon_layer("rifle_mech", LV_MECH_SUPP if supp else LV_MECH_OPEN, 0.04)
+	elif supp:
+		# The pistol suppressor (SILENT OUTBREAK): a dull cough and the
+		# clatter of the slide instead of a crack that fills the room.
+		Sfx.weapon_layer("pistol_shot_suppressed", LV_SUPP + 2.0, 0.03)
+		Sfx.weapon_layer("pistol_mech", LV_MECH_PISTOL + 2.0, 0.04)
 	else:
 		Sfx.weapon_layer("pistol_close", LV_PISTOL, 0.025)
 		Sfx.weapon_layer("pistol_mech", LV_MECH_PISTOL, 0.04)

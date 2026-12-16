@@ -108,7 +108,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("pause") and Game.is_active():
 			open("pause")
 			get_viewport().set_input_as_handled()
-		elif event.is_action_pressed("loadout") and Game.is_active():
+		elif event.is_action_pressed("loadout") and Game.is_active() and Game.mode != "outbreak":
 			open("loadout")
 			get_viewport().set_input_as_handled()
 		return
@@ -242,8 +242,9 @@ func _pause() -> void:
 	_text(Game.objective_text if Game.objective_text != "" else "-", 18, UIKit.INK)
 	_spacer(18)
 	_entry("RESUME", hide_all)
-	_entry("MISSION BRIEFING", func(): open("briefing_review"))
-	_entry("LOADOUT", func(): open("loadout"))
+	if Game.mode != "outbreak":
+		_entry("MISSION BRIEFING", func(): open("briefing_review"))
+		_entry("LOADOUT", func(): open("loadout"))
 	_entry("SETTINGS", func(): open("settings"))
 	if _has_checkpoint():
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
@@ -364,6 +365,9 @@ func _has_checkpoint() -> bool:
 
 
 func _end(win: bool) -> void:
+	if Game.mode == "outbreak":
+		_end_outbreak(win)
+		return
 	var s := Game.stats
 	_kicker(("OPERATION DEADBAND" if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
 	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 76, UIKit.INK if win else UIKit.RED)
@@ -389,6 +393,59 @@ func _end(win: bool) -> void:
 		grid.add_child(UIKit.label(c[0], "mono", 13, UIKit.MUTED))
 	for c in cells:
 		grid.add_child(UIKit.label(c[1], "display", 34, UIKit.INK))
+	_spacer(18)
+	if not win and _has_checkpoint():
+		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
+	_entry("RESTART MISSION", _restart)
+	_entry("MAIN MENU", _to_menu)
+	_entry("QUIT TO DESKTOP", func():
+		Settings.flush()
+		get_tree().quit())
+
+
+## SILENT OUTBREAK's debrief: the night as the facility heard it.
+func _end_outbreak(win: bool) -> void:
+	var s := Game.stats
+	var root := get_parent()
+	var def: MissionDef = root.get("mission_def") if root else null
+	var t: Dictionary = def.end_texts if def else {}
+	var ember := Color(0.82, 0.22, 0.16)
+	_kicker(String(t.get("win_kicker" if win else "fail_kicker", "SILENT OUTBREAK")) + "   //   " + Difficulty.level_name(), Color(0.86, 0.84, 0.78) if win else ember)
+	_title(String(t.get("win_title" if win else "fail_title", "SURVIVED" if win else "YOU WERE HEARD")), 76, UIKit.INK if win else ember)
+	_rule()
+	_spacer(6)
+	_text(String(t.get("win_text" if win else "fail_text", "")), 19, UIKit.INK)
+	_spacer(10)
+	var heard: Dictionary = s.get("so_heard_by", {})
+	var total_heard := 0
+	for k in heard:
+		total_heard += int(heard[k])
+	var parts: Array[String] = []
+	var names := {"gunshot": "by gunfire", "footstep": "by footsteps", "impact": "by rounds landing", "door": "by doors",
+		"thrown": "by something you threw", "struggle": "in a struggle", "handling": "by reloading or handling", "machine": "by machinery", "": "by other noise"}
+	for k in heard:
+		parts.append("%d %s" % [int(heard[k]), names.get(k, "by " + String(k))])
+	var line := "Nothing heard you." if total_heard == 0 else ("You were heard %d time%s: %s." % [total_heard, "" if total_heard == 1 else "s", ", ".join(parts)])
+	_text(line, 17, UIKit.BODY)
+	_spacer(8)
+	var grid := GridContainer.new()
+	grid.columns = 6
+	grid.add_theme_constant_override("h_separation", 44)
+	grid.add_theme_constant_override("v_separation", 2)
+	content.add_child(grid)
+	var cells := [
+		["TIME", "%d:%02d" % [int(Game.elapsed()) / 60, int(Game.elapsed()) % 60]],
+		["SHOTS", "%d / %d" % [int(s.get("so_shots_loud", 0)), int(s.get("so_shots_supp", 0))]],
+		["TAKEDOWNS", str(int(s.get("so_takedowns", 0)))],
+		["PURSUITS", str(int(s.get("so_pursuits", 0)))],
+		["GRABS", str(int(s.get("so_grabs", 0)))],
+		["ROUNDS LEFT", str(int(s.get("so_rounds_left", 0)))],
+	]
+	for c in cells:
+		grid.add_child(UIKit.label(c[0], "mono", 13, UIKit.MUTED))
+	for c in cells:
+		grid.add_child(UIKit.label(c[1], "display", 34, UIKit.INK))
+	_text("SHOTS: unsuppressed / suppressed", 13, UIKit.MUTED)
 	_spacer(18)
 	if not win and _has_checkpoint():
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)

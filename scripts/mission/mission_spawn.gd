@@ -16,3 +16,8 @@ extends Resource
 ## Goes looking for the player: after a restart from a checkpoint, and when a
 ## wave orders its hunters out.
 @export var hunt := false
+## The kind of unit: a script whose new() is the unit (it meets the unit
+## contract described in MissionRunner.spawn). None = a Teslabot.
+@export var unit: Script
+## Per-unit data for that kind (look, temperament, a state to start in).
+@export var variant := {}

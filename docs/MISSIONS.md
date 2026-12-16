@@ -140,9 +140,40 @@ therefore change who it is; `tools/dev/bot_check.gd` prints the cast.
 ## A mission that is not Substation 9-B
 
 To offer a mission in the main menu, add its definition to the `missions`
-list of `scenes/main_menu.tscn`. The menu passes the chosen path to the game
-scene in `Game.selected_mission`. Today the operations panel shows the first
-entry only, with the DEADBAND briefing's text.
+list of `MainMenu` (`scripts/ui/main_menu.gd`). The menu passes the chosen
+path to the game scene in `Game.selected_mission`. The operations panel shows
+one tab per definition; a definition's card text (`card_note`,
+`card_summary`, `card_objective`, `begin_label`) falls back to the DEADBAND
+briefing's text when empty.
+
+## Other kinds of mission (SILENT OUTBREAK)
+
+A definition can change more than its stages (`docs/ARCHITECTURE.md`, "Game
+modes"):
+
+* `mode`: the rules (`"deadband"`, `"outbreak"`).
+* `kit`: what the player carries (weapons, rounds, overrides, tools, HUD).
+* `overlay`: a scene that joins the level before it is built. Its
+  `LevelMarker`s (a `player_start` among them replaces the level's),
+  `SpawnPoint`s, nodes tagged `station/<id>` and `AudioBed`s are the level's
+  for this mission only.
+* `has_briefing` / `title_card`: start behind a title card instead of the
+  tactical briefing.
+* `end_texts`: the end screen.
+* A roster entry's `unit` names a script other than the Teslabot, with its
+  own `variant` data; the runner spawns, restores and counts such a unit
+  through the unit contract in `MissionRunner._spawn_unit`.
+
+SILENT OUTBREAK's definition is written by `tools/outbreak/make_mission.py`
+(`python -I tools/outbreak/make_mission.py`) into
+`scenes/levels/silent_outbreak/silent_outbreak_mission.tres`; its tests:
+
+```powershell
+Godot_v4.7.2-stable_win64_console.exe --headless --path . -- --autotest --so_acoustics --mission=res://scenes/levels/silent_outbreak/silent_outbreak_mission.tres
+```
+
+(`--so_route` plays the objective chain with zero shots; `--so_tour` is a
+scripted play-through with real movement.)
 
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
@@ -158,4 +189,4 @@ It is in the validation export and not in the release export
 The mission to play is a property of the root scene (`mission_path` on the
 `Game` node of `scenes/game.tscn`); the definition names its level scene, and
 `GameRoot` loads both. `--mission=<path>` is honoured in validation runs
-only. A mission-select screen is not part of the foundation work.
+only.

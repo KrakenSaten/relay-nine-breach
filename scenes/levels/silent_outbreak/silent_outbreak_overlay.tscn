@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/silent_outbreak/silent_outbreak_overlay.gd" id="1_ov"]
+
+[node name="SilentOutbreakOverlay" type="Node3D"]
+script = ExtResource("1_ov")

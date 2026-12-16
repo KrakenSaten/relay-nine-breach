@@ -81,6 +81,7 @@ func _ready() -> void:
 	if mission_def == null:
 		_fail("No mission definition at '%s'." % path)
 		return
+	Game.mode = mission_def.mode
 	if (_mode == "procedural" or "--bake-level" in args) and not legacy:
 		_fail("The legacy level builder is not part of this build; only the scene-based level can be loaded.")
 		return
@@ -157,6 +158,12 @@ func _start(lvl: Level, baking: bool) -> void:
 	level = lvl
 	level.name = "Level"
 	add_child(level)
+	# The mission's own dressing, markers, spawn points and pickups join the
+	# level before it is built, so the level adopts them like its own.
+	if mission_def.overlay and not baking:
+		var ov := mission_def.overlay.instantiate()
+		ov.name = "MissionOverlay"
+		level.add_child(ov)
 	level.build()
 	Game.set_meta("level_mode", _mode)
 	Game.set_meta("level_build_ms", (Time.get_ticks_usec() - _t0) / 1000.0)
@@ -183,11 +190,19 @@ func _start(lvl: Level, baking: bool) -> void:
 	mission.director = director
 	player = Player.new()
 	player.name = "Player"
+	player.kit = mission_def.kit
 	add_child(player)
 	player.global_transform = level.player_start
 	hud = preload("res://scripts/ui/hud.gd").new()
 	add_child(hud)
 	hud.bind(player)
+	# A mode's own interface on top of the HUD (MissionDef.kit "hud").
+	var hud_extra: String = mission_def.kit.get("hud", "")
+	if hud_extra != "" and ResourceLoader.exists(hud_extra):
+		var hx: Node = load(hud_extra).new()
+		hx.name = "ModeHud"
+		add_child(hx)
+		hx.call("bind", player)
 	menus = preload("res://scripts/ui/menus.gd").new()
 	add_child(menus)
 	menus.player = player
@@ -227,7 +242,8 @@ func _start(lvl: Level, baking: bool) -> void:
 	menus.warm(false)
 	for w in player.weapons:
 		w._flash.visible = false
-	player.weapons[1].visible = false
+	for i in player.weapons.size():
+		player.weapons[i].visible = i == player.current
 	Game.state = Game.State.BRIEFING
 	Game.set_meta("ready_ms", Time.get_ticks_msec())
 	# The test harness ships only in validation builds (excluded from release).
@@ -250,6 +266,17 @@ func _start(lvl: Level, baking: bool) -> void:
 		menus.hide_all()
 		loading.finish()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif not mission_def.has_briefing:
+		# No briefing: the title card, then straight into play.
+		var card: Node = preload("res://scripts/ui/title_card.gd").new()
+		card.name = "TitleCard"
+		add_child(card)
+		card.connect("finished", func():
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			player.hold_fire()
+			_on_deploy())
+		loading.finish()
+		card.call("present", mission_def.title_card)
 	else:
 		menus.open("briefing")
 		loading.finish()

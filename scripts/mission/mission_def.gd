@@ -35,6 +35,37 @@ extends Resource
 ## but never less than this per weapon slot (magazine + reserve).
 @export var restore_min_ammo: Array[int] = []
 
+@export_group("Operation")
+## The rules this mission plays by: "deadband" (tactical infiltration
+## against the Teslabots) or "outbreak" (SILENT OUTBREAK: survival against
+## the infected). Game.mode while it runs.
+@export var mode := "deadband"
+## The operation card in the main menu. Empty fields fall back to
+## Operation DEADBAND's briefing texts.
+@export var card_note := ""
+@export_multiline var card_summary := ""
+@export var card_objective := ""
+## The card's start button; empty = "BEGIN BRIEFING".
+@export var begin_label := ""
+## Opens the tactical briefing before play. Without one the mission starts
+## behind its title card (`title_card`: lines of text).
+@export var has_briefing := true
+@export var title_card: Array[String] = []
+## What the player carries. Empty = the operator's kit (carbine and
+## sidearm, shield, night vision). Keys: "weapons" (WeaponDefs ids, in
+## slot order), "loadout" (attachments), "overrides" (weapon id ->
+## definition keys to replace), "ammo" (weapon id -> [magazine, reserve]),
+## "tools" ("outbreak" = knife, flashlight, listen, throw, heal),
+## "health_segment" (natural recovery refills only the current segment).
+@export var kit := {}
+## A scene added to the level before it is built: this mission's dressing,
+## markers, spawn points, pickups and room beds (a marker it holds replaces
+## the level's marker of the same id). None = the level as it is.
+@export var overlay: PackedScene
+## End-of-mission texts (keys win_kicker, win_title, win_text, fail_kicker,
+## fail_title, fail_text); empty = Operation DEADBAND's.
+@export var end_texts := {}
+
 
 func stage(stage_id: String) -> MissionStage:
 	for s in stages:

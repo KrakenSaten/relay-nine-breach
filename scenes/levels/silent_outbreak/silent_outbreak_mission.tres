@@ -1,0 +1,337 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="mission_def"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="trigger"]
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="checkpoint"]
+[ext_resource type="Script" path="res://scripts/mission/mission_spawn.gd" id="spawn"]
+[ext_resource type="Script" path="res://scenes/levels/silent_outbreak/silent_outbreak_mission.gd" id="logic"]
+[ext_resource type="Script" path="res://scripts/outbreak/infected.gd" id="infected"]
+[ext_resource type="PackedScene" path="res://scenes/levels/silent_outbreak/silent_outbreak_overlay.tscn" id="overlay"]
+
+[sub_resource type="Resource" id="st_awaken"]
+script = ExtResource("stage")
+id = "awaken"
+objective = "GET OUT OF THE SECURITY OFFICE"
+goals = Array[String](["reached_pump"])
+next = "search"
+
+[sub_resource type="Resource" id="st_search"]
+script = ExtResource("stage")
+id = "search"
+objective = "FIND OUT WHAT HAPPENED TO THE RESPONSE TEAM"
+goals = Array[String](["suppressor_taken"])
+next = "key"
+
+[sub_resource type="Resource" id="st_key"]
+script = ExtResource("stage")
+id = "key"
+objective = "FIND THE FREIGHT LIFT KEY - THE DUTY TECHNICIAN, SERVICE CORRIDOR C"
+goals = Array[String](["key_taken"])
+next = "call"
+
+[sub_resource type="Resource" id="st_call"]
+script = ExtResource("stage")
+id = "call"
+objective = "CALL FREIGHT LIFT 2 FROM THE LOADING DOCK"
+goals = Array[String](["lift_called"])
+next = "lift"
+
+[sub_resource type="Resource" id="st_lift"]
+script = ExtResource("stage")
+id = "lift"
+objective = "SURVIVE UNTIL THE LIFT ARRIVES"
+goals = Array[String](["lift_arrived"])
+next = "board"
+
+[sub_resource type="Resource" id="st_board"]
+script = ExtResource("stage")
+id = "board"
+objective = "GET ON THE LIFT"
+goals = Array[String](["boarded"])
+next = "done"
+
+[sub_resource type="Resource" id="st_done"]
+script = ExtResource("stage")
+id = "done"
+ends_mission = true
+
+[sub_resource type="Resource" id="tr_reached_pump"]
+script = ExtResource("trigger")
+id = "reached_pump"
+kind = 4
+stage = "awaken"
+
+[sub_resource type="Resource" id="tr_suppressor_taken"]
+script = ExtResource("trigger")
+id = "suppressor_taken"
+kind = 0
+station = "so_kitbag"
+signal_name = "taken"
+
+[sub_resource type="Resource" id="tr_key_taken"]
+script = ExtResource("trigger")
+id = "key_taken"
+kind = 0
+station = "so_key"
+signal_name = "taken"
+
+[sub_resource type="Resource" id="tr_lift_called"]
+script = ExtResource("trigger")
+id = "lift_called"
+kind = 0
+station = "lift_panel"
+signal_name = "done"
+stage = "call"
+
+[sub_resource type="Resource" id="tr_lift_arrived"]
+script = ExtResource("trigger")
+id = "lift_arrived"
+kind = 4
+stage = "lift"
+
+[sub_resource type="Resource" id="tr_boarded"]
+script = ExtResource("trigger")
+id = "boarded"
+kind = 1
+area = "extraction"
+seconds = 0.6
+stage = "board"
+
+[sub_resource type="Resource" id="cp_0"]
+script = ExtResource("checkpoint")
+name = "the office"
+on = "stage:awaken"
+delay = 0.5
+only_in_stage = "awaken"
+label = "cp_the_office"
+
+[sub_resource type="Resource" id="cp_1"]
+script = ExtResource("checkpoint")
+name = "the last stand"
+on = "suppressor_taken"
+delay = 0.4
+respawn_marker = "so/respawn/gallery"
+label = "cp_the_last_stand"
+
+[sub_resource type="Resource" id="cp_2"]
+script = ExtResource("checkpoint")
+name = "the lift key"
+on = "key_taken"
+delay = 0.6
+respawn_marker = "so/respawn/dock"
+label = "cp_the_lift_key"
+
+[sub_resource type="Resource" id="un_so_feed"]
+script = ExtResource("spawn")
+id = "so_feed"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"state": "feed",
+"outfit": "coverall",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_pump_w"]
+script = ExtResource("spawn")
+id = "so_pump_w"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"outfit": "hivis",
+"hat": "hardhat"
+}
+
+[sub_resource type="Resource" id="un_so_gal_s1"]
+script = ExtResource("spawn")
+id = "so_gal_s1"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "lie",
+"outfit": "coverall",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_gal_s2"]
+script = ExtResource("spawn")
+id = "so_gal_s2"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "lie",
+"outfit": "hivis",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_tunnel"]
+script = ExtResource("spawn")
+id = "so_tunnel"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"outfit": "tech",
+"hat": "hardhat",
+"ear_defenders": true
+}
+
+[sub_resource type="Resource" id="un_so_batter"]
+script = ExtResource("spawn")
+id = "so_batter"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"state": "batter",
+"door": "D2",
+"agitation": 0.85,
+"outfit": "coverall",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_cor_w"]
+script = ExtResource("spawn")
+id = "so_cor_w"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"outfit": "hivis",
+"hat": "hardhat_white"
+}
+
+[sub_resource type="Resource" id="un_so_cor_i"]
+script = ExtResource("spawn")
+id = "so_cor_i"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"outfit": "labcoat",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_cor_s"]
+script = ExtResource("spawn")
+id = "so_cor_s"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "sit",
+"outfit": "coverall",
+"hat": "hardhat"
+}
+
+[sub_resource type="Resource" id="un_so_dock_w"]
+script = ExtResource("spawn")
+id = "so_dock_w"
+at_start = true
+unit = ExtResource("infected")
+variant = {
+"outfit": "coverall",
+"hat": "none",
+"visor": true
+}
+
+[sub_resource type="Resource" id="un_so_dock_s"]
+script = ExtResource("spawn")
+id = "so_dock_s"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "lie",
+"outfit": "hivis",
+"hat": "hardhat"
+}
+
+[sub_resource type="Resource" id="un_so_hall_1"]
+script = ExtResource("spawn")
+id = "so_hall_1"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "sit",
+"outfit": "coverall",
+"hat": "none"
+}
+
+[sub_resource type="Resource" id="un_so_hall_2"]
+script = ExtResource("spawn")
+id = "so_hall_2"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "sit",
+"outfit": "hivis",
+"hat": "hardhat"
+}
+
+[sub_resource type="Resource" id="un_so_hall_3"]
+script = ExtResource("spawn")
+id = "so_hall_3"
+at_start = true
+dormant = true
+unit = ExtResource("infected")
+variant = {
+"pose": "sit",
+"outfit": "tech",
+"hat": "none"
+}
+
+[resource]
+script = ExtResource("mission_def")
+id = "substation_9b_silent_outbreak"
+title = "Silent Outbreak"
+level_scene = "res://scenes/levels/substation_9b/substation_9b.tscn"
+logic = ExtResource("logic")
+first_stage = "awaken"
+stages = Array[Resource]([SubResource("st_awaken"), SubResource("st_search"), SubResource("st_key"), SubResource("st_call"), SubResource("st_lift"), SubResource("st_board"), SubResource("st_done")])
+triggers = Array[Resource]([SubResource("tr_reached_pump"), SubResource("tr_suppressor_taken"), SubResource("tr_key_taken"), SubResource("tr_lift_called"), SubResource("tr_lift_arrived"), SubResource("tr_boarded")])
+roster = Array[Resource]([SubResource("un_so_feed"), SubResource("un_so_pump_w"), SubResource("un_so_gal_s1"), SubResource("un_so_gal_s2"), SubResource("un_so_tunnel"), SubResource("un_so_batter"), SubResource("un_so_cor_w"), SubResource("un_so_cor_i"), SubResource("un_so_cor_s"), SubResource("un_so_dock_w"), SubResource("un_so_dock_s"), SubResource("un_so_hall_1"), SubResource("un_so_hall_2"), SubResource("un_so_hall_3")])
+checkpoints = Array[Resource]([SubResource("cp_0"), SubResource("cp_1"), SubResource("cp_2")])
+variables = {
+"taken": {}
+}
+tunables = {
+"lift_time": 50.0
+}
+restore_min_ammo = Array[int]([0])
+mode = "outbreak"
+card_note = "SUBSTATION 9-B  ·  NIGHT  ·  ALONE"
+card_summary = "Stealth-oriented survival horror. You are the night-shift security officer of Substation 9-B, the only quiet thing left in a building full of people who stopped being people. They hear you; they barely see you. Every sound has a cost."
+card_objective = "Reach Freight Lift 2. Survive the night."
+begin_label = "BEGIN"
+has_briefing = false
+title_card = Array[String](["SILENT OUTBREAK", "SUBSTATION 9-B  ·  02:47  ·  SECURITY OFFICE", "The lockdown has held for half an hour.", "Something is at the door."])
+kit = {
+"ammo": {
+"pistol": [6, 0]
+},
+"health_segment": 25.0,
+"hud": "res://scripts/outbreak/outbreak_hud.gd",
+"loadout": {
+"muzzle": "none"
+},
+"overrides": {
+"pistol": {
+"name": "P-12 DUTY PISTOL",
+"reserve": 30,
+"slots": ["muzzle"]
+}
+},
+"tools": "res://scripts/outbreak/outbreak_kit.gd",
+"weapons": ["pistol"]
+}
+overlay = ExtResource("overlay")
+end_texts = {
+"win_kicker": "SILENT OUTBREAK",
+"win_title": "YOU GOT OUT",
+"win_text": "Freight Lift 2 carries you up out of Substation 9-B. Below, the building goes on listening.",
+"fail_kicker": "SILENT OUTBREAK",
+"fail_title": "YOU WERE HEARD",
+"fail_text": "The night shift of Substation 9-B has one more member."
+}
