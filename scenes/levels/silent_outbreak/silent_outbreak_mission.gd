@@ -5,13 +5,16 @@ extends MissionScript
 ## overlay's (silent_outbreak_overlay.gd).
 ##
 ##   AWAKEN   the security office is sealed by the lockdown; something
-##            batters the door to the corridor. Get out through the pump
-##            station.
-##   SEARCH   find what happened to the response team (the gallery: the
-##            suppressor and rounds).
+##            batters the door to the corridor. A knife and a flashlight,
+##            nothing else. Get out through the pump station, past the
+##            first of them, feeding.
+##   SEARCH   find what happened to the response team: their last stand on
+##            the pump-station gallery, and the duty pistol with what was
+##            left in it.
 ##   KEY      the lift key, in Service Corridor C, where the batterer and
-##            its group are. Through the tunnel, or the long way through
-##            the crawlway and the dock.
+##            its group are. Through the tunnel (the medic's bag: the
+##            suppressor), or the long way through the crawlway and the
+##            dock (a box of rounds).
 ##   CALL     call Freight Lift 2. The loudest thing anyone does tonight.
 ##   LIFT     survive until it arrives: hide in the crawlway, or hold.
 ##   BOARD    get on.
@@ -85,7 +88,7 @@ func setup() -> void:
 ## The facility's terminals speak about this night.
 func _retext_terminals() -> void:
 	var texts := {
-		"office": ["SECURITY 9-B", ["02:12 LOCKDOWN ENGAGED FROM CONTROL. OFFICE SEALED.", "02:19 RESPONSE TEAM IN VIA PUMP STATION 2.", "02:30 NO RADIO CONTACT.", "02:44 NON-RESPONSIVE PERSONNEL AT DOOR D2."]],
+		"office": ["SECURITY 9-B", ["02:12 LOCKDOWN ENGAGED FROM CONTROL. OFFICE SEALED.", "02:19 RESPONSE TEAM IN VIA PUMP STATION 2. ARMED.", "02:26 SHOTS, PUMP STATION 2 GALLERY. MANY.", "02:30 NO RADIO CONTACT.", "02:44 NON-RESPONSIVE PERSONNEL AT DOOR D2.", "DUTY WEAPON LOCKER: ISSUED TO RESPONSE TEAM 02:20."]],
 		"pump": ["PUMP STATION 2", ["PUMPS 1-3: NO POWER.", "LAST OPERATOR LOGIN 01:58.", "GALLERY ACCESS: WEST STAIR."]],
 		"dock": ["FREIGHT LIFT 2", ["CALL REQUIRES KEY (DUTY TECHNICIAN, CORRIDOR C).", "WARNING: LIFT MOTOR AND ALARM ARE AUDIBLE FACILITY-WIDE."]],
 	}
@@ -129,8 +132,12 @@ func _environment() -> void:
 # ------------------------------------------------------------------ triggers
 func on_trigger(id: String) -> void:
 	match id:
+		"pistol_taken":
+			_mark("so_pistol")
 		"suppressor_taken":
 			_mark("so_kitbag")
+		"ammo_taken":
+			_mark("so_ammo_dock")
 		"key_taken":
 			_mark("so_key")
 			if ex.lift_panel:
@@ -150,10 +157,11 @@ func on_stage_entered(stage: String) -> void:
 		Game.stats["so_rounds_left"] = 0
 		# Context, once, and no more tutorial than this.
 		runner.queue(6.0, func():
-			Game.say("%s FLASHLIGHT      %s KNIFE   %s PISTOL      HOLD %s LISTEN" % [Settings.prompt("night_vision"), Settings.prompt("weapon_1"), Settings.prompt("weapon_2"), Settings.prompt("loadout")], 6.0), "hint_keys")
+			Game.say("%s FLASHLIGHT      %s KNIFE      HOLD %s LISTEN      %s TAKE DOWN FROM BEHIND" % [Settings.prompt("night_vision"), Settings.prompt("fire"), Settings.prompt("loadout"), Settings.prompt("interact")], 6.0), "hint_keys")
 
 
 var _listen_hint := false
+var _first_seen := false
 
 
 func refresh_objective(_quiet := false) -> void:
@@ -217,6 +225,8 @@ func process_active(delta: float) -> void:
 	if runner.stage == "awaken" and not _listen_hint and p.global_position.distance_to(Vector3(-5.6, 0.0, -7.0)) < 1.8:
 		_listen_hint = true
 		Game.say("HOLD %s AND STAND STILL TO LISTEN BEFORE YOU OPEN IT" % Settings.prompt("loadout"), 4.0)
+	if not _first_seen:
+		_first_contact(p)
 	if p.weapons.size() > 0:
 		Game.stats["so_rounds_left"] = p.weapons[0].ammo + p.weapons[0].reserve
 	# Shots by kind, for the debrief.
@@ -237,6 +247,30 @@ func process_active(delta: float) -> void:
 			runner.fire("lift_arrived")
 	if runner.stage == "board" and _alarm_light:
 		_alarm_light.light_energy = 1.6 + 1.4 * sin(Time.get_ticks_msec() / 1000.0 * 4.2)
+
+
+## The first time the player actually sees one of them (the feeder, most
+## likely): a swell of dread, once, and silence after it.
+func _first_contact(p: Player) -> void:
+	var cam := p.camera
+	var fwd := -cam.global_transform.basis.z
+	for u in get_tree().get_nodes_in_group("infected"):
+		var i := u as Infected
+		if i == null or i.state == Infected.S.DEAD or i.is_dormant():
+			continue
+		var at: Vector3 = i.global_position + Vector3.UP * 1.0
+		var to := at - cam.global_position
+		var d := to.length()
+		if d > 14.0 or fwd.dot(to / d) < 0.82:
+			continue
+		var q := PhysicsRayQueryParameters3D.create(cam.global_position, at, 1)
+		q.exclude = [p.get_rid()]
+		if not cam.get_world_3d().direct_space_state.intersect_ray(q).is_empty():
+			continue
+		_first_seen = true
+		Game.stats["so_first_contact_t"] = Game.elapsed()
+		Sfx.play_local("so_first_contact", -6.0, 0.0)
+		return
 
 
 ## The rest of the facility, sealed off: audible, not reachable. Now and then

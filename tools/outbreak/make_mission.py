@@ -9,7 +9,7 @@ OUT = 'scenes/levels/silent_outbreak/silent_outbreak_mission.tres'
 STAGES = [
     # id, objective, goals, next, ends
     ('awaken', 'GET OUT OF THE SECURITY OFFICE', ['reached_pump'], 'search', False),
-    ('search', 'FIND OUT WHAT HAPPENED TO THE RESPONSE TEAM', ['suppressor_taken'], 'key', False),
+    ('search', 'FIND OUT WHAT HAPPENED TO THE RESPONSE TEAM', ['pistol_taken'], 'key', False),
     ('key', 'FIND THE FREIGHT LIFT KEY - THE DUTY TECHNICIAN, SERVICE CORRIDOR C', ['key_taken'], 'call', False),
     ('call', 'CALL FREIGHT LIFT 2 FROM THE LOADING DOCK', ['lift_called'], 'lift', False),
     ('lift', 'SURVIVE UNTIL THE LIFT ARRIVES', ['lift_arrived'], 'board', False),
@@ -19,7 +19,9 @@ STAGES = [
 # id, kind (0 station, 1 area, 4 script), station, signal, area, seconds, stage
 TRIGGERS = [
     ('reached_pump', 4, '', '', '', 0.0, 'awaken'),
+    ('pistol_taken', 0, 'so_pistol', 'taken', '', 0.0, ''),
     ('suppressor_taken', 0, 'so_kitbag', 'taken', '', 0.0, ''),
+    ('ammo_taken', 0, 'so_ammo_dock', 'taken', '', 0.0, ''),
     ('key_taken', 0, 'so_key', 'taken', '', 0.0, ''),
     ('lift_called', 0, 'lift_panel', 'done', '', 0.0, 'call'),
     ('lift_arrived', 4, '', '', '', 0.0, 'lift'),
@@ -28,7 +30,8 @@ TRIGGERS = [
 # name, on, delay, only_in_stage, respawn marker
 CHECKPOINTS = [
     ('the office', 'stage:awaken', 0.5, 'awaken', ''),
-    ('the last stand', 'suppressor_taken', 0.4, '', 'so/respawn/gallery'),
+    ('the last stand', 'pistol_taken', 0.4, '', 'so/respawn/gallery'),
+    ('the medic', 'suppressor_taken', 0.5, '', 'so/respawn/tunnel'),
     ('the lift key', 'key_taken', 0.6, '', 'so/respawn/dock'),
 ]
 # id, dormant, variant
@@ -50,8 +53,9 @@ ROSTER = [
 ]
 KIT = '''{
 "ammo": {
-"pistol": [6, 0]
+"pistol": [0, 0]
 },
+"pistol_start": false,
 "health_segment": 25.0,
 "hud": "res://scripts/outbreak/outbreak_hud.gd",
 "loadout": {
@@ -163,11 +167,11 @@ def main():
             'restore_min_ammo = Array[int]([0])',
             'mode = "outbreak"',
             'card_note = "SUBSTATION 9-B  ·  NIGHT  ·  ALONE"',
-            'card_summary = "Stealth-oriented survival horror. You are the night-shift security officer of Substation 9-B, the only quiet thing left in a building full of people who stopped being people. They hear you; they barely see you. Every sound has a cost."',
+            'card_summary = "Survival horror. You are the night-shift security officer of Substation 9-B, armed with a knife and a flashlight, the only quiet thing left in a building full of people who stopped being people. They hear you; they barely see you. Every sound has a cost."',
             'card_objective = "Reach Freight Lift 2. Survive the night."',
             'begin_label = "BEGIN"',
             'has_briefing = false',
-            'title_card = Array[String](["SILENT OUTBREAK", "SUBSTATION 9-B  ·  02:47  ·  SECURITY OFFICE", "The lockdown has held for half an hour.", "Something is at the door."])',
+            'title_card = Array[String](["SILENT OUTBREAK", "SUBSTATION 9-B  ·  02:47  ·  SECURITY OFFICE", "The lockdown has held for half an hour.", "A knife. A flashlight. Nothing else.", "Something is at the door."])',
             'kit = ' + KIT,
             'overlay = ExtResource("overlay")',
             'end_texts = %s' % gd_val({

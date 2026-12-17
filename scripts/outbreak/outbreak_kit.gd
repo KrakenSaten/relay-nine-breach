@@ -1,7 +1,8 @@
 class_name OutbreakKit
 extends Node3D
-## SILENT OUTBREAK: what the night-shift security officer carries besides the
-## duty pistol, and what they can do with it. A child of the Player
+## SILENT OUTBREAK: what the night-shift security officer carries (a knife,
+## a shoulder flashlight; the duty pistol once it is found), and what they
+## can do with it. A child of the Player
 ## (MissionDef.kit "tools"); it sees the input before the player does.
 ##
 ## The same physical keys as DEADBAND, with this mode's meanings (concept
@@ -24,6 +25,10 @@ var player: Player
 var knife_out := true
 var light_on := false
 var listening := false
+## The duty pistol is not carried at the start (kit "pistol_start"): it is
+## found on the response team's last stand. Until then the hands hold the
+## knife and nothing else.
+var pistol_found := false
 var suppressor_found := false
 var suppressor_fitted := false
 var bottles := 0
@@ -61,6 +66,7 @@ func _ready() -> void:
 	# The infected stand in the way: a crowd is a wall.
 	player.collision_mask |= 1 << 2
 	_build_knife()
+	_dress_arms()
 	_build_light()
 	_grab_loop = AudioStreamPlayer.new()
 	_grab_loop.bus = "Effects"
@@ -68,6 +74,7 @@ func _ready() -> void:
 	_bus_amb = AudioServer.get_bus_index("Ambience")
 	if _bus_amb >= 0:
 		_amb_db0 = AudioServer.get_bus_volume_db(_bus_amb)
+	pistol_found = bool(player.kit.get("pistol_start", true))
 	_apply_draw(true)
 	player.weapons[0].fired.connect(_on_fired)
 
@@ -82,6 +89,88 @@ func _exit_tree() -> void:
 	if _bus_amb >= 0:
 		AudioServer.set_bus_volume_db(_bus_amb, _amb_db0)
 	Infected.listen_boost = 0.0
+
+
+# ------------------------------------------------------------------ the arms
+## Not the operator's tactical gloves: the night guard's own hands, bare,
+## cold and a little dirty, in the navy sleeves of a security uniform.
+func _dress_arms() -> void:
+	if player.arms == null:
+		return
+	var skin := StandardMaterial3D.new()
+	skin.albedo_texture = _skin_tex()
+	skin.albedo_color = Color(0.9, 0.78, 0.7)
+	skin.roughness = 0.58
+	skin.subsurf_scatter_enabled = true
+	skin.subsurf_scatter_strength = 0.35
+	skin.subsurf_scatter_skin_mode = true
+	skin.rim_enabled = true
+	skin.rim = 0.15
+	skin.rim_tint = 0.6
+	var palm := skin.duplicate() as StandardMaterial3D
+	palm.albedo_color = Color(0.95, 0.76, 0.68)
+	var sleeve := StandardMaterial3D.new()
+	sleeve.albedo_texture = _cloth_tex()
+	sleeve.albedo_color = Color(0.11, 0.13, 0.2)
+	sleeve.roughness = 0.92
+	sleeve.uv1_scale = Vector3(6, 6, 6)
+	var watch := MatLib.flat(Color(0.03, 0.03, 0.03), 0.3, 0.35)
+	var map := {"glove": skin, "glove_palm": palm, "fabric_jacket": sleeve, "watch": watch}
+	for mi in (player.arms as Node).find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null:
+			continue
+		for i in m.mesh.get_surface_count():
+			var src := m.mesh.surface_get_material(i)
+			if src != null and map.has(src.resource_name):
+				m.set_surface_override_material(i, map[src.resource_name])
+
+
+## Skin: warm base, uneven tone, darker knuckle creases and grime, a few
+## dried specks of someone else's blood.
+static func _skin_tex() -> ImageTexture:
+	var n := 256
+	var img := Image.create(n, n, false, Image.FORMAT_RGB8)
+	var tone := FastNoiseLite.new()
+	tone.seed = 31
+	tone.frequency = 0.03
+	var fine := FastNoiseLite.new()
+	fine.seed = 32
+	fine.frequency = 0.35
+	var grime := FastNoiseLite.new()
+	grime.seed = 33
+	grime.frequency = 0.06
+	grime.fractal_octaves = 3
+	for y in n:
+		for x in n:
+			var t := 0.5 + 0.5 * tone.get_noise_2d(x, y)
+			var f := 0.5 + 0.5 * fine.get_noise_2d(x, y)
+			var g := clampf(grime.get_noise_2d(x, y) * 1.8 - 0.2, 0.0, 1.0)
+			var c := Color(0.74, 0.55, 0.45).lerp(Color(0.66, 0.44, 0.38), t)
+			c = c.darkened(0.08 * f)
+			c = c.lerp(Color(0.3, 0.25, 0.2), g * 0.45)
+			if fine.get_noise_2d(x * 1.7, y * 1.7) > 0.72:
+				c = c.lerp(Color(0.25, 0.04, 0.03), 0.7)
+			img.set_pixel(x, y, c)
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
+
+
+## Uniform twill: a fine diagonal weave with wear.
+static func _cloth_tex() -> ImageTexture:
+	var n := 128
+	var img := Image.create(n, n, false, Image.FORMAT_RGB8)
+	var wear := FastNoiseLite.new()
+	wear.seed = 41
+	wear.frequency = 0.05
+	for y in n:
+		for x in n:
+			var tw := 0.5 + 0.5 * sin(float(x + y) * 1.6)
+			var w := 0.5 + 0.5 * wear.get_noise_2d(x, y)
+			var v := 0.78 + 0.16 * tw + 0.2 * w
+			img.set_pixel(x, y, Color(v, v, v))
+	img.generate_mipmaps()
+	return ImageTexture.create_from_image(img)
 
 
 # ------------------------------------------------------------------ the knife
@@ -219,6 +308,8 @@ func _time() -> float:
 
 
 func _apply_draw(knife: bool) -> void:
+	if not knife and not pistol_found:
+		knife = true
 	knife_out = knife
 	player.weapon_blocked = knife
 	var w := player.weapon()
@@ -313,7 +404,7 @@ func handle_input(event: InputEvent) -> bool:
 		if event.is_action_pressed("kick"):
 			_break_grab(false)
 			return true
-		if event.is_action_pressed("fire") or event.is_action_pressed("aim"):
+		if (event.is_action_pressed("fire") or event.is_action_pressed("aim")) and pistol_found:
 			return false   # the pistol at point-blank range
 		return true
 	if _takedown_t >= 0.0:
@@ -323,11 +414,14 @@ func handle_input(event: InputEvent) -> bool:
 			_apply_draw(true)
 		return true
 	if event.is_action_pressed("weapon_2"):
-		if knife_out:
+		if knife_out and pistol_found:
 			_apply_draw(false)
 		return true
 	if event.is_action_pressed("weapon_next") or event.is_action_pressed("weapon_prev"):
-		_apply_draw(not knife_out)
+		if pistol_found:
+			_apply_draw(not knife_out)
+		return true
+	if (event.is_action_pressed("reload") or event.is_action_pressed("aim")) and not pistol_found:
 		return true
 	if event.is_action_pressed("night_vision"):
 		toggle_light()
@@ -397,7 +491,7 @@ func _holds(delta: float) -> void:
 	var b := _held("fire_mode")
 	var what := ""
 	if b:
-		if suppressor_found and not suppressor_fitted:
+		if suppressor_found and not suppressor_fitted and pistol_found:
 			what = "fit"
 		elif meds > 0 and player.health < 99.0:
 			what = "heal"
@@ -437,6 +531,18 @@ func hold_progress() -> float:
 	if _hold == "":
 		return 0.0
 	return clampf(_hold_t / (FIT_TIME if _hold == "fit" else HEAL_TIME), 0.0, 1.0)
+
+
+## The duty pistol, taken from the dead: it comes into the hand at once,
+## with what was left in it.
+func take_pistol(rounds: int) -> void:
+	pistol_found = true
+	var w := player.weapons[0]
+	w.ammo = clampi(rounds, 0, int(w.stats.mag))
+	w.ammo_changed.emit()
+	Game.stats["so_pistol_t"] = Game.elapsed()
+	_apply_draw(false)
+	changed.emit()
 
 
 func _fit_suppressor() -> void:
@@ -741,11 +847,12 @@ func _break_grab(knife: bool) -> void:
 
 # ------------------------------------------------------------------ checkpoint
 func save_state() -> Dictionary:
-	return {"knife": knife_out, "light": light_on, "supp_found": suppressor_found, "supp_fitted": suppressor_fitted,
+	return {"knife": knife_out, "light": light_on, "pistol": pistol_found, "supp_found": suppressor_found, "supp_fitted": suppressor_fitted,
 		"bottles": bottles, "meds": meds, "key": key_found}
 
 
 func load_state(s: Dictionary) -> void:
+	pistol_found = bool(s.get("pistol", bool(player.kit.get("pistol_start", true))))
 	suppressor_found = bool(s.get("supp_found", false))
 	suppressor_fitted = bool(s.get("supp_fitted", false))
 	bottles = int(s.get("bottles", 0))

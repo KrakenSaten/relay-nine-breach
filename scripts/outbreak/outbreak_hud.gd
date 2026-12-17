@@ -171,8 +171,10 @@ func _process(delta: float) -> void:
 		parts.append("BOTTLES %d" % kit.bottles)
 	if kit and kit.meds > 0:
 		parts.append("BANDAGES %d" % kit.meds)
+	if kit and kit.knife_out and kit.pistol_found:
+		parts.append("P-12 %d" % (w.ammo + w.reserve))
 	if kit and kit.suppressor_found and not kit.suppressor_fitted:
-		parts.append("SUPPRESSOR - HOLD %s" % Settings.prompt("fire_mode"))
+		parts.append(("SUPPRESSOR - HOLD %s" % Settings.prompt("fire_mode")) if kit.pistol_found else "SUPPRESSOR")
 	if kit and kit.key_found:
 		parts.append("LIFT KEY")
 	var gear := "    ".join(parts)

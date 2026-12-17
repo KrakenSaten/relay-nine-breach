@@ -23,13 +23,14 @@ extends RefCounted
 ##   --so_tour       a scripted play-through with real movement (evidence and
 ##                   an integration check, not a balance test): listen at the
 ##                   door, sneak behind the feeder and take it down, climb to
-##                   the gallery, knife-check a body, take the kit and fit the
-##                   suppressor, a suppressed head shot in the tunnel, a
+##                   the gallery, knife-check a body, take the duty pistol;
+##                   the medic's bag in the tunnel, fit the suppressor, a
+##                   suppressed head shot there, a
 ##                   bottle thrown to pull the corridor, the key, the lift,
 ##                   the crawlway, the lift. --so_record keeps the HUD.
 ##   --so_checkpoint the last-stand checkpoint: take down the feeder, take the
-##                   kit (checkpoint), die, restart from it: the stage, the
-##                   suppressor and rounds, the bag gone, the feeder still
+##                   pistol (checkpoint), die, restart from it: the stage, the
+##                   pistol and rounds, the pistol gone from the floor, the feeder still
 ##                   dead, the infected calm, no script errors.
 ##   --so_perf       frame times on fixed views with the infected live and the
 ##                   flashlight on, then during the lift finale (every
@@ -129,6 +130,7 @@ func acoustics() -> void:
 	player.global_position = Vector3(-12.0, 0.05, -21.0)
 	player.rotation = Vector3(0, PI, 0)   # facing +Z: the pump housings
 	await ap._wait(0.3)
+	kit.pistol_found = true
 	if kit.knife_out:
 		kit._apply_draw(false)
 	await ap._wait(0.6)
@@ -204,7 +206,9 @@ func route() -> void:
 	var shots0 := int(Game.stats.shots)
 	player.bot_input = {"god": true}
 	req("the player starts in the security office, sealed in (D2 locked)", Game.room_at(player.global_position + Vector3.UP) == "office" and main.level.door("D2").locked, Game.room_at(player.global_position))
-	req("the kit: a knife in hand, the pistol with a few rounds, no reserve", kit.knife_out and player.weapons.size() == 1 and player.weapons[0].ammo == 6 and player.weapons[0].reserve == 0, "%d / %d" % [player.weapons[0].ammo, player.weapons[0].reserve])
+	req("the kit: a knife and a flashlight, no firearm, no rounds", kit.knife_out and not kit.pistol_found and player.weapons[0].ammo == 0 and player.weapons[0].reserve == 0, "pistol %s, %d / %d" % [kit.pistol_found, player.weapons[0].ammo, player.weapons[0].reserve])
+	kit._apply_draw(false)
+	req("...and the pistol cannot be drawn before it is found", kit.knife_out, str(kit.knife_out))
 	req("stage 'awaken'", m.stage == "awaken", m.stage)
 	# Out through the pump station.
 	main.level.door("D8").interact(player)
@@ -212,14 +216,22 @@ func route() -> void:
 	player.global_position = Vector3(-8.0, 0.05, -6.5)
 	await ap._wait(0.6)
 	req("entering the pump station moves on to 'search'", m.stage == "search", m.stage)
-	# The gallery: the kit bag.
+	# The gallery: the duty pistol of the man who held it.
 	player.global_position = Vector3(-15.6, 4.25, -28.6)
+	await ap._wait(0.3)
+	var gun: OutbreakPickup = main.level.station("so_pistol")
+	gun.interact(player)
+	await ap._wait(0.8)
+	req("the pistol is found: in hand, a few rounds in it, no reserve; stage 'key'", kit.pistol_found and not kit.knife_out and player.weapons[0].ammo > 0 and player.weapons[0].ammo <= 4 and player.weapons[0].reserve == 0 and m.stage == "key", "%s, %d / %d, %s" % [kit.pistol_found, player.weapons[0].ammo, player.weapons[0].reserve, m.stage])
+	req("a checkpoint at the last stand", Game.checkpoint.get("name", "") == "the last stand", str(Game.checkpoint.get("name", "")))
+	# The tunnel: the medic's bag.
+	player.global_position = Vector3(-3.6, 0.05, -28.4)
 	await ap._wait(0.3)
 	var bag: OutbreakPickup = main.level.station("so_kitbag")
 	bag.interact(player)
 	await ap._wait(0.8)
-	req("the kit bag gives the suppressor and rounds; stage 'key'", kit.suppressor_found and player.weapons[0].reserve > 0 and m.stage == "key", "found %s, reserve %d, %s" % [kit.suppressor_found, player.weapons[0].reserve, m.stage])
-	req("a checkpoint at the last stand", Game.checkpoint.get("name", "") == "the last stand", str(Game.checkpoint.get("name", "")))
+	req("the medic's bag gives the suppressor and rounds", kit.suppressor_found and player.weapons[0].reserve > 0, "found %s, reserve %d" % [kit.suppressor_found, player.weapons[0].reserve])
+	req("a checkpoint at the medic", Game.checkpoint.get("name", "") == "the medic", str(Game.checkpoint.get("name", "")))
 	# The key in Service Corridor C.
 	player.global_position = Vector3(7.3, 0.05, -1.6)
 	await ap._wait(0.3)
@@ -423,25 +435,33 @@ func tour() -> void:
 			kit._begin_takedown(s1)
 			await ap._wait(1.8)
 	await _path([Vector3(-18.0, 4.2, -28.2), Vector3(-15.2, 4.2, -28.5)], true)
-	var bag: OutbreakPickup = main.level.station("so_kitbag")
-	_aim(bag.global_position)
+	var gun: OutbreakPickup = main.level.station("so_pistol")
+	_aim(gun.global_position)
 	await ap._wait(0.6)
-	bag.interact(player)
-	_note("the kit bag")
+	gun.interact(player)
+	_note("the duty pistol: %d rounds" % player.weapons[0].ammo)
 	await ap._wait(1.0)
-	player.bot_input["fire_mode"] = true
-	await ap._wait(2.6)
-	player.bot_input["fire_mode"] = false
-	if not kit.suppressor_fitted:
-		_note("fit refused; pursued: %s; awake: %s" % [kit._pursued(), str(player.get_tree().get_nodes_in_group("infected").filter(func(u): return (u as Infected).state not in [Infected.S.DORMANT, Infected.S.DEAD, Infected.S.IDLE, Infected.S.FEED]).map(func(u): return (u as Infected).describe()))])
-	req("tour: the suppressor is fitted", kit.suppressor_fitted)
+	kit._apply_draw(true)
+	req("tour: the pistol is found on the gallery", kit.pistol_found)
 	# 4. Down, to the tunnel: the proving ground.
 	await _path([Vector3(-22.6, 4.2, -28.6), Vector3(-23.0, 4.2, -26.9), Vector3(-23.1, 2.0, -24.0), Vector3(-23.1, 0, -19.0), Vector3(-20.0, 0, -24.5), Vector3(-10.0, 0, -27.0), Vector3(-7.0, 0, -28.5)], true)
 	var d9b: Door = main.level.door("D9b")
 	if not d9b.is_open():
 		d9b.interact(player)
 	await ap._wait(1.2)
-	await _walk(Vector3(-5.0, 0, -28.5), true)
+	await _walk(Vector3(-3.7, 0, -28.4), true)
+	var bag: OutbreakPickup = main.level.station("so_kitbag")
+	_aim(bag.global_position)
+	await ap._wait(0.6)
+	bag.interact(player)
+	_note("the medic's bag")
+	await ap._wait(1.0)
+	player.bot_input["fire_mode"] = true
+	await ap._wait(2.6)
+	player.bot_input["fire_mode"] = false
+	if not kit.suppressor_fitted:
+		_note("fit refused; pursued: %s" % kit._pursued())
+	req("tour: the suppressor is fitted", kit.suppressor_fitted)
 	var tun: Infected = _unit("so_tunnel")
 	if tun and tun.state != Infected.S.DEAD:
 		_aim(tun.body.head_point())
@@ -582,7 +602,7 @@ func checkpoint() -> void:
 		player.global_position = Vector3(-15.6, 4.25, -28.6)
 		await ap._wait(0.3)
 		kit.bottles = 1
-		(main.level.station("so_kitbag") as OutbreakPickup).interact(player)
+		(main.level.station("so_pistol") as OutbreakPickup).interact(player)
 		var t := 0.0
 		while Game.checkpoint.get("name", "") != "the last stand" and t < 5.0:
 			await ap._wait(0.1)
@@ -601,9 +621,9 @@ func checkpoint() -> void:
 	L("phase B: restored from the last stand")
 	await ap._wait(1.0)
 	req("restored: stage 'key'", m.stage == "key", m.stage)
-	req("restored: the suppressor found, not fitted; the bottle kept", kit.suppressor_found and not kit.suppressor_fitted and kit.bottles == 1, str(kit.save_state()))
+	req("restored: the pistol found, no suppressor yet; the bottle kept", kit.pistol_found and not kit.suppressor_found and kit.bottles == 1, str(kit.save_state()))
 	req("restored: rounds as saved", [player.weapons[0].ammo, player.weapons[0].reserve] == st.ammo, "%s (saved %s)" % [[player.weapons[0].ammo, player.weapons[0].reserve], st.ammo])
-	req("restored: the kit bag is gone", (main.level.station("so_kitbag") as OutbreakPickup).done)
+	req("restored: the pistol is gone from the gallery", (main.level.station("so_pistol") as OutbreakPickup).done)
 	req("restored: the feeder stays dead (not respawned)", not m.bots.has("so_feed") or m.bots["so_feed"] == null or not is_instance_valid(m.bots["so_feed"]) or (m.bots["so_feed"] as Infected).is_dead(), str(m.bots.keys()))
 	var alive := player.get_tree().get_nodes_in_group("infected").filter(func(u): return not (u as Infected).is_dead()).size()
 	req("restored: the living infected as saved", alive == int(st.units), "%d (saved %d)" % [alive, st.units])

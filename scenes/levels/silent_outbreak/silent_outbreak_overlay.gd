@@ -47,6 +47,7 @@ func _markers() -> void:
 	# The officer wakes between the desks, facing the door that is being battered.
 	_marker("player_start", Vector3(-0.6, 0.05, -8.1), -PI / 2.0)
 	_marker("so/respawn/gallery", Vector3(-16.5, 4.25, -28.6), PI / 2.0)
+	_marker("so/respawn/tunnel", Vector3(-3.6, 0.05, -28.4), -PI / 2.0)
 	_marker("so/respawn/dock", Vector3(1.0, 0.05, 2.0), -PI / 2.0)
 	_marker("so/lift_light", Vector3(3.0, 3.6, 12.6))
 
@@ -125,13 +126,24 @@ func _bx(size: Vector3, col: Color, metal := 0.0, rough := 0.7, at := Vector3.ZE
 
 
 func _pickups() -> void:
-	# The response team's kit bag, beside its owner: the suppressor and rounds.
+	# The duty pistol, in the hand of the response-team member who held the
+	# gallery. What is left in it is all he did not fire.
+	_pickup("so_pistol", "pistol", 3, Vector3(-15.0, 4.2, -29.05), 0.4, _pistol_look(), Vector3(0.4, 0.25, 0.35))
+	# The medic's kit bag at the west end of the tunnel: a suppressor in its
+	# pouch, a few loose rounds. He was carrying it to the gallery.
 	var bag := Node3D.new()
-	bag.add_child(_bx(Vector3(0.62, 0.26, 0.34), Color(0.09, 0.1, 0.08), 0.0, 0.9))
-	bag.add_child(_bx(Vector3(0.5, 0.05, 0.3), Color(0.06, 0.07, 0.06), 0.0, 0.9, Vector3(0, 0.26, 0)))
-	bag.add_child(_bx(Vector3(0.16, 0.035, 0.035), Color(0.04, 0.04, 0.045), 0.6, 0.4, Vector3(0.08, 0.3, 0.02)))
-	bag.add_child(_bx(Vector3(0.1, 0.06, 0.07), Color(0.55, 0.42, 0.18), 0.7, 0.4, Vector3(-0.14, 0.3, 0.04)))
-	_pickup("so_kitbag", "suppressor", 6, Vector3(-14.6, 4.2, -29.25), 0.15, bag, Vector3(0.7, 0.4, 0.45))
+	bag.add_child(_bx(Vector3(0.58, 0.24, 0.32), Color(0.09, 0.1, 0.08), 0.0, 0.9))
+	bag.add_child(_bx(Vector3(0.46, 0.05, 0.28), Color(0.06, 0.07, 0.06), 0.0, 0.9, Vector3(0, 0.24, 0)))
+	bag.add_child(_bx(Vector3(0.16, 0.12, 0.012), Color(0.62, 0.6, 0.55), 0.0, 0.8, Vector3(0.12, 0.06, 0.165)))
+	bag.add_child(_bx(Vector3(0.05, 0.08, 0.013), Color(0.66, 0.08, 0.06), 0.0, 0.7, Vector3(0.12, 0.08, 0.168)))
+	bag.add_child(_bx(Vector3(0.16, 0.035, 0.035), Color(0.04, 0.04, 0.045), 0.6, 0.4, Vector3(-0.05, 0.28, 0.02)))
+	bag.add_child(_bx(Vector3(0.1, 0.06, 0.07), Color(0.55, 0.42, 0.18), 0.7, 0.4, Vector3(-0.2, 0.28, 0.04)))
+	_pickup("so_kitbag", "suppressor", 4, Vector3(-4.2, 0.0, -28.95), 0.25, bag, Vector3(0.65, 0.4, 0.45))
+	# A box of rounds on the dock's shelf, behind the foreman's thermos.
+	var box := Node3D.new()
+	box.add_child(_bx(Vector3(0.11, 0.045, 0.075), Color(0.22, 0.24, 0.17), 0.0, 0.85))
+	box.add_child(_bx(Vector3(0.112, 0.012, 0.077), Color(0.62, 0.5, 0.2), 0.0, 0.7, Vector3(0, 0.03, 0)))
+	_pickup("so_ammo_dock", "ammo", 3, Vector3(14.8, 0.9, 11.6), 0.6, box, Vector3(0.3, 0.2, 0.3))
 	# The lift key, on a lanyard, by the technician who did not make it.
 	var key := Node3D.new()
 	key.add_child(_bx(Vector3(0.05, 0.004, 0.09), Color(0.8, 0.7, 0.35), 0.9, 0.3))
@@ -149,6 +161,25 @@ func _pickups() -> void:
 	_pickup("so_meds_a", "meds", 1, Vector3(-2.5, 1.2, -6.0), 0.3, med, Vector3(0.35, 0.2, 0.3))
 	var med2 := med.duplicate()
 	_pickup("so_meds_b", "meds", 1, Vector3(15.2, 0.0, 11.9), -0.4, med2, Vector3(0.35, 0.2, 0.3))
+
+
+## The P-12 on the floor beside his hand, on its side. Uses the weapon's own
+## model when present.
+func _pistol_look() -> Node3D:
+	var n := Node3D.new()
+	var path := "res://assets/models/pistol.glb"
+	if ResourceLoader.exists(path):
+		var g: Node3D = (load(path) as PackedScene).instantiate()
+		n.add_child(g)
+		MatLib.remap_scene(g)
+		g.transform = Transform3D(Basis(Vector3.FORWARD, PI / 2.0) * Basis(Vector3.UP, 0.3), Vector3(0, 0.018, 0))
+		for m in g.find_children("*", "Node3D", true, false):
+			var nm := String(m.name).to_lower()
+			if nm.begins_with("sock") or nm.contains("supp") or nm.contains("light") or nm.contains("laser"):
+				(m as Node3D).visible = false
+	else:
+		n.add_child(_bx(Vector3(0.19, 0.03, 0.13), Color(0.05, 0.05, 0.055), 0.6, 0.45))
+	return n
 
 
 func _bottle() -> Node3D:

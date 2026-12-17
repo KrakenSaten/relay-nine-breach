@@ -7,7 +7,7 @@ extends StaticBody3D
 
 signal taken
 
-## "ammo", "suppressor", "bottle", "meds", "key"
+## "pistol" (amount = rounds in it), "ammo", "suppressor", "bottle", "meds", "key"
 @export var item := "ammo"
 @export var amount := 1
 @export var prompt_text := ""
@@ -27,6 +27,8 @@ func get_prompt(_p: Node) -> String:
 	if prompt_text != "":
 		return prompt_text
 	match item:
+		"pistol":
+			return "[F] TAKE THE PISTOL"
 		"ammo":
 			return "[F] TAKE %d ROUNDS" % amount
 		"suppressor":
@@ -48,6 +50,10 @@ func interact(p: Node3D) -> void:
 		return
 	var kit: OutbreakKit = pl.tools
 	match item:
+		"pistol":
+			var rounds0 := maxi(1, amount + int(Difficulty.cur().get("bonus_rounds", 0)) / 2)
+			kit.take_pistol(rounds0)
+			Game.say("P-12 DUTY PISTOL      %d ROUNDS LEFT IN IT" % rounds0, 4.0)
 		"ammo":
 			var w := pl.weapons[0]
 			w.reserve += amount
@@ -59,7 +65,10 @@ func interact(p: Node3D) -> void:
 			var rounds := maxi(0, amount + int(Difficulty.cur().get("bonus_rounds", 0)))
 			w2.reserve += rounds
 			w2.ammo_changed.emit()
-			Game.say("SUPPRESSOR  +%d ROUNDS      HOLD [B] TO FIT IT" % rounds, 4.0)
+			if kit.pistol_found:
+				Game.say("SUPPRESSOR  +%d ROUNDS      HOLD %s TO FIT IT" % [rounds, Settings.prompt("fire_mode")], 4.0)
+			else:
+				Game.say("A SUPPRESSOR AND %d ROUNDS  -  FOR A PISTOL YOU DO NOT HAVE YET" % rounds, 4.0)
 		"bottle":
 			kit.bottles += amount
 			Game.say("BOTTLE      [G] THROW", 2.0)
@@ -70,7 +79,9 @@ func interact(p: Node3D) -> void:
 			kit.key_found = true
 			Game.say("FREIGHT LIFT 2 KEY", 2.0)
 	kit.changed.emit()
-	Sfx.play_local("so_pickup_ammo" if item in ["ammo", "suppressor"] else "so_pickup_item", -4.0, 0.06)
+	Sfx.play_local("so_pickup_ammo" if item in ["ammo", "suppressor", "pistol"] else "so_pickup_item", -4.0, 0.06)
+	if item in ["pistol", "suppressor"]:
+		Sfx.play_local("so_discovery", -8.0, 0.0)
 	Game.emit_noise(global_position, 2.5, p, "handling", noise_tier)
 	_set_done(true)
 	taken.emit()

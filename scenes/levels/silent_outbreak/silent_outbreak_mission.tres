@@ -20,7 +20,7 @@ next = "search"
 script = ExtResource("stage")
 id = "search"
 objective = "FIND OUT WHAT HAPPENED TO THE RESPONSE TEAM"
-goals = Array[String](["suppressor_taken"])
+goals = Array[String](["pistol_taken"])
 next = "key"
 
 [sub_resource type="Resource" id="st_key"]
@@ -62,11 +62,25 @@ id = "reached_pump"
 kind = 4
 stage = "awaken"
 
+[sub_resource type="Resource" id="tr_pistol_taken"]
+script = ExtResource("trigger")
+id = "pistol_taken"
+kind = 0
+station = "so_pistol"
+signal_name = "taken"
+
 [sub_resource type="Resource" id="tr_suppressor_taken"]
 script = ExtResource("trigger")
 id = "suppressor_taken"
 kind = 0
 station = "so_kitbag"
+signal_name = "taken"
+
+[sub_resource type="Resource" id="tr_ammo_taken"]
+script = ExtResource("trigger")
+id = "ammo_taken"
+kind = 0
+station = "so_ammo_dock"
 signal_name = "taken"
 
 [sub_resource type="Resource" id="tr_key_taken"]
@@ -109,12 +123,20 @@ label = "cp_the_office"
 [sub_resource type="Resource" id="cp_1"]
 script = ExtResource("checkpoint")
 name = "the last stand"
-on = "suppressor_taken"
+on = "pistol_taken"
 delay = 0.4
 respawn_marker = "so/respawn/gallery"
 label = "cp_the_last_stand"
 
 [sub_resource type="Resource" id="cp_2"]
+script = ExtResource("checkpoint")
+name = "the medic"
+on = "suppressor_taken"
+delay = 0.5
+respawn_marker = "so/respawn/tunnel"
+label = "cp_the_medic"
+
+[sub_resource type="Resource" id="cp_3"]
 script = ExtResource("checkpoint")
 name = "the lift key"
 on = "key_taken"
@@ -291,9 +313,9 @@ level_scene = "res://scenes/levels/substation_9b/substation_9b.tscn"
 logic = ExtResource("logic")
 first_stage = "awaken"
 stages = Array[Resource]([SubResource("st_awaken"), SubResource("st_search"), SubResource("st_key"), SubResource("st_call"), SubResource("st_lift"), SubResource("st_board"), SubResource("st_done")])
-triggers = Array[Resource]([SubResource("tr_reached_pump"), SubResource("tr_suppressor_taken"), SubResource("tr_key_taken"), SubResource("tr_lift_called"), SubResource("tr_lift_arrived"), SubResource("tr_boarded")])
+triggers = Array[Resource]([SubResource("tr_reached_pump"), SubResource("tr_pistol_taken"), SubResource("tr_suppressor_taken"), SubResource("tr_ammo_taken"), SubResource("tr_key_taken"), SubResource("tr_lift_called"), SubResource("tr_lift_arrived"), SubResource("tr_boarded")])
 roster = Array[Resource]([SubResource("un_so_feed"), SubResource("un_so_pump_w"), SubResource("un_so_gal_s1"), SubResource("un_so_gal_s2"), SubResource("un_so_tunnel"), SubResource("un_so_batter"), SubResource("un_so_cor_w"), SubResource("un_so_cor_i"), SubResource("un_so_cor_s"), SubResource("un_so_dock_w"), SubResource("un_so_dock_s"), SubResource("un_so_hall_1"), SubResource("un_so_hall_2"), SubResource("un_so_hall_3")])
-checkpoints = Array[Resource]([SubResource("cp_0"), SubResource("cp_1"), SubResource("cp_2")])
+checkpoints = Array[Resource]([SubResource("cp_0"), SubResource("cp_1"), SubResource("cp_2"), SubResource("cp_3")])
 variables = {
 "taken": {}
 }
@@ -303,15 +325,16 @@ tunables = {
 restore_min_ammo = Array[int]([0])
 mode = "outbreak"
 card_note = "SUBSTATION 9-B  ·  NIGHT  ·  ALONE"
-card_summary = "Stealth-oriented survival horror. You are the night-shift security officer of Substation 9-B, the only quiet thing left in a building full of people who stopped being people. They hear you; they barely see you. Every sound has a cost."
+card_summary = "Survival horror. You are the night-shift security officer of Substation 9-B, armed with a knife and a flashlight, the only quiet thing left in a building full of people who stopped being people. They hear you; they barely see you. Every sound has a cost."
 card_objective = "Reach Freight Lift 2. Survive the night."
 begin_label = "BEGIN"
 has_briefing = false
-title_card = Array[String](["SILENT OUTBREAK", "SUBSTATION 9-B  ·  02:47  ·  SECURITY OFFICE", "The lockdown has held for half an hour.", "Something is at the door."])
+title_card = Array[String](["SILENT OUTBREAK", "SUBSTATION 9-B  ·  02:47  ·  SECURITY OFFICE", "The lockdown has held for half an hour.", "A knife. A flashlight. Nothing else.", "Something is at the door."])
 kit = {
 "ammo": {
-"pistol": [6, 0]
+"pistol": [0, 0]
 },
+"pistol_start": false,
 "health_segment": 25.0,
 "hud": "res://scripts/outbreak/outbreak_hud.gd",
 "loadout": {
