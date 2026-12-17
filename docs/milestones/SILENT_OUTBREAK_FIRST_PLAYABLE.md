@@ -145,24 +145,47 @@ takedowns do not read as mistakes.
 
 ### 6.3 Results on this branch
 
-(see the pull request for the final table)
+* `validate.ps1 -Set regression` on the Arc B580 (editor, commit `f48ba02`
+  plus the regenerated asset notice): **50 of 53 as expected**. The three
+  not as expected are the same three golden runs as on the clean baseline,
+  with **identical** differences on the same five poses (mean and worst tile
+  equal to the third decimal): DEADBAND renders exactly as before. Every
+  DEADBAND logic run passes: fingerprint (twice), lineage, component state,
+  the checkpoint-state dumps, navigation, the scripted M4 mission,
+  checkpoints, doors, crawlway, mission definition and fixture, game root,
+  checkpoint fidelity, telemetry; the machine runs (mouse, slow frames,
+  briefing flow) pass. The three SILENT OUTBREAK runs pass.
+* Exported builds from the clean commit `5f04a7f` (built with Windows
+  PowerShell 5.1: the Store edition of PowerShell 7 runs in an app container
+  whose AppData does not hold the export templates):
+  * Release: `dist/BREACH_0.5.5_SILENT_OUTBREAK_dev/Breach.exe`, SHA-256
+    `7666e83c20b1a5af01488f3c15266e26b65b2df1dc7853eb4486919d348771fd`,
+    BUILD OK, tree clean, all build checks passed; started graphically
+    without errors.
+  * Validation: `dist_validation/Breach_validation.exe`; `--so_tour`
+    completes the mission with the export; `--so_perf` below.
 
 ### 6.4 Performance (Arc B580, 1920x1080, `--so_perf`, flashlight on, infected live)
 
-| View | High fps (avg ms, p99 ms) | Ultra fps (avg ms, p99 ms) |
-|---|---|---|
-| Office | 137 (7.3, 15.0) | 133 (7.5, 16.0) |
-| Pump station | 182 (5.5, 17.8) | 149 (6.7, 13.4) |
-| Gallery | 158 (6.3, 17.9) | 130 (7.7, 11.6) |
-| Tunnel | 187 (5.3, 18.3) | 148 (6.8, 10.0) |
-| Corridor | 184 (5.4, 18.1) | 139 (7.2, 19.5) |
-| Dock | 150 (6.7, 13.8) | 122 (8.2, 14.4) |
-| Lift finale, 14 infected awake | 129 (7.8, 13.5) | 113 (8.9, 13.9) |
+Exported validation build (what a player sees): average fps (average ms,
+99th percentile ms).
 
-For comparison, DEADBAND's fixed-view probe (`--m4perf`, Ultra, units
-frozen): 145 to 158 fps. A first run that measured 1.5 s after each teleport
-showed 40 fps in the corridor at Ultra: global illumination rebuilding after
-the jump, not the scene; measured 4 s after the jump it is 139 fps.
+| View | High | Ultra |
+|---|---|---|
+| Office | 214 (4.7, 5.9) | 152 (6.6, 7.8) |
+| Pump station | 218 (4.6, 6.2) | 156 (6.4, 7.5) |
+| Gallery | 193 (5.2, 7.0) | 143 (7.0, 8.3) |
+| Tunnel | 220 (4.6, 7.8) | 159 (6.3, 7.7) |
+| Corridor | 218 (4.6, 6.1) | 149 (6.7, 8.1) |
+| Dock | 190 (5.3, 6.6) | 139 (7.2, 8.5) |
+| Lift finale, 14 infected awake | 196 (5.1, 6.9) | 145 (6.9, 8.9) |
+
+From the editor the same probe gave 137 to 187 fps (High) and 113 to 149
+(Ultra). For comparison, DEADBAND's fixed-view probe (`--m4perf`, Ultra,
+editor, units frozen): 145 to 158 fps. A first run that measured 1.5 s after
+each teleport showed 40 fps in the corridor at Ultra: global illumination
+rebuilding after the jump, not the scene; measured 4 s after the jump it is
+139 to 149 fps.
 
 ## 7. Known limitations
 
