@@ -82,9 +82,9 @@ func _build_knife() -> void:
 	_knife = Node3D.new()
 	_knife.name = "Knife"
 	player.weapon_holder.add_child(_knife)
-	var steel := MatLib.flat(Color(0.62, 0.63, 0.64), 0.92, 0.22)
+	var steel := MatLib.flat(Color(0.42, 0.43, 0.44), 0.85, 0.34)
 	var dark := MatLib.flat(Color(0.035, 0.036, 0.04), 0.1, 0.72)
-	var edge := MatLib.flat(Color(0.82, 0.83, 0.84), 1.0, 0.08)
+	var edge := MatLib.flat(Color(0.66, 0.67, 0.68), 1.0, 0.16)
 	# Handle: along -Y of the hand (the grip line), blade continuing up (+Y local is the blade).
 	_part(_knife, _box(Vector3(0.024, 0.115, 0.032)), Vector3(0, -0.005, 0), dark)
 	_part(_knife, _box(Vector3(0.05, 0.008, 0.036)), Vector3(0, 0.056, 0), dark)
@@ -141,13 +141,46 @@ func _part(parent: Node3D, mesh: Mesh, at: Vector3, mat: Material) -> MeshInstan
 
 
 ## Where the hands are while the knife is drawn, in the weapon holder's
-## space (the arms solve to these): the right hand holds the knife low and
-## forward, the left is half raised, open, guarding.
+## space (the arms solve to these). Built from the duty pistol's own hand
+## sockets (the rig's known grip), moved lower and to the side: the right
+## hand holds the knife low and forward, the left is half raised, guarding.
+var _rest_r := Transform3D.IDENTITY
+var _rest_l := Transform3D.IDENTITY
+var _knife_in_hand := Transform3D.IDENTITY
+var _rest_ok := false
+
+
+func _rest_hands() -> void:
+	_rest_ok = true
+	var w := player.weapons[0]
+	var hip: Vector3 = w.def.hip_pos
+	var sr: Node3D = w._find_prefixed(w.model, "sock_hand_R")
+	var sl: Node3D = w._find_prefixed(w.model, "sock_hand_L")
+	var to_w := w.transform.affine_inverse()
+	var rel_r: Transform3D = to_w * w._xf(sr) if sr else Transform3D(Basis(), Vector3(0, -0.06, 0.05))
+	var rel_l: Transform3D = to_w * w._xf(sl) if sl else rel_r
+	# Knife hand: lower, a little out and forward, the wrist cocked so the
+	# blade rides forward and up; guard hand: off the weapon, to the left.
+	_rest_r = Transform3D(Basis.from_euler(Vector3(0.12, 0.08, -0.08)), hip + Vector3(-0.03, 0.015, -0.03)) * rel_r
+	_rest_l = Transform3D(Basis.from_euler(Vector3(0.1, 0.35, 0.5)), hip + Vector3(-0.31, -0.12, 0.08)) * rel_l
+	# The knife in the right hand: handle in the fist, the blade along the
+	# pistol's barrel line tipped up (a forward fighting grip).
+	var blade := Vector3(-0.08, 0.32, -1.0).normalized()
+	var x := Vector3.RIGHT
+	var z := x.cross(blade).normalized()
+	var k_holder := Transform3D(Basis(x, blade, z), _rest_r.origin + Vector3(0.0, 0.035, -0.035))
+	_knife_in_hand = _rest_r.affine_inverse() * k_holder
+
+
 func hand_targets() -> Dictionary:
+	if not _rest_ok:
+		_rest_hands()
 	var t := _time()
 	var sway := Vector3(sin(t * 1.3) * 0.004, sin(t * 2.1) * 0.003, 0)
-	var r := Transform3D(Basis.from_euler(Vector3(-0.35, 0.25, 0.1)), Vector3(0.2, -0.24, -0.36) + sway)
-	var l := Transform3D(Basis.from_euler(Vector3(-0.2, -0.3, -0.5)), Vector3(-0.2, -0.3, -0.34) + sway * 0.7)
+	var r := _rest_r
+	var l := _rest_l
+	r.origin += sway
+	l.origin += sway * 0.7
 	var down := 1.0 - _draw
 	r.origin += Vector3(0.05, -0.25, 0.12) * down
 	l.origin += Vector3(-0.08, -0.3, 0.1) * down
@@ -155,22 +188,22 @@ func hand_targets() -> Dictionary:
 	# A strike: the hand drives forward and up, then returns.
 	if _swing_t >= 0.0:
 		var k: float = sin(clampf(_swing_t / 0.32, 0.0, 1.0) * PI)
-		r.origin += Vector3(-0.08, 0.1, -0.26) * k
-		r.basis = r.basis.rotated(Vector3.RIGHT, 0.5 * k)
+		r.origin += Vector3(-0.07, 0.09, -0.24) * k
+		r.basis = Basis(Vector3.RIGHT, -0.45 * k) * r.basis
 	# A takedown: the left hand reaches over the mouth, the right drives in.
 	if _takedown_t >= 0.0:
 		var a := clampf(_takedown_t / 0.35, 0.0, 1.0)
 		var b := clampf((_takedown_t - 0.35) / 0.3, 0.0, 1.0)
 		var settle := clampf((_takedown_t - 0.9) / 0.35, 0.0, 1.0)
-		l.origin = l.origin.lerp(Vector3(-0.06, -0.06, -0.52), a * (1.0 - settle))
+		l.origin = l.origin.lerp(Vector3(-0.05, -0.05, -0.5), a * (1.0 - settle))
 		kind = "fist" if a > 0.6 else "open"
-		r.origin += Vector3(-0.1, 0.14, -0.22) * b * (1.0 - settle)
-		r.basis = r.basis.rotated(Vector3.RIGHT, 0.7 * b * (1.0 - settle))
+		r.origin += Vector3(-0.1, 0.13, -0.2) * b * (1.0 - settle)
+		r.basis = Basis(Vector3.RIGHT, -0.6 * b * (1.0 - settle)) * r.basis
 	if grabbed_by != null:
-		l.origin = Vector3(-0.14, -0.1, -0.42) + Vector3(sin(t * 17.0) * 0.012, sin(t * 13.0) * 0.012, 0)
+		l.origin = _rest_l.origin + Vector3(0.12, 0.12, -0.1) + Vector3(sin(t * 17.0) * 0.012, sin(t * 13.0) * 0.012, 0)
 		kind = "fist"
 	r.origin.z += _knife_kick
-	_knife.transform = r * Transform3D(Basis.from_euler(Vector3(-1.35, 0.0, 0.0)), Vector3(0.0, -0.01, -0.02))
+	_knife.transform = r * _knife_in_hand
 	return {"R": r, "L": l, "kind": kind}
 
 

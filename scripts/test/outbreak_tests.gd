@@ -27,6 +27,10 @@ extends RefCounted
 ##                   suppressor, a suppressed head shot in the tunnel, a
 ##                   bottle thrown to pull the corridor, the key, the lift,
 ##                   the crawlway, the lift. --so_record keeps the HUD.
+##   --so_perf       frame times on fixed views with the infected live and the
+##                   flashlight on, then during the lift finale (every
+##                   infected awake and converging). Run per preset with
+##                   --quality=2 (High) or 3 (Ultra).
 ##   --so_look --views="name@x,y,z@tx,ty,tz|..."  captures (evidence, no
 ##                   checks): the infected stay; --so_light switches the
 ##                   flashlight on, --so_hud keeps the interface,
@@ -288,24 +292,64 @@ func _aim(p: Vector3) -> void:
 	ap._look(p)
 
 
-## Walk to `to` with real movement: turn toward it, push forward. Crouched if
-## asked. Returns false if it did not get there in time.
-func _walk(to: Vector3, crouch := false, sprint := false, timeout := 20.0) -> bool:
+## Walk to `to` with real movement along the navigation mesh: turn toward
+## the next corner, push forward. Crouched if asked. False if it did not get
+## there in time.
+func _walk(to: Vector3, crouch := false, sprint := false, timeout := 30.0, direct := false) -> bool:
 	player.bot_input["crouch_set"] = crouch
+	var map := player.get_world_3d().navigation_map
+	var path := PackedVector3Array() if direct else NavigationServer3D.map_get_path(map, player.global_position, to, true)
+	var i := 1
 	var t := 0.0
+	var stuck_t := 0.0
+	var last := player.global_position
 	while t < timeout:
-		var d := Vector3(to.x - player.global_position.x, 0.0, to.z - player.global_position.z)
-		if d.length() < 0.45:
-			break
+		var goal: Vector3 = path[i] if i < path.size() else to
+		var d := Vector3(goal.x - player.global_position.x, 0.0, goal.z - player.global_position.z)
+		if d.length() < 0.4:
+			if i >= path.size():
+				break
+			i += 1
+			continue
 		var want := atan2(-d.x, -d.z)
-		player.rotation.y = lerp_angle(player.rotation.y, want, 0.35)
+		player.rotation.y = lerp_angle(player.rotation.y, want, 0.3)
 		player.bot_input["move"] = Vector2(0, -1)
 		player.bot_input["sprint"] = sprint
 		await ap._wait(0.033)
+		await _react()
 		t += 0.033
+		stuck_t += 0.033
+		if stuck_t > 1.5:
+			if player.global_position.distance_to(last) < 0.3:
+				player.bot_input["jump"] = true
+				await ap._wait(0.1)
+				player.bot_input["jump"] = false
+			stuck_t = 0.0
+			last = player.global_position
 	player.bot_input["move"] = Vector2.ZERO
 	player.bot_input["sprint"] = false
+	if t >= timeout:
+		_note("walk to %s timed out at %s" % [to, player.global_position])
 	return t < timeout
+
+
+## What a player would do when it goes wrong: break a grab with the knife,
+## and strike whatever is on top of them.
+func _react() -> void:
+	if kit.grabbed_by != null:
+		_note("grabbed by %s: knife" % (kit.grabbed_by as Infected).spawn_id)
+		player.bot_input["move"] = Vector2.ZERO
+		await ap._wait(0.5)
+		kit._break_grab(true)
+		await ap._wait(0.4)
+	var near := kit._front_infected(1.8)
+	if near and near.state in [Infected.S.PURSUE, Infected.S.STAGGER, Infected.S.LUNGE]:
+		if not kit.knife_out:
+			kit._apply_draw(true)
+			await ap._wait(0.3)
+		_aim(near.body.head_point())
+		kit._strike()
+		await ap._wait(0.45)
 
 
 func _path(points: Array, crouch := false, sprint := false) -> void:
@@ -353,9 +397,11 @@ func tour() -> void:
 			await ap._wait(1.8)
 		else:
 			_note("feeder could not be taken down: " + feed.describe())
-	# 3. To the stair and the gallery, past the wanderer.
+	# 3. To the stair and the gallery, past the wanderer: in the dark.
+	kit.toggle_light()
 	await _path([Vector3(-12.5, 0, -12.5), Vector3(-15.0, 0, -12.0), Vector3(-21.5, 0, -13.0), Vector3(-22.9, 0, -17.5)], true)
-	await _path([Vector3(-23.1, 0, -19.0), Vector3(-23.1, 2.0, -24.0), Vector3(-23.0, 4.2, -26.9), Vector3(-21.9, 4.2, -27.3)], true)
+	await _path([Vector3(-23.1, 0, -19.0), Vector3(-23.1, 2.0, -24.0), Vector3(-23.0, 4.2, -26.9), Vector3(-22.6, 4.2, -28.6)], true)
+	kit.toggle_light()
 	# A knife-check on the first body that is not a corpse.
 	var s1: Infected = _unit("so_gal_s1")
 	if s1 and s1.state == Infected.S.DORMANT:
@@ -376,9 +422,11 @@ func tour() -> void:
 	player.bot_input["fire_mode"] = true
 	await ap._wait(2.6)
 	player.bot_input["fire_mode"] = false
+	if not kit.suppressor_fitted:
+		_note("fit refused; pursued: %s; awake: %s" % [kit._pursued(), str(player.get_tree().get_nodes_in_group("infected").filter(func(u): return (u as Infected).state not in [Infected.S.DORMANT, Infected.S.DEAD, Infected.S.IDLE, Infected.S.FEED]).map(func(u): return (u as Infected).describe()))])
 	req("tour: the suppressor is fitted", kit.suppressor_fitted)
 	# 4. Down, to the tunnel: the proving ground.
-	await _path([Vector3(-21.9, 4.2, -27.3), Vector3(-23.0, 4.2, -26.9), Vector3(-23.1, 2.0, -24.0), Vector3(-23.1, 0, -19.0), Vector3(-20.0, 0, -24.5), Vector3(-10.0, 0, -27.0), Vector3(-7.0, 0, -28.5)], true)
+	await _path([Vector3(-22.6, 4.2, -28.6), Vector3(-23.0, 4.2, -26.9), Vector3(-23.1, 2.0, -24.0), Vector3(-23.1, 0, -19.0), Vector3(-20.0, 0, -24.5), Vector3(-10.0, 0, -27.0), Vector3(-7.0, 0, -28.5)], true)
 	var d9b: Door = main.level.door("D9b")
 	if not d9b.is_open():
 		d9b.interact(player)
@@ -425,25 +473,86 @@ func tour() -> void:
 	await ap._wait(1.2)
 	await _path([Vector3(7.5, 0, 1.5), Vector3(3.0, 0, 6.5), Vector3(1.4, 0, 8.6)], false)
 	var panel = main.level.station("lift_panel")
-	_aim(panel.global_position + Vector3.UP)
+	_aim(panel.global_position + Vector3.UP * 1.0)
+	player.bot_input["interact"] = true
 	var t := 0.0
 	while m.stage == "call" and t < 4.0:
-		panel.hold(player, 0.1)
 		await ap._wait(0.1)
 		t += 0.1
-	_note("lift called")
+	player.bot_input["interact"] = false
+	_note("lift called: stage %s" % m.stage)
 	# Hide in the crawlway while the lift comes down.
-	await _path([Vector3(1.5, 0, 2.0), Vector3(-1.5, 0, 2.0)], true, false)
+	await _walk(Vector3(1.5, 0, 2.0), true)
+	await _walk(Vector3(-1.5, 0, 2.0), true, false, 8.0, true)
 	_aim(Vector3(3.0, 1.0, 2.0))
 	var wait := 0.0
 	while m.stage == "lift" and wait < 70.0:
 		await ap._wait(0.5)
 		wait += 0.5
 	_note("lift arrived; %d infected awake" % player.get_tree().get_nodes_in_group("infected").filter(func(u): return (u as Infected).state not in [Infected.S.DEAD, Infected.S.DORMANT]).size())
-	await _path([Vector3(1.0, 0, 2.0), Vector3(2.5, 0, 6.0), Vector3(3.0, 0, 11.8)], false, true)
+	await _walk(Vector3(1.2, 0, 2.0), true, false, 8.0, true)
+	await _path([Vector3(2.5, 0, 6.0), Vector3(3.0, 0, 11.8)], false, true)
 	t = 0.0
 	while m.stage != "done" and t < 6.0:
 		await ap._wait(0.2)
 		t += 0.2
 	req("tour: the lift is boarded and the mission ends", m.stage == "done", m.stage)
 	L("  TOUR shots fired: %d (suppressed) ; takedowns %d" % [int(Game.stats.shots) - shots0, int(Game.stats.get("so_takedowns", 0))])
+
+
+# ================================================================== performance
+func _frames(secs: float) -> Dictionary:
+	var ts: Array[float] = []
+	var t0 := Time.get_ticks_usec()
+	var last := t0
+	while (Time.get_ticks_usec() - t0) / 1000000.0 < secs:
+		await player.get_tree().process_frame
+		var now := Time.get_ticks_usec()
+		ts.append((now - last) / 1000.0)
+		last = now
+	ts.remove_at(0)
+	var sorted := ts.duplicate()
+	sorted.sort()
+	var sum := 0.0
+	for x in ts:
+		sum += x
+	var avg := sum / maxf(1.0, ts.size())
+	var p99: float = sorted[int(sorted.size() * 0.99)] if sorted.size() > 10 else avg
+	return {"fps": 1000.0 / avg, "ms": avg, "p99_ms": p99, "worst_ms": sorted[-1] if not sorted.is_empty() else 0.0}
+
+
+func perf() -> void:
+	L("SILENT OUTBREAK PERF: preset %s, %s, window %s" % [Settings.PRESETS[Settings.quality], RenderingServer.get_video_adapter_name(), DisplayServer.window_get_size()])
+	if kit and not kit.light_on:
+		kit.toggle_light()
+	for u in player.get_tree().get_nodes_in_group("infected"):
+		(u as Infected).grace(9999.0)
+	await ap._wait(4.0)
+	var views := [["office", Vector3(-0.6, 0.05, -8.1), Vector3(6, 1.4, -8.5)],
+		["pump_floor", Vector3(-7.4, 0.05, -7.4), Vector3(-16, 1.0, -18)],
+		["gallery", Vector3(-22.6, 4.25, -28.6), Vector3(-14, 4.5, -29.0)],
+		["tunnel", Vector3(-5.0, 0.05, -28.5), Vector3(3, 1.2, -28.4)],
+		["corridor", Vector3(7.5, 0.05, -27.0), Vector3(7.5, 1.2, -8.0)],
+		["dock", Vector3(1.5, 0.05, 8.0), Vector3(10, 1.2, 4)]]
+	var rows := {}
+	for v in views:
+		ap.teleport(v[1], v[2])
+		await ap._wait(4.0)   # global illumination settles after a jump
+		var r := await _frames(5.0)
+		rows[v[0]] = r
+		L("  PERF %-12s %6.1f fps  %5.2f ms  p99 %5.2f ms  worst %5.2f ms" % [v[0], r.fps, r.ms, r.p99_ms, r.worst_ms])
+	# The finale: the lift called, everything awake and coming to the dock.
+	for u in player.get_tree().get_nodes_in_group("infected"):
+		(u as Infected).grace(0.0)
+	player.bot_input = {"god": true}
+	m.set_stage("lift")
+	m.logic._lift_called()
+	ap.teleport(Vector3(1.0, 0.05, 2.0), Vector3(8, 1.2, 4))
+	await ap._wait(6.0)
+	ap.hitch_log = true
+	var awake := player.get_tree().get_nodes_in_group("infected").filter(func(u): return (u as Infected).state not in [Infected.S.DORMANT, Infected.S.DEAD]).size()
+	var fin := await _frames(10.0)
+	ap.hitch_log = false
+	rows["finale"] = fin
+	L("  PERF %-12s %6.1f fps  %5.2f ms  p99 %5.2f ms  worst %5.2f ms  (%d infected awake)" % ["finale", fin.fps, fin.ms, fin.p99_ms, fin.worst_ms, awake])
+	ap.validation.metric("so_perf", rows)

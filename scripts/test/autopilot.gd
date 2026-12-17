@@ -132,6 +132,8 @@ func run(m: Node) -> void:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).look()
 	elif "--so_tour" in args:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).tour()
+	elif "--so_perf" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).perf()
 	elif "--so_route" in args:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).route()
 	elif "--rv_telemetry" in args:

@@ -202,7 +202,8 @@ func _bodies() -> void:
 ## loud, and they kept coming.
 func _last_stand() -> void:
 	var y := 4.2
-	for c in [[Vector3(-21.25, y, -28.3), 0.1], [Vector3(-21.4, y, -29.2), -0.08], [Vector3(-21.3, y + 0.8, -28.75), 0.35]]:
+	# Against the north rail, leaving a way through along the railing.
+	for c in [[Vector3(-21.3, y, -29.35), 0.06], [Vector3(-20.2, y, -29.4), -0.1], [Vector3(-21.0, y + 0.8, -29.35), 0.3]]:
 		_prop_crate(c[0], c[1])
 	# Spent brass: a few hundred casings in a fan around where he knelt.
 	var mm := MultiMesh.new()
