@@ -14,7 +14,8 @@ extends Node3D
 ## The scene that plays a mission (a GameRoot).
 @export_file("*.tscn") var game_scene := "res://scenes/game.tscn"
 ## The missions offered, in order: MissionDef resources.
-@export var missions: Array[String] = ["res://scenes/levels/substation_9b/substation_9b_mission.tres"]
+@export var missions: Array[String] = ["res://scenes/levels/substation_9b/substation_9b_mission.tres",
+	"res://scenes/levels/silent_outbreak/silent_outbreak_mission.tres"]
 ## A room scene shown behind the menu.
 @export_file("*.tscn") var backdrop_scene := "res://scenes/levels/substation_9b/rooms/core.tscn"
 ## Where the camera rests and what it looks at, in the backdrop's coordinates.
@@ -45,6 +46,9 @@ var _ops: Control
 var _ops_begin: Button
 var _diff_row: HBoxContainer
 var _diff_text: Label
+var _op_tabs: HBoxContainer
+var _op_body: VBoxContainer
+var _defs := {}                  # mission path -> MissionDef
 var _confirm: Control
 var _confirm_yes: Button
 var _settings: SettingsScreen
@@ -79,7 +83,7 @@ func _ready() -> void:
 	_show("home")
 	_intro()
 	for a in args:
-		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL], ["--bot_check=", "res://tools/dev/bot_check.gd"]]:
+		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL], ["--bot_check=", "res://tools/dev/bot_check.gd"], ["--so_shots=", "res://tools/dev/so_shots.gd"]]:
 			if a.begins_with(pair[0]) and ResourceLoader.exists(pair[1]):
 				var tool: Node = load(pair[1]).new()
 				get_tree().root.add_child.call_deferred(tool)
@@ -301,7 +305,9 @@ func _build_home() -> void:
 	_home.add_child(_hints)
 
 
-## The operations panel: what can be played, and the way into it.
+## The operations panel: what can be played, and the way into it. One tab
+## per operation (MissionDef); the card shows the chosen one: its text, its
+## own difficulty levels and the way in (a briefing, or straight in).
 func _build_ops() -> void:
 	_ops = Control.new()
 	_ops.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -323,34 +329,19 @@ func _build_ops() -> void:
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	v.add_child(UIKit.label("OPERATIONS", "mono", 13, UIKit.AMBER))
-	var first := true
+	_op_tabs = HBoxContainer.new()
+	_op_tabs.add_theme_constant_override("separation", 8)
+	v.add_child(_op_tabs)
 	for path in missions:
 		var def: MissionDef = (load(path) as MissionDef) if ResourceLoader.exists(path) else null
 		if def == null:
 			continue
-		if first:
+		_defs[path] = def
+		if _mission == "":
 			_mission = path
-			first = false
-		v.add_child(UIKit.label(def.title.to_upper(), "display", 46, UIKit.INK))
-		v.add_child(UIKit.label(MISSION_NOTES.get(def.id, ""), "mono", 13, UIKit.CYAN))
-		v.add_child(UIKit.rule(0.0, 72.0))
-		v.add_child(UIKit.spacer(2))
-		v.add_child(UIKit.label("SITUATION", "mono", 13, UIKit.MUTED))
-		v.add_child(UIKit.label(Briefing.SITREP, "body", 17, UIKit.BODY, true))
-		v.add_child(UIKit.spacer(2))
-		v.add_child(UIKit.label("PRIMARY OBJECTIVE", "mono", 13, UIKit.MUTED))
-		v.add_child(UIKit.label(Briefing.PRIMARY, "title", 18, UIKit.INK, true))
-		break       # one operation exists; the panel shows it in full
-	v.add_child(UIKit.spacer(4))
-	v.add_child(UIKit.label("DIFFICULTY", "mono", 13, UIKit.MUTED))
-	_diff_row = HBoxContainer.new()
-	_diff_row.add_theme_constant_override("separation", 8)
-	v.add_child(_diff_row)
-	_diff_text = UIKit.label("", "body", 16, UIKit.BODY, true)
-	_diff_text.custom_minimum_size = Vector2(700, 66)
-	v.add_child(_diff_text)
-	_refresh_difficulty()
-	v.add_child(UIKit.spacer(6))
+	_op_body = VBoxContainer.new()
+	_op_body.add_theme_constant_override("separation", 10)
+	v.add_child(_op_body)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	v.add_child(row)
@@ -365,23 +356,77 @@ func _build_ops() -> void:
 	back.focus_neighbor_left = back.get_path_to(_ops_begin)
 	if _mission == "":
 		v.add_child(UIKit.label("NO OPERATION IS AVAILABLE IN THIS BUILD.", "mono", 14, UIKit.RED))
+	_select_op(_mission)
+
+
+## Show one operation's card.
+func _select_op(path: String) -> void:
+	if path == "" or not _defs.has(path):
+		return
+	_mission = path
+	var def: MissionDef = _defs[path]
+	for c in _op_tabs.get_children():
+		_op_tabs.remove_child(c)
+		c.queue_free()
+	if _defs.size() > 1:
+		for p in _defs:
+			var pp: String = p
+			var d: MissionDef = _defs[p]
+			var tab := UIKit.button(d.title.to_upper(), func():
+				_select_op(pp)
+				UIKit.focus.call_deferred(_ops_begin), pp == path, 15)
+			tab.custom_minimum_size = Vector2(250, 40)
+			_op_tabs.add_child(tab)
+	for c in _op_body.get_children():
+		_op_body.remove_child(c)
+		c.queue_free()
+	var outbreak := def.mode == "outbreak"
+	var accent := Color(0.82, 0.22, 0.16) if outbreak else UIKit.CYAN
+	_op_body.add_child(UIKit.label(def.title.to_upper(), "display", 46, Color(0.88, 0.86, 0.8) if outbreak else UIKit.INK))
+	_op_body.add_child(UIKit.label(def.card_note if def.card_note != "" else MISSION_NOTES.get(def.id, ""), "mono", 13, accent))
+	_op_body.add_child(UIKit.rule(0.0, 72.0))
+	_op_body.add_child(UIKit.spacer(2))
+	_op_body.add_child(UIKit.label("SITUATION", "mono", 13, UIKit.MUTED))
+	_op_body.add_child(UIKit.label(def.card_summary if def.card_summary != "" else Briefing.SITREP, "body", 17, UIKit.BODY, true))
+	_op_body.add_child(UIKit.spacer(2))
+	_op_body.add_child(UIKit.label("PRIMARY OBJECTIVE", "mono", 13, UIKit.MUTED))
+	_op_body.add_child(UIKit.label(def.card_objective if def.card_objective != "" else Briefing.PRIMARY, "title", 18, UIKit.INK, true))
+	_op_body.add_child(UIKit.spacer(4))
+	_op_body.add_child(UIKit.label("DIFFICULTY", "mono", 13, UIKit.MUTED))
+	_diff_row = HBoxContainer.new()
+	_diff_row.add_theme_constant_override("separation", 8)
+	_op_body.add_child(_diff_row)
+	_diff_text = UIKit.label("", "body", 16, UIKit.BODY, true)
+	_diff_text.custom_minimum_size = Vector2(700, 66)
+	_op_body.add_child(_diff_text)
+	_refresh_difficulty()
+	_op_body.add_child(UIKit.spacer(6))
+	if _ops_begin:
+		_ops_begin.text = def.begin_label if def.begin_label != "" else "BEGIN BRIEFING"
 
 
 ## The difficulty buttons of the operations panel, and what the chosen level
-## changes. The choice is a setting: it is kept for the next start.
+## changes. Each operation has its own levels; the choice is a setting kept
+## for the next start.
 func _refresh_difficulty() -> void:
 	for c in _diff_row.get_children():
 		_diff_row.remove_child(c)
 		c.queue_free()
-	for i in Difficulty.LEVELS.size():
+	var outbreak: bool = _defs.has(_mission) and (_defs[_mission] as MissionDef).mode == "outbreak"
+	var levels: Array = Difficulty.OUTBREAK_LEVELS if outbreak else Difficulty.LEVELS
+	var chosen: int = clampi(Settings.outbreak_difficulty if outbreak else Settings.difficulty, 0, levels.size() - 1)
+	for i in levels.size():
 		var lvl: int = i
-		var b := UIKit.button(Difficulty.LEVELS[i].name, func():
-			Settings.difficulty = lvl
+		var b := UIKit.button(levels[i].name, func():
+			if outbreak:
+				Settings.outbreak_difficulty = lvl
+			else:
+				Settings.difficulty = lvl
 			Settings.mark()
-			_refresh_difficulty(), Settings.difficulty == i, 17)
+			_refresh_difficulty(), chosen == i, 17)
 		b.custom_minimum_size = Vector2(150, 42)
 		_diff_row.add_child(b)
-	_diff_text.text = Difficulty.LEVELS[clampi(Settings.difficulty, 0, 2)].summary
+	_diff_text.text = levels[chosen].summary
 
 
 func _build_confirm() -> void:

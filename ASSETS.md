@@ -42,3 +42,17 @@ python -I tools/synth_audio.py assets/audio
 | 80 sound effects (71 from CC0 recordings on OpenGameArt; licence checked per asset page) | See `docs/SOURCES_AUDIO.md`; processing by `tools/m2/audio_build.py`, synthesis by `tools/m2/synth_audio_v2.py` | CC0 / first-party | `assets/audio/` |
 
 Note: the Poly Haven "korean_fire_extinguisher_01" was downloaded but is not placed (it carries a Hangul label).
+
+## SILENT OUTBREAK additions (2026-12-17)
+
+No external download was used: the infected, their animation, the knife,
+the pistol suppressor, pickups and dressing are generated in code at run
+time, and the sounds are synthesized or layered from CC0 recordings already
+in the project. All code and generated assets were written with AI
+assistance (Claude Code), see `docs/OWNER_DECISIONS.md`, item 4.
+
+| Asset | Source | License | Location |
+| --- | --- | --- | --- |
+| The infected: skinned humanoid mesh in workwear (coveralls, hi-vis with retroreflective tape, lab coat, hard hats, ear defenders, welding visor), procedural textures, procedural animation | Original, procedural GDScript | First-party | `scripts/outbreak/infected_body.gd` |
+| Knife, pistol suppressor, thrown bottle, kit bag, lift key, bandages, notes, brass, barricade (reuses the project's crate mesh), blood and drag-mark decal textures, flashlight beam pattern | Original, procedural GDScript | First-party | `scripts/outbreak/`, `scripts/player/weapon.gd`, `scenes/levels/silent_outbreak/silent_outbreak_overlay.gd` |
+| 101 sounds `assets/audio/so_*.wav` (infected voices, foley, knife, suppressor, ambience beds) | Synthesized, partly layered with CC0 OpenGameArt recordings from the project's existing sources | First-party / CC0 | per-file record in `docs/SOURCES_AUDIO_OUTBREAK.md`; rebuild `python -I tools/outbreak/audio_outbreak.py` |

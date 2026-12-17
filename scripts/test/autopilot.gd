@@ -6,6 +6,7 @@ extends Node
 ##   --rv_fingerprint / --rv_golden [--perturb=<kind>]  (see m52_tests.gd)
 ##   --rv_stability / --rv_slowframes / --rv_mouse / --rv_legal / --rv_selftest=<pass|fail|env|incomplete|skip>  (see m51_tests.gd)
 ##   --rv_cpfidelity / --rv_telemetry  (see m60_tests.gd)
+##   --so_acoustics / --so_route  SILENT OUTBREAK (see outbreak_tests.gd)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
 ##
@@ -125,6 +126,21 @@ func run(m: Node) -> void:
 		if Game.get_meta("rv_reload_pending", false):
 			Game.set_meta("rv_reload_pending", false)
 			return   # scene is reloading; the next phase continues in the new autopilot
+	elif "--so_acoustics" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).acoustics()
+	elif "--so_look" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).look()
+	elif "--so_tour" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).tour()
+	elif "--so_perf" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).perf()
+	elif "--so_checkpoint" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).checkpoint()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return
+	elif "--so_route" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).route()
 	elif "--rv_telemetry" in args:
 		await load("res://scripts/test/m60_tests.gd").new(self).telemetry()
 	elif "--rv_traffic" in args:

@@ -63,6 +63,18 @@ var deployed_shield: Node3D = null
 var arms: Node3D   # FPArmsSkinned (M3) or FPArms (M2 fallback)
 
 var input_enabled := true
+## What the mission gives the player (MissionDef.kit); set before the player
+## enters the tree. Empty = the operator's kit: carbine and sidearm.
+var kit := {}
+## A mode's own equipment (SILENT OUTBREAK: knife, flashlight, listen, throw,
+## heal), a child node that sees the input first (handle_input) and keeps its
+## part of a checkpoint (save_state / load_state).
+var tools: Node = null
+## The weapon is put away or busy (the knife is drawn, a takedown, a grab):
+## it neither fires nor shows.
+var weapon_blocked := false
+## Movement is held (a takedown, a grab); the view still turns.
+var move_locked := false
 ## Draw the view between physics ticks (see _process). Off shows it as the
 ## last tick left it; kept as a switch so the difference can be measured.
 var smooth_view := true
@@ -181,11 +193,18 @@ func _ready() -> void:
 	_vm_light.light_cull_mask = 1 << 1
 	camera.add_child(_vm_light)
 	_vm_light.position = Vector3(0.22, 0.3, 0.35)
-	for wid in ["rifle", "pistol"]:
+	if kit.has("loadout"):
+		loadout = (kit.loadout as Dictionary).duplicate()
+	var overrides: Dictionary = kit.get("overrides", {})
+	for wid in kit.get("weapons", ["rifle", "pistol"]):
 		var w := Weapon.new()
 		weapon_holder.add_child(w)
-		w.setup(wid, self, loadout)
+		w.setup(wid, self, loadout, overrides.get(wid, {}))
 		w.visible = false
+		var start: Array = kit.get("ammo", {}).get(wid, [])
+		if start.size() == 2:
+			w.ammo = clampi(int(start[0]), 0, int(w.stats.mag))
+			w.reserve = maxi(0, int(start[1]))
 		weapons.append(w)
 	weapons[0].visible = true
 	# M3 skinned arms when available, else the M2 rigid arms.
@@ -206,6 +225,12 @@ func _ready() -> void:
 	Game.player = self
 	_pos_prev = global_position
 	_pos_cur = global_position
+	# A mode's own equipment (MissionDef.kit "tools": a script path).
+	var tools_path: String = kit.get("tools", "")
+	if tools_path != "" and ResourceLoader.exists(tools_path):
+		tools = load(tools_path).new()
+		tools.name = "Tools"
+		add_child(tools)
 
 
 func get_aim_point() -> Vector3:
@@ -280,6 +305,8 @@ func apply_look(rel: Vector2, sens: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not alive or not input_enabled or Game.autotest:
 		return
+	if tools and tools.call("handle_input", event):
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var sens := Settings.sensitivity
 		if _aiming:
@@ -293,7 +320,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("weapon_2"):
 		_request_switch(1)
 	elif event.is_action_pressed("weapon_next") or event.is_action_pressed("weapon_prev"):
-		_request_switch(1 - current)
+		_request_switch((current + 1) % weapons.size())
 	elif event.is_action_pressed("reload"):
 		weapon().start_reload()
 	elif event.is_action_pressed("fire_mode"):
@@ -337,7 +364,7 @@ func _move_vec() -> Vector2:
 
 
 func _request_switch(i: int) -> void:
-	if i == current or _switch_to != -1:
+	if i == current or _switch_to != -1 or i >= weapons.size():
 		return
 	_switch_to = i
 	weapon().set_equipped(false)
@@ -402,8 +429,10 @@ func _physics_process(delta: float) -> void:
 		weapon_changed.emit()
 	# Stance
 	var mv := _move_vec()
+	if move_locked:
+		mv = Vector2.ZERO
 	var was_aiming := _aiming
-	_aiming = _act("aim") and alive
+	_aiming = _act("aim") and alive and not weapon_blocked
 	if _aiming and not was_aiming and ResourceLoader.exists("res://assets/audio/cloth_raise.wav"):
 		Sfx.play_local("cloth_raise", -8.0, 0.08)
 	var want_sprint := _act("sprint") and mv.y < -0.3 and not _aiming and (is_on_floor() or _sprinting)
@@ -526,7 +555,7 @@ func _physics_process(delta: float) -> void:
 	head.rotation.x = _pitch
 	_shake = move_toward(_shake, 0.0, delta * 2.0)
 	# Weapon
-	if _sprinting:
+	if _sprinting or weapon_blocked:
 		w.trigger(false, delta)
 	else:
 		w.trigger(_act("fire"), delta)
@@ -548,9 +577,14 @@ func _physics_process(delta: float) -> void:
 			Game.say("NIGHT VISION BATTERY DEPLETED", 2.0)
 	else:
 		nv_battery = minf(1.0, nv_battery + NV_RECHARGE * delta)
-	# Regen
+	# Regen. With a health segment (MissionDef.kit) natural recovery refills
+	# only the segment the player is in; medical supplies restore the rest.
 	if _time - _last_damage_t > float(Difficulty.cur().regen_delay) and health < 100.0:
-		health = minf(100.0, health + 7.0 * delta)
+		var cap := 100.0
+		var seg: float = float(kit.get("health_segment", 0.0))
+		if seg > 0.0:
+			cap = minf(100.0, ceilf(health / seg - 0.001) * seg)
+		health = minf(cap, health + 7.0 * delta)
 
 
 ## The part of a tick that drives the viewmodel: weapon pose, hands.
@@ -561,7 +595,11 @@ func _present_tick(delta: float, w: Weapon, hs: float) -> void:
 	var busy := _sprinting or not _mantle.is_empty()
 	w.update_view(delta, _aiming and _mantle.is_empty(), busy, hs, _look_delta / maxf(delta * 60.0, 0.001), _crouched, is_on_floor())
 	var ht := w.hand_targets()
-	arms.visible = not ht.is_empty() and w.visible
+	# The weapon put away, a mode's tools may hold the hands (the knife).
+	var tool_hands: bool = weapon_blocked and tools != null and tools.has_method("hand_targets")
+	if tool_hands:
+		ht = tools.call("hand_targets")
+	arms.visible = not ht.is_empty() and (w.visible or tool_hands)
 	if arms.visible:
 		if arms is FPArmsSkinned:
 			(arms as FPArmsSkinned).weapon_ref = w
@@ -785,6 +823,7 @@ func _footstep(land: bool) -> void:
 		on_metal = true
 	var vol := -14.0
 	var radius := 5.0
+	var tier_add := 0.4 if on_metal else 0.0
 	if _sprinting:
 		vol = -8.0
 		radius = 12.0
@@ -798,10 +837,11 @@ func _footstep(land: bool) -> void:
 	if Game.room_at(global_position + Vector3.UP * 0.5) == "crawl" and ResourceLoader.exists("res://assets/audio/crawl_step_0.wav"):
 		step = "crawl_step"   # thin sheet-metal duct
 		vol += 6.0
+		tier_add = 0.6
 	Sfx.play_3d(step, global_position, vol, 0.1, 3.0)
 	if not _crouched and randf() < (0.8 if _sprinting else 0.35):
 		Sfx.play_3d("foley_cloth", global_position + Vector3.UP, vol - 6.0, 0.1, 3.0)
-	Game.emit_noise(global_position, radius, self)
+	Game.emit_noise(global_position, radius, self, "footstep", Game.noise_tier(radius) + tier_add)
 
 
 func _update_interact(delta: float) -> void:
@@ -914,7 +954,10 @@ func save_state() -> Dictionary:
 	for s in get_tree().get_nodes_in_group("deployed_shield"):
 		if not s.is_queued_for_deletion():
 			out_shields += 1
-	return {"health": health, "shields": out_shields, "nv_battery": nv_battery}
+	var out := {"health": health, "shields": out_shields, "nv_battery": nv_battery}
+	if tools:
+		out["tools"] = tools.call("save_state")
+	return out
 
 
 ## A restart returns what was saved, with one allowance: health never below
@@ -926,6 +969,8 @@ func load_state(s: Dictionary) -> void:
 	health = clampf(maxf(float(s.get("health", health)), float(Difficulty.cur().health_floor)), 1.0, 100.0)
 	shields_left = maxi(0, int(s.get("shields", shields_left)))
 	nv_battery = clampf(float(s.get("nv_battery", nv_battery)), 0.0, 1.0)
+	if tools and s.has("tools"):
+		tools.call("load_state", s.tools)
 	_last_damage_t = _time
 
 

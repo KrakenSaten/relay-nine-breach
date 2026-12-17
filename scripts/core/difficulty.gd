@@ -54,13 +54,57 @@ const LEVELS := [
 ]
 
 
+## SILENT OUTBREAK's levels: they change how the infected hear, how long
+## they stay stirred up, how many may attack at once, how much the player
+## finds and how forgiving a grab is; never how much damage an infected takes.
+## The keys the shared player and mission code read (regen_delay,
+## health_floor, ammo_floor) mean the same as above.
+const OUTBREAK_LEVELS := [
+	{
+		"name": "CAUTIOUS",
+		"summary": "The infected hear a little less, calm down sooner and lose interest faster. One attacks at a time, a grab is easier to break, and you find a few more rounds.",
+		"hearing": -0.35,       # how much better they hear (tiers off every listener's threshold); negative = worse
+		"scatter": 1.35,        # multiplier on how far off the heard position is
+		"calm": 1.4,            # multiplier on how fast agitation fades
+		"chain": 0.8,           # multiplier on how loud a moan carries
+		"attackers": 1,         # infected attacking at once
+		"grab_window": 1.4,     # multiplier on the time to break a grab
+		"grab_damage": 0.7,
+		"bonus_rounds": 3,      # rounds added to the response team's kit
+		"health_floor": 60.0, "regen_delay": 5.0, "ammo_floor": 1.0, "cache": 1.0,
+	},
+	{
+		"name": "QUIET",
+		"summary": "As designed. Every noise has a cost, a shot brings the nearest of them, and a mistake can still be survived.",
+		"hearing": 0.0, "scatter": 1.0, "calm": 1.0, "chain": 1.0, "attackers": 2,
+		"grab_window": 1.0, "grab_damage": 1.0, "bonus_rounds": 0,
+		"health_floor": 45.0, "regen_delay": 7.0, "ammo_floor": 1.0, "cache": 1.0,
+	},
+	{
+		"name": "DEAD SILENT",
+		"summary": "They hear more, place sounds more precisely, stay stirred up longer and carry the alarm further. Three may attack at once, grabs are hard to break and rounds are scarcer.",
+		"hearing": 0.3, "scatter": 0.7, "calm": 0.65, "chain": 1.2, "attackers": 3,
+		"grab_window": 0.7, "grab_damage": 1.25, "bonus_rounds": -2,
+		"health_floor": 30.0, "regen_delay": 9.0, "ammo_floor": 0.8, "cache": 1.0,
+	},
+]
+
+
+## The levels of the mode in play (Game.mode).
+static func table() -> Array:
+	return OUTBREAK_LEVELS if Game.mode == "outbreak" else LEVELS
+
+
 ## The level in play.
 static func index() -> int:
-	return OPERATOR if Settings.sandboxed else clampi(Settings.difficulty, 0, LEVELS.size() - 1)
+	if Settings.sandboxed:
+		return 1
+	var chosen: int = Settings.outbreak_difficulty if Game.mode == "outbreak" else Settings.difficulty
+	return clampi(chosen, 0, table().size() - 1)
 
 
 static func cur() -> Dictionary:
-	return LEVELS[index()]
+	return table()[index()]
 
 
 static func level_name() -> String:

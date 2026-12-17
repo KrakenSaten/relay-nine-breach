@@ -235,6 +235,36 @@ kept per graphics driver and when references may be recorded again.
 An exported build is validated only if its `BUILD_INFO.json` ties it to the
 commit being validated.
 
+## Game modes (SILENT OUTBREAK)
+
+Two operations share the platform: **Operation DEADBAND** (tactical
+infiltration against the Teslabots) and **SILENT OUTBREAK** (stealth survival
+horror against the infected; concept: `docs/concepts/SILENT_OUTBREAK.md`).
+A mission says which rules it plays by (`MissionDef.mode`); everything the
+second mode needed was added at named seams, and DEADBAND's definition sets
+none of the new fields, so it runs as before.
+
+| Seam | Where | What it does |
+|---|---|---|
+| Mode | `MissionDef.mode`, `Game.mode` | `"deadband"` (default) or `"outbreak"`; set by GameRoot before the level, player and HUD exist |
+| Tiered sound | `Game.sound`, `Game.emit_noise(pos, radius, source, kind, tier)`, `Game.emit_sound(...)` | every noise also carries a loudness tier (0 silent .. 4 alarming) and a kind. The Teslabots still hear only `Game.noise` (radius); impacts and the infected's voices are `sound`-only |
+| Operation card | `MissionDef.card_*`, `begin_label`, `has_briefing`, `title_card` | the main menu shows one tab per operation; a mission without a briefing starts behind its title card (`scripts/ui/title_card.gd`) |
+| Player kit | `MissionDef.kit`, `Player.kit`, `Weapon.setup(id, player, loadout, overrides)` | which weapons (one is enough), their starting rounds, per-weapon definition overrides (the duty pistol's muzzle slot), a health segment, the mode's tools and HUD (script paths) |
+| Mode tools | `Player.tools`, `weapon_blocked`, `move_locked` | a child of the player that sees input first and keeps its part of a checkpoint; holds the hands when the weapon is put away |
+| Unit archetypes | `MissionSpawn.unit`, `variant`; `MissionRunner._spawn_unit`, `unit_dead` | a roster entry names its unit's script; the runner talks to such a unit through a small contract (see `MissionRunner._spawn_unit`). Teslabots are spawned exactly as before |
+| Mission overlay | `MissionDef.overlay` | a scene added to the level before `build()`: its markers, spawn points, stations and room beds are adopted as the level's own. DEADBAND has none |
+| Difficulty per mode | `Difficulty.table()`, `OUTBREAK_LEVELS`, `Settings.outbreak_difficulty` | `Difficulty.cur()` answers for the mode in play; DEADBAND's table is unchanged |
+| HUD profile | `hud.gd` (`Game.mode` branches), the kit's own HUD | SILENT OUTBREAK hides the operator's gauges and draws its own sparse interface |
+| End screen | `MissionDef.end_texts`, `Menus._end_outbreak` | a debrief from the run's noise statistics |
+
+SILENT OUTBREAK's own code is in `scripts/outbreak/` (acoustics, the
+infected, their body, the kit, pickups, bodies, HUD) and
+`scenes/levels/silent_outbreak/` (the mission, its script, its overlay).
+`OutbreakAcoustics` derives the room graph from the level's doors and room
+volumes at load (plus a short list of passages without a door) and
+propagates each sound through it; the infected learn where a sound entered
+their room, never where the player is.
+
 ## Legacy
 
 `tools/legacy_level/` holds the three builders that created Substation 9-B

@@ -74,6 +74,7 @@ const ATTACHMENTS := {
 	"optic_reflex": {"label": "RD-1 REFLEX", "desc": "Clear dot, slightly slower aim.", "ads_fov": 0.8, "ads_time_mult": 1.0, "spread_ads_mult": 0.8},
 	"optic_prism": {"label": "PX-2 PRISM 2.0x", "desc": "2x magnification. Slow to aim, poor in CQB.", "ads_fov": 0.48, "ads_time_mult": 1.3, "spread_ads_mult": 0.6, "ads_sens": 0.62, "ads_move_mult": 0.85},
 	"flash_hider": {"label": "FLASH HIDER", "desc": "Standard. Loud.", "flash_mult": 1.0},
+	"pistol_suppressor": {"label": "P-12 SUPPRESSOR", "desc": "Quiet, not silent: the round still rings where it lands.", "noise_mult": 0.25, "suppressed": true, "flash_mult": 0.12, "ads_time_mult": 1.05},
 	"suppressor": {"label": "SR-5 SUPPRESSOR", "desc": "Shots alert robots at 1/4 range. -8% damage.", "noise_mult": 0.25, "damage_mult": 0.92, "recoil_v_mult": 0.9, "ads_time_mult": 1.08, "suppressed": true, "flash_mult": 0.15},
 	"none": {"label": "NO GRIP", "desc": "Standard handling."},
 	"grip_vertical": {"label": "VG VERTICAL GRIP", "desc": "-35% horizontal, -10% vertical recoil.", "recoil_h_mult": 0.65, "recoil_v_mult": 0.9, "ads_time_mult": 1.05},

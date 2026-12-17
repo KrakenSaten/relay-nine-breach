@@ -4,6 +4,11 @@ extends Node
 signal objective_changed(text: String, target: Vector3)
 signal mission_state_changed(state: int)
 signal noise(pos: Vector3, radius: float, source: Node)
+## The same events as `noise`, as a loudness tier (0 silent .. 4 alarming)
+## and a kind ("footstep", "gunshot", "impact", "door", "voice" ...).
+## SILENT OUTBREAK's infected hear these through the building; the
+## Teslabots listen to `noise` only, so DEADBAND is unaffected by it.
+signal sound(pos: Vector3, tier: float, kind: String, source: Node)
 signal hack_progress(value: float)
 signal message(text: String, seconds: float)
 signal request_loadout
@@ -23,6 +28,9 @@ var autotest := false
 var emergency := false     # relay countermeasures active (red lighting, alarm)
 var checkpoint := {}       # survives scene reloads; filled by Mission
 var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the game scene's own
+## The rules the running mission plays by (MissionDef.mode): "deadband" or
+## "outbreak". Set by GameRoot before the level, player and HUD exist.
+var mode := "deadband"
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 ## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the
@@ -93,8 +101,25 @@ func elapsed() -> float:
 	return now() - start_time
 
 
-func emit_noise(pos: Vector3, radius: float, source: Node = null) -> void:
+## A noise the world makes. `radius` is what the Teslabots hear (unchanged
+## since M1); `kind` and `tier` describe it for the infected. A tier below
+## zero is derived from the radius (noise_tier).
+func emit_noise(pos: Vector3, radius: float, source: Node = null, kind := "", tier := -1.0) -> void:
 	noise.emit(pos, radius, source)
+	sound.emit(pos, tier if tier >= 0.0 else noise_tier(radius), kind, source)
+
+
+## A sound only the infected hear (it has no Teslabot radius): bullet
+## impacts, thrown objects landing, the infected's own voices.
+func emit_sound(pos: Vector3, tier: float, kind: String, source: Node = null) -> void:
+	sound.emit(pos, tier, kind, source)
+
+
+## The loudness tier of a noise heard at `radius` metres by a Teslabot:
+## crouched step 1.5 m -> 0.5, walk 5 m -> 1.9, sprint 12 m -> 2.9,
+## pistol 32 m -> 4.0.
+static func noise_tier(radius: float) -> float:
+	return clampf(0.5 + 0.8 * (log(maxf(radius, 0.1)) / log(2.0) - 0.585), 0.0, 4.6)
 
 
 func say(text: String, seconds := 3.0) -> void:

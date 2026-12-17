@@ -160,6 +160,22 @@ regression set on the export, from the editor and on the legacy level.
 These are the defaults. Every action except Esc, F3 and F11 can be rebound in
 Settings, Controls, with a second key or mouse button per action.
 
+### SILENT OUTBREAK
+
+The same keys, with this mode's meanings (Operations: SILENT OUTBREAK):
+
+| Action | Key |
+| --- | --- |
+| Knife / pistol | 1 / 2 / mouse wheel |
+| Knife strike (knife in hand) | LMB |
+| Take down from behind, check a body, break a grab with the knife | F |
+| Shove (kick a door when nothing is in front) | V |
+| Flashlight | N |
+| Throw a bottle | G |
+| LISTEN (stand still) | hold T |
+| Fit the suppressor / bandage | hold B |
+| Developer view of the infected (development builds) | F9 |
+
 ## Docs
 
 * [docs/milestones/M6.0_ENGINEERING_FOUNDATION.md](docs/milestones/M6.0_ENGINEERING_FOUNDATION.md): M6.0, CI, release integrity, checkpoint fidelity, telemetry; the audit remediation matrix

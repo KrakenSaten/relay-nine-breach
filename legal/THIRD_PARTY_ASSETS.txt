@@ -55,7 +55,9 @@ SOUND RECORDINGS - OpenGameArt (https://opengameart.org), CC0
 Used as source recordings; edited, layered and mixed for this game.
 
   (defect) motor loop by qubodup  -  https://opengameart.org/content/defect-motor-loop
+  10 Clicks and Switches by StarNinjas  -  https://opengameart.org/content/10-clicks-and-switches
   100 CC0 metal and wood SFX by rubberduck  -  https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+  100 CC0 SFX by rubberduck  -  https://opengameart.org/content/100-cc0-sfx
   100 CC0 SFX #2 by rubberduck  -  https://opengameart.org/content/100-cc0-sfx-2
   30 CC0 SFX loops by rubberduck  -  https://opengameart.org/content/30-cc0-sfx-loops
   50 RPG sound effects by Kenney  -  https://opengameart.org/content/50-rpg-sound-effects

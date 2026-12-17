@@ -305,6 +305,12 @@ func _process(delta: float) -> void:
 	if player == null:
 		return
 	var w := player.weapon()
+	if Game.mode == "outbreak":
+		# SILENT OUTBREAK draws its own sparse interface (OutbreakHud): no
+		# health bar, no equipment line, ammunition only when it matters,
+		# the objective on demand.
+		for c in [weapon_lbl, ammo_lbl, reserve_lbl, mode_lbl, health_bg, health_bar, health_lbl, gear_lbl, obj_lbl, _reload_hint]:
+			(c as CanvasItem).visible = false
 	weapon_lbl.text = w.def.name
 	ammo_lbl.text = str(w.ammo)
 	ammo_lbl.add_theme_color_override("font_color", Color(1, 0.4, 0.3) if w.ammo <= int(w.stats.mag * 0.2) else Color(0.95, 0.95, 0.93))
@@ -377,6 +383,12 @@ func _draw_cross() -> void:
 	var vis := 1.0 - clampf(w.ads * 2.0, 0.0, 1.0)
 	if w._sprint_blend > 0.5:
 		vis = 0.0
+	if Game.mode == "outbreak":
+		# A minimal dot; none while the hands are busy.
+		if vis > 0.01 and not player.weapon_blocked:
+			cross.draw_circle(c, 2.2, Color(0, 0, 0, 0.35 * vis))
+			cross.draw_circle(c, 1.3, Color(0.92, 0.9, 0.85, 0.7 * vis))
+		return
 	if vis > 0.01:
 		# The gap is the cone the next shot falls in. The field of view is
 		# horizontal, so the scale is half the width, not half the height.
@@ -417,6 +429,8 @@ func _draw_cross() -> void:
 
 
 func _draw_marker() -> void:
+	if Game.mode == "outbreak":
+		return
 	if player == null or Game.objective_text == "" or Game.state in [Game.State.COMPLETE, Game.State.FAILED, Game.State.BRIEFING]:
 		return
 	var cam := player.camera

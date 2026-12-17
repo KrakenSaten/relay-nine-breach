@@ -34,7 +34,7 @@ var flags := {}
 var specs := {}
 ## Roster ids present at the start, in roster order.
 var start_set: Array = []
-var bots := {}           # roster id -> Teslabot
+var bots := {}           # roster id -> unit (a Teslabot, or the roster entry's own kind)
 var restoring := false
 var _events: Array = []  # [time_left, Callable, label]
 var _met := {}           # goals of the current stage that have fired
@@ -159,13 +159,16 @@ func _build_roster() -> void:
 		if sp.is_empty():
 			push_error("mission '%s': roster '%s' has no spawn point in the level" % [def.id, r.id])
 			continue
-		specs[r.id] = {"pos": sp.pos, "patrol": sp.patrol, "leash": r.leash, "face": sp.face, "dormant": r.dormant, "hunt": r.hunt}
+		specs[r.id] = {"pos": sp.pos, "patrol": sp.patrol, "leash": r.leash, "face": sp.face, "dormant": r.dormant, "hunt": r.hunt,
+			"unit": r.unit, "variant": r.variant}
 		if r.at_start:
 			start_set.append(r.id)
 
 
-func spawn(id: String, pos_override = null, dormant_override = null) -> Teslabot:
+func spawn(id: String, pos_override = null, dormant_override = null) -> Node3D:
 	var s: Dictionary = specs[id]
+	if s.get("unit") != null:
+		return _spawn_unit(id, s, pos_override, dormant_override)
 	var b := Teslabot.new()
 	var pts: Array[Vector3] = []
 	for p in s.patrol:
@@ -191,6 +194,49 @@ func spawn(id: String, pos_override = null, dormant_override = null) -> Teslabot
 	return b
 
 
+## A unit of another kind than the Teslabot (MissionSpawn.unit). The unit
+## contract, all the runner asks of such a unit:
+##   properties  spawn_id, patrol_points (Array[Vector3]), dormant, hunter,
+##               post, leash (set before it enters the tree)
+##   setup_unit(variant)   before it enters the tree
+##   face(dir)             once it stands at its place
+##   alert_to(pos), is_dormant(), is_dead(), grace(seconds)
+##   save_unit() -> Dictionary, load_unit(state)   checkpoint state
+## It does not join the squad director: the director only snaps places to the
+## navigation mesh for it.
+func _spawn_unit(id: String, s: Dictionary, pos_override, dormant_override) -> Node3D:
+	var b: Node3D = (s.unit as Script).new()
+	var pts: Array[Vector3] = []
+	for p in s.patrol:
+		pts.append(director.snap(p))
+	b.set("spawn_id", id)
+	b.set("patrol_points", pts)
+	b.set("hunter", bool(s.get("hunt", false)))
+	b.set("dormant", s.dormant if dormant_override == null else dormant_override)
+	if s.leash > 0.0:
+		b.set("post", director.snap(s.pos))
+		b.set("leash", s.leash)
+	b.call("setup_unit", s.get("variant", {}))
+	main.add_child(b)
+	var pos: Vector3 = s.pos if pos_override == null else pos_override
+	b.global_position = director.snap(pos) + Vector3(0, 0.05, 0)
+	var face: Vector3 = s.face if s.face != Vector3.ZERO else ((pts[0] - b.global_position) if not pts.is_empty() else Vector3.FORWARD)
+	face.y = 0.0
+	if face.length() > 0.01:
+		b.call("face", face.normalized())
+	bots[id] = b
+	return b
+
+
+## A unit that is gone or down, of any kind.
+static func unit_dead(b: Object) -> bool:
+	if not is_instance_valid(b):
+		return true
+	if b.has_method("is_dead"):
+		return b.call("is_dead")
+	return b.get("state") == Teslabot.S.DEAD
+
+
 func spawn_start() -> void:
 	if restoring:
 		_spawn_from_checkpoint()
@@ -200,10 +246,10 @@ func spawn_start() -> void:
 
 
 ## Send a unit to search around a place.
-func hunt(b: Teslabot, around: Vector3) -> void:
-	if b and is_instance_valid(b) and b.state != Teslabot.S.DEAD:
+func hunt(b: Node3D, around: Vector3) -> void:
+	if b and not unit_dead(b):
 		var off := Vector3(randf_range(-5, 5), 0, randf_range(-5, 5))
-		b.alert_to(director.snap(around + off))
+		b.call("alert_to", director.snap(around + off))
 
 
 ## Send up to `n` idle roaming units (not posted, not dormant) toward `pos`.
@@ -221,7 +267,7 @@ func dispatch(pos: Vector3, n: int) -> int:
 
 
 func alive(id: String) -> bool:
-	return bots.has(id) and is_instance_valid(bots[id]) and bots[id].state != Teslabot.S.DEAD
+	return bots.has(id) and not unit_dead(bots[id])
 
 
 # ------------------------------------------------------------------ flow
@@ -336,7 +382,7 @@ func _run_wave(w: MissionWave) -> void:
 		var b := spawn(id)
 		match w.order:
 			MissionWave.Order.ALERT:
-				b.alert_to(at)
+				b.call("alert_to", at)
 			MissionWave.Order.HUNT:
 				hunt(b, at)
 			MissionWave.Order.HUNT_HUNTERS:
@@ -429,9 +475,12 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		return
 	var bl := []
 	for id in bots:
-		var b: Teslabot = bots[id]
-		if is_instance_valid(b) and b.state != Teslabot.S.DEAD:
-			bl.append({"id": id, "pos": b.global_position, "dormant": b.dormant})
+		var b: Node3D = bots[id]
+		if not unit_dead(b):
+			var e := {"id": id, "pos": b.global_position, "dormant": b.get("dormant")}
+			if b.has_method("save_unit"):
+				e["unit"] = b.call("save_unit")
+			bl.append(e)
 	Game.checkpoint = {"name": cp_name, "stage": stage, "flags": flags.duplicate(true), "respawn": respawn,
 		"loadout": p.loadout.duplicate(), "bots": bl, "stats": Game.stats.duplicate(), "elapsed": Game.elapsed(),
 		"state": Game.state, "pending": false,
@@ -517,7 +566,12 @@ func _spawn_from_checkpoint() -> void:
 		if pos.distance_to(respawn.origin) < 12.0:
 			pos = specs[id].pos   # no unit waiting on top of the respawn point
 		var b := spawn(id, pos, e.dormant)
-		b._sense_t = 3.0       # a moment of grace after the respawn
+		if b is Teslabot:
+			(b as Teslabot)._sense_t = 3.0       # a moment of grace after the respawn
+		else:
+			b.call("grace", 3.0)
+			if e.has("unit"):
+				b.call("load_unit", e.unit)
 		if specs[id].hunt and not e.dormant:
 			hunt(b, respawn.origin)
 
