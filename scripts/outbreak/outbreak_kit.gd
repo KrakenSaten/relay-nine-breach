@@ -69,6 +69,13 @@ func _ready() -> void:
 	if _bus_amb >= 0:
 		_amb_db0 = AudioServer.get_bus_volume_db(_bus_amb)
 	_apply_draw(true)
+	player.weapons[0].fired.connect(_on_fired)
+
+
+## Shots, for the debrief: loud or suppressed.
+func _on_fired() -> void:
+	var key := "so_shots_supp" if bool(player.weapons[0].stats.get("suppressed", false)) else "so_shots_loud"
+	Game.stats[key] = int(Game.stats.get(key, 0)) + 1
 
 
 func _exit_tree() -> void:
@@ -82,7 +89,7 @@ func _build_knife() -> void:
 	_knife = Node3D.new()
 	_knife.name = "Knife"
 	player.weapon_holder.add_child(_knife)
-	var steel := MatLib.flat(Color(0.42, 0.43, 0.44), 0.85, 0.34)
+	var steel := MatLib.flat(Color(0.075, 0.077, 0.08), 0.55, 0.5)   # black-coated blade
 	var dark := MatLib.flat(Color(0.035, 0.036, 0.04), 0.1, 0.72)
 	var edge := MatLib.flat(Color(0.66, 0.67, 0.68), 1.0, 0.16)
 	# Handle: along -Y of the hand (the grip line), blade continuing up (+Y local is the blade).
@@ -288,7 +295,7 @@ func _update_light(delta: float) -> void:
 	_light.global_position = at
 	if _light_dir.length() > 0.01:
 		_light.look_at(at + _light_dir, Vector3.UP if absf(_light_dir.y) < 0.98 else Vector3.FORWARD)
-	var e_target := 7.5 if light_on else 0.0
+	var e_target := 5.5 if light_on else 0.0
 	_light.light_energy = move_toward(_light.light_energy, e_target, delta * 60.0)
 	_light.visible = _light.light_energy > 0.01
 	Infected.set_flashlight(at, _light_dir, light_on)

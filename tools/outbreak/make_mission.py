@@ -37,7 +37,7 @@ ROSTER = [
     ('so_pump_w', False, {'outfit': 'hivis', 'hat': 'hardhat'}),
     ('so_gal_s1', True, {'pose': 'lie', 'outfit': 'coverall', 'hat': 'none'}),
     ('so_gal_s2', True, {'pose': 'lie', 'outfit': 'hivis', 'hat': 'none'}),
-    ('so_tunnel', False, {'outfit': 'tech', 'hat': 'hardhat', 'ear_defenders': True}),
+    ('so_tunnel', False, {'outfit': 'coverall', 'hat': 'hardhat', 'ear_defenders': True, 'tint': 0.9}),
     ('so_batter', False, {'state': 'batter', 'door': 'D2', 'agitation': 0.85, 'outfit': 'coverall', 'hat': 'none'}),
     ('so_cor_w', False, {'outfit': 'hivis', 'hat': 'hardhat_white'}),
     ('so_cor_i', False, {'outfit': 'labcoat', 'hat': 'none'}),
@@ -46,7 +46,7 @@ ROSTER = [
     ('so_dock_s', True, {'pose': 'lie', 'outfit': 'hivis', 'hat': 'hardhat'}),
     ('so_hall_1', True, {'pose': 'sit', 'outfit': 'coverall', 'hat': 'none'}),
     ('so_hall_2', True, {'pose': 'sit', 'outfit': 'hivis', 'hat': 'hardhat'}),
-    ('so_hall_3', True, {'pose': 'sit', 'outfit': 'tech', 'hat': 'none'}),
+    ('so_hall_3', True, {'pose': 'sit', 'outfit': 'labcoat', 'hat': 'none'}),
 ]
 KIT = '''{
 "ammo": {

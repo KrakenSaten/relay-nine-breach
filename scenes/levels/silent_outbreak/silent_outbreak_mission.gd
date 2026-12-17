@@ -148,6 +148,12 @@ func _mark(station_id: String) -> void:
 func on_stage_entered(stage: String) -> void:
 	if stage == "awaken":
 		Game.stats["so_rounds_left"] = 0
+		# Context, once, and no more tutorial than this.
+		runner.queue(6.0, func():
+			Game.say("%s FLASHLIGHT      %s KNIFE   %s PISTOL      HOLD %s LISTEN" % [Settings.prompt("night_vision"), Settings.prompt("weapon_1"), Settings.prompt("weapon_2"), Settings.prompt("loadout")], 6.0), "hint_keys")
+
+
+var _listen_hint := false
 
 
 func refresh_objective(_quiet := false) -> void:
@@ -208,6 +214,9 @@ func process_active(delta: float) -> void:
 		return
 	if runner.stage == "awaken" and Game.room_at(p.global_position + Vector3.UP * 0.5) == "pump":
 		runner.fire("reached_pump")
+	if runner.stage == "awaken" and not _listen_hint and p.global_position.distance_to(Vector3(-5.6, 0.0, -7.0)) < 1.8:
+		_listen_hint = true
+		Game.say("HOLD %s AND STAND STILL TO LISTEN BEFORE YOU OPEN IT" % Settings.prompt("loadout"), 4.0)
 	if p.weapons.size() > 0:
 		Game.stats["so_rounds_left"] = p.weapons[0].ammo + p.weapons[0].reserve
 	# Shots by kind, for the debrief.

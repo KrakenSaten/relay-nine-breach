@@ -27,6 +27,10 @@ extends RefCounted
 ##                   suppressor, a suppressed head shot in the tunnel, a
 ##                   bottle thrown to pull the corridor, the key, the lift,
 ##                   the crawlway, the lift. --so_record keeps the HUD.
+##   --so_checkpoint the last-stand checkpoint: take down the feeder, take the
+##                   kit (checkpoint), die, restart from it: the stage, the
+##                   suppressor and rounds, the bag gone, the feeder still
+##                   dead, the infected calm, no script errors.
 ##   --so_perf       frame times on fixed views with the infected live and the
 ##                   flashlight on, then during the lift finale (every
 ##                   infected awake and converging). Run per preset with
@@ -177,6 +181,12 @@ func acoustics() -> void:
 	req("the Turbine Hall's Sleepers sleep on", sleepers.all(func(u): return u != null and u.state == Infected.S.DORMANT), str(sleepers.map(func(u): return u.describe() if u else "missing")))
 	# A bottle smashing across the room: it goes there, not to the player.
 	await ap._wait(6.0)
+	# Only the feeder now: the shot may have woken the gallery, and a moan
+	# would (rightly) draw it elsewhere.
+	for u in player.get_tree().get_nodes_in_group("infected"):
+		if u != feed:
+			u.queue_free()
+	await ap._wait(0.2)
 	feed.agitation = 0.0
 	feed._enter(Infected.S.IDLE)
 	await ap._wait(0.5)
@@ -556,3 +566,46 @@ func perf() -> void:
 	rows["finale"] = fin
 	L("  PERF %-12s %6.1f fps  %5.2f ms  p99 %5.2f ms  worst %5.2f ms  (%d infected awake)" % ["finale", fin.fps, fin.ms, fin.p99_ms, fin.worst_ms, awake])
 	ap.validation.metric("so_perf", rows)
+
+
+# ================================================================== checkpoint
+func checkpoint() -> void:
+	var st: Dictionary = Game.checkpoint.get("so_cp", {})
+	if st.is_empty():
+		player.bot_input = {"god": true}
+		var feed: Infected = _unit("so_feed")
+		player.global_position = feed.global_position + feed.global_transform.basis.z * 0.9
+		await ap._wait(0.3)
+		kit._begin_takedown(feed)
+		await ap._wait(1.6)
+		req("phase A: the feeder is down", feed.is_dead(), feed.describe())
+		player.global_position = Vector3(-15.6, 4.25, -28.6)
+		await ap._wait(0.3)
+		kit.bottles = 1
+		(main.level.station("so_kitbag") as OutbreakPickup).interact(player)
+		var t := 0.0
+		while Game.checkpoint.get("name", "") != "the last stand" and t < 5.0:
+			await ap._wait(0.1)
+			t += 0.1
+		if not req("phase A: checkpoint 'the last stand' saved", Game.checkpoint.get("name", "") == "the last stand", str(Game.checkpoint.get("name", ""))):
+			return
+		var ammo := [player.weapons[0].ammo, player.weapons[0].reserve]
+		Game.checkpoint["so_cp"] = {"ammo": ammo, "units": Game.checkpoint.bots.size()}
+		L("  saved: ammo %s, %d units alive" % [ammo, Game.checkpoint.bots.size()])
+		player.bot_input = {"god": false}
+		player.take_damage(9999.0, player.global_position + Vector3.FORWARD)
+		await ap._wait(2.0)
+		main.menus._restart_checkpoint()
+		Game.set_meta("rv_reload_pending", true)
+		return
+	L("phase B: restored from the last stand")
+	await ap._wait(1.0)
+	req("restored: stage 'key'", m.stage == "key", m.stage)
+	req("restored: the suppressor found, not fitted; the bottle kept", kit.suppressor_found and not kit.suppressor_fitted and kit.bottles == 1, str(kit.save_state()))
+	req("restored: rounds as saved", [player.weapons[0].ammo, player.weapons[0].reserve] == st.ammo, "%s (saved %s)" % [[player.weapons[0].ammo, player.weapons[0].reserve], st.ammo])
+	req("restored: the kit bag is gone", (main.level.station("so_kitbag") as OutbreakPickup).done)
+	req("restored: the feeder stays dead (not respawned)", not m.bots.has("so_feed") or m.bots["so_feed"] == null or not is_instance_valid(m.bots["so_feed"]) or (m.bots["so_feed"] as Infected).is_dead(), str(m.bots.keys()))
+	var alive := player.get_tree().get_nodes_in_group("infected").filter(func(u): return not (u as Infected).is_dead()).size()
+	req("restored: the living infected as saved", alive == int(st.units), "%d (saved %d)" % [alive, st.units])
+	req("restored: the player is on the gallery", player.global_position.y > 3.5, str(player.global_position))
+	Game.checkpoint.erase("so_cp")

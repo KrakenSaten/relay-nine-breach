@@ -1775,30 +1775,32 @@ func _apply_look_params(v: Dictionary) -> void:
 	var c2 := Color(0.09, 0.11, 0.17)
 	match String(v.outfit):
 		"coverall":
-			var pal := [Color(0.12, 0.15, 0.24), Color(0.23, 0.25, 0.14), Color(0.24, 0.24, 0.235)]
+			var pal := [Color(0.07, 0.09, 0.16), Color(0.13, 0.15, 0.07), Color(0.09, 0.095, 0.1)]
 			c1 = pal[mini(2, int(tint * 3.0))]
 			c2 = c1.darkened(0.25)
 		"hivis":
-			c1 = Color(0.12, 0.15, 0.24) if _rng.randf() < 0.6 else Color(0.22, 0.22, 0.215)
+			c1 = Color(0.07, 0.09, 0.16) if _rng.randf() < 0.6 else Color(0.10, 0.10, 0.10)
 			c2 = Color(1.0, 0.42, 0.04) if tint < 0.5 else Color(0.82, 0.92, 0.14)
 		"labcoat":
 			c1 = Color(0.12, 0.12, 0.13)
-			c2 = Color(0.80, 0.80, 0.77)
+			c2 = Color(0.58, 0.57, 0.53)
 		"tech":
 			c1 = Color(0.13, 0.13, 0.14)
-			var pal2 := [Color(0.10, 0.27, 0.29), Color(0.32, 0.09, 0.10), Color(0.30, 0.31, 0.32)]
+			var pal2 := [Color(0.07, 0.18, 0.2), Color(0.22, 0.07, 0.08), Color(0.17, 0.18, 0.19)]
 			c2 = pal2[mini(2, int(tint * 3.0))]
 	var tone := _rng.randf()
-	var sk := Color(0.55, 0.52, 0.49).lerp(Color(0.34, 0.29, 0.27), tone * 0.85)
+	# Grey, bloodless, a little green-blue: the dead colour of the infected,
+	# dark enough that the flashlight does not turn them into mannequins.
+	var sk := Color(0.36, 0.35, 0.29).lerp(Color(0.24, 0.22, 0.19), tone * 0.85)
 	var grey := (sk.r + sk.g + sk.b) / 3.0
-	sk = sk.lerp(Color(grey * 0.97, grey, grey * 0.98), 0.55)
+	sk = sk.lerp(Color(grey * 0.95, grey * 1.02, grey * 0.88), 0.5)
 	var hairs := [Color(0.07, 0.06, 0.05), Color(0.22, 0.17, 0.12), Color(0.42, 0.41, 0.40), Color(0.15, 0.12, 0.10)]
 	var hc: Color = hairs[_rng.randi() % hairs.size()]
 	_mi.set_instance_shader_parameter("cloth1", c1)
 	_mi.set_instance_shader_parameter("cloth2", c2)
 	_mi.set_instance_shader_parameter("skin", sk)
 	_mi.set_instance_shader_parameter("hair", hc)
-	_mi.set_instance_shader_parameter("look_seed", Vector4(_rng.randf() * 4.0, _rng.randf() * 4.0, _rng.randf_range(0.3, 0.8), _rng.randf_range(0.3, 0.6)))
+	_mi.set_instance_shader_parameter("look_seed", Vector4(_rng.randf() * 4.0, _rng.randf() * 4.0, _rng.randf_range(0.55, 0.95), _rng.randf_range(0.4, 0.7)))
 
 
 func _init_persona(v: Dictionary) -> void:

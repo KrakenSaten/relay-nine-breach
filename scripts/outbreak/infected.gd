@@ -157,6 +157,8 @@ func _ready() -> void:
 	body.make_hitboxes(self)
 	if body.has_signal("strike"):
 		body.strike.connect(_on_strike)
+	if body.has_signal("footstep"):
+		body.footstep.connect(_on_footstep)
 	_voice = _make_player(8.0, 46.0)
 	_near = _make_player(1.6, 9.0)
 	if OutbreakAcoustics.instance:
@@ -599,6 +601,19 @@ func _try_batter() -> bool:
 	_batter_door = best
 	_enter(S.BATTER)
 	return true
+
+
+## Its feet: a dragging, heavy step, heard close (and through the walls
+## less, like everything else). Only near the player.
+func _on_footstep(_side: int, intensity: float) -> void:
+	if _lod > 0 or state == S.DEAD:
+		return
+	var at := global_position + Vector3.UP * 0.05
+	var o := Vector2(0.0, 20500.0)
+	if OutbreakAcoustics.instance:
+		o = OutbreakAcoustics.instance.obstruction(at)
+	var metal := global_position.y > 3.0 or Game.room_at(at + Vector3.UP * 0.5) == "dock"
+	Sfx.play_3d("step_metal" if metal else "step_concrete", at, -20.0 + 9.0 * intensity + o.x, 0.12, 3.0, 0.82)
 
 
 func _on_strike() -> void:

@@ -184,11 +184,11 @@ func _bodies() -> void:
 	# The stair and the gallery: the response team's last stand.
 	_corpse(Vector3(-22.9, 4.2, -26.85), 0.3, {"outfit": "hivis", "hat": "hardhat"}, "lie", 412)
 	_corpse(Vector3(-17.4, 4.2, -28.4), -2.6, {"outfit": "coverall", "hat": "none", "ear_defenders": true}, "lie", 513)
-	_corpse(Vector3(-13.3, 4.2, -28.35), 2.2, {"outfit": "tech", "hat": "none"}, "lie", 614)
+	_corpse(Vector3(-13.3, 4.2, -28.35), 2.2, {"outfit": "coverall", "hat": "none", "tint": 0.4}, "lie", 614)
 	_corpse(Vector3(-9.2, 4.2, -29.3), 0.0, {"outfit": "hivis", "hat": "hardhat_white"}, "sit", 715)
 	_corpse(Vector3(-22.6, 0.0, -17.3), 2.9, {"outfit": "coverall", "hat": "hardhat"}, "lie", 816)
 	# The response-team member who held the gallery, against the wall.
-	_corpse(Vector3(-15.4, 4.2, -29.55), 0.0, {"outfit": "tech", "hat": "none", "tint": 0.15, "responder": true}, "sit", 917)
+	_corpse(Vector3(-15.4, 4.2, -29.55), 0.0, {"outfit": "coverall", "hat": "none", "tint": 0.95, "responder": true}, "sit", 917)
 	# The corridor's technician (the key) and one by the tunnel door.
 	_corpse(Vector3(7.25, 0.0, -2.7), -1.9, {"outfit": "hivis", "hat": "hardhat"}, "lie", 1018)
 	_corpse(Vector3(-4.8, 0.0, -28.3), 1.6, {"outfit": "coverall", "hat": "none"}, "sit", 1119)

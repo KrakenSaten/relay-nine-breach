@@ -173,9 +173,10 @@ id = "so_tunnel"
 at_start = true
 unit = ExtResource("infected")
 variant = {
-"outfit": "tech",
+"outfit": "coverall",
 "hat": "hardhat",
-"ear_defenders": true
+"ear_defenders": true,
+"tint": 0.9
 }
 
 [sub_resource type="Resource" id="un_so_batter"]
@@ -278,7 +279,7 @@ dormant = true
 unit = ExtResource("infected")
 variant = {
 "pose": "sit",
-"outfit": "tech",
+"outfit": "labcoat",
 "hat": "none"
 }
 

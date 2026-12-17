@@ -305,6 +305,14 @@ if ($Set -in 'regression', 'logic') {
         $runs += ,@('checkpoint-fidelity', @('--mission=res://scenes/test/mission_fixture/fixture_checkpoint_mission.tres', '--rv_cpfidelity'), 0, 'PASS')
     }
     $runs += ,@('telemetry', @('--rv_telemetry'), 0, 'PASS')
+    # SILENT OUTBREAK: sound through the building and the infected's
+    # hearing, the objective chain with zero shots, and its checkpoint.
+    if ($Level -eq 'baked') {
+        $so = '--mission=res://scenes/levels/silent_outbreak/silent_outbreak_mission.tres'
+        $runs += ,@('outbreak-acoustics', @($so, '--so_acoustics'), 0, 'PASS')
+        $runs += ,@('outbreak-route', @($so, '--so_route'), 0, 'PASS')
+        $runs += ,@('outbreak-checkpoint', @($so, '--so_checkpoint'), 0, 'PASS')
+    }
 }
 if ($Set -eq 'logic') {
     $runs = @($runs | Where-Object { $_.Count -lt 5 -or $_[4] -eq 'logic' })

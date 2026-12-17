@@ -83,7 +83,7 @@ func _ready() -> void:
 	_show("home")
 	_intro()
 	for a in args:
-		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL], ["--bot_check=", "res://tools/dev/bot_check.gd"]]:
+		for pair in [["--ui_shots=", SHOT_TOOL], ["--play_check=", PLAY_TOOL], ["--bot_check=", "res://tools/dev/bot_check.gd"], ["--so_shots=", "res://tools/dev/so_shots.gd"]]:
 			if a.begins_with(pair[0]) and ResourceLoader.exists(pair[1]):
 				var tool: Node = load(pair[1]).new()
 				get_tree().root.add_child.call_deferred(tool)

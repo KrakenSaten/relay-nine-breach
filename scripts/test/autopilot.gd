@@ -134,6 +134,11 @@ func run(m: Node) -> void:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).tour()
 	elif "--so_perf" in args:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).perf()
+	elif "--so_checkpoint" in args:
+		await load("res://scripts/test/outbreak_tests.gd").new(self).checkpoint()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return
 	elif "--so_route" in args:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).route()
 	elif "--rv_telemetry" in args:

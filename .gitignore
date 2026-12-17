@@ -81,3 +81,4 @@ Desktop.ini
 *.pfx
 
 !captures/.gdignore
+!captures/silent_outbreak/
