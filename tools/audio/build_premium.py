@@ -113,8 +113,14 @@ def loud(x, sr=SR):
     return 10 * math.log10((p[k:] - p[:-k]).max() / k + 1e-12)
 
 
+# Chosen by ear from a generative model since (docs/SOURCES_AUDIO_GENERATED.md): not written over here.
+GENERATED = ("infected_moan_", "infected_attack_", "life_creak_", "air_vent_loop", "pistol_hush_")
+
+
 def save(name, x, level, top=.89, fade=.03, sr=SR):
     """level: the loudest 50 ms (dB); peaks above `top` are rounded off."""
+    if name.startswith(GENERATED):
+        return
     x = np.atleast_2d(np.array(x, float))
     if fade:                                      # a loop keeps every sample where it is
         x = np.stack([band(c, 18, 40000, 2, sr) for c in x])
@@ -376,6 +382,8 @@ class Loop:
         return self
 
     def save(self, name, rms):
+        if name.startswith(GENERATED):
+            return
         y = self.y - self.y.mean(1, keepdims=True)
         y *= 10 ** (rms / 20) / math.sqrt((y ** 2).mean())
         with wave.open(os.path.join(OUT, name + ".wav"), "wb") as w:
