@@ -1,0 +1,1194 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/dress_dock.glb" id="d1"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff991aff_0_00_0_40_ff8c1aff_4_00.tres" id="d2"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_beam.tres" id="d3"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_cabinet.tres" id="d4"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_cable.tres" id="d5"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_copper.tres" id="d6"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_212224ff_0_80_0_45_000000ff_0_00.tres" id="d7"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_grime.tres" id="d8"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_joint.tres" id="d9"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_33ff66ff_0_00_0_40_26ff59ff_3_00.tres" id="d10"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_line.tres" id="d11"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_c7c7c2ff_0_00_0_85_000000ff_0_00.tres" id="d12"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/dress_red.tres" id="d13"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_8c8f91ff_0_85_0_42_000000ff_0_00.tres" id="d14"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_d9a814ff_0_10_0_55_000000ff_0_00.tres" id="d15"]
+[ext_resource type="PackedScene" path="res://scenes/components/wall_lamp.tscn" id="d16"]
+[ext_resource type="Texture2D" path="res://assets/decals/grime_streak_2.png" id="d17"]
+[ext_resource type="Texture2D" path="res://assets/decals/grime_streak_1.png" id="d18"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_corridor.glb" id="d19"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_hall.glb" id="d20"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/duct_steel.tres" id="d21"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_servers.glb" id="d22"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_control.glb" id="d23"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_pump.glb" id="d24"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_tunnel.glb" id="d25"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_switchgear.glb" id="d26"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_core.glb" id="d27"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_office.glb" id="d28"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_antechamber.glb" id="d29"]
+[ext_resource type="PackedScene" path="res://assets/models/dress_passage.glb" id="d30"]
+
+[node name="Dressing" type="Node3D"]
+
+[node name="dock" parent="." instance=ExtResource("d1")]
+
+[node name="dress_amber" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="dock"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="dock"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="dock"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="dock"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="dock"]
+material_override = ExtResource("d7")
+
+[node name="dress_grime" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_line" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d11")
+
+[node name="dress_paper" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="dock"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="dock"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="dock"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_dock_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 2.95, 4.8)
+room = "dock"
+
+[node name="Lamp_dock_2" parent="." instance=ExtResource("d16")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.6, 2.95, 3.6)
+room = "dock"
+
+[node name="Streak_dock_1" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.15, 4.92745, 8.674)
+size = Vector3(1.26, 0.3, 2.05)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.75)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_dock_2" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 1.67534, 4.11918, 0.15)
+size = Vector3(1.76, 0.3, 3.66)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.56)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_dock_3" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 4.53214, 4.36293, 13.85)
+size = Vector3(1.85, 0.3, 3.17)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.85)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="corridor" parent="." instance=ExtResource("d19")]
+
+[node name="dress_cabinet" parent="corridor"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="corridor"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="corridor"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="corridor"]
+material_override = ExtResource("d7")
+
+[node name="dress_grime" parent="corridor"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="corridor"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_paper" parent="corridor"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="corridor"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="corridor"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="corridor"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_corridor_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.6, 2.62, -0.8)
+room = "corridor"
+
+[node name="Streak_corridor_1" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 6.15, 2.69568, -26.5023)
+size = Vector3(1.61, 0.3, 1.71)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.81)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_corridor_2" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 6.15, 2.28945, -15.7544)
+size = Vector3(1.21, 0.3, 2.52)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.64)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_corridor_3" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 6.15, 2.15152, -23.9418)
+size = Vector3(1.18, 0.3, 2.80)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.71)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_corridor_4" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 8.85, 2.54137, -26.7811)
+size = Vector3(1.56, 0.3, 2.02)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.83)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_corridor_5" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 7.81369, 2.63736, -29.85)
+size = Vector3(1.11, 0.3, 1.83)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.82)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="hall" parent="." instance=ExtResource("d20")]
+
+[node name="dress_amber" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="hall"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="hall"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="hall"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="hall"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="hall"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="hall"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_line" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d11")
+
+[node name="dress_paper" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="hall"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="hall"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="hall"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_hall_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.4, 2.95, -25.6)
+room = "hall"
+
+[node name="Lamp_hall_2" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.35, 2.95, -25.6)
+room = "hall"
+
+[node name="Lamp_hall_3" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.8, 2.95, -2.4)
+room = "hall"
+
+[node name="Streak_hall_1" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 30.2335, 7.61019, -25.85)
+size = Vector3(2.02, 0.3, 2.68)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.79)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_2" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 11.6481, 7.90602, -25.85)
+size = Vector3(1.46, 0.3, 2.09)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.78)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_3" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 10.8332, 8.00611, -2.15)
+size = Vector3(2.13, 0.3, 1.89)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.77)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_4" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 30.6866, 7.11352, -25.85)
+size = Vector3(1.54, 0.3, 3.67)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.82)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_5" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 9.15, 7.51616, -3.71351)
+size = Vector3(2.33, 0.3, 2.87)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.59)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_6" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 10.7598, 7.16394, -25.85)
+size = Vector3(1.13, 0.3, 3.57)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.84)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_7" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 20.6186, 7.41451, -25.85)
+size = Vector3(1.95, 0.3, 3.07)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.55)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_hall_8" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 30.1325, 7.27563, -25.85)
+size = Vector3(2.35, 0.3, 3.35)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.83)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="servers" parent="." instance=ExtResource("d22")]
+
+[node name="dress_amber" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_cabinet" parent="servers"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="servers"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="servers"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="servers"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="servers"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_paper" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="servers"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="servers"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="servers"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Streak_servers_1" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 20.85, 2.3107, -36.0684)
+size = Vector3(2.38, 0.3, 2.48)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.62)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_servers_2" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 11.3292, 2.22086, -26.15)
+size = Vector3(2.21, 0.3, 2.66)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.73)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="control" parent="." instance=ExtResource("d23")]
+
+[node name="dress_amber" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_cabinet" parent="control"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="control"]
+material_override = ExtResource("d5")
+
+[node name="dress_dark" parent="control"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="control"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_paper" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="control"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="control"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="control"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Streak_control_1" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 21.15, 2.91024, -37.2315)
+size = Vector3(1.83, 0.3, 3.08)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.73)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="pump" parent="." instance=ExtResource("d24")]
+
+[node name="dress_amber" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="pump"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="pump"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="pump"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="pump"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="pump"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="pump"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_line" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d11")
+
+[node name="dress_paper" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="pump"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="pump"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="pump"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_pump_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.4, 2.95, -5.05)
+room = "pump"
+
+[node name="Lamp_pump_2" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.2, 2.95, -29.6)
+room = "pump"
+
+[node name="Lamp_pump_3" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -11.2, 2.95, -29.6)
+room = "pump"
+
+[node name="Streak_pump_1" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -6.15, 7.31068, -21.9814)
+size = Vector3(1.45, 0.3, 3.28)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.64)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_2" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, -6.97918, 8.01713, -3.15)
+size = Vector3(1.51, 0.3, 1.87)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.77)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_3" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -23.85, 7.4373, -28.5487)
+size = Vector3(1.34, 0.3, 3.03)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.73)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_4" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -17.0631, 7.21075, -29.85)
+size = Vector3(1.64, 0.3, 3.48)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.83)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_5" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -6.15, 7.32393, -25.5222)
+size = Vector3(1.26, 0.3, 3.25)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.70)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_6" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -6.88816, 7.68235, -29.85)
+size = Vector3(1.40, 0.3, 2.54)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.80)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_7" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -23.85, 7.6921, -14.2833)
+size = Vector3(1.16, 0.3, 2.52)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.73)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_pump_8" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -6.15, 2.40918, -4.33569)
+size = Vector3(1.75, 0.3, 2.88)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.57)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="tunnel" parent="." instance=ExtResource("d25")]
+
+[node name="dress_cable" parent="tunnel"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="tunnel"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="tunnel"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="tunnel"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="tunnel"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="tunnel"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_red" parent="tunnel"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="tunnel"]
+material_override = ExtResource("d14")
+
+[node name="Lamp_tunnel_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.2, 2.62, -29.6)
+room = "tunnel"
+
+[node name="Streak_tunnel_1" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 5.33172, 2.31289, -27.15)
+size = Vector3(1.20, 0.3, 1.87)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.55)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_tunnel_2" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.36851, 2.44814, -29.85)
+size = Vector3(2.15, 0.3, 1.60)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.84)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_tunnel_3" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.9616, 2.24466, -29.85)
+size = Vector3(2.24, 0.3, 2.01)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.66)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="switchgear" parent="." instance=ExtResource("d26")]
+
+[node name="dress_amber" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="switchgear"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="switchgear"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="switchgear"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="switchgear"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="switchgear"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="switchgear"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_line" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d11")
+
+[node name="dress_paper" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="switchgear"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="switchgear"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="switchgear"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_switchgear_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 49.6, 2.95, -22)
+room = "switchgear"
+
+[node name="Lamp_switchgear_2" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 42.4, 2.95, -2.4)
+room = "switchgear"
+
+[node name="Lamp_switchgear_3" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 37, 2.95, -29.6)
+room = "switchgear"
+
+[node name="Streak_switchgear_1" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 45.0693, 8.52267, -29.85)
+size = Vector3(1.23, 0.3, 2.85)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.71)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_2" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 49.85, 9.03523, -19.9218)
+size = Vector3(1.92, 0.3, 1.83)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.80)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_3" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 49.85, 8.77944, -28.1627)
+size = Vector3(2.20, 0.3, 2.34)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.81)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_4" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 46.4537, 8.6631, -29.85)
+size = Vector3(1.50, 0.3, 2.57)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.61)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_5" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 41.8907, 8.69044, -29.85)
+size = Vector3(1.85, 0.3, 2.52)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.74)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_6" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 47.1029, 8.4352, -29.85)
+size = Vector3(1.71, 0.3, 3.03)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.57)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_switchgear_7" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 40.5289, 8.57415, -29.85)
+size = Vector3(2.07, 0.3, 2.75)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.66)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="core" parent="." instance=ExtResource("d27")]
+
+[node name="dress_amber" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="core"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="core"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="core"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="core"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="core"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="core"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_line" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d11")
+
+[node name="dress_paper" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="core"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="core"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="core"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Lamp_core_1" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 14.8, 2.95, -61.6)
+room = "core"
+
+[node name="Lamp_core_2" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.2, 2.95, -42.4)
+room = "core"
+
+[node name="Lamp_core_3" parent="." instance=ExtResource("d16")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.8, 2.95, -42.4)
+room = "core"
+
+[node name="Streak_core_1" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 16.1113, 10.9212, -61.85)
+size = Vector3(2.22, 0.3, 2.06)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.56)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_2" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 27.2582, 11.069, -42.15)
+size = Vector3(1.60, 0.3, 1.76)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.79)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_3" type="Decal" parent="."]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 31.85, 10.4613, -60.7236)
+size = Vector3(1.45, 0.3, 2.98)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.65)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_4" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 12.15, 10.5016, -48.4663)
+size = Vector3(1.47, 0.3, 2.90)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.77)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_5" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 12.15, 10.2397, -57.1332)
+size = Vector3(1.25, 0.3, 3.42)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.84)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_6" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 18.4044, 11.1172, -61.85)
+size = Vector3(2.17, 0.3, 1.67)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.63)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_core_7" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 21.5938, 11.0326, -42.15)
+size = Vector3(1.20, 0.3, 1.83)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.76)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="office" parent="." instance=ExtResource("d28")]
+
+[node name="dress_cabinet" parent="office"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="office"]
+material_override = ExtResource("d5")
+
+[node name="dress_dark" parent="office"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="office"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="office"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_paper" parent="office"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="office"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="office"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="office"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Streak_office_1" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -5.85, 2.68521, -11.8446)
+size = Vector3(2.07, 0.3, 1.73)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.81)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Streak_office_2" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -5.85, 2.41206, -4.61448)
+size = Vector3(1.21, 0.3, 2.28)
+texture_albedo = ExtResource("d18")
+modulate = Color(0.85, 0.8, 0.75, 0.61)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="antechamber" parent="." instance=ExtResource("d29")]
+
+[node name="dress_amber" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d2")
+
+[node name="dress_beam" parent="antechamber"]
+material_override = ExtResource("d3")
+
+[node name="dress_cabinet" parent="antechamber"]
+material_override = ExtResource("d4")
+
+[node name="dress_cable" parent="antechamber"]
+material_override = ExtResource("d5")
+
+[node name="dress_copper" parent="antechamber"]
+material_override = ExtResource("d6")
+
+[node name="dress_dark" parent="antechamber"]
+material_override = ExtResource("d7")
+
+[node name="dress_galv" parent="antechamber"]
+material_override = ExtResource("d21")
+
+[node name="dress_grime" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_led" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d10")
+
+[node name="dress_paper" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d12")
+
+[node name="dress_red" parent="antechamber"]
+material_override = ExtResource("d13")
+
+[node name="dress_steel" parent="antechamber"]
+material_override = ExtResource("d14")
+
+[node name="dress_yellow" parent="antechamber"]
+cast_shadow = 0
+material_override = ExtResource("d15")
+
+[node name="Streak_antechamber_1" type="Decal" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 18.7596, 2.85344, -38.15)
+size = Vector3(1.37, 0.3, 2.19)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.80)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="passage" parent="." instance=ExtResource("d30")]
+
+[node name="dress_dark" parent="passage"]
+material_override = ExtResource("d7")
+
+[node name="dress_grime" parent="passage"]
+cast_shadow = 0
+material_override = ExtResource("d8")
+
+[node name="dress_joint" parent="passage"]
+cast_shadow = 0
+material_override = ExtResource("d9")
+
+[node name="dress_steel" parent="passage"]
+material_override = ExtResource("d14")
+
+[node name="Streak_passage_1" type="Decal" parent="."]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 12.15, 2.10479, -0.71651)
+size = Vector3(1.37, 0.3, 1.69)
+texture_albedo = ExtResource("d17")
+modulate = Color(0.85, 0.8, 0.75, 0.75)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_length = 8.0
+cull_mask = 1

@@ -15,6 +15,7 @@ var panel: Control
 var content: VBoxContainer
 var screen := ""
 var player: Player
+var def: MissionDef      # the mission in play: which entries and texts apply
 var briefing: Briefing
 var settings: SettingsScreen
 var ui_test := false   # validation runs that drive the real menus (--ui_flow)
@@ -67,7 +68,9 @@ func _ready() -> void:
 	settings.name = "Settings"
 	add_child(settings)
 	settings.closed.connect(_back)
-	Game.request_loadout.connect(func(): open("loadout"))
+	Game.request_loadout.connect(func():
+		if _can_choose_loadout():
+			open("loadout"))
 	briefing = Briefing.new()
 	briefing.name = "Briefing"
 	add_child(briefing)
@@ -108,7 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("pause") and Game.is_active():
 			open("pause")
 			get_viewport().set_input_as_handled()
-		elif event.is_action_pressed("loadout") and Game.is_active():
+		elif event.is_action_pressed("loadout") and Game.is_active() and _can_choose_loadout():
 			open("loadout")
 			get_viewport().set_input_as_handled()
 		return
@@ -242,14 +245,20 @@ func _pause() -> void:
 	_text(Game.objective_text if Game.objective_text != "" else "-", 18, UIKit.INK)
 	_spacer(18)
 	_entry("RESUME", hide_all)
-	_entry("MISSION BRIEFING", func(): open("briefing_review"))
-	_entry("LOADOUT", func(): open("loadout"))
+	if def == null or def.briefing:
+		_entry("MISSION BRIEFING", func(): open("briefing_review"))
+	if _can_choose_loadout():
+		_entry("LOADOUT", func(): open("loadout"))
 	_entry("SETTINGS", func(): open("settings"))
 	if _has_checkpoint():
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
 	_entry("RESTART MISSION", func(): _ask("restart"))
 	_entry("MAIN MENU", func(): _ask("menu"))
 	_entry("QUIT TO DESKTOP", func(): _ask("quit"))
+
+
+func _can_choose_loadout() -> bool:
+	return def == null or def.loadout_menu
 
 
 func _back() -> void:
@@ -353,6 +362,13 @@ func _restart() -> void:
 	get_tree().reload_current_scene()
 
 
+## Into the mission that follows this one. What the player takes along is in
+## Game.carry, written by the mission that has just ended.
+func _continue() -> void:
+	Game.selected_mission = def.next_mission
+	_restart()
+
+
 func _restart_checkpoint() -> void:
 	Game.checkpoint.pending = true
 	get_tree().paused = false
@@ -365,11 +381,14 @@ func _has_checkpoint() -> bool:
 
 func _end(win: bool) -> void:
 	var s := Game.stats
-	_kicker(("OPERATION DEADBAND" if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
+	var operation := def.operation if def and def.operation != "" else "OPERATION DEADBAND"
+	var win_text := def.win_text if def and def.win_text != "" else "Relay Nine destroyed. Extraction on Freight Lift 2 confirmed."
+	var lose_text := def.lose_text if def and def.lose_text != "" else "The Teslabots hold Substation 9-B."
+	_kicker((operation if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
 	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 76, UIKit.INK if win else UIKit.RED)
 	_rule()
 	_spacer(6)
-	_text("Relay Nine destroyed. Extraction on Freight Lift 2 confirmed." if win else "The Teslabots hold Substation 9-B.", 19, UIKit.INK)
+	_text(win_text if win else lose_text, 19, UIKit.INK)
 	_spacer(10)
 	var acc = 0.0 if s.shots == 0 else float(s.hits) / s.shots * 100.0
 	var grid := GridContainer.new()
@@ -385,6 +404,10 @@ func _end(win: bool) -> void:
 		["OPTIC HITS", str(s.head_hits)],
 		["DAMAGE TAKEN", str(int(s.damage_taken))],
 	]
+	if s.has("takedowns"):
+		# A mission without the robots: what counts there instead.
+		cells[3] = ["SILENT KILLS", str(s.takedowns)]
+		cells[4] = ["HEAD SHOTS", str(s.head_hits)]
 	for c in cells:
 		grid.add_child(UIKit.label(c[0], "mono", 13, UIKit.MUTED))
 	for c in cells:
@@ -392,6 +415,8 @@ func _end(win: bool) -> void:
 	_spacer(18)
 	if not win and _has_checkpoint():
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
+	if win and def and def.next_mission != "" and ResourceLoader.exists(def.next_mission):
+		_entry("CONTINUE - " + (load(def.next_mission) as MissionDef).title.to_upper(), _continue)
 	_entry("RESTART MISSION", _restart)
 	_entry("MAIN MENU", _to_menu)
 	_entry("QUIT TO DESKTOP", func():

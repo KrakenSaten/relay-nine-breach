@@ -66,7 +66,11 @@ func _ready() -> void:
 	Game.director = null
 	Game.state = Game.State.BRIEFING     # nothing is in play while loading
 	Game.set_meta("load_started_ms", Time.get_ticks_msec())
-	env = world_environment.environment
+	# A private copy for this run. The scene's own Environment is a cached
+	# resource that Settings keeps alive across a restart: what the mission
+	# changes in it (the blackout) would still be there in the next run.
+	env = world_environment.environment.duplicate()
+	world_environment.environment = env
 	Settings.register(env, get_viewport())
 	var args := OS.get_cmdline_user_args()
 	var legacy := ResourceLoader.exists(LEGACY_BUILDER)
@@ -183,6 +187,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	mission.director = director
 	player = Player.new()
 	player.name = "Player"
+	player.kit = mission_def.kit.duplicate()
+	player.shields_left = mission_def.shields
+	player.has_torch = mission_def.torch
+	player.variants = mission_def.variants
 	add_child(player)
 	player.global_transform = level.player_start
 	hud = preload("res://scripts/ui/hud.gd").new()
@@ -190,6 +198,7 @@ func _start(lvl: Level, baking: bool) -> void:
 	hud.bind(player)
 	menus = preload("res://scripts/ui/menus.gd").new()
 	add_child(menus)
+	menus.def = mission_def
 	menus.player = player
 	menus.deploy.connect(_on_deploy)
 	player.died.connect(func(): _end_t = 2.5)
@@ -227,7 +236,7 @@ func _start(lvl: Level, baking: bool) -> void:
 	menus.warm(false)
 	for w in player.weapons:
 		w._flash.visible = false
-	player.weapons[1].visible = false
+		w.visible = w == player.weapon()
 	Game.state = Game.State.BRIEFING
 	Game.set_meta("ready_ms", Time.get_ticks_msec())
 	# The test harness ships only in validation builds (excluded from release).
@@ -250,6 +259,19 @@ func _start(lvl: Level, baking: bool) -> void:
 		menus.hide_all()
 		loading.finish()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif not mission_def.briefing:
+		menus.hide_all()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Prologue.due(mission_def) and not Game.autotest:
+			var opening := Prologue.new()
+			add_child(opening)
+			opening.finished.connect(func():
+				player.hold_fire()
+				_on_deploy())
+			opening.play(mission_def)
+		else:
+			_on_deploy()
+		loading.finish()
 	else:
 		menus.open("briefing")
 		loading.finish()

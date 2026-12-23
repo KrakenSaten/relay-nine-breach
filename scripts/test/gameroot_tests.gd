@@ -4,7 +4,9 @@ extends RefCounted
 ##   --rv_gameroot   what the root scene is, that its script knows no facility,
 ##                   and that three restarts in a row leave nothing behind: one
 ##                   ambience loop, the same number of nodes, no orphans, and
-##                   a start-up that does not get slower.
+##                   a start-up that does not get slower; that lighting a
+##                   mission changed is back to the scene's own after a restart;
+##                   and that changing parts loses no ammunition.
 
 const CYCLES := 3
 
@@ -42,7 +44,28 @@ func _snapshot() -> Dictionary:
 		"orphans": int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)),
 		"load_ms": int(Game.get_meta("ready_ms", 0)) - int(Game.get_meta("load_started_ms", 0)),
 		"units": main.director.bots.size(),
+		"ambient": main.env.ambient_light_energy,
+		"fog": main.env.fog_light_color,
 	}
+
+
+## Changing parts must not make rounds disappear, in either direction.
+func _loadout_keeps_ammo() -> void:
+	var p: Player = main.player
+	var w: Weapon = p.weapons[0]
+	var parts: Dictionary = p.loadout.duplicate()
+	var had := [w.ammo, w.reserve]
+	w.ammo = int(w.stats.mag) + 1      # a full magazine and one in the chamber
+	var want := [w.ammo, w.reserve]
+	for mag in ["mag_quick", "mag_ext", "mag_std"]:
+		var l: Dictionary = parts.duplicate()
+		l["mag"] = mag
+		p.set_loadout(l)
+		req("fitting %s keeps the rounds in the weapon" % mag, [w.ammo, w.reserve] == want, "%s (had %s)" % [[w.ammo, w.reserve], want])
+	p.set_loadout(parts)
+	w.ammo = had[0]
+	w.reserve = had[1]
+	w.ammo_changed.emit()
 
 
 func _static_checks() -> void:
@@ -78,12 +101,26 @@ func _static_checks() -> void:
 	req("game_root.gd names no room, door or station (%d room and door names, %d station words checked)" % [names.size(), words.size()], hits.is_empty(), ", ".join(hits))
 
 
+## Every operation the main menu offers is a sound definition with a level.
+func _missions_offered() -> void:
+	var menu := MainMenu.new()      # never enters the tree: only its list is read
+	var offered: Array = menu.missions.duplicate()
+	menu.free()
+	for path in offered:
+		var def: MissionDef = (load(path) as MissionDef) if ResourceLoader.exists(path) else null
+		req("the menu's mission %s loads" % path.get_file(), def != null)
+		if def:
+			req("mission '%s' has no problems and names a level" % def.id, def.problems().is_empty() and ResourceLoader.exists(def.level_scene), ", ".join(def.problems()))
+
+
 func gameroot() -> void:
 	var n: int = Game.get_meta("rv_gr_cycle", 0)
 	var snaps: Array = Game.get_meta("rv_gr_snaps", [])
 	L("GAMEROOT cycle %d of %d" % [n, CYCLES])
 	if n == 0:
 		_static_checks()
+		_loadout_keeps_ammo()
+		_missions_offered()
 	await ap._wait(2.5)     # let what the previous scene queued for deletion go
 	var s := _snapshot()
 	snaps.append(s)
@@ -91,6 +128,9 @@ func gameroot() -> void:
 	L("  %s" % str(s))
 	if n < CYCLES:
 		Game.set_meta("rv_gr_cycle", n + 1)
+		# What a blackout does to the lighting; the next start must not inherit it.
+		main.env.ambient_light_energy = 0.14
+		main.env.fog_light_color = Color(0.05, 0.05, 0.055)
 		L("  restart")
 		main.menus._restart()
 		Game.set_meta("rv_reload_pending", true)
@@ -102,6 +142,7 @@ func gameroot() -> void:
 	var nodes := snaps.map(func(x): return x.nodes)
 	req("the node count is the same after every restart", nodes.slice(1).all(func(x): return x == nodes[1]), str(nodes))
 	req("restarts leave no orphan nodes behind", last.orphans <= first.orphans, str(snaps.map(func(x): return x.orphans)))
+	req("a restart begins with the scene's own lighting, whatever the run before did to it", snaps.all(func(x): return x.ambient == first.ambient and x.fog == first.fog), str(snaps.map(func(x): return [x.ambient, x.fog])))
 	var units := snaps.map(func(x): return x.units)
 	req("the same units are present after every start", units.all(func(x): return x == units[0] and x > 0), str(units))
 	var loads := snaps.map(func(x): return x.load_ms)

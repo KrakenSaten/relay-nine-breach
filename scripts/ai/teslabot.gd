@@ -367,11 +367,13 @@ func _voice(snd: String, at: Vector3, db: float, unit := 6.0) -> void:
 	Sfx.play_3d(snd, at, db, 0.03, unit, float(profile.pitch))
 
 
-## Take a job in the squad. Leaving cover gives the cover point back.
+## Take a job in the squad. Leaving cover gives the cover point back, also
+## between "cover" and "overwatch": overwatch holds its point without a phase,
+## and _think_cover does nothing with a point that has none.
 func set_role(r: String) -> void:
 	if r == role:
 		return
-	if role in ["cover", "overwatch"] and not (r in ["cover", "overwatch"]):
+	if role in ["cover", "overwatch"]:
 		_cover = {}
 		_cover_phase = ""
 		if director:
@@ -1183,6 +1185,8 @@ func _try_entry(target: Vector3) -> bool:
 			_entry = {}
 		return false
 	if _entry.is_empty() or _entry.door != plan.door:
+		if not _entry.is_empty():
+			director.entry_done(_entry.door, self)   # leave the stack at the other door
 		_entry = plan
 		_entry.phase = "moving"
 		_go(plan.stack, _run() * 0.9)

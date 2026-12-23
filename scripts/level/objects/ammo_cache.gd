@@ -48,6 +48,8 @@ func wants(p: Node) -> Vector2i:
 	return Vector2i(mini(rifle, maxi(0, int(rw.def.reserve) - rw.reserve)), mini(pistol, maxi(0, int(pw.def.reserve) - pw.reserve)))
 
 func stock_text() -> String:
+	if rifle_max <= 0:
+		return "PISTOL %d" % pistol
 	return "RIFLE %d  |  PISTOL %d" % [rifle, pistol]
 
 func get_prompt(p: Node) -> String:

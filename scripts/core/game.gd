@@ -23,6 +23,10 @@ var autotest := false
 var emergency := false     # relay countermeasures active (red lighting, alarm)
 var checkpoint := {}       # survives scene reloads; filled by Mission
 var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the game scene's own
+## What a mission hands to the one that continues it ("to": that mission's
+## id, and whatever its script wrote). Kept across a restart of the second
+## mission; the main menu clears it.
+var carry := {}
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 ## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the

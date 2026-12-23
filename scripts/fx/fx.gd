@@ -217,6 +217,9 @@ func impact(pos: Vector3, normal: Vector3, kind: String) -> void:
 			_fire(_sparks[_si], pos, normal); _si = (_si + 1) % SPARK_POOL
 			decal(pos, normal, 0.08)
 			Sfx.play_3d("impact_concrete", pos, -4.0)
+		"snow":
+			_fire(_dust[_di], pos + normal * 0.02, normal); _di = (_di + 1) % DUST_POOL
+			Sfx.play_3d("step_snow", pos, -4.0)
 		"metal", "shield":
 			_fire(_sparks[_si], pos, normal); _si = (_si + 1) % SPARK_POOL
 			flash(pos + normal * 0.1, Color(1, 0.6, 0.3), 1.2, 2.0, 0.05)

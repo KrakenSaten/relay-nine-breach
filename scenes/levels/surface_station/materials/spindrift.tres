@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[sub_resource type="Gradient" id="g"]
+colors = PackedColorArray(1, 1, 1, 0.5, 1, 1, 1, 0.2, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.45, 1)
+
+[sub_resource type="GradientTexture2D" id="t"]
+gradient = SubResource("g")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[resource]
+transparency = 1
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.5, 0.6, 0.68, 0.16)
+albedo_texture = SubResource("t")
+roughness = 1.0
+billboard_mode = 3
+billboard_keep_scale = true
+proximity_fade_enabled = true
+proximity_fade_distance = 0.4

@@ -194,9 +194,10 @@ func spawn(id: String, pos_override = null, dormant_override = null) -> Teslabot
 func spawn_start() -> void:
 	if restoring:
 		_spawn_from_checkpoint()
-		return
-	for id in start_set:
-		spawn(id)
+	else:
+		for id in start_set:
+			spawn(id)
+	logic.on_spawn()
 
 
 ## Send a unit to search around a place.
@@ -427,6 +428,7 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 	var p: Player = Game.player
 	if p == null or not p.alive or not Game.is_active():
 		return
+	logic.on_save()
 	var bl := []
 	for id in bots:
 		var b: Teslabot = bots[id]
@@ -501,7 +503,7 @@ func _restore_ammo(p: Player, saved: Array) -> void:
 		var w = p.weapons[i]
 		var least: int = def.restore_min_ammo[i] if i < def.restore_min_ammo.size() else 0
 		least = int(round(least * float(Difficulty.cur().ammo_floor)))
-		w.ammo = clampi(saved[i][0], 0, w.stats.mag)
+		w.ammo = maxi(0, saved[i][0])   # may exceed the magazine: a chambered round, a smaller magazine fitted since
 		w.reserve = clampi(saved[i][1], 0, int(w.def.reserve))
 		if w.ammo + w.reserve < least:
 			w.reserve = mini(int(w.def.reserve), least - w.ammo)

@@ -316,7 +316,9 @@ func release_cover(bot: Node) -> void:
 ## Cover scoring: protection at body AND head height (crouched), distance,
 ## preferred engagement band, spacing from squadmates, and being outside the
 ## player's current view. Returns the chosen point with the best peek side.
+## A unit holds one cover point at a time: the one it had is given back first.
 func find_cover(bot: Node, threat: Vector3) -> Dictionary:
+	release_cover(bot)
 	var p: Node = Game.player
 	var view_fwd := Vector3.FORWARD
 	if p:
@@ -434,6 +436,8 @@ func plan_entry(bot: Node, target: Vector3) -> Dictionary:
 			_entries[i] = {"stack": [], "start": now()}
 		var e: Dictionary = _entries[i]
 		e.stack = e.stack.filter(func(b): return is_instance_valid(b) and b.state != Teslabot.S.DEAD)
+		if e.stack.is_empty():
+			e.start = now()   # nobody is left of the squad that stacked here: a new wait
 		if not bot in e.stack:
 			e.stack.append(bot)
 		var slot: int = e.stack.find(bot)

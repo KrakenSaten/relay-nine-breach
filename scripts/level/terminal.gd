@@ -28,5 +28,6 @@ func get_prompt(_p: Node) -> String:
 
 func interact(_p: Node) -> void:
 	Sfx.play("ui_click", -6.0)
-	Game.say("\n".join(lines), 7.0)
+	var text := "\n".join(lines)
+	Game.say(text, maxf(7.0, text.length() * 0.045))      # long enough to read
 	_read = true

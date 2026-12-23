@@ -319,13 +319,21 @@ func _process(delta: float) -> void:
 			parts.append(WeaponDefs.ATTACHMENTS[w.loadout[slot]].label)
 		att = "   " + " | ".join(parts)
 	mode_lbl.text = mode + att if w.id == "rifle" else mode
+	var melee: bool = w.def.get("melee", false)
+	if melee:
+		mode_lbl.text = "SILENT FROM BEHIND"
+	elif w.id in ["pistol", "shotgun", "support_gun"] and player.has_torch and not w.is_reloading():
+		# Where a shot decides who comes, say how loud it is.
+		mode_lbl.text = "SUPPRESSED" if w.stats.suppressed else "LOUD"
+	ammo_lbl.visible = not melee
+	reserve_lbl.visible = not melee
 	# Anchored to the bottom right corner: the offsets are distances from it.
 	# (Setting `position` here placed the label left of the screen.)
 	mode_lbl.offset_left = -730 if w.id == "rifle" else -330
 	mode_lbl.offset_right = -30
 	# Empty or nearly empty, and not already reloading: say so near the centre.
 	var hint := ""
-	if player.alive and not w.is_reloading():
+	if player.alive and not w.is_reloading() and not melee:
 		if w.ammo == 0:
 			hint = ("%s  RELOAD" % Settings.prompt("reload")) if w.reserve > 0 else "NO AMMUNITION"
 		elif w.ammo <= int(w.stats.mag * 0.2) and w.reserve > 0:
@@ -339,6 +347,8 @@ func _process(delta: float) -> void:
 	var stance := "CROUCHED" if player.is_crouched() else "STANDING"
 	gear_lbl.text = "%s    SHIELD x%d %s    BREACH %s    NV %d%% %s%s" % [stance, player.shields_left, Settings.prompt("deploy"), Settings.prompt("kick"),
 		int(player.nv_battery * 100.0), Settings.prompt("night_vision"), " ON" if player.nv_on else ""]
+	if player.has_torch:
+		gear_lbl.text = "%s    SHOVE %s    LIGHT %s%s" % [stance, Settings.prompt("kick"), Settings.prompt("night_vision"), " ON" if player.torch_on else ""]
 	nv_rect.visible = player.nv_on
 	if player.nv_on:
 		var nm: ShaderMaterial = nv_rect.material
@@ -377,7 +387,14 @@ func _draw_cross() -> void:
 	var vis := 1.0 - clampf(w.ads * 2.0, 0.0, 1.0)
 	if w._sprint_blend > 0.5:
 		vis = 0.0
-	if vis > 0.01:
+	if w.def.get("melee", false):
+		# A point, and a ring round it when a stab would kill without a sound.
+		if vis > 0.01:
+			cross.draw_circle(c, 2.0, Color(1, 1, 1, 0.8 * vis))
+			if w.get("takedown_ready"):
+				cross.draw_arc(c, 13.0, 0.0, TAU, 32, Color(0, 0, 0, 0.5 * vis), 4.0)
+				cross.draw_arc(c, 13.0, 0.0, TAU, 32, Color(ACCENT, 0.95 * vis), 2.0)
+	elif vis > 0.01:
 		# The gap is the cone the next shot falls in. The field of view is
 		# horizontal, so the scale is half the width, not half the height.
 		var spread: float = w.current_spread()

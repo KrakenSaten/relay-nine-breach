@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/corrugated_iron_02/albedo.jpg" id="1_grhyu"]
 [ext_resource type="Texture2D" path="res://assets/textures/corrugated_iron_02/arm.jpg" id="2_y6gs7"]
 [ext_resource type="Texture2D" path="res://assets/textures/corrugated_iron_02/normal.jpg" id="3_iukbe"]
+[ext_resource type="Texture2D" path="res://assets/textures/grime_macro/albedo.png" id="9_grime"]
 
 [resource]
 albedo_color = Color(0.45, 0.45, 0.46, 1)
@@ -17,9 +18,16 @@ normal_texture = ExtResource("3_iukbe")
 ao_enabled = true
 ao_light_affect = 0.6
 ao_texture = ExtResource("2_y6gs7")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("9_grime")
 uv1_scale = Vector3(0.35, 0.35, 0.35)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true
+uv2_scale = Vector3(0.11, 0.11, 0.11)
+uv2_triplanar = true
+uv2_world_triplanar = true
 texture_filter = 5
 metadata/matlib_key = "ceiling"

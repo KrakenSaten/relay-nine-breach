@@ -24,6 +24,8 @@ const DECEL := 58.0
 const REVERSE_ACCEL := 78.0
 const SPRINT_ACCEL := 30.0
 const AIR_ACCEL := 10.0
+## Out of doors at the surface station: steps are in snow.
+const SNOW_ROOMS := ["roof", "yard"]
 const JUMP_V := 4.6
 const GRAVITY_UP := 15.0
 const GRAVITY_DOWN := 20.0
@@ -42,6 +44,9 @@ const MANTLE_REACH := 0.7
 const RESTORE_MIN_HEALTH := 40.0
 const LEAN_ANGLE := 0.24
 const LEAN_SHIFT := 0.2
+const KNIFE := preload("res://scripts/outbreak/knife.gd")
+const SHOTGUN := preload("res://scripts/outbreak/shotgun.gd")
+const SUPPORT_GUN := preload("res://scripts/outbreak/support_gun.gd")
 
 var health := 100.0
 var alive := true
@@ -53,6 +58,15 @@ var weapons: Array[Weapon] = []
 var current := 0
 var loadout := WeaponDefs.DEFAULT_LOADOUT.duplicate()
 var shields_left := 1
+## The weapons carried, in slot order (MissionDef.kit; set before _ready).
+var kit: Array[String] = ["rifle", "pistol"]
+## Other makes of the weapons carried: weapon id -> WeaponDefs.VARIANTS key
+## (MissionDef.variants; set before _ready).
+var variants := {}
+## A flashlight takes the place of the goggles (MissionDef.torch).
+var has_torch := false
+var torch_on := false
+var _torch: SpotLight3D
 ## Night vision: image intensifier with a battery (drains on, recharges off).
 var nv_on := false
 var nv_battery := 1.0
@@ -181,12 +195,20 @@ func _ready() -> void:
 	_vm_light.light_cull_mask = 1 << 1
 	camera.add_child(_vm_light)
 	_vm_light.position = Vector3(0.22, 0.3, 0.35)
-	for wid in ["rifle", "pistol"]:
-		var w := Weapon.new()
-		weapon_holder.add_child(w)
-		w.setup(wid, self, loadout)
-		w.visible = false
-		weapons.append(w)
+	if has_torch:
+		_torch = SpotLight3D.new()
+		_torch.light_color = Color(1.0, 0.94, 0.82)
+		_torch.light_energy = 5.0
+		_torch.spot_range = 22.0
+		_torch.spot_angle = 24.0
+		_torch.spot_angle_attenuation = 1.4
+		_torch.shadow_enabled = true
+		_torch.light_volumetric_fog_energy = 0.6
+		_torch.visible = false
+		camera.add_child(_torch)
+		_torch.position = Vector3(-0.16, -0.12, -0.1)
+	for wid in kit:
+		_add_weapon(wid)
 	weapons[0].visible = true
 	# M3 skinned arms when available, else the M2 rigid arms.
 	var sk := FPArmsSkinned.new()
@@ -206,6 +228,35 @@ func _ready() -> void:
 	Game.player = self
 	_pos_prev = global_position
 	_pos_cur = global_position
+
+
+func _add_weapon(wid: String) -> Weapon:
+	var w: Weapon
+	if WeaponDefs.WEAPONS[wid].get("melee", false):
+		w = KNIFE.new()
+	elif wid == "shotgun":
+		w = SHOTGUN.new()
+	elif wid == "support_gun":
+		w = SUPPORT_GUN.new()
+	else:
+		w = Weapon.new()
+	weapon_holder.add_child(w)
+	w.setup(wid, self, loadout)
+	w.visible = false
+	weapons.append(w)
+	return w
+
+
+## A weapon found in the field: it gets the next slot. The one already carried
+## is returned if there is one.
+func give(wid: String) -> Weapon:
+	for w in weapons:
+		if w.id == wid:
+			return w
+	var got := _add_weapon(wid)
+	got._equip = 0.0
+	got._equip_target = 0.0
+	return got
 
 
 func get_aim_point() -> Vector3:
@@ -292,8 +343,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		_request_switch(0)
 	elif event.is_action_pressed("weapon_2"):
 		_request_switch(1)
-	elif event.is_action_pressed("weapon_next") or event.is_action_pressed("weapon_prev"):
-		_request_switch(1 - current)
+	elif event.is_action_pressed("weapon_3"):
+		_request_switch(2)
+	elif event.is_action_pressed("weapon_4"):
+		_request_switch(3)
+	elif event.is_action_pressed("weapon_next"):
+		_request_switch((current + 1) % weapons.size())
+	elif event.is_action_pressed("weapon_prev"):
+		_request_switch((current + weapons.size() - 1) % weapons.size())
 	elif event.is_action_pressed("reload"):
 		weapon().start_reload()
 	elif event.is_action_pressed("fire_mode"):
@@ -337,11 +394,11 @@ func _move_vec() -> Vector2:
 
 
 func _request_switch(i: int) -> void:
-	if i == current or _switch_to != -1:
+	if i == current or _switch_to != -1 or i >= weapons.size():
 		return
 	_switch_to = i
 	weapon().set_equipped(false)
-	Sfx.play_local("weapon_holster" if ResourceLoader.exists("res://assets/audio/weapon_holster.wav") else "weapon_switch", -4.0)
+	Sfx.play_local(weapon().def.get("holster_sound", "weapon_holster"), -4.0)
 
 
 func _toggle_crouch() -> void:
@@ -397,8 +454,7 @@ func _physics_process(delta: float) -> void:
 		w.visible = true
 		w._equip = 0.0
 		w.set_equipped(true)
-		if ResourceLoader.exists("res://assets/audio/weapon_draw.wav"):
-			Sfx.play_local("weapon_draw", -3.0)
+		Sfx.play_local(w.def.get("draw_sound", "weapon_draw"), -3.0)
 		weapon_changed.emit()
 	# Stance
 	var mv := _move_vec()
@@ -798,6 +854,8 @@ func _footstep(land: bool) -> void:
 	if Game.room_at(global_position + Vector3.UP * 0.5) == "crawl" and ResourceLoader.exists("res://assets/audio/crawl_step_0.wav"):
 		step = "crawl_step"   # thin sheet-metal duct
 		vol += 6.0
+	elif Game.room_at(global_position + Vector3.UP * 0.5) in SNOW_ROOMS:
+		step = "step_snow"
 	Sfx.play_3d(step, global_position, vol, 0.1, 3.0)
 	if not _crouched and randf() < (0.8 if _sprinting else 0.35):
 		Sfx.play_3d("foley_cloth", global_position + Vector3.UP, vol - 6.0, 0.1, 3.0)
@@ -852,6 +910,21 @@ var _land_dip_s := 0.0
 
 
 func _kick() -> void:
+	# The infected within a boot's reach (no other mission has any).
+	var fwd := -camera.global_transform.basis.z
+	fwd.y = 0.0
+	fwd = fwd.normalized()
+	for b in get_tree().get_nodes_in_group("infected"):
+		var off: Vector3 = b.global_position - global_position
+		if absf(off.y) > 1.2:
+			continue
+		off.y = 0.0
+		if off.length() < 1.7 and off.normalized().dot(fwd) > 0.6 and _boot_reaches(b) and b.shove(fwd):
+			Sfx.play_3d("impact_metal", b.global_position + Vector3.UP, -10.0, 0.1, 4.0, 0.6)
+			Game.emit_noise(global_position, 6.0, self)
+			_shake = minf(_shake + 0.35, 1.0)
+			_land_v -= 0.8
+			return
 	var q := PhysicsRayQueryParameters3D.create(camera.global_position, camera.global_position - camera.global_transform.basis.z * 2.0, 1)
 	q.exclude = [get_rid()]
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
@@ -867,6 +940,13 @@ func _kick() -> void:
 			_land_v -= 1.3
 			return
 	Sfx.play("weapon_switch", -10.0)
+
+
+## Nothing between the boot and `b`: a closed door is kicked, not whoever is behind it.
+func _boot_reaches(b: Node3D) -> bool:
+	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 0.9, b.global_position + Vector3.UP * 0.9, 1)
+	q.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(q).is_empty()
 
 
 func _deploy_shield() -> void:
@@ -893,6 +973,11 @@ func _deploy_shield() -> void:
 
 
 func toggle_nv() -> void:
+	if has_torch:
+		torch_on = not torch_on
+		_torch.visible = torch_on
+		Sfx.play_local("ui_click", -10.0)
+		return
 	if not nv_on and nv_battery < 0.08:
 		Game.say("NIGHT VISION RECHARGING", 1.5)
 		return
@@ -948,6 +1033,8 @@ func take_damage(amount: float, from_pos: Vector3) -> void:
 	if health <= 0.0:
 		health = 0.0
 		alive = false
+		if _torch:
+			_torch.visible = false
 		weapon().visible = false
 		died.emit()
 		Game.set_state(Game.State.FAILED)

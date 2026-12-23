@@ -191,6 +191,9 @@ func breach(p: Node3D) -> void:
 			b.explosion_damage(45.0, global_position)
 			b._stagger(1.4)
 			Sfx.play_3d("impact_metal", b.global_position + Vector3.UP, 2.0)
+	for b in get_tree().get_nodes_in_group("infected"):
+		if b.global_position.distance_to(swing_center) < 1.5 and b.shove(global_transform.basis.z * -side, 1.6):
+			Sfx.play_3d("impact_metal", b.global_position + Vector3.UP, 2.0)
 
 
 func _physics_process(delta: float) -> void:

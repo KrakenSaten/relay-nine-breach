@@ -10,6 +10,9 @@ var id := ""
 var def: Dictionary
 var stats := {}
 var loadout := {}
+## Attachments found in the field: slot -> id. They stay on whatever the
+## loadout says, also in a slot the weapon's definition does not list.
+var extra := {}
 var ammo := 0
 var reserve := 0
 var auto_mode := true
@@ -48,6 +51,8 @@ var _bob_t := 0.0
 var _flash: Node3D
 var _flash_light: OmniLight3D
 var _flash_t := 0.0
+var _lens: MeshInstance3D          # the glass of a lamp on the weapon, lit with the flashlight
+var _lens_mat: StandardMaterial3D
 var _shells: Array = []
 var _shell_mesh: Mesh
 var _equip := 1.0          # 0 = lowered, 1 = raised
@@ -73,6 +78,8 @@ func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
 	id = weapon_id
 	player = p
 	def = WeaponDefs.WEAPONS[id]
+	if player.variants.has(id):
+		def = def.merged(WeaponDefs.VARIANTS[player.variants[id]], true)
 	auto_mode = def.auto
 	var scene: PackedScene = load(def.model)
 	model = scene.instantiate()
@@ -88,6 +95,15 @@ func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
 	muzzle = model.find_child("sock_muzzle", true, false)
 	eject = model.find_child("sock_eject", true, false)
 	_build_flash()
+	_lens = model.find_child("lamp_lens", true, false) as MeshInstance3D
+	if _lens:
+		_lens_mat = StandardMaterial3D.new()
+		_lens_mat.albedo_color = Color(0.5, 0.54, 0.58)
+		_lens_mat.roughness = 0.08
+		_lens_mat.emission_enabled = true
+		_lens_mat.emission = Color(1.0, 0.95, 0.84)
+		_lens_mat.emission_energy_multiplier = 0.0
+		_lens.material_override = _lens_mat
 	_shell_mesh = CylinderMesh.new()
 	_shell_mesh.top_radius = 0.0032
 	_shell_mesh.bottom_radius = 0.0032
@@ -99,8 +115,19 @@ func setup(weapon_id: String, p: Node, att: Dictionary) -> void:
 	reserve = def.reserve
 
 
+## Fit an attachment found in the field.
+func fit_extra(slot: String, att_id: String) -> void:
+	extra[slot] = att_id
+	apply_loadout(loadout)
+
+
+func _slots() -> Array:
+	return def.slots + extra.keys().filter(func(s): return not (s in def.slots))
+
+
 func apply_loadout(att: Dictionary) -> void:
 	loadout = att.duplicate()
+	loadout.merge(extra, true)
 	_sock_cache.clear()
 	# Remove the attachments fitted before. They leave the tree at once: a node
 	# that is only queued for deletion keeps its name until the end of the
@@ -117,7 +144,7 @@ func apply_loadout(att: Dictionary) -> void:
 		_att_root = (load(ATT_SCENE) as PackedScene).instantiate()
 	mag_node = null
 	var optic_eye: Node3D = null
-	for slot in def.slots:
+	for slot in _slots():
 		var att_id: String = loadout.get(slot, "")
 		var sock: Node3D = model.find_child("sock_" + slot, true, false)
 		if sock == null or not _att_root.has_node(att_id):
@@ -178,7 +205,8 @@ func apply_loadout(att: Dictionary) -> void:
 		_flash.position = Vector3(0, 0, -0.18)
 	elif _flash:
 		_flash.position = Vector3.ZERO
-	ammo = mini(ammo, stats.mag) if ammo > 0 else ammo
+	# The rounds in the weapon stay in it, whatever the new magazine holds: its
+	# size counts from the next reload (_finish_load), as the menu says.
 	ammo_changed.emit()
 
 
@@ -243,7 +271,7 @@ func compute_stats() -> void:
 		"ads_time": def.ads_time, "move_mult": def.move_mult, "noise": def.noise, "ads_fov": 0.86,
 		"ads_sens": 1.0, "ads_move_mult": 1.0, "suppressed": false, "flash_mult": 1.0,
 	}
-	for slot in def.slots:
+	for slot in _slots():
 		var a: Dictionary = WeaponDefs.ATTACHMENTS.get(loadout.get(slot, ""), {})
 		for k in a:
 			if k in ["label", "desc"]:
@@ -392,8 +420,12 @@ func trigger(held: bool, delta: float) -> void:
 			start_reload()
 		_cooldown = 0.25
 		return
+	# A shot falls on a physics tick, up to one tick after it was due. In
+	# sustained fire that delay is taken off the next interval, so the rate is
+	# the stated one and not the next lower whole number of ticks.
+	var late := -_cooldown if _cooldown > -delta else 0.0
 	_shoot()
-	_cooldown = 60.0 / stats.rpm
+	_cooldown = 60.0 / stats.rpm - late
 
 
 ## The cone the next shot falls in, in degrees (full angle): stance, movement
@@ -445,7 +477,11 @@ func _shoot() -> void:
 			Fx.impact(hit.position, hit.normal, surf)
 		if randf() < 0.45:
 			Fx.tracer(muzzle_pos + dir * 0.5, hit.position)
-	# Presentation
+	_present_shot(muzzle_pos)
+
+
+## What a shot looks, sounds and feels like, wherever it went.
+func _present_shot(muzzle_pos: Vector3) -> void:
 	var supp: bool = stats.suppressed
 	_shot_audio(supp)
 	Game.emit_noise(player.global_position, stats.noise, player)
@@ -470,7 +506,10 @@ func _shoot() -> void:
 	if randf() < 0.5:
 		Fx.smoke(muzzle_pos, -player.camera.global_transform.basis.z)
 	if ammo == 0:
-		Sfx.play("dry_fire", -14.0)
+		if def.has("empty_sound"):
+			Sfx.play_local(def.empty_sound, -7.0, 0.02)
+		else:
+			Sfx.play("dry_fire", -14.0)
 	fired.emit()
 	ammo_changed.emit()
 
@@ -618,8 +657,9 @@ func update_view(delta: float, aiming: bool, sprinting: bool, move_speed: float,
 	rot.x += _clip_pull * 3.0
 	position = pos
 	rotation = rot
+	if _lens_mat:
+		_lens_mat.emission_energy_multiplier = 7.0 if player.torch_on else 0.0
 	_animate_parts(delta)
-	_update_shells(delta)
 
 
 var _sprint_blend := 0.0
@@ -682,6 +722,12 @@ func _reload_step() -> void:
 		mag_node.transform = mag_rest.translated_local(drop)
 
 
+## Casings fly on when the weapon is put away or the operator is down, so they
+## do not depend on update_view, which only the weapon in hand gets.
+func _physics_process(delta: float) -> void:
+	_update_shells(delta)
+
+
 func _update_shells(delta: float) -> void:
 	for i in range(_shells.size() - 1, -1, -1):
 		var s: Dictionary = _shells[i]
@@ -692,7 +738,7 @@ func _update_shells(delta: float) -> void:
 		n.rotation += s.spin * delta
 		if not s.tink and s.t > 0.45:
 			s.tink = true
-			Sfx.play_3d("shell_tink", n.global_position, -10.0, 0.2)
+			Sfx.play_3d(def.get("shell_sound", "shell_tink"), n.global_position, -10.0, 0.2)
 		if s.t > 0.8:
 			n.queue_free()
 			_shells.remove_at(i)
@@ -870,7 +916,9 @@ func _rl_event(key: String, at: float, snd: String, fallback: String, vol: float
 ## Room size class -> authored room response (shot_room_<class>).
 const ROOM_CLASS := {"office": "small", "tunnel": "small", "antechamber": "small", "passage": "small", "crawl": "duct",
 	"corridor": "medium", "servers": "medium", "control": "medium",
-	"hall": "large", "dock": "large", "pump": "large", "switchgear": "large", "core": "huge"}
+	"hall": "large", "dock": "large", "pump": "large", "switchgear": "large", "core": "huge",
+	"link": "small", "stair": "small", "radio": "medium", "arrival": "large", "gallery": "large",
+	"mess": "medium", "bunk": "small", "roof": "huge", "yard": "huge"}
 ## Layer levels (dB). Close layers are mastered to -1 dBFS peak.
 const LV_CLOSE := -3.0
 const LV_SUPP := -3.0
@@ -880,6 +928,8 @@ const LV_MECH_SUPP := -7.0
 const LV_MECH_PISTOL := -10.0
 const LV_ROOM := -1.0
 const LV_SLAP := -4.0
+const LV_PUNCH := -10.0
+const DUCK_SHOT := 12.0        # how far a shot in the open pushes the background down
 var _last_shot_t := -10.0
 var _burst_n := 0
 
@@ -898,15 +948,33 @@ func _shot_audio(supp: bool) -> void:
 	var room := Game.room_at(player.global_position + Vector3.UP)
 	var cls: String = ROOM_CLASS.get(room, "medium")
 	if rifle:
-		Sfx.weapon_layer("rifle_supp_close" if supp else "rifle_close", LV_SUPP if supp else LV_CLOSE, 0.025)
+		Sfx.weapon_layer(("rifle_hush" if _has_snd("rifle_hush") else "rifle_supp_close") if supp else "rifle_close", LV_SUPP if supp else LV_CLOSE, 0.025)
 		Sfx.weapon_layer("rifle_mech", LV_MECH_SUPP if supp else LV_MECH_OPEN, 0.04)
 	else:
-		Sfx.weapon_layer("pistol_close", LV_PISTOL, 0.025)
+		if supp and _has_snd("pistol_hush"):
+			Sfx.weapon_layer("pistol_hush", LV_PISTOL, 0.025)
+		elif supp and _has_snd("pistol_shot_suppressed"):
+			Sfx.weapon_layer("pistol_shot_suppressed", LV_PISTOL, 0.025)
+		else:
+			Sfx.weapon_layer("pistol_close", LV_PISTOL, 0.025)
 		Sfx.weapon_layer("pistol_mech", LV_MECH_PISTOL, 0.04)
+		var extra_layer: String = def.get("shot_layer_supp" if supp else "shot_layer", "")
+		if extra_layer != "":
+			Sfx.weapon_layer(extra_layer, LV_PISTOL - (6.0 if supp else 1.0), 0.03)
+	if not supp:
+		_blast(LV_PUNCH if rifle else LV_PUNCH - 3.0)
 	# Sustained fire: the room keeps ringing, so each new tail is a little lower.
 	var tail_db := LV_ROOM - minf(6.0, _burst_n * 0.8)
 	Sfx.weapon_layer("shot_room_%s%s" % ["supp_" if supp else "", cls], tail_db, 0.02)
 	_wall_slaps(supp, cls)
+
+
+## What an open shot does besides its bang: a blow to the chest, less with every round of a
+## burst, and for a moment nothing else is heard.
+func _blast(db: float) -> void:
+	if _burst_n < 5:
+		Sfx.weapon_layer("shot_punch", db - _burst_n * 2.0, 0.03)
+	Sfx.duck_ambience(DUCK_SHOT)
 
 
 ## Early reflections from walls within 14 m (left, right, behind, ahead,

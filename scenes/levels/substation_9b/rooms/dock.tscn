@@ -85,6 +85,7 @@
 [ext_resource type="Texture2D" uid="uid://rh44wyxjpfsx" path="res://assets/decals/grime_streak_2.png" id="83_0g878"]
 [ext_resource type="Texture2D" uid="uid://c6fpx1w0gmqky" path="res://assets/decals/stencil_9b.png" id="84_cwhpe"]
 [ext_resource type="PackedScene" uid="uid://cyr5snp2n2cf0" path="res://scenes/components/highbay_light.tscn" id="85_ey8nb"]
+[ext_resource type="Script" path="res://scripts/outbreak/arms_locker.gd" id="lk_script"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dncys"]
 size = Vector3(16, 6.3, 0.29999924)
@@ -286,6 +287,27 @@ size = Vector3(4, 3, 3.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2wbp3"]
 size = Vector3(16, 8, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk0"]
+size = Vector3(1.46, 2.06, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk1"]
+size = Vector3(0.03, 2.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk2"]
+size = Vector3(0.31, 2.06, 0.39)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk3"]
+size = Vector3(1.46, 0.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk4"]
+size = Vector3(1.46, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk5"]
+size = Vector3(1.095, 0.02, 0.27)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk6"]
+size = Vector3(1.095, 0.02, 0.27)
 
 [node name="dock" type="Node3D" unique_id=473932151]
 script = ExtResource("1_aadjq")
@@ -1683,3 +1705,73 @@ room = "dock"
 
 [editable path="Fixtures/HighbayLight16"]
 [editable path="Fixtures/HighbayLight17"]
+
+[node name="ArmsLocker" type="Node3D" parent="Dynamic"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.2, 0, 13.59)
+script = ExtResource("lk_script")
+kind = "heavy"
+swing = 90.0
+metadata/level_refs = ["station/locker"]
+
+[node name="Locker" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 1.03, 13.785)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker"]
+shape = SubResource("BoxShape3D_lk0")
+
+[node name="Locker_2" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.985, 1.03, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_2"]
+shape = SubResource("BoxShape3D_lk1")
+
+[node name="Locker_3" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.695, 1.03, 13.575)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_3"]
+shape = SubResource("BoxShape3D_lk2")
+
+[node name="Locker_4" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 0.05, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_4"]
+shape = SubResource("BoxShape3D_lk3")
+
+[node name="Locker_5" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 2.03, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_5"]
+shape = SubResource("BoxShape3D_lk4")
+
+[node name="Locker_6" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4175, 0.53, 13.61)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_6"]
+shape = SubResource("BoxShape3D_lk5")
+
+[node name="Locker_7" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4175, 0.99, 13.61)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_7"]
+shape = SubResource("BoxShape3D_lk6")
