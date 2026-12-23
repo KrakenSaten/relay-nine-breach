@@ -43,8 +43,74 @@ func _visual_items() -> Array:
 			var aabb: AABB = lv._world_aabb(c)
 			if aabb.size.length() < 0.05:
 				continue
-			items.append([String(c.name), aabb])
+			items.append([String(c.name), aabb, c])
 	return items
+
+
+## An object that spans several rooms (the dressing of the whole level is one node) has a bounding box that holds
+## every door, so it is judged by its triangles instead.
+const WIDE := 20.0
+var _faces := {}   # mesh -> its triangles
+
+
+## The visual items that reach into `box`, given in the space of `xf`. `box` is the part that has to be free.
+func _wide_hits(item: Array, xf: Transform3D, box: AABB) -> Array:
+	var out := []
+	var node: Node3D = item[2]
+	var meshes := node.find_children("*", "MeshInstance3D", true, false)
+	if node is MeshInstance3D:
+		meshes.append(node)
+	var read := 0
+	for mi: MeshInstance3D in meshes:
+		if mi.mesh == null or not mi.is_visible_in_tree():
+			continue
+		if not _faces.has(mi.mesh):
+			_faces[mi.mesh] = mi.mesh.get_faces()
+		var tri: PackedVector3Array = _faces[mi.mesh]
+		read += tri.size()
+		var to_box: Transform3D = xf.affine_inverse() * mi.global_transform
+		if not (to_box * mi.mesh.get_aabb()).intersects(box):
+			continue
+		for i in range(0, tri.size(), 3):
+			var p := PackedVector3Array([to_box * tri[i], to_box * tri[i + 1], to_box * tri[i + 2]])
+			if _reaches(p, box):
+				out.append("%s/%s@%s" % [item[0], mi.name, (xf * p[0]).snapped(Vector3.ONE * 0.05)])
+				break
+	if read == 0:   # nothing to judge by: say so instead of passing
+		out.append("%s: no triangles could be read" % item[0])
+	return out
+
+
+func _reaches(p: PackedVector3Array, box: AABB) -> bool:
+	for a in 3:
+		if minf(p[0][a], minf(p[1][a], p[2][a])) > box.end[a] or maxf(p[0][a], maxf(p[1][a], p[2][a])) < box.position[a]:
+			return false
+	for a in 3:
+		var n := Vector3.ZERO
+		n[a] = 1.0
+		p = Geometry3D.clip_polygon(p, Plane(n, box.end[a]))
+		if p.is_empty():
+			return false
+		p = Geometry3D.clip_polygon(p, Plane(-n, -box.position[a]))
+		if p.is_empty():
+			return false
+	return true
+
+
+## Visual items in the way of an object's bounding box. What only lies on the wall or the floor behind it (joints,
+## lines, dirt) is within 5 cm of the edge of the box and does not count.
+func _in_the_way(items: Array, aabb: AABB, skip := "") -> Array:
+	var out := []
+	for it in items:
+		if skip != "" and String(it[0]).begins_with(skip):
+			continue
+		if (it[1] as AABB).get_longest_axis_size() > WIDE:
+			out.append_array(_wide_hits(it, Transform3D.IDENTITY, aabb.grow(-minf(0.05, aabb.get_shortest_axis_size() * 0.4))))
+			continue
+		var ia: AABB = aabb.intersection(it[1])
+		if ia.size.x * ia.size.y * ia.size.z > 0.004:
+			out.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
+	return out
 
 
 func _phys_hits(xf: Transform3D, size: Vector3, exclude: Array) -> Array:
@@ -89,9 +155,13 @@ func doors() -> void:
 			var local := Transform3D(Basis(), Vector3(0.25 + len * 0.5, 1.05, 0.0))
 			var xf: Transform3D = d.body.global_transform * local
 			var hits := _phys_hits(xf, Vector3(len, 1.9, 0.07), [d.body.get_rid()])
-			var leaf_aabb: AABB = d.body.global_transform * AABB(Vector3(0.25, 0.1, -0.035), Vector3(len, 1.85, 0.07))
+			var leaf := AABB(Vector3(0.25, 0.1, -0.035), Vector3(len, 1.85, 0.07))
+			var leaf_aabb: AABB = d.body.global_transform * leaf
 			var vis := []
 			for it in items:
+				if (it[1] as AABB).get_longest_axis_size() > WIDE:
+					vis.append_array(_wide_hits(it, d.body.global_transform, leaf))
+					continue
 				var ia: AABB = leaf_aabb.intersection(it[1])
 				if ia.size.x * ia.size.y * ia.size.z > 0.003 and not String(it[0]).begins_with("door_frame"):
 					vis.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
@@ -118,11 +188,7 @@ func doors() -> void:
 	for o in objs:
 		var n: Node3D = o[1]
 		var aabb: AABB = lv._world_aabb(n)
-		var vis := []
-		for it in items:
-			var ia: AABB = aabb.intersection(it[1])
-			if ia.size.x * ia.size.y * ia.size.z > 0.004:
-				vis.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
+		var vis := _in_the_way(items, aabb)
 		var hits := []
 		for c in n.get_children():
 			if c is CollisionShape3D:
@@ -136,22 +202,14 @@ func doors() -> void:
 	for i in ex.capacitors.size():
 		var c: M4Objects.CapacitorStack = ex.capacitors[i]
 		var aabb: AABB = lv._world_aabb(c.broken) if c.broken else AABB()
-		var vis := []
-		for it in items:
-			var ia: AABB = aabb.intersection(it[1])
-			if ia.size.x * ia.size.y * ia.size.z > 0.004:
-				vis.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
+		var vis := _in_the_way(items, aabb)
 		L("  OBJ capacitor_%d destroyed variant: visual %s" % [i, vis])
 		audit.append("object capacitor_%d destroyed: visual %s" % [i, vis])
 	# Blast door leaf parked open
 	ex.blast_door.open_now(true)
 	await main.get_tree().physics_frame
 	var bd_aabb: AABB = lv._world_aabb(ex.blast_door.body)
-	var vis2 := []
-	for it in items:
-		var ia: AABB = bd_aabb.intersection(it[1])
-		if ia.size.x * ia.size.y * ia.size.z > 0.004 and not String(it[0]).begins_with("blast_door_frame"):
-			vis2.append("%s@%s" % [it[0], (it[1] as AABB).get_center().snapped(Vector3.ONE * 0.05)])
+	var vis2 := _in_the_way(items, bd_aabb, "blast_door_frame")
 	L("  OBJ blast door parked: aabb %s..%s visual %s" % [bd_aabb.position.snapped(Vector3.ONE * 0.01), bd_aabb.end.snapped(Vector3.ONE * 0.01), vis2])
 	audit.append("object blast_door parked: aabb %s..%s visual %s" % [bd_aabb.position.snapped(Vector3.ONE * 0.01), bd_aabb.end.snapped(Vector3.ONE * 0.01), vis2])
 	audit.append("doors with contacts: %d of %d" % [problems, lv.doors.size() * 2])
