@@ -46,6 +46,8 @@ Forest Labs claims no ownership of outputs; non-commercial use is allowed, comme
 maps with Comfy Tatami (Apache 2.0) on Qwen-Image-Edit-2509 and Marigold V2 (Apache 2.0). The owner's use is a hobby
 project, not for sale (stated 2026-12-23): **read the FLUX licence again before any sale.**
 
+Made the same way on 2026-12-24, under the same terms: the sets listed in `docs/SOURCES_TEXTURES_GENERATED.md`.
+
 ## Open decisions (owner)
 
 Nothing below has been decided or assumed in M5.1, nor in M6.0.
