@@ -499,7 +499,8 @@ def lanes(k, room):
 def core_cables(k, rng):
     """Bundles from the array out to the walls, over the floor."""
     k.F = (np.eye(3), np.zeros(3))
-    for a in (.35, 1.45, 2.6, 3.7, 4.55, 5.7):
+    # the directions pass between the capacitors and the barriers, not through them
+    for a in (.35, 1.45, 2.95, 3.9, 5.0, 5.5):
         for c in range(4):
             pts, w = [], rng.random() * 6
             for t in np.linspace(0, 1, 9):

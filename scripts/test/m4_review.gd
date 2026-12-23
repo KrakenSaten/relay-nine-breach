@@ -64,6 +64,8 @@ func _wide_hits(item: Array, xf: Transform3D, box: AABB) -> Array:
 	for mi: MeshInstance3D in meshes:
 		if mi.mesh == null or not mi.is_visible_in_tree():
 			continue
+		if mi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:
+			continue   # paint, dirt and joints: a coat on the floor or the wall, never in the way
 		if not _faces.has(mi.mesh):
 			_faces[mi.mesh] = mi.mesh.get_faces()
 		var tri: PackedVector3Array = _faces[mi.mesh]
