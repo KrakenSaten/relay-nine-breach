@@ -140,9 +140,32 @@ therefore change who it is; `tools/dev/bot_check.gd` prints the cast.
 ## A mission that is not Substation 9-B
 
 To offer a mission in the main menu, add its definition to the `missions`
-list of `scenes/main_menu.tscn`. The menu passes the chosen path to the game
-scene in `Game.selected_mission`. Today the operations panel shows the first
-entry only, with the DEADBAND briefing's text.
+list (`MainMenu.missions`). The operations panel has one button per entry and
+shows the text of the chosen one; the menu passes its path to the game scene
+in `Game.selected_mission`.
+
+What sets a mission apart from DEADBAND is in its definition. Every default is
+what DEADBAND uses, so its own definition names none of these:
+
+| Field | Meaning |
+|---|---|
+| `kit` | the two weapons carried, by id (`WeaponDefs.WEAPONS`) |
+| `next_mission` | the mission that continues this one: offered on the end screen after a win. The ending mission's script writes what the player takes along into `Game.carry` (`to`: the next mission's id); the next one's script reads it. The main menu clears it |
+| `variants` | another make of a weapon carried: weapon id -> key of `WeaponDefs.VARIANTS`; looks, name and sound, not handling |
+| `shields`, `torch`, `loadout_menu` | shields at the start; a flashlight instead of night vision; whether attachments can be chosen |
+| `briefing` | off: the mission starts without the tactical briefing |
+| `prologue` | without a briefing: the story so far, in cards of a few lines, shown once per start from the menu (`scripts/ui/prologue.gd`); `prologue_image`: a picture beside them |
+| `operation`, `win_text`, `lose_text` | the end screens |
+| `menu_note`, `menu_situation`, `menu_primary`, `difficulty_notes` | the operations panel |
+
+Two hooks of `MissionScript` serve a population the roster does not describe:
+`on_spawn()` (the player and the navigation exist; also after a restart) and
+`on_save()` (put what must be kept into `flags`).
+
+`night_shift_mission.tres` (SILENT OUTBREAK) uses all of it: the same level
+without a robot. Its places are in `night_shift_overlay.tscn`, which its script
+adds at run time, so the level scenes are unchanged. See
+`docs/concepts/SILENT_OUTBREAK.md`.
 
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
@@ -158,4 +181,4 @@ It is in the validation export and not in the release export
 The mission to play is a property of the root scene (`mission_path` on the
 `Game` node of `scenes/game.tscn`); the definition names its level scene, and
 `GameRoot` loads both. `--mission=<path>` is honoured in validation runs
-only. A mission-select screen is not part of the foundation work.
+only.

@@ -411,6 +411,11 @@ saves it:
   `Master <- Effects <- (Weapons, the room reverbs)`, `Ambience`,
   `Interface`. The room beds of a level stay on the bus the level gives them
   and take the ambience volume as a gain (`Level._process`).
+  Direct sound: a sound inside a reverb zone goes to the bus `World` (direct)
+  and to the room's reverb (`Sfx.open_zone`); without the override the engine
+  sends it to the reverb alone (audit finding BR-04). One-shots behind a wall
+  are quieter and dull (`Sfx._behind_wall`), and an open shot lowers the
+  background for about two seconds (`Sfx.duck_ambience`).
 * **Data** (M6.0): the opt-in for local gameplay telemetry
   (`telemetry_enabled`, `[privacy] local_telemetry`; off by default), with
   export and deletion. `Game.telemetry` (`scripts/core/telemetry.gd`) records

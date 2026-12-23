@@ -1,6 +1,49 @@
 # SILENT OUTBREAK: a stealth survival-horror game mode for RELAY NINE: BREACH
 
-> ## CONCEPT ONLY - IMPLEMENTATION NOT AUTHORIZED
+> ## STATUS 2026-12-23: FIRST PLAYABLE VERSION WRITTEN, NOT YET PLAYED
+>
+> The owner asked for this mode to be continued. A first mission, NIGHT SHIFT,
+> now exists in code (`scenes/levels/substation_9b/night_shift_*`,
+> `scripts/outbreak/`). It has been checked statically only: **nobody has run
+> it, and every number in it is a first guess to be tuned in play.**
+>
+> The owner's rules, as built: no robots; a knife and a pistol from the start;
+> a suppressor hidden in the facility; until it is found the knife is the only
+> silent kill; an unsuppressed shot brings all infected in that room **and the
+> rooms next to it** at the player.
+>
+> Where it departs from the study below:
+>
+> | Study | Built |
+> |---|---|
+> | Part of the facility | The whole map of DEADBAND except the relay core |
+> | Suppressor in the adjacent room | One of three places, drawn for each run; the log in the office tells which |
+> | The infected never learn where the player is | A loud noise gives the position away for 14 s (the owner's rule) |
+> | PA system, lures, masking by machinery, several archetypes | Not built |
+> | Flashlight with a battery | Flashlight without one; it makes the player visible from further off |
+>
+> **2026-12-23, second mission: SURFACE (not yet played either).** The
+> owner asked for an upper floor from three concept pictures. Freight Lift 2 now
+> leads to a level of its own, `scenes/levels/surface_station/`: arrival hall, a
+> short link, the radio room, the glazed observation gallery over the frozen sea,
+> the roof with the dish, the mess and the bunk room, and the yard. Power, signal,
+> the frozen dish on the roof, the yard key, then the snowcat, which needs 45 s to
+> warm up. 24 infected; rooms behind a locked door take no part until it opens
+> (`Horde.sealed`). DEADBAND and its level are unchanged. The end screen of NIGHT SHIFT
+> offers to continue there with the ammunition, the suppressor and the health the
+> player has left. In the gallery and out of doors the wind covers part of a quiet noise.
+>
+> **2026-12-23, the story (owner).** The player is Harald, a Norwegian research coordinator and former soldier who
+> always carries a pistol in the field and sometimes a rifle or a shotgun. Relay station 9, with more than thirty
+> researchers on satellite coverage, has not answered for three days, yet the relay forwards as it should and
+> satellite pictures show power and a normal winter. Harald is sent to find out why they do not answer.
+> Proposed by Claude, not yet confirmed: they do not answer because every call woke the infected, so the last who
+> were well took the phones off and pulled the breaker; and somebody opened the main breakers by hand after Harald
+> came down, which is left unexplained. The opening is `MissionDef.prologue`.
+>
+> The rest of this document is the original study of 2026-12-14, unchanged.
+
+> ## ORIGINAL NOTE: CONCEPT ONLY - IMPLEMENTATION NOT AUTHORIZED
 >
 > SILENT OUTBREAK is a **deferred future concept**. This document is a creative, game-design and technical-feasibility study. It authorizes no implementation, sets no date and assigns no milestone number. Nothing in it is approved until the repository owner approves it. Everything marked **[PROPOSED]** is a recommendation, not part of the owner's concept, until the owner accepts it.
 
@@ -16,6 +59,15 @@
 | Prepared by | AI-assisted concept development (Claude Code), commissioned by the repository owner |
 
 ---
+
+> **The arms locker (surface level).** A pump shotgun, shells, 9 mm rounds and a first-aid case stand behind thick
+> glass in the arrival hall, in sight from the start. The keypad is worked key by key; the code changes each run and
+> hangs on the refrigerator in the mess, which opens late in the level, so the locker is for the way out. Three wrong
+> codes set off a buzzer. The shotgun ends a rush at arm's length and is louder than the pistol.
+
+> **The heavy locker (basement, both modes).** An RN-60 machine gun stands in the dock, in sight from the start. The
+> code hangs by breaker A in the switchgear hall, so in Night Shift the gun is for the way out. It is the loudest
+> weapon in the game and slows the player down. It follows the player up to the surface level.
 
 ## How to read this document
 
@@ -1953,3 +2005,13 @@ Derived from the room bounds (`RoomVolume.bounds`) and the door transforms in `s
 | Proving ground | A situation placed straight after a new tool, where that tool is elegant |
 | Sleeper | Any infected in the dormant state |
 | Tier | One of five levels of emitted loudness (§6.2) |
+
+## Look (second pass, not yet seen in the running game)
+
+| Part | How | Where |
+|---|---|---|
+| The infected | One skinned body on 14 bones, sculpted in code and baked to 2K maps; two faces, a jaw that moves, vest / helmet / hair, clothes and skin drawn from the spawn id | `tools/outbreak/sculpt.py`, `build_infected.py`, `infected.gdshader` |
+| Wounds | The last three hits show on the body, in and out, and stay on the skin | `infected.gd` `_mark()`, `infected.gdshader` |
+| Eyes | Throw the flashlight back | `infected_eye.gdshader` |
+| Blood | Spray on the wall behind a hit, drops on the floor, a pool that spreads under the dead; at most 48 fresh decals. Old blood at the infected's posts, the same in every run | `gore.gd`, `tools/outbreak/build_decals.py` |
+| Picture | Colder and darker without mains power, denser air, vignette and grain; some lamps flicker when the power is back. Only in this mission's own Environment copy | `night_shift_mission.gd`, `night_grade.gdshader` |

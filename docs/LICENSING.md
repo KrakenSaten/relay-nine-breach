@@ -33,7 +33,7 @@ documented command shipped with no Godot notice.
 | --- | --- | --- | --- |
 | Poly Haven | 18 models, 22 PBR texture sets | CC0 1.0 | `docs/SOURCES_ENV.md`, `assets/textures/SOURCES.txt` |
 | OpenGameArt | 33 sound packs used as source recordings | CC0 (one dual-licensed OGA-BY 3.0 / CC0 pack, used under CC0) | `docs/SOURCES_AUDIO*.md` |
-| Project-made | Weapons, Teslabot, facility kits, decals, synthesised audio | Project-owned | `tools/`, `docs/SOURCES_ENV_M3.md`, `docs/SOURCES_ENV_M4.md` |
+| Project-made | Weapons, Teslabot, the infected (model, and the maps in `assets/textures/infected_*`), the knife, the P-12N pistol, the HK-12 shotgun, the RN-60 machine gun, the arms lockers with their sounds, and the blood and glass decals (`tools/outbreak/`), the surface station's exterior, furniture, snow, rock and track textures, shaders and sounds (`tools/surface/`), the dressing, dirt and paint textures of Substation 9-B (`tools/substation/`), the second sound pass (`tools/audio/`; what it takes from CC0 recordings is listed in `docs/SOURCES_AUDIO_PREMIUM.md`), facility kits, other decals, synthesised audio | Project-owned | `tools/`, `docs/SOURCES_ENV_M3.md`, `docs/SOURCES_ENV_M4.md` |
 
 `legal/THIRD_PARTY_ASSETS.txt` is generated from those records by
 `tools/build_credits.py`, which stops if any listed asset is not CC0.
