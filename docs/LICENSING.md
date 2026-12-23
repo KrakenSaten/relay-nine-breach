@@ -39,6 +39,13 @@ documented command shipped with no Godot notice.
 `legal/THIRD_PARTY_ASSETS.txt` is generated from those records by
 `tools/build_credits.py`, which stops if any listed asset is not CC0.
 
+`assets/textures/concrete_frost`, `concrete_rime`, `floor_ice`, `steel_frost` and `ceiling_frost` (frosted concrete, steel and
+ice, on the surface station and in the tunnel) were generated for the project
+on 2026-12-23 in ComfyUI on the owner's machine: the picture with FLUX 3 Image Klein (FLUX Kommunity License v1.0: Black
+Forest Labs claims no ownership of outputs; non-commercial use is allowed, commercial use of outputs has conditions), the
+maps with Comfy Tatami (Apache 2.0) on Qwen-Image-Edit-2509 and Marigold V2 (Apache 2.0). The owner's use is a hobby
+project, not for sale (stated 2026-12-23): **read the FLUX licence again before any sale.**
+
 ## Open decisions (owner)
 
 Nothing below has been decided or assumed in M5.1, nor in M6.0.

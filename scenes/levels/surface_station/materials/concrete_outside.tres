@@ -1,11 +1,11 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_008/albedo.jpg" id="1"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_008/arm.jpg" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_008/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_rime/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_rime/arm.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/concrete_rime/normal.jpg" id="3"]
 
 [resource]
-albedo_color = Color(0.62, 0.66, 0.72, 1)
+albedo_color = Color(0.72, 0.76, 0.82, 1)
 albedo_texture = ExtResource("1")
 roughness = 1
 roughness_texture = ExtResource("2")
@@ -15,7 +15,7 @@ normal_texture = ExtResource("3")
 ao_enabled = true
 ao_light_affect = 0.5
 ao_texture = ExtResource("2")
-uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_scale = Vector3(0.17, 0.17, 0.17)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true

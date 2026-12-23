@@ -38,6 +38,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/cardboard_box_01/cardboard_box_01_cardboard_box_01.res" id="36"]
 [ext_resource type="PackedScene" path="res://scenes/components/ammo_cache.tscn" id="37"]
 [ext_resource type="PackedScene" path="res://scenes/components/troffer_light.tscn" id="38"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_frost.tres" id="frost"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/lower_frost.tres" id="x_lower_frost"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(6, 4.4, 10)
@@ -220,7 +222,7 @@ mesh = SubResource("BoxMesh_9")
 
 [node name="Box_wall_2" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.925, 1.5, 0)
-material_override = ExtResource("4")
+material_override = ExtResource("frost")
 mesh = SubResource("BoxMesh_10")
 
 [node name="Box_wall_2_Collider" type="StaticBody3D" parent="Static"]
@@ -233,7 +235,7 @@ shape = SubResource("BoxShape3D_11")
 
 [node name="Box_lower_2" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.925, 0.575, 0)
-material_override = ExtResource("5")
+material_override = ExtResource("x_lower_frost")
 mesh = SubResource("BoxMesh_12")
 
 [node name="Box_trim_2" type="MeshInstance3D" parent="Static"]
@@ -243,7 +245,7 @@ mesh = SubResource("BoxMesh_13")
 
 [node name="Box_wall_3" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 2.55, 0)
-material_override = ExtResource("4")
+material_override = ExtResource("frost")
 mesh = SubResource("BoxMesh_14")
 
 [node name="Box_wall_3_Collider" type="StaticBody3D" parent="Static"]
@@ -256,7 +258,7 @@ shape = SubResource("BoxShape3D_15")
 
 [node name="Box_wall_4" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, 0)
-material_override = ExtResource("4")
+material_override = ExtResource("frost")
 mesh = SubResource("BoxMesh_16")
 
 [node name="Box_wall_4_Collider" type="StaticBody3D" parent="Static"]
@@ -269,7 +271,7 @@ shape = SubResource("BoxShape3D_17")
 
 [node name="Box_lower_3" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.575, 0)
-material_override = ExtResource("5")
+material_override = ExtResource("x_lower_frost")
 mesh = SubResource("BoxMesh_18")
 
 [node name="Box_trim_3" type="MeshInstance3D" parent="Static"]
@@ -279,7 +281,7 @@ mesh = SubResource("BoxMesh_19")
 
 [node name="Box_lower_4" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0.525, 0)
-material_override = ExtResource("5")
+material_override = ExtResource("x_lower_frost")
 mesh = SubResource("BoxMesh_20")
 
 [node name="Box_lower_4_Collider" type="StaticBody3D" parent="Static"]
