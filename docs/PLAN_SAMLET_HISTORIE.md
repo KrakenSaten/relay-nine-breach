@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Ikke godkjent og ikke påbegynt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -97,6 +97,10 @@ Hvert trinn skal kunne prøves for seg. Neste trinn begynner først når eieren 
 | **H. En etasje til** | **[EIER]** Ny etasje mellom stasjonen og kjelleren | Vurderes når A–F er prøvd |
 
 A–E gir hele historien. F bør komme før noen andre enn eieren prøver spillet.
+
+**Trinn A slik det er bygget:** «The Story» ligger øverst i operasjonsvalget. Den har tre kapitler som går rett over i hverandre:
+en ny, kort ankomst uten fiender (gårdsplass, ankomsthall, radiorom, galleri, heis), så Night Shift, så Surface. Robotene er ikke
+med før trinn D.
 
 ## 8. Det som ikke endres
 

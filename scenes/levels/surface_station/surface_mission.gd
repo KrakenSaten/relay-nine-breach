@@ -389,9 +389,12 @@ func _lighting() -> void:
 	var cut: Array = runner._cut_rooms()
 	for r in Game.rooms:
 		Game.set_room_lit(r, not (r in cut) and (power or r in LIT_ON_BATTERY))
-	var e: Environment = runner.main.env
-	if e == null:
-		return
+	if runner.main.env:
+		air(runner.main.env, power)
+
+
+## The fill light and the fog of the surface, with the station lit or dark.
+static func air(e: Environment, power: bool) -> void:
 	e.background_color = Color(0.13, 0.21, 0.24)          # only where the sky sphere is not drawn
 	e.background_mode = Environment.BG_COLOR
 	e.ambient_light_energy = 0.30 if power else 0.20

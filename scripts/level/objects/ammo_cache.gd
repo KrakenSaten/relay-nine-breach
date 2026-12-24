@@ -53,6 +53,8 @@ func stock_text() -> String:
 	return "RIFLE %d  |  PISTOL %d" % [rifle, pistol]
 
 func get_prompt(p: Node) -> String:
+	if not active:
+		return ""
 	if rifle <= 0 and pistol <= 0:
 		return cache_name + " - EMPTY"
 	var w := wants(p)

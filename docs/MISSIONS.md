@@ -172,6 +172,18 @@ The bottles of both SILENT OUTBREAK missions stand at the level's markers
 `scripts/outbreak/bottle_kit.gd`). `--rv_outbreak` plays the start of either
 mission: population, sound, alarm and bottles (`-Only outbreak-*`).
 
+## A story: several missions as one
+
+`scenes/story/story.tres` is a `StoryDef` (`scripts/mission/story_def.gd`): a list
+of chapters, each a mission and, if wanted, opening cards of its own in place of
+the mission's `prologue`. The main menu offers it above the single operations. While
+one is played, `Game.story` holds it and `Game.chapter` the place in it; a chapter
+that is won leads straight into the next one (`GameRoot.next_chapter`), and only the last
+shows the end screen. The missions do not know about it: what the player takes along
+is still `Game.carry`. `--rv_story` walks the chain.
+
+The first chapter, `arrival_mission.tres`, is the surface level without a population.
+
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
 to completion by `--rv_mission_fixture`:

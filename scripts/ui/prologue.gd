@@ -29,7 +29,7 @@ var _over := false
 
 ## Whether the opening of this mission is still to be shown.
 static func due(def: MissionDef) -> bool:
-	return not def.prologue.is_empty() and _seen != def.id
+	return not StoryDef.opening(def).is_empty() and _seen != def.id
 
 
 ## A new start from the menu shows it again.
@@ -92,7 +92,7 @@ func _lay_out(picture: Texture2D) -> void:
 
 func play(def: MissionDef) -> void:
 	_seen = def.id
-	_cards = def.prologue
+	_cards = StoryDef.opening(def)
 	_lay_out(def.prologue_image)
 	get_tree().paused = true
 	_wind = Sfx.loop_2d("wind_inside_loop", -4.0)

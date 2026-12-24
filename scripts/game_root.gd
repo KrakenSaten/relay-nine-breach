@@ -329,6 +329,34 @@ func _new_autopilot(path: String) -> Node:
 	return script.new()
 
 
+## Is a story being played that goes on after this mission?
+func more_story() -> bool:
+	return Game.story != null and Game.story.has_chapter(Game.chapter + 1)
+
+
+## Straight into the next chapter. What the player takes along is in Game.carry.
+func next_chapter() -> void:
+	Game.chapter += 1
+	Game.selected_mission = Game.story.chapters[Game.chapter].mission
+	Game.checkpoint = {}
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _fade_to_next() -> void:
+	player.input_enabled = false
+	var c := CanvasLayer.new()
+	c.layer = 30
+	var r := ColorRect.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.color = Color(0, 0, 0, 0)
+	c.add_child(r)
+	add_child(c)
+	var tw := create_tween()
+	tw.tween_property(r, "color:a", 1.0, 1.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(next_chapter)
+
+
 func _on_deploy() -> void:
 	Game.begin_mission()
 	mission.begin()
@@ -348,4 +376,7 @@ func _process(delta: float) -> void:
 	if _end_t > 0.0:
 		_end_t -= delta
 		if _end_t <= 0.0 and not Game.autotest:
-			menus.open("complete" if Game.state == Game.State.COMPLETE else "failed")
+			if Game.state == Game.State.COMPLETE and more_story():
+				_fade_to_next()
+			else:
+				menus.open("complete" if Game.state == Game.State.COMPLETE else "failed")

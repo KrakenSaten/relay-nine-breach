@@ -108,6 +108,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.76, -0.8)
 script = ExtResource("12")
 id = "bottle/7"
 
+[node name="StoryStart" type="Marker3D" parent="Markers"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -17.5, 0.05, 9.8)
+script = ExtResource("12")
+id = "story/start"
+
+[node name="StoryDoor" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.05, 1.67)
+script = ExtResource("12")
+id = "story/door"
+
+[node name="StoryLift" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.2, 8.06)
+script = ExtResource("12")
+id = "story/lift"
+
 [node name="RespawnPower" type="Marker3D" parent="Markers"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0.05, -2.6)
 script = ExtResource("12")

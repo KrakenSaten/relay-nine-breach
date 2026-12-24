@@ -309,6 +309,8 @@ if ($Set -in 'regression', 'logic') {
     if ($Level -eq 'baked') {
         $runs += ,@('outbreak-night', @('--mission=res://scenes/levels/substation_9b/night_shift_mission.tres', '--rv_outbreak'), 0, 'PASS')
         $runs += ,@('outbreak-surface', @('--mission=res://scenes/levels/surface_station/surface_mission.tres', '--rv_outbreak'), 0, 'PASS')
+        # The story: its chapters follow one another, one scene load for each.
+        $runs += ,@('story', @('--rv_story'), 0, 'PASS')
     }
 }
 if ($Set -eq 'logic') {

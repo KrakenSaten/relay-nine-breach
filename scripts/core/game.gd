@@ -27,6 +27,10 @@ var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the 
 ## id, and whatever its script wrote). Kept across a restart of the second
 ## mission; the main menu clears it.
 var carry := {}
+## The story being played (StoryDef), or null for a mission on its own, and the
+## chapter it has come to. Set by the main menu; kept across a restart.
+var story: Resource = null
+var chapter := 0
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 ## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the

@@ -15,6 +15,8 @@ extends Node3D
 @export_file("*.tscn") var game_scene := "res://scenes/game.tscn"
 ## The missions offered, in order: MissionDef resources.
 @export var missions: Array[String] = ["res://scenes/levels/substation_9b/substation_9b_mission.tres", "res://scenes/levels/substation_9b/night_shift_mission.tres", "res://scenes/levels/surface_station/surface_mission.tres"]
+## The missions told as one: a StoryDef resource, offered above them.
+@export_file("*.tres") var story := "res://scenes/story/story.tres"
 ## A room scene shown behind the menu.
 @export_file("*.tscn") var backdrop_scene := "res://scenes/levels/substation_9b/rooms/core.tscn"
 ## Where the camera rests and what it looks at, in the backdrop's coordinates.
@@ -43,6 +45,7 @@ var _title_box: Control
 var _entries: VBoxContainer
 var _ops: Control
 var _ops_begin: Button
+var _story_row: HBoxContainer    # the story
 var _ops_row: HBoxContainer      # one button per operation
 var _ops_info: VBoxContainer     # what the chosen one is
 var _defs := {}                  # mission path -> MissionDef
@@ -326,14 +329,20 @@ func _build_ops() -> void:
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	v.add_child(UIKit.label("OPERATIONS", "mono", 13, UIKit.AMBER))
-	for path in missions:
+	for path in [story] + missions:
 		var def: MissionDef = (load(path) as MissionDef) if ResourceLoader.exists(path) else null
 		if def:
 			_defs[path] = def
 			if _mission == "":
 				_mission = path
-	if Game.selected_mission in _defs:
+	if Game.story:
+		_mission = Game.story.resource_path   # back from the story, whatever its chapter
+	elif Game.selected_mission in _defs:
 		_mission = Game.selected_mission      # back from a mission: that one again
+	_story_row = HBoxContainer.new()
+	v.add_child(_story_row)
+	if story in _defs:
+		v.add_child(UIKit.label("SINGLE OPERATIONS", "mono", 13, UIKit.MUTED))
 	_ops_row = HBoxContainer.new()
 	_ops_row.add_theme_constant_override("separation", 8)
 	_ops_row.visible = _defs.size() > 1
@@ -369,7 +378,7 @@ func _build_ops() -> void:
 
 ## The operation buttons, and what the chosen one is about.
 func _refresh_operation() -> void:
-	for box in [_ops_row, _ops_info]:
+	for box in [_story_row, _ops_row, _ops_info]:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
@@ -378,9 +387,11 @@ func _refresh_operation() -> void:
 		var b := UIKit.button(_defs[p].title.to_upper(), func():
 			_mission = p
 			_refresh_operation()
-			UIKit.focus.call_deferred(_ops_row.get_child(_defs.keys().find(p))), _mission == p, 17)
-		b.custom_minimum_size = Vector2(300 if _defs.size() < 3 else 228, 42)
-		_ops_row.add_child(b)
+			_focus_operation.call_deferred(p), _mission == p, 17)
+		b.set_meta("path", p)
+		var alone: bool = _defs[p] is StoryDef
+		b.custom_minimum_size = Vector2(300 if alone or missions.size() < 3 else 228, 42)
+		(_story_row if alone else _ops_row).add_child(b)
 	_refresh_difficulty()
 	var def: MissionDef = _defs.get(_mission)
 	if def == null:
@@ -396,6 +407,12 @@ func _refresh_operation() -> void:
 	add.call(UIKit.spacer(2))
 	add.call(UIKit.label("PRIMARY OBJECTIVE", "mono", 13, UIKit.MUTED))
 	add.call(UIKit.label(def.menu_primary if def.menu_primary != "" else Briefing.PRIMARY, "title", 18, UIKit.INK, true))
+
+
+func _focus_operation(path: String) -> void:
+	for b in _story_row.get_children() + _ops_row.get_children():
+		if b.get_meta("path") == path:
+			UIKit.focus(b)
 
 
 ## The difficulty buttons of the operations panel, and what the chosen level
@@ -516,7 +533,9 @@ func _launch(path: String) -> void:
 	if _busy or path == "":
 		return
 	_busy = true
-	Game.selected_mission = path
+	Game.story = _defs[path] if _defs.get(path) is StoryDef else null
+	Game.chapter = 0
+	Game.selected_mission = Game.story.chapters[0].mission if Game.story else path
 	Game.checkpoint = {}
 	Game.carry = {}
 	Prologue.forget()

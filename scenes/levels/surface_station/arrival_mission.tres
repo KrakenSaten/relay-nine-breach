@@ -1,0 +1,86 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scenes/levels/surface_station/arrival_mission.gd" id="lg"]
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="df"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="st"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="tr"]
+
+[sub_resource type="Resource" id="st_outside"]
+script = ExtResource("st")
+id = "outside"
+objective = "GET INSIDE: STORM DOOR"
+objective_at = "marker:story/door"
+goals = Array[String](["inside"])
+next = "look"
+
+[sub_resource type="Resource" id="st_look"]
+script = ExtResource("st")
+id = "look"
+goals = Array[String](["radio_seen", "gallery_seen"])
+next = "down"
+
+[sub_resource type="Resource" id="st_down"]
+script = ExtResource("st")
+id = "down"
+objective = "TAKE FREIGHT LIFT 2 DOWN: ARRIVAL HALL"
+objective_at = "marker:story/lift"
+goals = Array[String](["lift"])
+next = "done"
+
+[sub_resource type="Resource" id="st_done"]
+script = ExtResource("st")
+id = "done"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="tr_inside"]
+script = ExtResource("tr")
+id = "inside"
+kind = 4
+stage = "outside"
+
+[sub_resource type="Resource" id="tr_radio_seen"]
+script = ExtResource("tr")
+id = "radio_seen"
+kind = 4
+stage = "look"
+
+[sub_resource type="Resource" id="tr_gallery_seen"]
+script = ExtResource("tr")
+id = "gallery_seen"
+kind = 4
+stage = "look"
+
+[sub_resource type="Resource" id="tr_lift"]
+script = ExtResource("tr")
+id = "lift"
+kind = 4
+stage = "down"
+
+[resource]
+script = ExtResource("df")
+id = "story_arrival"
+title = "Arrival"
+level_scene = "res://scenes/levels/surface_station/surface_station.tscn"
+logic = ExtResource("lg")
+first_stage = "outside"
+stages = Array[ExtResource("st")]([SubResource("st_outside"), SubResource("st_look"), SubResource("st_down"), SubResource("st_done")])
+triggers = Array[ExtResource("tr")]([SubResource("tr_inside"), SubResource("tr_radio_seen"), SubResource("tr_gallery_seen"), SubResource("tr_lift")])
+variables = {
+"seen": [],
+"shut": false
+}
+tunables = {
+"start_rounds": 12.0
+}
+kit = Array[String](["knife", "pistol"])
+variants = {
+"pistol": "pistol_night"
+}
+shields = 0
+torch = true
+loadout_menu = false
+briefing = false
+operation = "RELAY NINE  //  ARRIVAL"
+win_text = "Freight Lift 2 goes down."
+lose_text = "The relay sends on, without a fault. One more does not answer."
