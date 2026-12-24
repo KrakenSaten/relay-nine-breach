@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A og B er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -72,7 +72,7 @@ byggetrinn, og historien fungerer også uten det.
 
 | Kapittel | Nytt | Tanke |
 |---|---|---|
-| 1 | Pistol med tolv skudd | Prologen sier tolv før kampen, seks etter |
+| 1 | Pistol med tolv skudd | Det som er igjen, blir med ned, og aldri mindre enn seks |
 | 2 | Kniv, flasker | Å skyte skal koste |
 | 4 | Lyddemper, maskingeværet i skapet | Skapet kan tas nå eller på vei opp |
 | 5 | Gevær | Først her. Robotene tåler ikke å møtes med pistol alene |
@@ -101,6 +101,11 @@ A–E gir hele historien. F bør komme før noen andre enn eieren prøver spille
 **Trinn A slik det er bygget:** «The Story» ligger øverst i operasjonsvalget. Den har tre kapitler som går rett over i hverandre:
 en ny, kort ankomst uten fiender (gårdsplass, ankomsthall, radiorom, galleri, heis), så Night Shift, så Surface. Robotene er ikke
 med før trinn D.
+
+**Trinn B slik det er bygget:** Etter radiorommet og galleriet banker Harald på døren til messa og soverommet. Låsen vris om fra
+innsiden, men ingen står der. To ligger stille i messa og to på soverommet. Den Harald prøver å vekke, reiser seg, og de tre
+andre følger etter en om gangen. Først nå finnes det flasker. Nødsenderen i galleriet svarer at kanalen holdes av Relay Nine, og
+det er grunnen til å ta heisen ned. Skudd og flasker som er igjen, blir med. Seks skudd er minstemålet.
 
 ## 8. Det som ikke endres
 

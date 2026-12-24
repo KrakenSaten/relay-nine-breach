@@ -7,6 +7,7 @@ extends RefCounted
 ##                chapters the start is checked: the right mission, its opening,
 ##                its population, and what the player brought along.
 
+const Infected := preload("res://scripts/outbreak/infected.gd")
 const STORY := "res://scenes/story/story.tres"
 const PHASE := "rv_story_phase"
 
@@ -79,6 +80,21 @@ func _walk_to(at: Vector3) -> void:
 	await ap._wait(0.6)
 
 
+## Hold the use key at a station until it is done.
+func _hold(station: Node) -> void:
+	for i in 60:
+		if station.hold(player, 0.1) >= 1.0:
+			break
+	await ap._wait(0.2)
+
+
+func _until(true_when: Callable, secs: float) -> void:
+	var t := 0.0
+	while t < secs and not true_when.call():
+		await ap._wait(0.1)
+		t += 0.1
+
+
 func _arrival() -> void:
 	ap.L("STORY: chapter 1")
 	var problems: PackedStringArray = Game.get_meta("mission_problems", PackedStringArray())
@@ -87,22 +103,48 @@ func _arrival() -> void:
 	_opening(true)
 	await ap._wait(0.5)
 	req("it begins out in the yard", Game.room_at(player.global_position + Vector3.UP * 0.5) == "yard" and m.stage == "outside", "%s, stage %s" % [player.global_position, m.stage])
-	req("nobody is there", player.get_tree().get_nodes_in_group("infected").is_empty() and player.get_tree().get_nodes_in_group("teslabot").is_empty())
+	var horde = m.logic.horde
+	var S := Infected.S
+	req("four lie still behind a locked door, and nobody else is there", horde.living().size() == 4 and horde.living().all(func(b): return b.state == S.SLEEP and b.room() in ["mess", "bunk"])
+		and m.level.door("S6").locked and player.get_tree().get_nodes_in_group("teslabot").is_empty(), str(horde.living().map(func(b): return [b.spawn_id, b.room(), b.state])))
 	req("twelve rounds", _pistol().ammo + _pistol().reserve == 12, "%d + %d" % [_pistol().ammo, _pistol().reserve])
 	req("the storm door can be opened", not m.level.door("S7").locked)
-	req("the lift waits until the station has been looked at", not m.logic._lift.active)
+	req("the lift waits until the station has been looked at", not m.logic._lift.active and m.logic._lift.collision_layer == 0)
 	await _walk_to(m.level.marker("player_start").origin)
 	req("inside: look for the staff", m.stage == "look", m.stage)
 	req("the storm has shut the door", m.level.door("S7").locked and not m.level.door("S7").is_open())
 	await _walk_to(m.level.marker("respawn/power").origin)
 	req("the radio room is seen", m.flags.seen == ["radio"] and m.stage == "look", "%s, stage %s" % [m.flags.seen, m.stage])
 	await _walk_to(m.level.spawn_point("gallery/1").pos)
-	req("the gallery is seen, and the lift can be used", m.flags.seen == ["radio", "gallery"] and m.stage == "down" and m.logic._lift.active, "%s, stage %s" % [m.flags.seen, m.stage])
-	var t := 0.0
-	while t < 5.0 and Game.state != Game.State.COMPLETE:
-		m.logic._lift.hold(player, 0.1)
-		await ap._wait(0.1)
-		t += 0.1
+	req("the gallery is seen; the quarters are left", m.flags.seen == ["radio", "gallery"] and m.stage == "knock", "%s, stage %s" % [m.flags.seen, m.stage])
+	# The knock, and the answer.
+	await _hold(m.logic._knock)
+	await _until(func(): return m.stage == "quarters", 9.0)
+	req("the lock is turned from the inside", m.stage == "quarters" and not m.level.door("S6").locked, m.stage)
+	req("nothing invisible is left in front of the door", m.logic._knock.collision_layer == 0)
+	await _until(func(): return Game.checkpoint.get("stage", "") == "quarters", 4.0)
+	req("a checkpoint is kept there", Game.checkpoint.get("stage", "") == "quarters" and Game.checkpoint.get("flags", {}).get("population", []).size() == 4)
+	var first = horde.by_id["bunk/2"]
+	await _walk_to(first.global_position + Vector3(1.2, 0.0, 0.0))
+	Game.emit_noise(player.global_position, 12.0, player)
+	await ap._wait(0.3)
+	req("a quiet noise wakes none of them", m.stage == "quarters" and horde.living().all(func(b): return b.state == S.SLEEP))
+	await _hold(m.logic._touch)
+	await _until(func(): return first.state != S.SLEEP, 3.0)
+	req("the one that is touched gets up", m.stage == "first" and first.state in [S.RISE, S.CHASE], "stage %s, state %s" % [m.stage, S.keys()[first.state]])
+	req("now there are bottles to throw", player.bottles == 0)
+	first.take_damage(500.0, "head", first.eye_pos(), Vector3.FORWARD, Vector3.BACK, player)
+	await _until(func(): return m.stage == "send", 3.0)
+	req("the first one down: send the signal", first.is_dead() and m.stage == "send", m.stage)
+	await _until(func(): return horde.living().all(func(b): return b.state != S.SLEEP), 14.0)
+	req("the others get up one after another", horde.living().size() == 3 and horde.living().all(func(b): return b.state != S.SLEEP), str(horde.living().map(func(b): return S.keys()[b.state])))
+	await _hold(m.level.station("transmitter"))
+	req("no channel: the lift is the way", m.stage == "down" and m.logic._lift.active, m.stage)
+	_pistol().ammo = 9
+	_pistol().reserve = 0
+	player.bottles = 1
+	await _hold(m.logic._lift)
+	await _until(func(): return Game.state == Game.State.COMPLETE, 2.0)
 	req("the lift ends the chapter, and there is another", Game.state == Game.State.COMPLETE and main.more_story(), Game.State.keys()[Game.state])
 	_go(2, main.next_chapter)
 
@@ -113,7 +155,7 @@ func _night() -> void:
 		return
 	_opening(true)
 	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
-	req("six rounds are left", _pistol().ammo + _pistol().reserve == 6, "%d + %d" % [_pistol().ammo, _pistol().reserve])
+	req("what was left came along: nine rounds and a bottle", _pistol().ammo + _pistol().reserve == 9 and player.bottles == 1, "%d + %d" % [_pistol().ammo, _pistol().reserve])
 	# What the lift takes up.
 	_pistol().ammo = 5
 	_pistol().reserve = 3
@@ -127,7 +169,7 @@ func _surface() -> void:
 	ap.L("STORY: chapter 3")
 	if not req("chapter 3 is Surface", Game.chapter == 2 and m.def.id == "silent_outbreak_surface", "%d %s" % [Game.chapter, m.def.id]):
 		return
-	_opening(false)
+	_opening(true)
 	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
 	req("the ammunition and the bottles came along", _pistol().ammo == 5 and _pistol().reserve == 3 and player.bottles == 2, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
 	req("it is the last chapter", not main.more_story())

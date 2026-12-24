@@ -83,6 +83,8 @@ var _stuck_t := 0.0
 var _last_pos := Vector3.ZERO
 var _sees_now := false
 var _dead_t := 0.0
+## Asleep so deeply that only a loud noise, a hurt or get_up() wakes it.
+var deaf := false
 
 
 ## `look`: 0..3, which of the night shift this was.
@@ -490,7 +492,7 @@ func _sense(dt: float) -> void:
 
 ## A noise it can place, roughly. `clarity`: 1 = beside it, 0 = barely heard.
 func hear(pos: Vector3, clarity: float) -> void:
-	if state == S.DEAD:
+	if state == S.DEAD or (deaf and state == S.SLEEP):
 		return
 	var err := lerpf(3.0, 0.4, clarity)
 	var at: Vector3 = horde.snap(pos + Vector3(randf_range(-err, err), 0.0, randf_range(-err, err)))
@@ -525,6 +527,14 @@ func rouse(pos: Vector3, secs: float, delay: float) -> void:
 	_know_t = maxf(_know_t, secs + delay)
 	if state != S.CHASE and _rouse_t < 0.0:
 		_rouse_t = delay
+
+
+## It gets up by itself, and has nothing in particular in mind.
+func get_up() -> void:
+	deaf = false
+	if state == S.SLEEP:
+		stimulus = global_position
+		_enter(S.RISE)
 
 
 func _answer() -> void:

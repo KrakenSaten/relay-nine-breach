@@ -11,11 +11,12 @@ cards = Array[String](["RELAY STATION NINE  ·  72 HOURS SINCE LAST CONTACT\nMor
 [sub_resource type="Resource" id="ch_night"]
 script = ExtResource("ch")
 mission = "res://scenes/levels/substation_9b/night_shift_mission.tres"
-cards = Array[String](["RELAY STATION NINE  ·  SUBSTATION 9-B\nThe gate opened on an empty dock. I called out again.\nThat was the mistake.", "Then the lights went out.\nI got a door between us. It locked itself when the power died.\nThere were twelve rounds in the pistol. Now there are six."])
+cards = Array[String](["RELAY STATION NINE  ·  SUBSTATION 9-B\nThe gate opened on an empty dock. I should have been quiet.\nI called out.", "Then the lights went out.\nI ran, and got a door between us. It locked itself when the power died."])
 
 [sub_resource type="Resource" id="ch_surface"]
 script = ExtResource("ch")
 mission = "res://scenes/levels/surface_station/surface_mission.tres"
+cards = Array[String](["RELAY STATION NINE  ·  SURFACE LEVEL\nThe lights were on when I went down. Somebody has put them out.\nMore of them have come up since.", "When the power came back, the relay let go of the emergency channel.\nThe helicopter will not return in this storm.\nSomebody has to be told what happened here, before they send the next one to look."])
 
 [resource]
 script = ExtResource("sd")

@@ -26,6 +26,7 @@ extends MissionScript
 ## own (OVERLAY); what belongs to the robots is taken out or switched off in
 ## setup(), at run time.
 
+const ID := "silent_outbreak_night_shift"
 const POWER := "power"
 const CALL := "call"
 const HOLD := "hold"
@@ -182,8 +183,13 @@ func on_spawn() -> void:
 			b.grace(3.0)                    # a moment to look round after the restart
 	var gun := _pistol()
 	if not runner.restoring:
-		gun.ammo = int(runner.def.tunable("start_rounds", 6.0))
-		gun.reserve = 0
+		# In the story: what was left on the surface, but never less than six.
+		var from: Dictionary = Game.carry if Game.carry.get("to", "") == ID else {}
+		var rounds := maxi(int(runner.def.tunable("start_rounds", 6.0)), int(from.get("rounds", 0)))
+		gun.ammo = mini(rounds, int(gun.stats.mag))
+		gun.reserve = rounds - gun.ammo
+		if from.has("bottles"):
+			Game.player.bottles = int(from.bottles)
 	if flags.suppressor:
 		gun.fit_extra("muzzle", "suppressor")
 	else:

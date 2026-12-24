@@ -182,7 +182,8 @@ that is won leads straight into the next one (`GameRoot.next_chapter`), and only
 shows the end screen. The missions do not know about it: what the player takes along
 is still `Game.carry`. `--rv_story` walks the chain.
 
-The first chapter, `arrival_mission.tres`, is the surface level without a population.
+The first chapter, `arrival_mission.tres`, is the surface level before the lights go
+out: quiet until the one Harald tries to wake in the bunk room gets up.
 
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played

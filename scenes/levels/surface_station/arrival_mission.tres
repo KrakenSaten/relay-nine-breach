@@ -1,9 +1,34 @@
 [gd_resource type="Resource" script_class="MissionDef" format=3]
 
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="cp"]
 [ext_resource type="Script" path="res://scenes/levels/surface_station/arrival_mission.gd" id="lg"]
 [ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="df"]
 [ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="st"]
 [ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="tr"]
+
+[sub_resource type="Resource" id="cp_quarters"]
+script = ExtResource("cp")
+name = "the quarters"
+on = "stage:quarters"
+delay = 1.0
+only_in_stage = "quarters"
+label = "cp_quarters"
+
+[sub_resource type="Resource" id="cp_send"]
+script = ExtResource("cp")
+name = "the first one"
+on = "stage:send"
+delay = 1.0
+only_in_stage = "send"
+label = "cp_send"
+
+[sub_resource type="Resource" id="cp_down"]
+script = ExtResource("cp")
+name = "the way down"
+on = "stage:down"
+delay = 1.0
+only_in_stage = "down"
+label = "cp_down"
 
 [sub_resource type="Resource" id="st_outside"]
 script = ExtResource("st")
@@ -17,6 +42,40 @@ next = "look"
 script = ExtResource("st")
 id = "look"
 goals = Array[String](["radio_seen", "gallery_seen"])
+next = "knock"
+
+[sub_resource type="Resource" id="st_knock"]
+script = ExtResource("st")
+id = "knock"
+objective = "TRY THE QUARTERS: DOOR IN THE PASSAGE"
+objective_at = "marker:story/knock"
+goals = Array[String](["knocked", "unlocked"])
+next = "quarters"
+
+[sub_resource type="Resource" id="st_quarters"]
+script = ExtResource("st")
+id = "quarters"
+objective = "LOOK FOR THE STAFF: MESS AND BUNK ROOM"
+objective_at = "spawn:bunk/2"
+objective_offset = Vector3(0, 0.4, 0)
+goals = Array[String](["found"])
+next = "first"
+
+[sub_resource type="Resource" id="st_first"]
+script = ExtResource("st")
+id = "first"
+objective = "STAY ALIVE"
+objective_at = "marker:story/knock"
+goals = Array[String](["first_over"])
+next = "send"
+
+[sub_resource type="Resource" id="st_send"]
+script = ExtResource("st")
+id = "send"
+objective = "SEND THE DISTRESS SIGNAL: OBSERVATION GALLERY"
+objective_at = "station:transmitter"
+objective_offset = Vector3(0, 1, 0)
+goals = Array[String](["sent"])
 next = "down"
 
 [sub_resource type="Resource" id="st_down"]
@@ -51,6 +110,36 @@ id = "gallery_seen"
 kind = 4
 stage = "look"
 
+[sub_resource type="Resource" id="tr_knocked"]
+script = ExtResource("tr")
+id = "knocked"
+kind = 4
+stage = "knock"
+
+[sub_resource type="Resource" id="tr_unlocked"]
+script = ExtResource("tr")
+id = "unlocked"
+kind = 4
+stage = "knock"
+
+[sub_resource type="Resource" id="tr_found"]
+script = ExtResource("tr")
+id = "found"
+kind = 4
+stage = "quarters"
+
+[sub_resource type="Resource" id="tr_first_over"]
+script = ExtResource("tr")
+id = "first_over"
+kind = 4
+stage = "first"
+
+[sub_resource type="Resource" id="tr_sent"]
+script = ExtResource("tr")
+id = "sent"
+station = "transmitter"
+stage = "send"
+
 [sub_resource type="Resource" id="tr_lift"]
 script = ExtResource("tr")
 id = "lift"
@@ -64,15 +153,20 @@ title = "Arrival"
 level_scene = "res://scenes/levels/surface_station/surface_station.tscn"
 logic = ExtResource("lg")
 first_stage = "outside"
-stages = Array[ExtResource("st")]([SubResource("st_outside"), SubResource("st_look"), SubResource("st_down"), SubResource("st_done")])
-triggers = Array[ExtResource("tr")]([SubResource("tr_inside"), SubResource("tr_radio_seen"), SubResource("tr_gallery_seen"), SubResource("tr_lift")])
+stages = Array[ExtResource("st")]([SubResource("st_outside"), SubResource("st_look"), SubResource("st_knock"), SubResource("st_quarters"), SubResource("st_first"), SubResource("st_send"), SubResource("st_down"), SubResource("st_done")])
+triggers = Array[ExtResource("tr")]([SubResource("tr_inside"), SubResource("tr_radio_seen"), SubResource("tr_gallery_seen"), SubResource("tr_knocked"), SubResource("tr_unlocked"), SubResource("tr_found"), SubResource("tr_first_over"), SubResource("tr_sent"), SubResource("tr_lift")])
+checkpoints = Array[ExtResource("cp")]([SubResource("cp_quarters"), SubResource("cp_send"), SubResource("cp_down")])
 variables = {
+"met": false,
+"open": false,
+"population": [],
 "seen": [],
 "shut": false
 }
 tunables = {
 "start_rounds": 12.0
 }
+restore_min_ammo = Array[int]([0, 6])
 kit = Array[String](["knife", "pistol"])
 variants = {
 "pistol": "pistol_night"
