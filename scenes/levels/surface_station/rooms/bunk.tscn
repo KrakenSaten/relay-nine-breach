@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/winter_boots.glb" id="obj_winter_boots"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/fan_heater.glb" id="obj_fan_heater"]
 [ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toy_bear.glb" id="obj_toy_bear"]
@@ -151,6 +153,9 @@ size = Vector3(0.387, 0.3418, 0.5159)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_901"]
 size = Vector3(0.5, 0.55, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_931"]
+size = Vector3(0.45, 0.52, 0.42)
 
 [node name="bunk" type="Node3D"]
 script = ExtResource("1")
@@ -696,12 +701,26 @@ metadata/surface = "concrete"
 shape = SubResource("BoxShape3D_901")
 
 [node name="HeaterSound" type="Marker3D" parent="Fixtures"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0.3, -4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.39, 0.3, -4.61)
 script = ExtResource("placed_sound")
 stream = "heater_loop"
 volume_db = -12.0
 unit = 1.1
 reach = 8.0
+
+[node name="Item_fan_heater" parent="Fixtures" instance=ExtResource("obj_fan_heater")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, -0.004, -4.614)
+
+[node name="Item_fan_heater_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, 0.26, -4.614)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_fan_heater_Collider"]
+shape = SubResource("BoxShape3D_931")
+
+[node name="Item_winter_boots" parent="Fixtures" instance=ExtResource("obj_winter_boots")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -9.392, -0.004, -8.2035)
 
 [editable path="Fixtures/Furniture"]
 

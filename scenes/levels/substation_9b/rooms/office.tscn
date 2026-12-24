@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d3o63xyd68xb4"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/typewriter.glb" id="obj_typewriter"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/kettle.glb" id="obj_kettle"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/field_phone.glb" id="obj_field_phone"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
@@ -879,6 +881,12 @@ metadata/surface = "concrete"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_backpack_Collider"]
 shape = SubResource("BoxShape3D_901")
+
+[node name="Item_kettle" parent="Fixtures" instance=ExtResource("obj_kettle")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -2.86868, 0.757, -9.78867)
+
+[node name="Item_typewriter" parent="Fixtures" instance=ExtResource("obj_typewriter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 0.756, -10.08)
 
 [editable path="Fixtures/TrofferLight2"]
 

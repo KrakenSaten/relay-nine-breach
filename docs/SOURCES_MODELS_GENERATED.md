@@ -19,3 +19,10 @@ Licence notes: `docs/LICENSING.md`.
 | `sled.glb` | Traditional wooden expedition sledge with lashings and steel runners, weathered. |
 | `toy_bear.glb` | Small old knitted teddy bear with one button eye, sitting, worn wool. |
 | `crt_terminal.glb` | Old beige computer terminal with curved dark green screen and built-in keyboard, yellowed plastic, dust. |
+| `winter_boots.glb` | Pair of old heavy arctic winter boots with felt lining, dark green rubber feet, brown leather shafts, standing side by side. |
+| `storm_lantern.glb` | Old red kerosene storm lantern with glass chimney and wire handle, scratched paint. |
+| `kettle.glb` | Old dented steel camping kettle with black handle and soot marks. |
+| `typewriter.glb` | Old grey mechanical office typewriter with a sheet of blank paper, worn keys without lettering. |
+| `snow_shovel.glb` | Worn aluminium snow shovel with a short wooden handle. |
+| `fan_heater.glb` | Old industrial fan heater, grey steel cylinder housing on a tube frame, round front guard. |
+| `old_fridge.glb` | Old small white enamel refrigerator with rounded corners and a chrome handle, closed door, slightly yellowed, scratched, a little rust at the feet. |

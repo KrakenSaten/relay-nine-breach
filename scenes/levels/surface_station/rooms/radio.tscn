@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/typewriter.glb" id="obj_typewriter"]
 [ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
@@ -813,6 +814,9 @@ stream = "radio_static_loop"
 volume_db = -13.0
 unit = 1.1
 reach = 9.0
+
+[node name="Item_typewriter" parent="Fixtures" instance=ExtResource("obj_typewriter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, 0.7835, -1.04)
 
 [editable path="Fixtures/TrofferLight"]
 

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/old_fridge.glb" id="obj_old_fridge"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/crt_terminal.glb" id="obj_crt_terminal"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/microscope.glb" id="obj_microscope"]
@@ -266,6 +268,9 @@ size = Vector3(0.32, 0.008, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_951"]
 size = Vector3(0.77, 0.62, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_921"]
+size = Vector3(0.62, 0.86, 0.67)
 
 [node name="gallery" type="Node3D"]
 script = ExtResource("1")
@@ -2202,6 +2207,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4065, 0.802, -13.7325)
 
 [node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.491, -0.004, -10.292)
+
+[node name="Item_old_fridge" parent="Fixtures" instance=ExtResource("obj_old_fridge")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.4895, -0.004, -10.5335)
+
+[node name="Item_old_fridge_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -5.4895, 0.43, -10.5335)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_old_fridge_Collider"]
+shape = SubResource("BoxShape3D_921")
+
+[node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("obj_storm_lantern")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -7.03183, 0.796, -13.5918)
 
 [editable path="Dynamic/Transmitter"]
 

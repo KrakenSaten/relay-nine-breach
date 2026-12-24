@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/snow_shovel.glb" id="obj_snow_shovel"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/winter_boots.glb" id="obj_winter_boots"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/field_phone.glb" id="obj_field_phone"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
@@ -1501,6 +1504,15 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.76, 0.756, 2.93)
 
 [node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.338, -0.004, 7.991)
+
+[node name="Item_winter_boots" parent="Fixtures" instance=ExtResource("obj_winter_boots")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.388, -0.004, 9.2165)
+
+[node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("obj_storm_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.14, 0.796, 6.5)
+
+[node name="Item_snow_shovel" parent="Fixtures" instance=ExtResource("obj_snow_shovel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, -0.004, 10.5465)
 
 [editable path="Fixtures/HighbayLight"]
 
