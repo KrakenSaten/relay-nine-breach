@@ -479,9 +479,16 @@ func shockwave(pos: Vector3, radius: float, dur: float) -> void:
 
 ## A slow column of smoke rising from a wreck.
 func smoke_column(pos: Vector3) -> void:
+	if not is_instance_valid(_world):
+		return
+	# The timers outlive the scene: a puff that is due after a restart, or in the next
+	# chapter, belongs to a world that is gone.
+	var here := _world.get_instance_id()
 	for i in 3:
 		var tt := get_tree().create_timer(0.15 + i * 0.45)
-		tt.timeout.connect(func(): smoke(pos + Vector3(randf_range(-0.2, 0.2), 0.3 + i * 0.3, randf_range(-0.2, 0.2)), Vector3.UP))
+		tt.timeout.connect(func():
+			if is_instance_valid(_world) and _world.get_instance_id() == here:
+				smoke(pos + Vector3(randf_range(-0.2, 0.2), 0.3 + i * 0.3, randf_range(-0.2, 0.2)), Vector3.UP))
 
 
 ## Floating dust motes inside a box volume (visible in light shafts).
