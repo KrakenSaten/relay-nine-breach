@@ -167,6 +167,11 @@ without a robot. Its places are in `night_shift_overlay.tscn`, which its script
 adds at run time, so the level scenes are unchanged. See
 `docs/concepts/SILENT_OUTBREAK.md`.
 
+The bottles of both SILENT OUTBREAK missions stand at the level's markers
+`night/bottle/<n>` and `bottle/<n>` (numbered from 0 without a gap;
+`scripts/outbreak/bottle_kit.gd`). `--rv_outbreak` plays the start of either
+mission: population, sound, alarm and bottles (`-Only outbreak-*`).
+
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
 to completion by `--rv_mission_fixture`:

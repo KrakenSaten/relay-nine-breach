@@ -36,6 +36,7 @@ const OVERLAY := preload("res://scenes/levels/substation_9b/night_shift_overlay.
 const Horde := preload("res://scripts/outbreak/horde.gd")
 const Grade := preload("res://scripts/outbreak/night_grade.gdshader")
 const LockerKit := preload("res://scripts/outbreak/locker_kit.gd")
+const BottleKit := preload("res://scripts/outbreak/bottle_kit.gd")
 const SuppressorPickup := preload("res://scripts/outbreak/suppressor_pickup.gd")
 ## Between the office and the corridor: opens with main power.
 const OFFICE_DOOR := "D2"
@@ -139,7 +140,7 @@ func _write_logs() -> void:
 			"DAY 2 - Freight Lift 2 needs main power. It is not a quiet machine. Leave it."],
 		"RELAY 9": ["RELAY 9: NOMINAL. Traffic forwarded, last 72 h: 100 %.", "Calls TO this station: 41. Answered: 0.", "Maintenance units withdrawn for service, 14 days ago."],
 		"PUMP LOG": ["PUMP 2-B, DAY 2: They lie down when it is quiet. They look dead. Check twice.",
-			"The steam valve blinds them as well as it blinds us.", "Walk. Do not run."],
+			"The steam valve blinds them as well as it blinds us.", "They go to a sound, not to a face. An empty bottle down the hall bought me the door.", "Walk. Do not run."],
 		"GRID LOG": ["TODAY: Both main breakers opened, BY HAND, two minutes after the lift came down. The relay has its own supply.",
 			"Breaker A by the south wall, the code for the weapons locker in the dock beside it. B up on the east gallery.", "With the lights back on they will see you further off."],
 	}
@@ -194,6 +195,7 @@ func on_spawn() -> void:
 	level.station("locker").belts = int(runner.def.tunable("locker_belts", 50.0))
 	level.station("locker").rounds = int(runner.def.tunable("locker_rounds", 12.0))
 	LockerKit.install(runner, "in the dock, by the freight lift")
+	BottleKit.install(runner, "night/bottle")
 
 
 func on_save() -> void:
@@ -248,7 +250,7 @@ func on_stage_entered(stage: String) -> void:
 func _hand_over() -> void:
 	var gun := _pistol()
 	Game.carry = {"to": "silent_outbreak_surface", "ammo": gun.ammo, "reserve": gun.reserve,
-		"suppressor": flags.suppressor, "health": Game.player.health}
+		"suppressor": flags.suppressor, "health": Game.player.health, "bottles": Game.player.bottles}
 	for w in Game.player.weapons:
 		if w.id == "support_gun":
 			Game.carry["support_gun"] = [w.ammo, w.reserve]

@@ -19,7 +19,8 @@
 > | Part of the facility | The whole map of DEADBAND except the relay core |
 > | Suppressor in the adjacent room | One of three places, drawn for each run; the log in the office tells which |
 > | The infected never learn where the player is | A loud noise gives the position away for 14 s (the owner's rule) |
-> | PA system, lures, masking by machinery, several archetypes | Not built |
+> | Lures | Empty bottles (2026-12-24): carried, at most three, aimed and thrown with the deploy key. The infected go to where one breaks, not to the player |
+> | PA system, masking by machinery, several archetypes | Not built |
 > | Flashlight with a battery | Flashlight without one; it makes the player visible from further off |
 >
 > **2026-12-23, second mission: SURFACE (not yet played either).** The

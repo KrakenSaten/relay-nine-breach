@@ -349,6 +349,8 @@ func _process(delta: float) -> void:
 		int(player.nv_battery * 100.0), Settings.prompt("night_vision"), " ON" if player.nv_on else ""]
 	if player.has_torch:
 		gear_lbl.text = "%s    SHOVE %s    LIGHT %s%s" % [stance, Settings.prompt("kick"), Settings.prompt("night_vision"), " ON" if player.torch_on else ""]
+		if player.bottles >= 0:
+			gear_lbl.text += "    BOTTLES x%d%s" % [player.bottles, " " + Settings.prompt("deploy") if player.bottles > 0 else ""]
 	nv_rect.visible = player.nv_on
 	if player.nv_on:
 		var nm: ShaderMaterial = nv_rect.material

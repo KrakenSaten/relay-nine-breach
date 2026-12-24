@@ -33,6 +33,7 @@ const DONE := "done"
 
 const Horde := preload("res://scripts/outbreak/horde.gd")
 const Grade := preload("res://scripts/outbreak/night_grade.gdshader")
+const BottleKit := preload("res://scripts/outbreak/bottle_kit.gd")
 const SuppressorPickup := preload("res://scripts/outbreak/suppressor_pickup.gd")
 const KeyPickup := preload("res://scripts/outbreak/key_pickup.gd")
 const LockerKit := preload("res://scripts/outbreak/locker_kit.gd")
@@ -134,6 +135,7 @@ func _equip() -> void:
 			gun.reserve = int(from.reserve)
 			flags.suppressor = bool(from.suppressor)
 			_carry_up(from.get("support_gun", []))
+			Game.player.bottles = int(from.get("bottles", 0))
 			Game.player.health = maxf(float(from.health), runner.def.tunable("least_health", 40.0))
 	if flags.suppressor:
 		gun.fit_extra("muzzle", "suppressor")
@@ -150,6 +152,7 @@ func _equip() -> void:
 		k.global_transform = level.marker("key")
 	gun.ammo_changed.emit()
 	LockerKit.install(runner, "in the arrival hall")
+	BottleKit.install(runner, "bottle")
 
 
 ## The support gun from the dock below, with the rounds it has left: [ammo, reserve].

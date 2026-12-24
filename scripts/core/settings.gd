@@ -69,7 +69,7 @@ const ACTIONS := [
 	["weapon_prev", "Previous weapon", "WEAPON"],
 	["interact", "Interact", "EQUIPMENT"],
 	["kick", "Breach door", "EQUIPMENT"],
-	["deploy", "Deploy shield", "EQUIPMENT"],
+	["deploy", "Deploy shield, throw", "EQUIPMENT"],
 	["night_vision", "Night vision", "EQUIPMENT"],
 	["loadout", "Loadout", "EQUIPMENT"],
 	["pause", "Pause", "EQUIPMENT"],

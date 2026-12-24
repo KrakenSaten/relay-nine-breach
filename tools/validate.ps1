@@ -305,6 +305,11 @@ if ($Set -in 'regression', 'logic') {
         $runs += ,@('checkpoint-fidelity', @('--mission=res://scenes/test/mission_fixture/fixture_checkpoint_mission.tres', '--rv_cpfidelity'), 0, 'PASS')
     }
     $runs += ,@('telemetry', @('--rv_telemetry'), 0, 'PASS')
+    # SILENT OUTBREAK: both missions load, and sound, alarm and bottles behave.
+    if ($Level -eq 'baked') {
+        $runs += ,@('outbreak-night', @('--mission=res://scenes/levels/substation_9b/night_shift_mission.tres', '--rv_outbreak'), 0, 'PASS')
+        $runs += ,@('outbreak-surface', @('--mission=res://scenes/levels/surface_station/surface_mission.tres', '--rv_outbreak'), 0, 'PASS')
+    }
 }
 if ($Set -eq 'logic') {
     $runs = @($runs | Where-Object { $_.Count -lt 5 -or $_[4] -eq 'logic' })
