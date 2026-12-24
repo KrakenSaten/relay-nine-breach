@@ -52,7 +52,7 @@ static func _part(root: Node3D, top: float, bottom: float, height: float, y: flo
 	c.top_radius = top
 	c.bottom_radius = bottom
 	c.height = height
-	c.radial_segments = 16
+	c.radial_segments = 24
 	c.rings = 1
 	var mi := MeshInstance3D.new()
 	mi.mesh = c

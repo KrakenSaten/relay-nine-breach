@@ -38,17 +38,18 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff991aff_0_00_0_40_ff8c1aff_4_00.tres" id="36"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_ff1a0dff_0_00_0_40_ff140aff_4_00.tres" id="37"]
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/worn_metal_rack/worn_metal_rack_Plane_016.res" id="38"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/control_kit/control_kit_whiteboard_body.res" id="39"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_8.tres" id="40"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="41"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_16.tres" id="42"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/control_kit/control_kit_office_chair_body.res" id="43"]
-[ext_resource type="PackedScene" path="res://scenes/components/terminal_wall.tscn" id="44"]
-[ext_resource type="PackedScene" path="res://scenes/components/troffer_light.tscn" id="45"]
-[ext_resource type="Texture2D" path="res://assets/decals/puddle_1.png" id="46"]
-[ext_resource type="Texture2D" path="res://assets/decals/cracks_1.png" id="47"]
-[ext_resource type="Texture2D" path="res://assets/decals/floor_scuffs_1.png" id="48"]
-[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/blanket.tres" id="49"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/cardboard_box_01/cardboard_box_01_cardboard_box_01.res" id="39"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/control_kit/control_kit_whiteboard_body.res" id="40"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_8.tres" id="41"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="42"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_16.tres" id="43"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/control_kit/control_kit_office_chair_body.res" id="44"]
+[ext_resource type="PackedScene" path="res://scenes/components/terminal_wall.tscn" id="45"]
+[ext_resource type="PackedScene" path="res://scenes/components/troffer_light.tscn" id="46"]
+[ext_resource type="Texture2D" path="res://assets/decals/puddle_1.png" id="47"]
+[ext_resource type="Texture2D" path="res://assets/decals/cracks_1.png" id="48"]
+[ext_resource type="Texture2D" path="res://assets/decals/floor_scuffs_1.png" id="49"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/blanket.tres" id="50"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(9, 4.6, 9)
@@ -613,26 +614,53 @@ metadata/surface = "metal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/worn_metal_rack_Collider"]
 shape = SubResource("BoxShape3D_29")
 
+[node name="cardboard_bo" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.994522, 0, 0.104528, 0, 1, 0, -0.104528, 0, 0.994522, 13.2, 0.434, -11.45)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("39")
+
+[node name="cardboard_bo_2" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 13.62, 0.434, -11.45)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("39")
+
+[node name="Item_microscope_2" parent="Fixtures" instance=ExtResource("23")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 13.4, 0.92, -11.45)
+
+[node name="cardboard_bo_3" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.997564, 0, 0.069756, 0, 1, 0, -0.069756, 0, 0.997564, 13.5, 1.414, -11.45)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("39")
+
 [node name="whiteboard" type="Node3D" parent="Fixtures"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 1.75, -11.84)
 
 [node name="whiteboard_body" type="MeshInstance3D" parent="Fixtures/whiteboard"]
-mesh = ExtResource("39")
+mesh = ExtResource("40")
 surface_material_override/0 = ExtResource("30")
 surface_material_override/1 = ExtResource("34")
 surface_material_override/2 = ExtResource("11")
 surface_material_override/3 = ExtResource("31")
-surface_material_override/4 = ExtResource("40")
-surface_material_override/5 = ExtResource("41")
-surface_material_override/6 = ExtResource("42")
+surface_material_override/4 = ExtResource("41")
+surface_material_override/5 = ExtResource("42")
+surface_material_override/6 = ExtResource("43")
 
 [node name="office_chair" type="Node3D" parent="Static"]
 transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 14.7, 0, -6.3)
 
 [node name="office_chair_body" type="MeshInstance3D" parent="Static/office_chair"]
-mesh = ExtResource("43")
+mesh = ExtResource("44")
 surface_material_override/0 = ExtResource("11")
-surface_material_override/1 = ExtResource("41")
+surface_material_override/1 = ExtResource("42")
 surface_material_override/2 = ExtResource("12")
 
 [node name="office_chair_Collider" type="StaticBody3D" parent="Static"]
@@ -647,9 +675,9 @@ shape = SubResource("BoxShape3D_30")
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 18.2, 0, -9.5)
 
 [node name="office_chair_body" type="MeshInstance3D" parent="Static/office_chair_2"]
-mesh = ExtResource("43")
+mesh = ExtResource("44")
 surface_material_override/0 = ExtResource("11")
-surface_material_override/1 = ExtResource("41")
+surface_material_override/1 = ExtResource("42")
 surface_material_override/2 = ExtResource("12")
 
 [node name="office_chair_2_Collider" type="StaticBody3D" parent="Static"]
@@ -660,12 +688,12 @@ metadata/surface = "metal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/office_chair_2_Collider"]
 shape = SubResource("BoxShape3D_30")
 
-[node name="TerminalDesk" parent="Dynamic" instance=ExtResource("44")]
+[node name="TerminalDesk" parent="Dynamic" instance=ExtResource("45")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19, 1.35, -11.78)
 title = "LAB NOTES"
 lines = Array[String](["SAMPLE 9: No growth.", "SAMPLE 14: No growth. It is not in the blood, and not in the water.", "SAMPLE 22: My own. No growth. I have a fever."])
 
-[node name="TrofferLight" parent="Fixtures" instance=ExtResource("45")]
+[node name="TrofferLight" parent="Fixtures" instance=ExtResource("46")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 3.18, -7.8)
 room = "lab"
 
@@ -675,7 +703,7 @@ light_energy = 1.6
 [node name="Decal_puddle_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 16.6, 0.05, -10.2)
 size = Vector3(1.6, 0.3, 1.3)
-texture_albedo = ExtResource("46")
+texture_albedo = ExtResource("47")
 modulate = Color(1, 1, 1, 1)
 upper_fade = 0.1
 lower_fade = 0.1
@@ -687,7 +715,7 @@ cull_mask = 1
 [node name="Decal_cracks_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 20.84, 1.9, -8.8)
 size = Vector3(1.5, 0.3, 1.5)
-texture_albedo = ExtResource("47")
+texture_albedo = ExtResource("48")
 modulate = Color(1, 1, 1, 1)
 upper_fade = 0.1
 lower_fade = 0.1
@@ -699,7 +727,7 @@ cull_mask = 1
 [node name="Decal_floor_scuffs_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0.05, -5)
 size = Vector3(3, 0.3, 3)
-texture_albedo = ExtResource("48")
+texture_albedo = ExtResource("49")
 modulate = Color(1, 1, 1, 1)
 upper_fade = 0.1
 lower_fade = 0.1
@@ -710,7 +738,7 @@ cull_mask = 1
 
 [node name="Box_blanket" type="MeshInstance3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.35, -3.175)
-material_override = ExtResource("49")
+material_override = ExtResource("50")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_31")
 

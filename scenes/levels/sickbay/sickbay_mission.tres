@@ -100,6 +100,7 @@ checkpoints = Array[ExtResource("cp")]([SubResource("cp_fuse"), SubResource("cp_
 variables = {
 "current": false,
 "fuse": false,
+"phones": false,
 "population": [],
 "warned": false
 }

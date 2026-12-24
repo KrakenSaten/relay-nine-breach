@@ -25,6 +25,21 @@ def item(room, name, at, yaw=0, size=None, surface="metal"):
         room.solid((at[0], at[1] + size[1] / 2, at[2]), size, surface, yaw, name=n.split("/")[-1] + "_Collider")
 
 
+SHELF = (.43, .92, 1.41)
+
+
+def rack(room, at, yaw, load, collide=None):
+    """A rack with things on it. load: (shelf 0..2, along -0.4..0.4, what, turn); a name of LIB or of a generated object."""
+    room.prop("worn_metal_rack", at, yaw)
+    r = math.radians(yaw)
+    for shelf, u, what, turn in load:
+        p = (at[0] + u * math.cos(r), at[1] + SHELF[shelf] + .004, at[2] - u * math.sin(r))
+        if what in LIB:
+            room.prop(what, p, yaw + turn, "Fixtures", collide=False)
+        else:
+            item(room, what, p, yaw + turn)
+
+
 def cot(room, x, z, head=1, red=False, made=True):
     """A camp bed along z. head: which end the pillow is at. Low enough to be stepped onto, so it is walked around."""
     for dx in (-.4, .4):
@@ -186,7 +201,7 @@ item(b, "old_fridge", (12.75, 0, -4.2), 90, (.62, .86, .67))
 item(b, "gas_cylinder", (20.55, 0, -11.4), 300, (.36, .95, .36))
 b.prop("instrument_rack", (20.55, 0, -5.0), 270)
 b.prop("instrument_rack", (20.55, 0, -5.85), 270)
-b.prop("worn_metal_rack", (13.4, 0, -11.45), 0)
+rack(b, (13.4, 0, -11.45), 0, ((0, -.2, "cardboard_bo", 6), (0, .22, "cardboard_bo", 350), (1, 0, "microscope", 30), (2, .1, "cardboard_bo", 4)))
 b.prop("whiteboard", (16.6, 1.75, -11.84), 0, "Fixtures")
 b.prop("office_chair", (14.7, 0, -6.3), 200)
 b.prop("office_chair", (18.2, 0, -9.5), 30)
@@ -231,10 +246,11 @@ s.box((12.15, 3, .15), (18.85, 3.3, 7.15), "ceiling", "metal")
 s.wall("x", 0, 12.15, 18.85, 3.2, [(15.5, 1.5, 2.2)], mat="block")
 s.wall("x", 7, 12.15, 18.85, 3.2, mat="block")
 s.door("L5", "x", 0, 15.5)
-for z in (1.6, 2.6):
-    s.prop("worn_metal_rack", (18.4, 0, z), 270)
-s.prop("worn_metal_rack", (14.6, 0, 6.6), 180)
-s.prop("worn_metal_rack", (15.6, 0, 6.6), 180)
+# The telephones of the whole station, taken down and put away.
+rack(s, (18.4, 0, 1.6), 270, ((1, -.3, "field_phone", 8), (1, .02, "field_phone", 350), (1, .32, "field_phone", 14), (2, -.2, "field_phone", 4), (2, .16, "field_phone", 340), (0, .1, "cardboard_bo", 20)))
+rack(s, (18.4, 0, 2.6), 270, ((0, -.18, "cardboard_bo", 5), (0, .24, "cardboard_bo", 12), (1, .1, "toolbox", 0), (2, -.1, "cardboard_bo", 355)))
+rack(s, (14.6, 0, 6.6), 180, ((0, 0, "cardboard_bo", 10), (1, -.2, "storm_lantern", 30), (1, .2, "kettle", 80), (2, .1, "cardboard_bo", 2)))
+rack(s, (15.6, 0, 6.6), 180, ((0, -.2, "cardboard_bo", 350), (1, .05, "aid_kit", 12), (2, -.15, "cardboard_bo", 8), (2, .26, "storm_lantern", 0)))
 s.prop("pallet_boxes", (17.9, 0, 5.9), 90)
 s.prop("crate", (12.9, 0, 6.2), 0)
 s.prop("crate", (13.0, .8, 6.2), 8)

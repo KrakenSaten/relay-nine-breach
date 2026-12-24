@@ -14,21 +14,26 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="12"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/diamond.tres" id="13"]
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/worn_metal_rack/worn_metal_rack_Plane_016.res" id="14"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/dock_kit/dock_kit_pallet_boxes_body.res" id="15"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_15.tres" id="16"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_16.tres" id="17"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="18"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_crate_body.res" id="19"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_12.tres" id="20"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="21"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="22"]
-[ext_resource type="ArrayMesh" path="res://assets/models/meshes/cardboard_box_01/cardboard_box_01_cardboard_box_01.res" id="23"]
-[ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="24"]
-[ext_resource type="PackedScene" path="res://assets/models/generated/snow_shovel.glb" id="25"]
-[ext_resource type="PackedScene" path="res://scenes/components/globe_lamp.tscn" id="26"]
-[ext_resource type="Texture2D" path="res://assets/decals/puddle_1.png" id="27"]
-[ext_resource type="Texture2D" path="res://assets/decals/blood_pool_2.png" id="28"]
-[ext_resource type="Texture2D" path="res://assets/decals/grime_streak_2.png" id="29"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/field_phone.glb" id="15"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/cardboard_box_01/cardboard_box_01_cardboard_box_01.res" id="16"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="17"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="18"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/kettle.glb" id="19"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/aid_kit.glb" id="20"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/dock_kit/dock_kit_pallet_boxes_body.res" id="21"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_15.tres" id="22"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_16.tres" id="23"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_3.tres" id="24"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_crate_body.res" id="25"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_12.tres" id="26"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_11.tres" id="27"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="28"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="29"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/snow_shovel.glb" id="30"]
+[ext_resource type="PackedScene" path="res://scenes/components/globe_lamp.tscn" id="31"]
+[ext_resource type="Texture2D" path="res://assets/decals/puddle_1.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/decals/blood_pool_2.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/decals/grime_streak_2.png" id="34"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(7, 4.4, 7)
@@ -268,6 +273,29 @@ metadata/surface = "metal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/worn_metal_rack_Collider"]
 shape = SubResource("BoxShape3D_17")
 
+[node name="Item_field_phone" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(0.139173, 0, -0.990268, 0, 1, 0, 0.990268, 0, 0.139173, 18.4, 0.92, 1.3)
+
+[node name="Item_field_phone_2" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(-0.173648, 0, -0.984808, 0, 1, 0, 0.984808, 0, -0.173648, 18.4, 0.92, 1.62)
+
+[node name="Item_field_phone_3" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(0.241922, 0, -0.970296, 0, 1, 0, 0.970296, 0, 0.241922, 18.4, 0.92, 1.92)
+
+[node name="Item_field_phone_4" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(0.069756, 0, -0.997564, 0, 1, 0, 0.997564, 0, 0.069756, 18.4, 1.41, 1.4)
+
+[node name="Item_field_phone_5" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(-0.34202, 0, -0.939693, 0, 1, 0, 0.939693, 0, -0.34202, 18.4, 1.41, 1.76)
+
+[node name="cardboard_bo" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.34202, 0, -0.939693, 0, 1, 0, 0.939693, 0, 0.34202, 18.4, 0.434, 1.7)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
 [node name="worn_metal_rack_2" type="Node3D" parent="Static"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.4, 0, 2.6)
 
@@ -282,6 +310,33 @@ metadata/surface = "metal"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/worn_metal_rack_2_Collider"]
 shape = SubResource("BoxShape3D_17")
+
+[node name="cardboard_bo_2" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.087156, 0, -0.996195, 0, 1, 0, 0.996195, 0, 0.087156, 18.4, 0.434, 2.42)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
+[node name="cardboard_bo_3" type="Node3D" parent="Fixtures"]
+transform = Transform3D(0.207912, 0, -0.978148, 0, 1, 0, 0.978148, 0, 0.207912, 18.4, 0.434, 2.84)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
+[node name="Item_toolbox" parent="Fixtures" instance=ExtResource("17")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.4, 0.92, 2.7)
+
+[node name="cardboard_bo_4" type="Node3D" parent="Fixtures"]
+transform = Transform3D(-0.087156, 0, -0.996195, 0, 1, 0, 0.996195, 0, -0.087156, 18.4, 1.414, 2.5)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
 
 [node name="worn_metal_rack_3" type="Node3D" parent="Static"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.6, 0, 6.6)
@@ -298,6 +353,28 @@ metadata/surface = "metal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/worn_metal_rack_3_Collider"]
 shape = SubResource("BoxShape3D_17")
 
+[node name="cardboard_bo_5" type="Node3D" parent="Fixtures"]
+transform = Transform3D(-0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, -0.984808, 14.6, 0.434, 6.6)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
+[node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("18")]
+transform = Transform3D(-0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, -0.866025, 14.8, 0.92, 6.6)
+
+[node name="Item_kettle" parent="Fixtures" instance=ExtResource("19")]
+transform = Transform3D(-0.173648, 0, -0.984808, 0, 1, 0, 0.984808, 0, -0.173648, 14.4, 0.92, 6.6)
+
+[node name="cardboard_bo_6" type="Node3D" parent="Fixtures"]
+transform = Transform3D(-0.999391, 0, -0.034899, 0, 1, 0, 0.034899, 0, -0.999391, 14.5, 1.414, 6.6)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
 [node name="worn_metal_rack_4" type="Node3D" parent="Static"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.6, 0, 6.6)
 
@@ -313,14 +390,36 @@ metadata/surface = "metal"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/worn_metal_rack_4_Collider"]
 shape = SubResource("BoxShape3D_17")
 
+[node name="cardboard_bo_7" type="Node3D" parent="Fixtures"]
+transform = Transform3D(-0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, -0.984808, 15.8, 0.434, 6.6)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
+[node name="Item_aid_kit" parent="Fixtures" instance=ExtResource("20")]
+transform = Transform3D(-0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, -0.978148, 15.55, 0.92, 6.6)
+
+[node name="cardboard_bo_8" type="Node3D" parent="Fixtures"]
+transform = Transform3D(-0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, -0.990268, 15.75, 1.414, 6.6)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Fixtures/cardboard_bo_8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("16")
+
+[node name="Item_storm_lantern_2" parent="Fixtures" instance=ExtResource("18")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.34, 1.41, 6.6)
+
 [node name="pallet_boxes" type="Node3D" parent="Static"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.9, 0, 5.9)
 
 [node name="pallet_boxes_body" type="MeshInstance3D" parent="Static/pallet_boxes"]
-mesh = ExtResource("15")
-surface_material_override/0 = ExtResource("16")
-surface_material_override/1 = ExtResource("17")
-surface_material_override/2 = ExtResource("18")
+mesh = ExtResource("21")
+surface_material_override/0 = ExtResource("22")
+surface_material_override/1 = ExtResource("23")
+surface_material_override/2 = ExtResource("24")
 surface_material_override/3 = ExtResource("11")
 
 [node name="pallet_boxes_Collider" type="StaticBody3D" parent="Static"]
@@ -335,10 +434,10 @@ shape = SubResource("BoxShape3D_18")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 0, 6.2)
 
 [node name="crate_body" type="MeshInstance3D" parent="Static/crate"]
-mesh = ExtResource("19")
-surface_material_override/0 = ExtResource("20")
-surface_material_override/1 = ExtResource("21")
-surface_material_override/2 = ExtResource("22")
+mesh = ExtResource("25")
+surface_material_override/0 = ExtResource("26")
+surface_material_override/1 = ExtResource("27")
+surface_material_override/2 = ExtResource("28")
 surface_material_override/3 = ExtResource("12")
 surface_material_override/4 = ExtResource("11")
 
@@ -354,10 +453,10 @@ shape = SubResource("BoxShape3D_19")
 transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, 13, 0.8, 6.2)
 
 [node name="crate_body" type="MeshInstance3D" parent="Static/crate_2"]
-mesh = ExtResource("19")
-surface_material_override/0 = ExtResource("20")
-surface_material_override/1 = ExtResource("21")
-surface_material_override/2 = ExtResource("22")
+mesh = ExtResource("25")
+surface_material_override/0 = ExtResource("26")
+surface_material_override/1 = ExtResource("27")
+surface_material_override/2 = ExtResource("28")
 surface_material_override/3 = ExtResource("12")
 surface_material_override/4 = ExtResource("11")
 
@@ -375,7 +474,7 @@ transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 17, 0, 6.5
 [node name="cardboard_box_01" type="MeshInstance3D" parent="Static/cardboard_bo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
 visibility_range_end = 32.0
-mesh = ExtResource("23")
+mesh = ExtResource("16")
 
 [node name="cardboard_bo_Collider" type="StaticBody3D" parent="Static"]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 17.0173, 0.164144, 6.52795)
@@ -385,13 +484,13 @@ metadata/surface = "concrete"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/cardboard_bo_Collider"]
 shape = SubResource("BoxShape3D_20")
 
-[node name="Item_backpack" parent="Fixtures" instance=ExtResource("24")]
+[node name="Item_backpack" parent="Fixtures" instance=ExtResource("29")]
 transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 12.6, -0.004, 0.75)
 
-[node name="Item_snow_shovel" parent="Fixtures" instance=ExtResource("25")]
+[node name="Item_snow_shovel" parent="Fixtures" instance=ExtResource("30")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.42, -0.004, 5.2)
 
-[node name="GlobeLamp" parent="Fixtures" instance=ExtResource("26")]
+[node name="GlobeLamp" parent="Fixtures" instance=ExtResource("31")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 2.8, 3.6)
 room = "store"
 
@@ -412,7 +511,7 @@ outline_size = 0
 [node name="Decal_puddle_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 15, 0.05, 3.4)
 size = Vector3(1.7, 0.3, 1.4)
-texture_albedo = ExtResource("27")
+texture_albedo = ExtResource("32")
 modulate = Color(1, 1, 1, 1)
 upper_fade = 0.1
 lower_fade = 0.1
@@ -424,7 +523,7 @@ cull_mask = 1
 [node name="Decal_blood_pool_2" type="Decal" parent="Fixtures"]
 transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 16.6, 0.05, 4.6)
 size = Vector3(1.2, 0.3, 1.2)
-texture_albedo = ExtResource("28")
+texture_albedo = ExtResource("33")
 modulate = Color(0.55, 0.42, 0.38, 0.85)
 upper_fade = 0.1
 lower_fade = 0.1
@@ -436,7 +535,7 @@ cull_mask = 1
 [node name="Decal_grime_streak_2" type="Decal" parent="Fixtures"]
 transform = Transform3D(-1, 0, 0, 0, 0, -1, 0, -1, 0, 15.6, 1.9, 6.84)
 size = Vector3(1.4, 0.3, 2.2)
-texture_albedo = ExtResource("29")
+texture_albedo = ExtResource("34")
 modulate = Color(1, 1, 1, 1)
 upper_fade = 0.1
 lower_fade = 0.1

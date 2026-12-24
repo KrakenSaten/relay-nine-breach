@@ -20,7 +20,7 @@ func _ready() -> void:
 	var gun: Node3D = (load(WeaponDefs.WEAPONS.rifle.model) as PackedScene).instantiate()
 	add_child(gun)
 	# On its butt, the muzzle leaning on the wall behind (-Z).
-	gun.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(80.0)), Vector3(0, 0.4, 0.08))
+	gun.transform = Transform3D(Basis(Vector3.RIGHT, deg_to_rad(80.0)), Vector3(0, 0.3, 0.05))
 	MatLib.remap_scene(gun)
 
 

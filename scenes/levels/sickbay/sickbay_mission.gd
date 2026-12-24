@@ -174,6 +174,9 @@ func process_active(_delta: float) -> void:
 	if r == "ward" and runner.stage == LOOK and not flags.warned:
 		flags.warned = true
 		Game.say("They are all asleep. Let them be.", 3.5)
+	elif r == "store" and not flags.phones:
+		flags.phones = true
+		Game.say("Telephones. Somebody has carried them all down here, so that none of them would ring.", 5.0)
 
 
 ## The fuse is in: a bang that carries through the plant and the passage, and light
