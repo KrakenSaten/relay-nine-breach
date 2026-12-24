@@ -24,6 +24,18 @@ func setup() -> void:
 	pass
 
 
+## Once, when the navigation is baked and the player exists, at the start and
+## after a restart from a checkpoint alike (runner.restoring tells which): the
+## place for a population the roster does not describe.
+func on_spawn() -> void:
+	pass
+
+
+## A checkpoint is about to be written: put what must be kept into `flags`.
+func on_save() -> void:
+	pass
+
+
 ## A trigger is about to fire; false drops it.
 func accept_trigger(_id: String) -> bool:
 	return true

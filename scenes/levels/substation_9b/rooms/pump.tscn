@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://cphnbyg8enhmn"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/gas_cylinder.glb" id="obj_gas_cylinder"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/fan_heater.glb" id="obj_fan_heater"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/jerrycan.glb" id="obj_jerrycan"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_twcu7"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_t6ruv"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor.tres" id="3_y7xth"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/pump_floor.tres" id="4_7g8aq"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="5_crhwb"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_damp.tres" id="5_crhwb"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="6_fqfcj"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_141617ff_0_80_0_40_000000ff_0_00.tres" id="7_sq12d"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_1c1d1fff_0_85_0_42_000000ff_0_00.tres" id="8_a8tqy"]
@@ -354,6 +360,12 @@ size = Vector3(0.04000044, 0.03999996, 0.27000046)
 
 [sub_resource type="BoxMesh" id="BoxMesh_lvgos"]
 size = Vector3(0.12000036, 0.17999983, 0.020000458)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_931"]
+size = Vector3(0.45, 0.52, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_941"]
+size = Vector3(0.36, 0.95, 0.36)
 
 [node name="pump" type="Node3D" unique_id=281659681]
 script = ExtResource("1_twcu7")
@@ -1907,6 +1919,40 @@ mesh = SubResource("BoxMesh_0ag30")
 [node name="Bracket_2" parent="Fixtures/WallLamp6" index="3" unique_id=1224025446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12999964, -0.22999954)
 mesh = SubResource("BoxMesh_lvgos")
+
+[node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9935, 0.008, -29.5935)
+
+[node name="Item_jerrycan" parent="Fixtures" instance=ExtResource("obj_jerrycan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.011, 0.008, -29.614)
+
+[node name="Item_fan_heater" parent="Fixtures" instance=ExtResource("obj_fan_heater")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.494, 0.008, -29.4825)
+
+[node name="Item_fan_heater_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.494, 0.272, -29.4825)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_fan_heater_Collider"]
+shape = SubResource("BoxShape3D_931")
+
+[node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("obj_storm_lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.78, 0.008, -29.51)
+
+[node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -20.005, 0.008, -29.5095)
+
+[node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.005, 0.487, -29.5095)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_gas_cylinder_Collider"]
+shape = SubResource("BoxShape3D_941")
+
+[node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -13.4023, 0.008, -29.6016)
 
 [editable path="Fixtures/HighbayLight"]
 [editable path="Fixtures/HighbayLight2"]

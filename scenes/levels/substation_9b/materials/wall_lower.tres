@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/albedo.jpg" id="1_7afpc"]
 [ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/arm.jpg" id="2_fdu5k"]
 [ext_resource type="Texture2D" path="res://assets/textures/green_metal_rust/normal.jpg" id="3_dm3kd"]
+[ext_resource type="Texture2D" path="res://assets/textures/grime_macro/albedo.png" id="9_grime"]
 
 [resource]
 albedo_color = Color(0.55, 0.62, 0.55, 1)
@@ -17,9 +18,16 @@ normal_texture = ExtResource("3_dm3kd")
 ao_enabled = true
 ao_light_affect = 0.6
 ao_texture = ExtResource("2_fdu5k")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("9_grime")
 uv1_scale = Vector3(0.4, 0.4, 0.4)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true
+uv2_scale = Vector3(0.11, 0.11, 0.11)
+uv2_triplanar = true
+uv2_world_triplanar = true
 texture_filter = 5
 metadata/matlib_key = "wall_lower"

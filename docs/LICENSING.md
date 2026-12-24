@@ -33,10 +33,25 @@ documented command shipped with no Godot notice.
 | --- | --- | --- | --- |
 | Poly Haven | 18 models, 22 PBR texture sets | CC0 1.0 | `docs/SOURCES_ENV.md`, `assets/textures/SOURCES.txt` |
 | OpenGameArt | 33 sound packs used as source recordings | CC0 (one dual-licensed OGA-BY 3.0 / CC0 pack, used under CC0) | `docs/SOURCES_AUDIO*.md` |
-| Project-made | Weapons, Teslabot, facility kits, decals, synthesised audio | Project-owned | `tools/`, `docs/SOURCES_ENV_M3.md`, `docs/SOURCES_ENV_M4.md` |
+| Stability AI | 78 sounds generated with Stable Audio 3 Small SFX (voices, steps, doors, robots, weapons, room sounds) | Stability AI Community License; outputs belong to the user | `docs/SOURCES_AUDIO_GENERATED.md` |
+| Project-made | Weapons, Teslabot, the infected (model, and the maps in `assets/textures/infected_*`), the knife, the P-12N pistol, the HK-12 shotgun, the RN-60 machine gun, the arms lockers with their sounds, and the blood and glass decals (`tools/outbreak/`), the surface station's exterior, furniture, snow, rock and track textures, shaders and sounds (`tools/surface/`), the dressing, dirt and paint textures of Substation 9-B (`tools/substation/`), the second sound pass (`tools/audio/`; what it takes from CC0 recordings is listed in `docs/SOURCES_AUDIO_PREMIUM.md`), facility kits, other decals, synthesised audio | Project-owned | `tools/`, `docs/SOURCES_ENV_M3.md`, `docs/SOURCES_ENV_M4.md` |
 
 `legal/THIRD_PARTY_ASSETS.txt` is generated from those records by
 `tools/build_credits.py`, which stops if any listed asset is not CC0.
+
+`assets/textures/concrete_frost`, `concrete_rime`, `floor_ice`, `steel_frost` and `ceiling_frost` (frosted concrete, steel and
+ice, on the surface station and in the tunnel) were generated for the project
+on 2026-12-23 in ComfyUI on the owner's machine: the picture with FLUX 3 Image Klein (FLUX Kommunity License v1.0: Black
+Forest Labs claims no ownership of outputs; non-commercial use is allowed, commercial use of outputs has conditions), the
+maps with Comfy Tatami (Apache 2.0) on Qwen-Image-Edit-2509 and Marigold V2 (Apache 2.0). The owner's use is a hobby
+project, not for sale (stated 2026-12-23): **read the FLUX licence again before any sale.**
+
+Made the same way on 2026-12-24, under the same terms: the sets listed in `docs/SOURCES_TEXTURES_GENERATED.md`.
+
+**Generated 3D models** (2026-12-24, `assets/models/generated/`, listed in `docs/SOURCES_MODELS_GENERATED.md`): picture
+with FLUX 3 Image Klein, mesh and maps with Pixal3D and TRELLIS.2 (both MIT). Those build on DINOv3 (DINOv3 License, which
+says nothing about outputs) and MoGe 2 (weights CC BY-NC-SA 4.0, non-commercial). Fine for a hobby project; **clear both
+before any sale.** None of the models are part of this repository.
 
 ## Open decisions (owner)
 

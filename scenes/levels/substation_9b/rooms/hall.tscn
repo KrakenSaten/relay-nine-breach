@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://cxeufb0mp1r2r"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/workbench.glb" id="obj_workbench"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/gas_cylinder.glb" id="obj_gas_cylinder"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_hearing.tscn" id="pic_poster_hearing"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/chart_turbine.tscn" id="pic_chart_turbine"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_4pja0"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor.tres" id="2_wg65x"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="3_lfkyq"]
@@ -600,6 +608,12 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13hlq"]
 size = Vector3(23, 11, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_941"]
+size = Vector3(0.36, 0.95, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_957"]
+size = Vector3(1.04, 0.92, 0.7)
 
 [node name="hall" type="Node3D" unique_id=446390131]
 script = ExtResource("1_4pja0")
@@ -4302,9 +4316,50 @@ spot_angle = 44.0
 [node name="Housing" parent="Fixtures/HighbayLight24" index="1" unique_id=66312233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 
+[node name="Picture_poster_hearing" parent="Fixtures" instance=ExtResource("pic_poster_hearing")]
+transform = Transform3D(0.999877, 0.0157073, 0, -0.0157073, 0.999877, 0, 0, 0, 1, 11.2, 1.62, -25.849)
+
+[node name="Picture_chart_turbine" parent="Fixtures" instance=ExtResource("pic_chart_turbine")]
+transform = Transform3D(-0.999986, 0.00523596, 1.22465e-16, 0.00523596, 0.999986, 0, -1.22463e-16, 6.41221e-19, -1, 16.8, 1.62, -2.151)
+
+[node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4865, 0.008, -25.5935)
+
+[node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.511, 0.008, -25.582)
+
+[node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.995, 0.008, -25.5095)
+
+[node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.995, 0.487, -25.5095)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_gas_cylinder_Collider"]
+shape = SubResource("BoxShape3D_941")
+
+[node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0.008, -25.5095)
+
+[node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 11.6, 0.008, -25.6016)
+
+[node name="Item_workbench" parent="Fixtures" instance=ExtResource("obj_workbench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.01, 0.008, -25.41)
+
+[node name="Item_workbench_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.01, 0.472, -25.41)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_workbench_Collider"]
+shape = SubResource("BoxShape3D_957")
+
 [editable path="Fixtures/HighbayLight19"]
 [editable path="Fixtures/HighbayLight20"]
 [editable path="Fixtures/HighbayLight21"]
 [editable path="Fixtures/HighbayLight22"]
 [editable path="Fixtures/HighbayLight23"]
 [editable path="Fixtures/HighbayLight24"]
+

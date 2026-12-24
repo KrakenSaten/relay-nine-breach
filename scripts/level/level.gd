@@ -66,7 +66,14 @@ const BED_CUTOFF := 9000.0
 const BED_OUTSIDE_DB := -6.0        # a bed heard from another room
 const BED_OUTSIDE_CUTOFF := 500.0   # ... through a wall: the machinery thump, not the air
 const BED_XFADE := 0.6
-var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset)]
+const BED_UNPOWERED_DB := -13.0     # a bed of machines whose breaker is off
+const HUSH_DB := -22.0             # every bed, once the whole place has gone quiet
+const HUSH_TIME := 5.0
+## The machines of the whole level have stopped: every room falls silent (a mission's
+## script sets it).
+var hushed := false
+var _hush := 0.0
+var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset), powered, off 0..1]
 
 
 ## Create (LevelBuilder) or adopt (BakedLevel) the facility. Called once,
@@ -229,38 +236,54 @@ func build_cover_points() -> Array:
 # ------------------------------------------------------------------ ambience
 ## Looping room ambience. Created at run time in every mode: each bed plays a
 ## private copy of its stream (for the loop points), which must not be saved
-## into a scene. `bed_table` is room -> [reverb bus, stream, position, volume dB].
+## into a scene. `bed_table` is room -> [reverb bus, stream, position, volume dB, AudioBed or nothing].
 func _spawn_beds() -> void:
+	var life := {}
 	for room in bed_table:
 		if not Game.rooms.has(room):
 			continue
 		var cfg: Array = bed_table[room]
-		var aabb: AABB = Game.rooms[room].aabb
-		if cfg[1] != "" and ResourceLoader.exists("res://assets/audio/%s.wav" % cfg[1]):
-			var holder := Node3D.new()
-			holder.set_meta(RUNTIME_ONLY, true)
-			add_child(holder)
-			holder.global_position = cfg[2]
-			# The beds stay on the bus they have always had; the ambience volume
-			# reaches them as a gain (see _process), which also scales their part
-			# of the room reverb.
-			var p := Sfx.loop_3d(cfg[1], holder, cfg[3], 14.0, "Master")
-			if p:
-				p.max_distance = maxf(aabb.size.x, aabb.size.z) * 0.9
-				p.attenuation_filter_cutoff_hz = BED_CUTOFF
-				# A bed inside a reverb zone was heard only through the reverb bus (an Area3D
-				# reverb that does not override the bus sends no dry signal, and the reverb
-				# buses run dry = 0): a thin, comb-coloured tail without body - the hollow
-				# ambience. The beds carry their own room acoustics, so they skip the zones.
-				p.area_mask = 0
-				# A room bed surrounds the listener; it must not swing from ear to ear.
-				p.panning_strength = BED_PANNING
-				if cfg[1] == "ambience_facility":   # same loop as the global 2D bed: run half a loop apart
-					p.play(p.stream.get_length() * 0.5)
-				_beds.append([p, room, float(cfg[3]), -1.0])
+		var bed: AudioBed = cfg[4] if cfg.size() > 4 else null
+		var powered := bed != null and bed.powered
+		_spawn_bed(room, cfg[1], cfg[2], float(cfg[3]), powered)
+		if bed:
+			_spawn_bed(room, bed.detail, cfg[2], bed.detail_db, powered)
+			if bed.life != "":
+				life[room] = [bed.life.split(",", false), bed.life_gap]
+	# Measured runs stay as they are; small noises at random moments are for players.
+	if not life.is_empty() and not Game.autotest:
+		var l := RoomLife.new()
+		l.set_meta(RUNTIME_ONLY, true)
+		add_child(l)
+		l.setup(life)
 
 
-## Room beds of other rooms are heard through the walls: quieter and muffled.
+func _spawn_bed(room: String, sound: String, at: Vector3, db: float, powered: bool) -> void:
+	if sound == "" or not ResourceLoader.exists("res://assets/audio/%s.wav" % sound):
+		return
+	var aabb: AABB = Game.rooms[room].aabb
+	var holder := Node3D.new()
+	holder.set_meta(RUNTIME_ONLY, true)
+	add_child(holder)
+	holder.global_position = at
+	# The beds stay on the bus they have always had; the ambience volume
+	# reaches them as a gain (see _process).
+	var p := Sfx.loop_3d(sound, holder, db, 14.0, "Master")
+	if p == null:
+		return
+	p.max_distance = maxf(aabb.size.x, aabb.size.z) * 0.9
+	p.attenuation_filter_cutoff_hz = BED_CUTOFF
+	# The beds carry their own room acoustics, so they skip the reverb zones.
+	p.area_mask = 0
+	# A room bed surrounds the listener; it must not swing from ear to ear.
+	p.panning_strength = BED_PANNING
+	if sound == ambience_loop:   # same loop as the global 2D bed: run half a loop apart
+		p.play(p.stream.get_length() * 0.5)
+	_beds.append([p, room, db, -1.0, powered, 0.0])
+
+
+## Room beds of other rooms are heard through the walls: quieter and muffled. Gunfire
+## pushes all of them down for a moment.
 func _process(delta: float) -> void:
 	if _beds.is_empty():
 		return
@@ -268,12 +291,16 @@ func _process(delta: float) -> void:
 	if cam == null:
 		return
 	var here := Game.room_at(cam.global_position)
-	var gain := Settings.ambience_db()
+	_hush = move_toward(_hush, 1.0 if hushed else 0.0, delta / HUSH_TIME)
+	var gain := Settings.ambience_db() + Sfx.duck_db() + HUSH_DB * _hush
 	for b in _beds:
 		var tgt := 0.0 if b[1] == here else 1.0
 		var k: float = tgt if b[3] < 0.0 else move_toward(b[3], tgt, delta / BED_XFADE)
+		if b[4]:
+			var off := 0.0 if Game.rooms.get(b[1], {}).get("lit", true) else 1.0
+			b[5] = off if b[3] < 0.0 else move_toward(b[5], off, delta / 1.6)      # machines run down
 		var p: AudioStreamPlayer3D = b[0]
-		var db: float = b[2] + BED_OUTSIDE_DB * k + gain
+		var db: float = b[2] + BED_OUTSIDE_DB * k + BED_UNPOWERED_DB * float(b[5]) + gain
 		if k == b[3] and is_equal_approx(p.volume_db, db):
 			continue
 		b[3] = k
@@ -396,6 +423,8 @@ func components() -> Dictionary:
 	for id in doors:
 		_add_component(out, "door/" + id, doors[id])
 	_add_component(out, "console", console)
+	for id in stations:
+		_add_component(out, "station/" + id, stations[id])
 	if expansion:
 		for p in expansion.get_property_list():
 			if not (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE):

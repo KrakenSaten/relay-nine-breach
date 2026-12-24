@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/baked_level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/lobby.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/hallway.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/ward.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/lab.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/doctor.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/store.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/levels/sickbay/rooms/plant.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/level/components/level_marker.gd" id="9"]
+[ext_resource type="Script" path="res://scripts/level/components/spawn_point.gd" id="10"]
+[ext_resource type="Script" path="res://scripts/level/components/audio_bed.gd" id="11"]
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1")
+nav_source_group = "level_nav_source"
+ambience_loop = "ambience_facility"
+ambience_db = -24.0
+
+[node name="NavRegion" type="NavigationRegion3D" parent="."]
+
+[node name="Dynamic" type="Node3D" parent="."]
+
+[node name="lobby" parent="." instance=ExtResource("2")]
+
+[node name="hallway" parent="." instance=ExtResource("3")]
+
+[node name="ward" parent="." instance=ExtResource("4")]
+
+[node name="lab" parent="." instance=ExtResource("5")]
+
+[node name="doctor" parent="." instance=ExtResource("6")]
+
+[node name="store" parent="." instance=ExtResource("7")]
+
+[node name="plant" parent="." instance=ExtResource("8")]
+
+[node name="Markers" type="Node3D" parent="."]
+
+[node name="Cover" type="Node3D" parent="."]
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Ambience" type="Node3D" parent="."]
+
+[node name="PlayerStart" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.05, 5)
+script = ExtResource("9")
+id = "player_start"
+
+[node name="Extraction" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 5)
+script = ExtResource("9")
+id = "extraction"
+
+[node name="Fuse" type="Marker3D" parent="Markers"]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 7.05, 0.788, -11.3)
+script = ExtResource("9")
+id = "fuse"
+
+[node name="RespawnPassage" type="Marker3D" parent="Markers"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 24.5, 0.05, -5)
+script = ExtResource("9")
+id = "respawn/passage"
+
+[node name="Bottle0" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, 0.45)
+script = ExtResource("9")
+id = "bottle/0"
+
+[node name="Bottle1" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.9, 0, -2.6)
+script = ExtResource("9")
+id = "bottle/1"
+
+[node name="Bottle2" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.788, -7.45)
+script = ExtResource("9")
+id = "bottle/2"
+
+[node name="Bottle3" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -8.5)
+script = ExtResource("9")
+id = "bottle/3"
+
+[node name="Bottle4" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, 0.5)
+script = ExtResource("9")
+id = "bottle/4"
+
+[node name="Bottle5" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.4, 0.92, 1.25)
+script = ExtResource("9")
+id = "bottle/5"
+
+[node name="Dust0" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.7, -7.5)
+script = ExtResource("9")
+id = "dust/0"
+data = {
+"amount": 60,
+"size": Vector3(11, 2.8, 8)
+}
+
+[node name="Infected_ward_1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6.3)
+script = ExtResource("10")
+id = "ward/1"
+facing = Vector3(1, 0, 0)
+group = "sleeper"
+
+[node name="Infected_ward_2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -8.3)
+script = ExtResource("10")
+id = "ward/2"
+facing = Vector3(0, 0, 1)
+group = "sleeper"
+
+[node name="Infected_ward_3" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6.3)
+script = ExtResource("10")
+id = "ward/3"
+facing = Vector3(-1, 0, 0)
+group = "sleeper"
+
+[node name="Infected_ward_4" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, -8.4)
+script = ExtResource("10")
+id = "ward/4"
+facing = Vector3(0, 0, 1)
+group = "sleeper"
+
+[node name="Infected_ward_5" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -8.9)
+script = ExtResource("10")
+id = "ward/5"
+facing = Vector3(1, 0, 0)
+group = "sleeper"
+
+[node name="Infected_ward_6" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -8.6)
+script = ExtResource("10")
+id = "ward/6"
+facing = Vector3(-1, 0, 0)
+group = "sleeper"
+
+[node name="Infected_ward_7" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 0, -5.6)
+script = ExtResource("10")
+id = "ward/7"
+facing = Vector3(0, 0, 1)
+group = "wanderer"
+
+[node name="Infected_lab_1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0, -9.8)
+script = ExtResource("10")
+id = "lab/1"
+facing = Vector3(0, 0, 1)
+group = "wanderer"
+
+[node name="Infected_lab_2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 0, -5.6)
+script = ExtResource("10")
+id = "lab/2"
+facing = Vector3(0, 0, -1)
+group = "sleeper"
+
+[node name="Infected_hallway_1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 0, -1.6)
+script = ExtResource("10")
+id = "hallway/1"
+facing = Vector3(-1, 0, 0)
+group = "wanderer"
+
+[node name="Infected_store_1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 0, 3.8)
+script = ExtResource("10")
+id = "store/1"
+facing = Vector3(0, 0, -1)
+group = "sleeper"
+
+[node name="Infected_plant_1" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 0, 2.9)
+script = ExtResource("10")
+id = "plant/1"
+facing = Vector3(0, 0, 1)
+group = "sleeper"
+
+[node name="Infected_plant_2" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 7)
+script = ExtResource("10")
+id = "plant/2"
+facing = Vector3(1, 0, 0)
+group = "wanderer"
+
+[node name="Bed_lobby" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, 5)
+script = ExtResource("11")
+room = "lobby"
+stream = "ambience_dock"
+volume_db = -17
+detail = "air_vent_loop"
+detail_db = -19
+life = "creak,drip,relay"
+life_gap = 14
+
+[node name="Bed_hallway" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2.6, -1.5)
+script = ExtResource("11")
+room = "hallway"
+stream = "electric_buzz_loop"
+volume_db = -22
+detail = "air_vent_loop"
+detail_db = -18
+life = "creak,vent,relay"
+life_gap = 16
+
+[node name="Bed_ward" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.8, -7.5)
+script = ExtResource("11")
+room = "ward"
+stream = "air_vent_loop"
+volume_db = -17
+life = "creak,drip,grit"
+life_gap = 18
+
+[node name="Bed_lab" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.8, -7.5)
+script = ExtResource("11")
+room = "lab"
+stream = "electric_buzz_loop"
+volume_db = -20
+detail = "fridge_loop"
+detail_db = -24
+life = "relay,vent,drip"
+life_gap = 14
+
+[node name="Bed_doctor" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 2.6, -6)
+script = ExtResource("11")
+room = "doctor"
+stream = "air_office_loop"
+volume_db = -17
+life = "creak,relay"
+life_gap = 18
+
+[node name="Bed_store" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.6, 3.5)
+script = ExtResource("11")
+room = "store"
+stream = "air_vent_loop"
+volume_db = -19
+life = "drip,creak,grit"
+life_gap = 13
+
+[node name="Bed_plant" type="Marker3D" parent="Ambience"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 2, 5)
+script = ExtResource("11")
+room = "plant"
+stream = "ambience_pump"
+volume_db = -16
+detail = "electric_buzz_loop"
+detail_db = -22
+life = "pipe,drip,relay"
+life_gap = 10

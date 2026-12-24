@@ -5,8 +5,10 @@ extends Node
 const SPARK_POOL := 20
 const DUST_POOL := 16
 const DECAL_MAX := 96
+const Footprints := preload("res://scripts/fx/footprints.gd")
 
 var _world: Node3D
+var _footprints: Footprints
 var _sparks: Array[GPUParticles3D] = []
 var _blue_sparks: Array[GPUParticles3D] = []
 var _dust: Array[GPUParticles3D] = []
@@ -27,6 +29,8 @@ var _tracer_mat: StandardMaterial3D
 
 func setup(world: Node3D) -> void:
 	_world = world
+	_footprints = Footprints.new()
+	_world.add_child(_footprints)
 	_sparks.clear(); _blue_sparks.clear(); _dust.clear(); _smoke.clear(); _decals.clear()
 	_soft_tex = _radial([Color(1, 1, 1, 1), Color(1, 1, 1, 0.35), Color(1, 1, 1, 0)], [0.0, 0.35, 1.0], 64)
 	_hole_tex = _radial([Color(0.01, 0.01, 0.01, 1), Color(0.03, 0.03, 0.03, 0.95), Color(0.12, 0.11, 0.1, 0.5), Color(0, 0, 0, 0)], [0.0, 0.18, 0.4, 1.0], 64)
@@ -198,6 +202,13 @@ func decal(pos: Vector3, normal: Vector3, size := 0.09, scorch := false) -> void
 	d.modulate = Color(1, 1, 1, 1)
 
 
+## A foot comes down at `at`: a print, and true, if it is snow (see footprints.gd).
+func footstep(who: CollisionObject3D, at: Vector3, ahead: Vector3, left: bool, drag := false, scale_by := 1.0) -> bool:
+	if not is_instance_valid(_footprints) or not _footprints.is_inside_tree():
+		return false
+	return _footprints.step(who, at, ahead, left, drag, scale_by)
+
+
 ## kind: "metal", "concrete", "robot", "weak", "shield"
 var events := {}   # perf attribution: effect name -> count (reset by the bench)
 
@@ -217,6 +228,9 @@ func impact(pos: Vector3, normal: Vector3, kind: String) -> void:
 			_fire(_sparks[_si], pos, normal); _si = (_si + 1) % SPARK_POOL
 			decal(pos, normal, 0.08)
 			Sfx.play_3d("impact_concrete", pos, -4.0)
+		"snow":
+			_fire(_dust[_di], pos + normal * 0.02, normal); _di = (_di + 1) % DUST_POOL
+			Sfx.play_3d("step_snow", pos, -4.0)
 		"metal", "shield":
 			_fire(_sparks[_si], pos, normal); _si = (_si + 1) % SPARK_POOL
 			flash(pos + normal * 0.1, Color(1, 0.6, 0.3), 1.2, 2.0, 0.05)
@@ -465,9 +479,16 @@ func shockwave(pos: Vector3, radius: float, dur: float) -> void:
 
 ## A slow column of smoke rising from a wreck.
 func smoke_column(pos: Vector3) -> void:
+	if not is_instance_valid(_world):
+		return
+	# The timers outlive the scene: a puff that is due after a restart, or in the next
+	# chapter, belongs to a world that is gone.
+	var here := _world.get_instance_id()
 	for i in 3:
 		var tt := get_tree().create_timer(0.15 + i * 0.45)
-		tt.timeout.connect(func(): smoke(pos + Vector3(randf_range(-0.2, 0.2), 0.3 + i * 0.3, randf_range(-0.2, 0.2)), Vector3.UP))
+		tt.timeout.connect(func():
+			if is_instance_valid(_world) and _world.get_instance_id() == here:
+				smoke(pos + Vector3(randf_range(-0.2, 0.2), 0.3 + i * 0.3, randf_range(-0.2, 0.2)), Vector3.UP))
 
 
 ## Floating dust motes inside a box volume (visible in light shafts).

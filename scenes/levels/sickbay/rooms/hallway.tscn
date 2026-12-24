@@ -1,0 +1,483 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/office_floor.tres" id="2"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/ceiling_tiles.tres" id="3"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="4"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="5"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_141617ff_0_80_0_40_000000ff_0_00.tres" id="6"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/blanket.tres" id="7"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/blanket_red.tres" id="8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/env_kit/env_kit_cable_tray_4_body.res" id="9"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_6.tres" id="10"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_5.tres" id="11"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_8.tres" id="12"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/SchoolChair_01/SchoolChair_01_Mesh.res" id="13"]
+[ext_resource type="ArrayMesh" path="res://assets/models/meshes/cardboard_box_01/cardboard_box_01_cardboard_box_01.res" id="14"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/dead_plant.glb" id="15"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/winter_boots.glb" id="16"]
+[ext_resource type="PackedScene" path="res://scenes/components/globe_lamp.tscn" id="17"]
+[ext_resource type="Texture2D" path="res://assets/decals/floor_scuffs_1.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/decals/blood_smear_1.png" id="19"]
+[ext_resource type="Texture2D" path="res://assets/decals/puddle_1.png" id="20"]
+[ext_resource type="Texture2D" path="res://assets/decals/grime_streak_2.png" id="21"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(28, 4.4, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2"]
+size = Vector3(28.3, 0.3, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(28.3, 0.3, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(28.3, 0.3, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(28.3, 0.3, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+size = Vector3(0.3, 3.2, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(0.3, 3.2, 2.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8"]
+size = Vector3(0.35, 1.15, 2.704)
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+size = Vector3(0.39, 0.06, 2.704)
+
+[sub_resource type="BoxMesh" id="BoxMesh_10"]
+size = Vector3(1.5, 1.6, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+size = Vector3(0.05, 1.6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(0.5659, 1.006, 0.6753)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.387, 0.3418, 0.5159)
+
+[node name="hallway" type="Node3D"]
+script = ExtResource("1")
+room_name = "hallway"
+bounds = AABB(0, -1, -3, 28, 4.4, 3)
+order = 1
+
+[node name="Static" type="Node3D" parent="." groups=["level_nav_source"]]
+
+[node name="Dynamic" type="Node3D" parent="."]
+
+[node name="Fixtures" type="Node3D" parent="."]
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.7, -1.5)
+max_distance = 40.0
+size = Vector3(28, 8.8, 3)
+origin_offset = Vector3(0, 0.3, 0)
+box_projection = true
+interior = true
+cull_mask = 1
+
+[node name="Reverb_hallway" type="Area3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.2, -1.5)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+reverb_bus_enabled = true
+reverb_bus_amount = 1.0
+reverb_bus_uniformity = 0.6
+metadata/reverb_bus = "Rev_Small"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Fixtures/Reverb_hallway"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Box_office" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.15, -1.65)
+material_override = ExtResource("2")
+mesh = SubResource("BoxMesh_2")
+
+[node name="Box_office_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, -0.15, -1.65)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_office_Collider"]
+shape = SubResource("BoxShape3D_3")
+
+[node name="Box_tiles" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.15, -1.5)
+material_override = ExtResource("3")
+mesh = SubResource("BoxMesh_4")
+
+[node name="Box_tiles_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 3.15, -1.5)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_tiles_Collider"]
+shape = SubResource("BoxShape3D_5")
+
+[node name="Box_wall" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1.5)
+material_override = ExtResource("4")
+mesh = SubResource("BoxMesh_6")
+
+[node name="Box_wall_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -1.5)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_Collider"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="Box_lower" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.575, -1.5)
+material_override = ExtResource("5")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Box_trim" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -1.5)
+material_override = ExtResource("6")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Box_wall_2" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.6, -1.5)
+material_override = ExtResource("4")
+mesh = SubResource("BoxMesh_6")
+
+[node name="Box_wall_2_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.6, -1.5)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Box_wall_2_Collider"]
+shape = SubResource("BoxShape3D_7")
+
+[node name="Box_lower_2" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0.575, -1.5)
+material_override = ExtResource("5")
+mesh = SubResource("BoxMesh_8")
+
+[node name="Box_trim_2" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 1.18, -1.5)
+material_override = ExtResource("6")
+mesh = SubResource("BoxMesh_9")
+
+[node name="Box_blanket" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.35, -2.825)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_red" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 1.35, -2.825)
+material_override = ExtResource("8")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_2" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 1.35, -2.825)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_3" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 1.35, -2.825)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_4" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.35, -0.175)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_5" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 1.35, -0.175)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_red_2" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 1.35, -0.175)
+material_override = ExtResource("8")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_6" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4, 1.35, -0.175)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_10")
+
+[node name="Box_blanket_7" type="MeshInstance3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.825, 1.35, -1.5)
+material_override = ExtResource("7")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_11")
+
+[node name="cable_tray" type="Node3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.5, -0.5)
+
+[node name="cable_tray_4_body" type="MeshInstance3D" parent="Fixtures/cable_tray"]
+cast_shadow = 0
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("10")
+surface_material_override/1 = ExtResource("11")
+surface_material_override/2 = ExtResource("12")
+
+[node name="cable_tray_2" type="Node3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -0.5)
+
+[node name="cable_tray_4_body" type="MeshInstance3D" parent="Fixtures/cable_tray_2"]
+cast_shadow = 0
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("10")
+surface_material_override/1 = ExtResource("11")
+surface_material_override/2 = ExtResource("12")
+
+[node name="cable_tray_3" type="Node3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.5, -0.5)
+
+[node name="cable_tray_4_body" type="MeshInstance3D" parent="Fixtures/cable_tray_3"]
+cast_shadow = 0
+mesh = ExtResource("9")
+surface_material_override/0 = ExtResource("10")
+surface_material_override/1 = ExtResource("11")
+surface_material_override/2 = ExtResource("12")
+
+[node name="SchoolChair_" type="Node3D" parent="Static"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 8, 0, -2.45)
+
+[node name="SchoolChair_01" type="MeshInstance3D" parent="Static/SchoolChair_"]
+visibility_range_end = 32.0
+mesh = ExtResource("13")
+
+[node name="SchoolChair__Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 8, 0.501309, -2.45)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/SchoolChair__Collider"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="SchoolChair__2" type="Node3D" parent="Static"]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 13.6, 0, -2.4)
+
+[node name="SchoolChair_01" type="MeshInstance3D" parent="Static/SchoolChair__2"]
+visibility_range_end = 32.0
+mesh = ExtResource("13")
+
+[node name="SchoolChair__2_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0.984808, 0, -0.173648, 0, 1, 0, 0.173648, 0, 0.984808, 13.6, 0.501309, -2.4)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/SchoolChair__2_Collider"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="cardboard_bo" type="Node3D" parent="Static"]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 1, 0, -0.7)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Static/cardboard_bo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("14")
+
+[node name="cardboard_bo_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 1.01218, 0.164144, -0.669474)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/cardboard_bo_Collider"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="cardboard_bo_2" type="Node3D" parent="Static"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 27.3, 0, -2.3)
+
+[node name="cardboard_box_01" type="MeshInstance3D" parent="Static/cardboard_bo_2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.17664677, 0)
+visibility_range_end = 32.0
+mesh = ExtResource("14")
+
+[node name="cardboard_bo_2_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 27.3312, 0.164144, -2.28971)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/cardboard_bo_2_Collider"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="Item_dead_plant" parent="Fixtures" instance=ExtResource("15")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 27.4, -0.004, -0.6)
+
+[node name="Item_winter_boots" parent="Fixtures" instance=ExtResource("16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, -0.004, -2.62)
+
+[node name="GlobeLamp" parent="Fixtures" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2.8, -1.5)
+room = "hallway"
+
+[node name="OmniLight3D" parent="Fixtures/GlobeLamp"]
+light_energy = 1.0
+omni_range = 5.0
+shadow_enabled = false
+
+[node name="GlobeLamp_2" parent="Fixtures" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.8, -1.5)
+room = "hallway"
+
+[node name="OmniLight3D" parent="Fixtures/GlobeLamp_2"]
+light_energy = 1.1
+omni_range = 5.0
+shadow_enabled = true
+
+[node name="GlobeLamp_3" parent="Fixtures" instance=ExtResource("17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 2.8, -1.5)
+room = "hallway"
+
+[node name="OmniLight3D" parent="Fixtures/GlobeLamp_3"]
+light_energy = 0.9
+omni_range = 5.0
+shadow_enabled = false
+
+[node name="Sign_SICK_BAY" type="Label3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 2.45, -2.83)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "SICK BAY"
+font_size = 44
+outline_size = 0
+
+[node name="Sign_LABORATORY" type="Label3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 2.45, -2.83)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "LABORATORY"
+font_size = 40
+outline_size = 0
+
+[node name="Sign_DOCTOR" type="Label3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 2.45, -2.83)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "DOCTOR"
+font_size = 40
+outline_size = 0
+
+[node name="Sign_LIFT" type="Label3D" parent="Fixtures"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 2.45, -0.17)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "LIFT"
+font_size = 44
+outline_size = 0
+
+[node name="Sign_STORE" type="Label3D" parent="Fixtures"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.5, 2.45, -0.17)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "STORE"
+font_size = 40
+outline_size = 0
+
+[node name="Sign_PLANT" type="Label3D" parent="Fixtures"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 23.5, 2.45, -0.17)
+pixel_size = 0.004
+shaded = true
+double_sided = false
+modulate = Color(0.86, 0.87, 0.84, 1)
+text = "PLANT"
+font_size = 40
+outline_size = 0
+
+[node name="Sign_DO_NOT_KNOCK" type="Label3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.75, -2.82)
+pixel_size = 0.0035
+shaded = true
+double_sided = false
+modulate = Color(0.8, 0.2, 0.12, 1)
+text = "DO NOT KNOCK"
+font_size = 30
+outline_size = 0
+
+[node name="Decal_floor_scuffs_1" type="Decal" parent="Fixtures"]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 6, 0.05, -1.5)
+size = Vector3(2.6, 0.3, 2.6)
+texture_albedo = ExtResource("18")
+modulate = Color(1, 1, 1, 1)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Decal_floor_scuffs_1_2" type="Decal" parent="Fixtures"]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 16.5, 0.05, -1.5)
+size = Vector3(2.6, 0.3, 2.6)
+texture_albedo = ExtResource("18")
+modulate = Color(1, 1, 1, 1)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Decal_blood_smear_1" type="Decal" parent="Fixtures"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 10.6, 0.05, -1.7)
+size = Vector3(1, 0.3, 2.6)
+texture_albedo = ExtResource("19")
+modulate = Color(0.6, 0.45, 0.4, 0.75)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Decal_puddle_1" type="Decal" parent="Fixtures"]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 21.6, 0.05, -1.2)
+size = Vector3(1.5, 0.3, 1.2)
+texture_albedo = ExtResource("20")
+modulate = Color(1, 1, 1, 1)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[node name="Decal_grime_streak_2" type="Decal" parent="Fixtures"]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 27.84, 1.9, -0.7)
+size = Vector3(1, 0.3, 2.2)
+texture_albedo = ExtResource("21")
+modulate = Color(1, 1, 1, 1)
+upper_fade = 0.1
+lower_fade = 0.1
+distance_fade_enabled = true
+distance_fade_begin = 30.0
+distance_fade_length = 8.0
+cull_mask = 1
+
+[editable path="Fixtures/GlobeLamp"]
+
+[editable path="Fixtures/GlobeLamp_2"]
+
+[editable path="Fixtures/GlobeLamp_3"]

@@ -34,9 +34,11 @@ def classify(rel):
     if rel.startswith("assets/textures/"):
         if stem == "normal":
             return NORMAL
-        if stem in ("albedo", "arm"):
+        if stem in ("albedo", "arm", "detail"):
             return COLOUR
         return None
+    if rel.startswith("assets/models/generated/"):   # Image_0 colour, Image_1 occlusion+roughness+metal, Image_2 normal
+        return NORMAL if stem.endswith("_Image_2") else COLOUR
     if rel.startswith("assets/models/ph/"):
         return NORMAL if "_nor_gl_" in stem else COLOUR
     return None
@@ -44,7 +46,7 @@ def classify(rel):
 
 def main():
     check = "--check" in sys.argv
-    patterns = ["assets/textures/*/*.jpg.import", "assets/models/ph/*.jpg.import", "assets/models/ph/*.png.import"]
+    patterns = ["assets/textures/*/*.jpg.import", "assets/textures/*/*.png.import", "assets/models/ph/*.jpg.import", "assets/models/ph/*.png.import", "assets/models/generated/*.jpg.import"]
     changed, wrong, counts = [], [], {"colour": 0, "normal": 0, "untouched": 0}
     for pattern in patterns:
         for path in sorted(glob.glob(os.path.join(ROOT, pattern))):

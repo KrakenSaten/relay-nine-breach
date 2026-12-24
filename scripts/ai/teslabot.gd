@@ -88,6 +88,13 @@ var debug_face := Vector3.ZERO
 var _last_hit_local := Vector3(0, 0, 1)
 var _cap_warned := false
 ## M2 combat refinement
+## The infected, where a mission makes them enemies (Director.feud): the one in
+## sight, and the one this charge is meant for (null: the player).
+const FOE_SIGHT := 14.0
+const FOE_SIGHT_DARK := 9.0
+const FOE_CLOSE := 2.5          # this near, it is dealt with even with the player in sight
+var _foe_t := 0.0
+var _at: Node3D = null
 var suppression := 0.0          # 0..1, from near misses/hits; decays
 var _push_t := 0.0              # aggressive push window (e.g. player reloading)
 var _push_target := Vector3.ZERO
@@ -367,11 +374,13 @@ func _voice(snd: String, at: Vector3, db: float, unit := 6.0) -> void:
 	Sfx.play_3d(snd, at, db, 0.03, unit, float(profile.pitch))
 
 
-## Take a job in the squad. Leaving cover gives the cover point back.
+## Take a job in the squad. Leaving cover gives the cover point back, also
+## between "cover" and "overwatch": overwatch holds its point without a phase,
+## and _think_cover does nothing with a point that has none.
 func set_role(r: String) -> void:
 	if r == role:
 		return
-	if role in ["cover", "overwatch"] and not (r in ["cover", "overwatch"]):
+	if role in ["cover", "overwatch"]:
 		_cover = {}
 		_cover_phase = ""
 		if director:
@@ -752,12 +761,41 @@ func _release_token() -> void:
 	_has_token = false
 
 
-func _start_attack() -> void:
+## With nobody else to see to, a unit shoots the infected it can see.
+func _feud(dt: float) -> void:
+	_foe_t -= dt
+	if _foe_t > 0.0:
+		return
+	_foe_t = 0.3
+	if _attack_t >= 0.0 or _attack_cd > 0.0:
+		return
+	var best := FOE_CLOSE if target_visible else (FOE_SIGHT if Game.is_lit(global_position) else FOE_SIGHT_DARK)
+	var foe: Node3D = null
+	for b in get_tree().get_nodes_in_group("infected"):
+		if not b.is_up():
+			continue
+		var to: Vector3 = b.global_position - global_position
+		var d := to.length()
+		to.y = 0.0
+		if d < best and (d < 4.0 or head_forward().angle_to(to.normalized()) < deg_to_rad(100)) and _los(eye_pos(), b.eye_pos()):
+			best = d
+			foe = b
+	if foe:
+		_start_attack(foe)
+
+
+## What the charge is aimed at.
+func _mark() -> Vector3:
+	return _at.eye_pos() + Vector3.DOWN * 0.35 if is_instance_valid(_at) else Game.player.get_chest_point()
+
+
+func _start_attack(foe: Node3D = null) -> void:
+	_at = foe
 	_attack_t = 0.0
 	_committed = false
 	# The charge is the warning: its pitch says how long this unit takes.
 	Sfx.play_3d("tesla_charge", bones.muzzle.global_position, -2.0, 0.03, 5.0, clampf(WINDUP / _windup(), 0.75, 1.3))
-	_aim_point = Game.player.get_chest_point()
+	_aim_point = _mark()
 
 
 func _cancel_attack() -> void:
@@ -773,7 +811,6 @@ func _cancel_attack() -> void:
 
 
 func _update_attack(dt: float) -> void:
-	var p: Player = Game.player
 	var windup := _windup()
 	_attack_t += dt
 	var k := clampf(_attack_t / windup, 0.0, 1.0)
@@ -789,7 +826,7 @@ func _update_attack(dt: float) -> void:
 	# who moves on that cue is missed.
 	if k < 1.0 - float(_diff.commit):
 		var track: float = float(_diff.track) if not blinded else 2.0
-		_aim_point = _aim_point.lerp(p.get_chest_point(), 1.0 - exp(-track * dt))
+		_aim_point = _aim_point.lerp(_mark(), 1.0 - exp(-track * dt))
 	elif not _committed:
 		_committed = true
 		charge_light.light_color = Color(0.95, 0.97, 1.0)
@@ -817,7 +854,8 @@ func _fire_arc() -> void:
 	if arm_damaged: err += 0.25
 	if blinded: err += 0.45
 	err += suppression * 0.35
-	var lat := Vector2(p.velocity.x, p.velocity.z).length()
+	var moving: Vector3 = _at.velocity if is_instance_valid(_at) else p.velocity
+	var lat := Vector2(moving.x, moving.z).length()
 	err += lat * 0.05
 	err *= float(_diff.err) * float(profile.err)
 	var off := Vector3(randf_range(-1, 1), randf_range(-0.6, 0.8), randf_range(-1, 1)).normalized() * randf() * err
@@ -836,6 +874,8 @@ func _fire_arc() -> void:
 			c.take_hit(ARC_DAMAGE, hit.position, dir, hit.normal)
 		elif c is Teslabot:
 			c.explosion_damage(10.0, from)
+		elif director.feud and c.has_method("struck_by_arc"):
+			c.struck_by_arc(self, hit.position, dir)
 		else:
 			Fx.impact(hit.position, hit.normal, "metal")
 			Fx.decal(hit.position, hit.normal, 0.35, true)
@@ -922,6 +962,8 @@ func _physics_process(dt: float) -> void:
 			var _us := Time.get_ticks_usec() - _t0
 			Fx.events["think_us"] = Fx.events.get("think_us", 0) + _us
 			_think_t = 0.35
+		if director.feud and not debug_drive:
+			_feud(dt)
 		if _attack_t >= 0.0:
 			_update_attack(dt)
 		_steer(dt)
@@ -1183,6 +1225,8 @@ func _try_entry(target: Vector3) -> bool:
 			_entry = {}
 		return false
 	if _entry.is_empty() or _entry.door != plan.door:
+		if not _entry.is_empty():
+			director.entry_done(_entry.door, self)   # leave the stack at the other door
 		_entry = plan
 		_entry.phase = "moving"
 		_go(plan.stack, _run() * 0.9)
@@ -1292,7 +1336,9 @@ func _steer(dt: float) -> void:
 	# Facing: toward target in combat, else toward motion
 	var face := _face_dir
 	var p: Player = Game.player
-	if state == S.COMBAT and p and (target_visible or _attack_t >= 0.0):
+	if _attack_t >= 0.0 and is_instance_valid(_at):
+		face = _at.global_position - global_position
+	elif state == S.COMBAT and p and (target_visible or _attack_t >= 0.0):
 		face = (p.global_position - global_position)
 	elif not _entry.is_empty() and _entry.phase == "stacked" and state in [S.COMBAT, S.SEARCH]:
 		face = _entry.look - global_position
@@ -1404,7 +1450,10 @@ func _animate(dt: float) -> void:
 	var aim_target := Vector3.ZERO
 	var aiming := false
 	var p: Player = Game.player
-	if p and state == S.COMBAT and (target_visible or _attack_t >= 0.0):
+	if _attack_t >= 0.0 and is_instance_valid(_at):
+		aiming = true
+		aim_target = _aim_point
+	elif p and state == S.COMBAT and (target_visible or _attack_t >= 0.0):
 		aiming = true
 		aim_target = _aim_point if _attack_t >= 0.0 else p.get_chest_point()
 	elif state == S.COMBAT and role == "overwatch":
@@ -1466,6 +1515,8 @@ func _head_scan() -> float:
 func _footfall(side: String, run: float) -> void:
 	var foot: Node3D = bones.get("ankle_" + side)
 	var pos: Vector3 = foot.global_position if foot else global_position
+	if Fx.footstep(self, Vector3(pos.x, global_position.y, pos.z), -global_transform.basis.z, side == "L", false, 1.35):
+		Sfx.play_3d("step_snow", pos, -6.0, 0.08, 4.0)
 	var heavy := run > 0.4 and ResourceLoader.exists("res://assets/audio/robot_step_heavy_0.wav")
 	Sfx.play_3d("robot_step_heavy" if heavy else "robot_step", pos, -5.0 + run * 3.0, 0.08, 4.0)
 	if run > 0.5 and randf() < 0.6:

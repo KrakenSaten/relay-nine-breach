@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/hangar_concrete_floor/albedo.jpg" id="1_tds63"]
 [ext_resource type="Texture2D" path="res://assets/textures/hangar_concrete_floor/arm.jpg" id="2_fvb4q"]
 [ext_resource type="Texture2D" path="res://assets/textures/hangar_concrete_floor/normal.jpg" id="3_ixhcq"]
+[ext_resource type="Texture2D" path="res://assets/textures/grime_macro/albedo.png" id="9_grime"]
 
 [resource]
 albedo_color = Color(0.82, 0.84, 0.88, 1)
@@ -14,9 +15,16 @@ normal_texture = ExtResource("3_ixhcq")
 ao_enabled = true
 ao_light_affect = 0.6
 ao_texture = ExtResource("2_fvb4q")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("9_grime")
 uv1_scale = Vector3(0.25, 0.25, 0.25)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true
+uv2_scale = Vector3(0.11, 0.11, 0.11)
+uv2_triplanar = true
+uv2_world_triplanar = true
 texture_filter = 5
 metadata/matlib_key = "floor"

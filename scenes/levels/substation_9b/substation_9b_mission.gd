@@ -29,6 +29,7 @@ const DONE := "done"
 const LOCKDOWN_DOORS := ["D5", "D6", "D11"]
 ## The door Relay Nine slams shut when it rejects the override.
 const COUNTERMEASURE_DOOR := "D3"
+const LockerKit := preload("res://scripts/outbreak/locker_kit.gd")
 
 var ex: ExpansionState
 var _alarms: Array = []
@@ -61,6 +62,12 @@ func setup() -> void:
 ## A marker's direction without the rounding noise of its rotation.
 static func _axis(v: Vector3) -> Vector3:
 	return Vector3(snappedf(v.x, 0.000001), snappedf(v.y, 0.000001), snappedf(v.z, 0.000001))
+
+
+## The heavy weapons locker in the dock: a support gun for whoever finds the code.
+func on_spawn() -> void:
+	LockerKit.give_back(flags)
+	LockerKit.install(runner, "in the dock, by the freight lift")
 
 
 # ------------------------------------------------------------------ triggers
@@ -108,6 +115,9 @@ func on_stage_entered(stage: String) -> void:
 			get_tree().create_timer(5.5).timeout.connect(func():
 				if runner.stage == INFILTRATE:
 					Game.say("Relay control is sealed and unpowered. Lockdown panel: security office. Main breakers: switchgear hall.", 5.5))
+			runner.queue(17.0, func():
+				if runner.stage == INFILTRATE:
+					Game.say("Heavy weapons locker by the freight lift. Its code hangs beside the breaker on the south wall of the switchgear hall.", 5.5), "hint_locker")
 		UPLOAD:
 			level.console.powered = true
 		CORE:

@@ -1,21 +1,23 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/albedo.jpg" id="1_xwd8e"]
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/normal.jpg" id="2_sbbaf"]
-[ext_resource type="Texture2D" path="res://assets/textures/painted_metal_shutter/arm.jpg" id="3_ad5lp"]
+[ext_resource type="Texture2D" path="res://assets/textures/door_steel_worn/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/door_steel_worn/arm.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/door_steel_worn/normal.jpg" id="3"]
 
 [resource]
-albedo_color = Color(0.486, 0.52199996, 0.52199996, 1.8)
-metallic = 0.7
-roughness = 0.5
-roughness_texture = ExtResource("3_ad5lp")
+albedo_color = Color(0.900, 0.900, 0.880, 1)
+albedo_texture = ExtResource("1")
+metallic = 0.35
+roughness = 0.72
+roughness_texture = ExtResource("2")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_scale = 0.6
-normal_texture = ExtResource("2_sbbaf")
-detail_enabled = true
-detail_blend_mode = 3
-detail_albedo = ExtResource("1_xwd8e")
-detail_normal = ExtResource("2_sbbaf")
+normal_scale = 1.5
+normal_texture = ExtResource("3")
+ao_enabled = true
+ao_light_affect = 0.6
+ao_texture = ExtResource("2")
 uv1_scale = Vector3(0.8, 0.8, 0.8)
 uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
+texture_filter = 5

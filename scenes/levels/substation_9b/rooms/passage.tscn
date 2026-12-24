@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_3cryd"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_3yy64"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="3_srtsa"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_damp.tres" id="3_srtsa"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="4_6a16d"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_141617ff_0_80_0_40_000000ff_0_00.tres" id="5_u61jd"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/ceiling.tres" id="6_c0xhu"]

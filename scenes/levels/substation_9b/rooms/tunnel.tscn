@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://eqvawu0n8ewf"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_q0uso"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_7h6x7"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/diamond.tres" id="3_6yib7"]
-[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="4_pjs03"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="5_6r4gp"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_141617ff_0_80_0_40_000000ff_0_00.tres" id="6_0fqf5"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/ceiling.tres" id="7_878kp"]
@@ -32,6 +32,7 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_9.tres" id="30_253li"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_7.tres" id="31_nihc5"]
 [ext_resource type="PackedScene" uid="uid://dhh5jkgs5itrr" path="res://scenes/components/globe_lamp.tscn" id="32_s3nnj"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_frost.tres" id="frost"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_4gwic"]
 size = Vector3(0.1500001, 0.0085, 1.5)
@@ -105,7 +106,7 @@ mesh = SubResource("BoxMesh_evxis")
 
 [node name="Box_wall" type="MeshInstance3D" parent="Static" unique_id=1284205468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -30)
-material_override = ExtResource("4_pjs03")
+material_override = ExtResource("frost")
 mesh = SubResource("BoxMesh_0788n")
 
 [node name="Box_wall_Collider" type="StaticBody3D" parent="Static" unique_id=1570764635]
@@ -128,7 +129,7 @@ mesh = SubResource("BoxMesh_cvwua")
 
 [node name="Box_wall_2" type="MeshInstance3D" parent="Static" unique_id=949053958]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -27)
-material_override = ExtResource("4_pjs03")
+material_override = ExtResource("frost")
 mesh = SubResource("BoxMesh_0788n")
 
 [node name="Box_wall_2_Collider" type="StaticBody3D" parent="Static" unique_id=476130935]
@@ -392,6 +393,9 @@ room = "tunnel"
 light_energy = 1.4
 shadow_enabled = false
 omni_range = 5.0
+
+[node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -1.48724, 0.786, -29.2881)
 
 [editable path="Fixtures/GlobeLamp2"]
 [editable path="Fixtures/GlobeLamp3"]

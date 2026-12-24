@@ -378,6 +378,7 @@ variables = {
 "lift": false,
 "lockdown": false,
 "power": 0,
+"support_gun": false,
 "upload": false
 }
 tunables = {

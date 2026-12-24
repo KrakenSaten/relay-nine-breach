@@ -140,9 +140,60 @@ therefore change who it is; `tools/dev/bot_check.gd` prints the cast.
 ## A mission that is not Substation 9-B
 
 To offer a mission in the main menu, add its definition to the `missions`
-list of `scenes/main_menu.tscn`. The menu passes the chosen path to the game
-scene in `Game.selected_mission`. Today the operations panel shows the first
-entry only, with the DEADBAND briefing's text.
+list (`MainMenu.missions`). The operations panel has one button per entry and
+shows the text of the chosen one; the menu passes its path to the game scene
+in `Game.selected_mission`.
+
+What sets a mission apart from DEADBAND is in its definition. Every default is
+what DEADBAND uses, so its own definition names none of these:
+
+| Field | Meaning |
+|---|---|
+| `kit` | the two weapons carried, by id (`WeaponDefs.WEAPONS`) |
+| `next_mission` | the mission that continues this one: offered on the end screen after a win. The ending mission's script writes what the player takes along into `Game.carry` (`to`: the next mission's id); the next one's script reads it. The main menu clears it |
+| `variants` | another make of a weapon carried: weapon id -> key of `WeaponDefs.VARIANTS`; looks, name and sound, not handling |
+| `shields`, `torch`, `loadout_menu` | shields at the start; a flashlight instead of night vision; whether attachments can be chosen |
+| `briefing` | off: the mission starts without the tactical briefing |
+| `prologue` | without a briefing: the story so far, in cards of a few lines, shown once per start from the menu (`scripts/ui/prologue.gd`); `prologue_image`: a picture beside them |
+| `operation`, `win_text`, `lose_text` | the end screens |
+| `menu_note`, `menu_situation`, `menu_primary`, `difficulty_notes` | the operations panel |
+
+Two hooks of `MissionScript` serve a population the roster does not describe:
+`on_spawn()` (the player and the navigation exist; also after a restart) and
+`on_save()` (put what must be kept into `flags`).
+
+`night_shift_mission.tres` (SILENT OUTBREAK) uses all of it: the same level
+without a robot. Its places are in `night_shift_overlay.tscn`, which its script
+adds at run time, so the level scenes are unchanged. See
+`docs/concepts/SILENT_OUTBREAK.md`.
+
+The bottles of both SILENT OUTBREAK missions stand at the level's markers
+`night/bottle/<n>` and `bottle/<n>` (numbered from 0 without a gap;
+`scripts/outbreak/bottle_kit.gd`). `--rv_outbreak` plays the start of either
+mission: population, sound, alarm and bottles (`-Only outbreak-*`).
+
+## A story: several missions as one
+
+`scenes/story/story.tres` is a `StoryDef` (`scripts/mission/story_def.gd`): a list
+of chapters, each a mission and, if wanted, opening cards of its own in place of
+the mission's `prologue`. The main menu offers it above the single operations. While
+one is played, `Game.story` holds it and `Game.chapter` the place in it; a chapter
+that is won leads straight into the next one (`GameRoot.next_chapter`), and only the last
+shows the end screen. The missions do not know about it: what the player takes along
+is still `Game.carry`. How a level was left (the dead, the living, bottles, ammunition,
+doors, dark rooms) is `StoryMemory`, kept for each level scene in `Game.world` and written
+when a chapter ends. All of it, and the last checkpoint, is on disk as well (`StorySave`,
+`user://story.sav`): written at the start of a chapter and at every checkpoint, offered
+as CONTINUE in the main menu, removed when the story is finished. What a script keeps in
+`flags`, `Game.carry` or a checkpoint must therefore be plain values, never objects.
+`--rv_story` walks the chain.
+
+The first chapter, `arrival_mission.tres`, is the surface level before the lights go
+out: quiet until the one Harald tries to wake in the bunk room gets up. The second,
+`sickbay_mission.tres`, has a level of its own (`scenes/levels/sickbay/`, first written by
+`tools/sickbay/build_level.py`; the scenes are the source). The third,
+`descent_mission.tres`, extends the script of NIGHT SHIFT and borrows the core's set
+pieces from DEADBAND; it is the only mission with both robots and infected.
 
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
@@ -158,4 +209,4 @@ It is in the validation export and not in the release export
 The mission to play is a property of the root scene (`mission_path` on the
 `Game` node of `scenes/game.tscn`); the definition names its level scene, and
 `GameRoot` loads both. `--mission=<path>` is honoured in validation runs
-only. A mission-select screen is not part of the foundation work.
+only.

@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/levels/surface_station/shaders/snow_ground.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_wind/normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/snow_wind/detail.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_frost/normal.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/textures/rock_frost/albedo.png" id="5"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/snow_normal = ExtResource("2")
+shader_parameter/snow_detail = ExtResource("3")
+shader_parameter/rock_normal = ExtResource("4")
+shader_parameter/rock_albedo = ExtResource("5")
+shader_parameter/hold = 0.56
+shader_parameter/snow_scale = 0.012
+shader_parameter/rock_scale = 0.0045
+shader_parameter/haze_distance = 1500.0
+shader_parameter/glow_energy = 0.03
+shader_parameter/relief = 0.8
+shader_parameter/glints = 0.0

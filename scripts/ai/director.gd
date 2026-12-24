@@ -20,6 +20,8 @@ var bots: Array = []
 var cover_points: Array = []   # {pos, normal, peek, peek2, owner}
 var doors: Array = []          # {node, center, normal, rooms: [a, b]}
 var alert_level := 0.0
+## The infected are enemies too (the story's way down). Off everywhere else.
+var feud := false
 var _shared_pos := Vector3.ZERO
 var _shared_vel := Vector3.ZERO
 var _shared_t := -100.0
@@ -316,7 +318,9 @@ func release_cover(bot: Node) -> void:
 ## Cover scoring: protection at body AND head height (crouched), distance,
 ## preferred engagement band, spacing from squadmates, and being outside the
 ## player's current view. Returns the chosen point with the best peek side.
+## A unit holds one cover point at a time: the one it had is given back first.
 func find_cover(bot: Node, threat: Vector3) -> Dictionary:
+	release_cover(bot)
 	var p: Node = Game.player
 	var view_fwd := Vector3.FORWARD
 	if p:
@@ -434,6 +438,8 @@ func plan_entry(bot: Node, target: Vector3) -> Dictionary:
 			_entries[i] = {"stack": [], "start": now()}
 		var e: Dictionary = _entries[i]
 		e.stack = e.stack.filter(func(b): return is_instance_valid(b) and b.state != Teslabot.S.DEAD)
+		if e.stack.is_empty():
+			e.start = now()   # nobody is left of the squad that stacked here: a new wait
 		if not bot in e.stack:
 			e.stack.append(bot)
 		var slot: int = e.stack.find(bot)

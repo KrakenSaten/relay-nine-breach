@@ -35,6 +35,42 @@ extends Resource
 ## but never less than this per weapon slot (magazine + reserve).
 @export var restore_min_ammo: Array[int] = []
 
+@export_group("Operator")
+## The weapons carried, in slot order: two ids of WeaponDefs.WEAPONS.
+@export var kit: Array[String] = ["rifle", "pistol"]
+## Another make of a weapon carried: weapon id -> key of WeaponDefs.VARIANTS.
+@export var variants := {}
+## Deployable shields at the start.
+@export var shields := 1
+## A flashlight on the night-vision key, instead of night vision.
+@export var torch := false
+## Attachments can be chosen (the armory, the loadout screen).
+@export var loadout_menu := true
+
+## The mission that continues this one: offered on the end screen after a
+## win. Empty: none.
+@export_file("*.tres") var next_mission := ""
+
+@export_group("Texts")
+## The mission opens with the tactical briefing. Off: straight into play.
+@export var briefing := true
+## The story so far, in cards of a few lines, on black before play; only without a
+## briefing (scripts/ui/prologue.gd). Empty: none.
+@export_multiline var prologue: Array[String] = []
+## A picture beside those cards, on the right; its left edge fades into the black.
+@export var prologue_image: Texture2D
+## The line above the title of the end screens; empty: DEADBAND's own texts.
+@export var operation := ""
+@export var win_text := ""
+@export var lose_text := ""
+## Shown in the main menu's operations panel; empty: DEADBAND's own texts.
+@export var menu_note := ""
+@export_multiline var menu_situation := ""
+@export_multiline var menu_primary := ""
+## What each difficulty level changes in this mission, in level order; empty:
+## the general texts (Difficulty.LEVELS).
+@export var difficulty_notes: Array[String] = []
+
 
 func stage(stage_id: String) -> MissionStage:
 	for s in stages:
@@ -59,6 +95,14 @@ func tunable(key: String, fallback := 0.0) -> float:
 ## MissionRunner.validate().
 func problems() -> PackedStringArray:
 	var out := PackedStringArray()
+	if kit.size() != 2:
+		out.append("the kit needs two weapons, one per slot")
+	for wid in kit:
+		if not WeaponDefs.WEAPONS.has(wid):
+			out.append("kit: there is no weapon '%s'" % wid)
+	for wid in variants:
+		if not WeaponDefs.VARIANTS.has(variants[wid]):
+			out.append("variants: there is no '%s'" % variants[wid])
 	var stage_ids := {}
 	for s in stages:
 		if s.id == "" or stage_ids.has(s.id):

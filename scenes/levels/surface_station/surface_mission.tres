@@ -1,0 +1,226 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scenes/levels/surface_station/surface_mission.gd" id="lg"]
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="df"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="st"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="tr"]
+
+[sub_resource type="Resource" id="cp_signal"]
+script = ExtResource("cp")
+name = "station power"
+on = "stage:signal"
+delay = 1.5
+only_in_stage = "signal"
+respawn_marker = "respawn/power"
+label = "cp_signal"
+
+[sub_resource type="Resource" id="cp_roof"]
+script = ExtResource("cp")
+name = "the dish"
+on = "stage:roof"
+delay = 1.5
+only_in_stage = "roof"
+label = "cp_roof"
+
+[sub_resource type="Resource" id="cp_quarters"]
+script = ExtResource("cp")
+name = "signal sent"
+on = "stage:quarters"
+delay = 1.5
+only_in_stage = "quarters"
+label = "cp_quarters"
+
+[sub_resource type="Resource" id="cp_yard"]
+script = ExtResource("cp")
+name = "the yard key"
+on = "stage:yard"
+delay = 1.5
+only_in_stage = "yard"
+label = "cp_yard"
+
+[sub_resource type="Resource" id="cp_leave"]
+script = ExtResource("cp")
+name = "the snowcat"
+on = "stage:leave"
+delay = 1.5
+only_in_stage = "leave"
+label = "cp_leave"
+
+[sub_resource type="Resource" id="st_power"]
+script = ExtResource("st")
+id = "power"
+objective = "RESTORE STATION POWER: RADIO ROOM"
+objective_at = "station:generator"
+objective_offset = Vector3(0, 1.3, 0)
+goals = Array[String](["breaker"])
+next = "signal"
+
+[sub_resource type="Resource" id="st_signal"]
+script = ExtResource("st")
+id = "signal"
+objective = "SEND THE DISTRESS SIGNAL: OBSERVATION GALLERY"
+objective_at = "station:transmitter"
+objective_offset = Vector3(0, 1, 0)
+goals = Array[String](["signal_started"])
+next = "hold"
+
+[sub_resource type="Resource" id="st_hold"]
+script = ExtResource("st")
+id = "hold"
+objective = "STAY ALIVE - THE DISH IS TURNING"
+objective_at = "station:transmitter"
+objective_offset = Vector3(0, 1, 0)
+goals = Array[String](["dish_stopped"])
+next = "roof"
+
+[sub_resource type="Resource" id="st_roof"]
+script = ExtResource("st")
+id = "roof"
+objective = "FREE THE DISH: ROOF STAIR, EAST END OF THE GALLERY"
+objective_at = "station:crank"
+objective_offset = Vector3(0, 1.4, 0)
+goals = Array[String](["dish_freed"])
+next = "quarters"
+
+[sub_resource type="Resource" id="st_quarters"]
+script = ExtResource("st")
+id = "quarters"
+objective = "FIND THE YARD KEY: BUNK ROOM, BEHIND THE MESS"
+objective_at = "marker:key"
+objective_offset = Vector3(0, 0.3, 0)
+goals = Array[String](["key"])
+next = "yard"
+
+[sub_resource type="Resource" id="st_yard"]
+script = ExtResource("st")
+id = "yard"
+objective = "START THE SNOWCAT: YARD, FROM THE ARRIVAL HALL"
+objective_at = "station:snowcat"
+objective_offset = Vector3(0, 1.5, 0)
+goals = Array[String](["engine"])
+next = "warm"
+
+[sub_resource type="Resource" id="st_warm"]
+script = ExtResource("st")
+id = "warm"
+objective = "STAY ALIVE - THE ENGINE IS WARMING UP"
+objective_at = "station:snowcat"
+objective_offset = Vector3(0, 1.5, 0)
+goals = Array[String](["engine_warm"])
+next = "leave"
+
+[sub_resource type="Resource" id="st_leave"]
+script = ExtResource("st")
+id = "leave"
+objective = "GET INTO THE SNOWCAT"
+objective_at = "station:snowcat"
+objective_offset = Vector3(0, 1.5, 0)
+goals = Array[String](["boarded"])
+next = "done"
+
+[sub_resource type="Resource" id="st_done"]
+script = ExtResource("st")
+id = "done"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="tr_suppressor"]
+script = ExtResource("tr")
+id = "suppressor"
+kind = 4
+
+[sub_resource type="Resource" id="tr_breaker"]
+script = ExtResource("tr")
+id = "breaker"
+station = "generator"
+stage = "power"
+
+[sub_resource type="Resource" id="tr_signal_started"]
+script = ExtResource("tr")
+id = "signal_started"
+station = "transmitter"
+stage = "signal"
+
+[sub_resource type="Resource" id="tr_dish_freed"]
+script = ExtResource("tr")
+id = "dish_freed"
+station = "crank"
+stage = "roof"
+
+[sub_resource type="Resource" id="tr_engine"]
+script = ExtResource("tr")
+id = "engine"
+station = "snowcat"
+stage = "yard"
+
+[sub_resource type="Resource" id="tr_boarded"]
+script = ExtResource("tr")
+id = "boarded"
+station = "snowcat"
+stage = "leave"
+
+[sub_resource type="Resource" id="tr_dish_stopped"]
+script = ExtResource("tr")
+id = "dish_stopped"
+kind = 4
+stage = "hold"
+
+[sub_resource type="Resource" id="tr_engine_warm"]
+script = ExtResource("tr")
+id = "engine_warm"
+kind = 4
+stage = "warm"
+
+[sub_resource type="Resource" id="tr_key"]
+script = ExtResource("tr")
+id = "key"
+kind = 4
+stage = "quarters"
+
+[resource]
+script = ExtResource("df")
+id = "silent_outbreak_surface"
+title = "Surface"
+level_scene = "res://scenes/levels/surface_station/surface_station.tscn"
+logic = ExtResource("lg")
+first_stage = "power"
+stages = Array[ExtResource("st")]([SubResource("st_power"), SubResource("st_signal"), SubResource("st_hold"), SubResource("st_roof"), SubResource("st_quarters"), SubResource("st_yard"), SubResource("st_warm"), SubResource("st_leave"), SubResource("st_done")])
+triggers = Array[ExtResource("tr")]([SubResource("tr_suppressor"), SubResource("tr_breaker"), SubResource("tr_signal_started"), SubResource("tr_dish_freed"), SubResource("tr_engine"), SubResource("tr_boarded"), SubResource("tr_dish_stopped"), SubResource("tr_engine_warm"), SubResource("tr_key")])
+checkpoints = Array[ExtResource("cp")]([SubResource("cp_signal"), SubResource("cp_roof"), SubResource("cp_quarters"), SubResource("cp_yard"), SubResource("cp_leave")])
+variables = {
+"key": false,
+"opened": [],
+"population": [],
+"power": false,
+"sent": false,
+"shotgun": false,
+"signal": false,
+"suppressor": false,
+"support_gun": false
+}
+tunables = {
+"least_health": 40.0,
+"signal_time": 30.0,
+"start_rounds": 6.0,
+"warm_time": 45.0,
+"wind": 0.7,
+"wind_outside": 0.5
+}
+restore_min_ammo = Array[int]([0, 4])
+kit = Array[String](["knife", "pistol"])
+variants = {
+"pistol": "pistol_night"
+}
+shields = 0
+torch = true
+loadout_menu = false
+briefing = false
+prologue = Array[String](["RELAY STATION NINE  ·  SURFACE LEVEL\nI walked through here this afternoon. The lights were on then.\nI thought the station was empty.", "The helicopter will not come back in this storm.\nSomebody has to be told what happened here, before they send the next one to look."])
+operation = "SILENT OUTBREAK  //  SURFACE"
+win_text = "The signal is out and the gate is behind you. Now somebody knows why Relay Nine does not answer. They will come looking. Tell them not to call out."
+lose_text = "The relay sends on, without a fault. One more does not answer."
+menu_note = "RELAY STATION NINE  ·  SURFACE  ·  STORM"
+menu_situation = "The part that follows Night Shift. Harald is back at the surface station, on a cliff over the frozen sea, and the storm door has closed. Those who were ill came up before the lift stopped. In the gallery the wind covers a quiet step. It does not cover a shot."
+menu_primary = "Close the station breaker, send the distress signal, free the frozen dish on the roof, find the yard key and leave in the snowcat."
+difficulty_notes = Array[String](["They notice you more slowly, hear less and hit less hard. One attacks at a time.", "The mode as designed. Two attack at a time.", "They notice sooner, hear further, move faster and hit harder. Three attack at a time. Less ammunition in the caches."])

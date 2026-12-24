@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scenes/levels/substation_9b/night_shift_mission.gd" id="lg"]
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="df"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="st"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="tr"]
+
+[sub_resource type="Resource" id="cp_suppressor"]
+script = ExtResource("cp")
+name = "suppressor"
+on = "suppressor"
+delay = 1.0
+label = "cp_suppressor"
+
+[sub_resource type="Resource" id="cp_power"]
+script = ExtResource("cp")
+name = "main power"
+on = "stage:call"
+delay = 1.5
+only_in_stage = "call"
+label = "cp_power"
+
+[sub_resource type="Resource" id="st_power"]
+script = ExtResource("st")
+id = "power"
+goals = Array[String](["breaker_0", "breaker_1"])
+next = "call"
+
+[sub_resource type="Resource" id="st_call"]
+script = ExtResource("st")
+id = "call"
+objective = "CALL FREIGHT LIFT 2 (DOCK)"
+objective_at = "station:lift_panel"
+objective_offset = Vector3(0, 1, 0)
+goals = Array[String](["lift_called"])
+next = "hold"
+
+[sub_resource type="Resource" id="st_hold"]
+script = ExtResource("st")
+id = "hold"
+goals = Array[String](["lift_arrived"])
+next = "board"
+
+[sub_resource type="Resource" id="st_board"]
+script = ExtResource("st")
+id = "board"
+objective = "BOARD FREIGHT LIFT 2"
+objective_at = "marker:extraction"
+goals = Array[String](["boarded"])
+next = "done"
+
+[sub_resource type="Resource" id="st_done"]
+script = ExtResource("st")
+id = "done"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="tr_suppressor"]
+script = ExtResource("tr")
+id = "suppressor"
+kind = 4
+
+[sub_resource type="Resource" id="tr_breaker_0"]
+script = ExtResource("tr")
+id = "breaker_0"
+station = "breakers/0"
+
+[sub_resource type="Resource" id="tr_breaker_1"]
+script = ExtResource("tr")
+id = "breaker_1"
+station = "breakers/1"
+
+[sub_resource type="Resource" id="tr_lift_called"]
+script = ExtResource("tr")
+id = "lift_called"
+station = "lift_panel"
+stage = "call"
+
+[sub_resource type="Resource" id="tr_lift_arrived"]
+script = ExtResource("tr")
+id = "lift_arrived"
+kind = 4
+
+[sub_resource type="Resource" id="tr_boarded"]
+script = ExtResource("tr")
+id = "boarded"
+kind = 1
+area = "extraction"
+seconds = 2.0
+hold_text = "BOARDING... %.1f"
+stage = "board"
+
+[resource]
+script = ExtResource("df")
+id = "silent_outbreak_night_shift"
+title = "Silent Outbreak"
+level_scene = "res://scenes/levels/substation_9b/substation_9b.tscn"
+logic = ExtResource("lg")
+first_stage = "power"
+stages = Array[ExtResource("st")]([SubResource("st_power"), SubResource("st_call"), SubResource("st_hold"), SubResource("st_board"), SubResource("st_done")])
+triggers = Array[ExtResource("tr")]([SubResource("tr_suppressor"), SubResource("tr_breaker_0"), SubResource("tr_breaker_1"), SubResource("tr_lift_called"), SubResource("tr_lift_arrived"), SubResource("tr_boarded")])
+checkpoints = Array[ExtResource("cp")]([SubResource("cp_suppressor"), SubResource("cp_power")])
+variables = {
+"lift": false,
+"population": [],
+"power": 0,
+"suppressor": false,
+"suppressor_at": -1,
+"support_gun": false
+}
+tunables = {
+"lift_time": 40.0,
+"locker_belts": 50.0,
+"locker_rounds": 12.0,
+"start_rounds": 6.0,
+"suppressor_rounds": 6.0
+}
+restore_min_ammo = Array[int]([0, 4])
+kit = Array[String](["knife", "pistol"])
+variants = {
+"pistol": "pistol_night"
+}
+shields = 0
+torch = true
+loadout_menu = false
+next_mission = "res://scenes/levels/surface_station/surface_mission.tres"
+briefing = false
+prologue = Array[String](["RELAY STATION NINE  ·  72 HOURS SINCE LAST CONTACT\nMore than thirty researchers work here, on satellite coverage.\nFor three days, not one of them has answered.", "The relay itself is fine. It forwards every signal, as it always has.\nThe satellite pictures show lights, power, and an ordinary winter.\nNothing is wrong. Except that nobody picks up.", "My name is Harald. I coordinate field research, and I was a soldier before that.\nOut here I always carry a pistol. Some days a rifle, or a shotgun.\nThis was a routine check. I took the pistol.", "The storm door stood open. Coffee on the tables. I called out, and nobody came.\nSo I took the lift down, and called again.\nThat was the mistake.", "Then the lights went out.\nI got a door between us. It locked itself when the power died.\nThere were twelve rounds in the pistol. Now there are six."])
+operation = "SILENT OUTBREAK  //  NIGHT SHIFT"
+win_text = "Freight Lift 2 is moving. What is left of the night shift stays below. The rest of them went up."
+lose_text = "The relay sends on, without a fault. One more does not answer."
+menu_note = "RELAY STATION NINE  ·  THIRD DAY WITHOUT CONTACT  ·  ALONE"
+menu_situation = "More than thirty researchers have not answered for three days, yet the relay forwards every signal as it should. Harald, research coordinator and former soldier, was sent to find out why. They see badly and hear well. Harald has a knife, a pistol and six rounds. One shot brings everyone in the room and in the rooms next to it."
+menu_primary = "Find out why nobody answers. Restore main power, call Freight Lift 2 and get out. Somewhere in the facility lies a suppressor for the pistol."
+difficulty_notes = Array[String](["They notice you more slowly, hear less and hit less hard. One attacks at a time.", "The mode as designed. Two attack at a time.", "They notice sooner, hear further, move faster and hit harder. Three attack at a time. Less ammunition in the caches."])

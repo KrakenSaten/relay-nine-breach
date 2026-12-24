@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="StoryDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/story_def.gd" id="sd"]
+[ext_resource type="Script" path="res://scripts/mission/story_chapter.gd" id="ch"]
+
+[sub_resource type="Resource" id="ch_arrival"]
+script = ExtResource("ch")
+mission = "res://scenes/levels/surface_station/arrival_mission.tres"
+title = "Arrival"
+lose_text = "The coffee is still on the tables. There is one cup more, now."
+cards = Array[String](["RELAY STATION NINE  ·  72 HOURS SINCE LAST CONTACT\nMore than thirty researchers work here, on satellite coverage.\nFor three days, not one of them has answered.", "The relay itself is fine. It forwards every signal, as it always has.\nThe satellite pictures show lights, power, and an ordinary winter.\nNothing is wrong. Except that nobody picks up.", "My name is Harald. I coordinate field research, and I was a soldier before that.\nOut here I always carry a pistol. Some days a rifle, or a shotgun.\nThis was a routine check. I took the pistol."])
+
+[sub_resource type="Resource" id="ch_sickbay"]
+script = ExtResource("ch")
+mission = "res://scenes/levels/sickbay/sickbay_mission.tres"
+title = "The Sick Bay"
+lose_text = "There was a tenth bed made up in there, after all."
+cards = Array[String](["RELAY STATION NINE  ·  LEVEL 1\nThe lift had hardly begun to move when it stopped.\nNot at the bottom. Somewhere in between."])
+
+[sub_resource type="Resource" id="ch_night"]
+script = ExtResource("ch")
+mission = "res://scenes/levels/substation_9b/descent_mission.tres"
+title = "Night Shift"
+cards = Array[String](["RELAY STATION NINE  ·  SUBSTATION 9-B\nThe gate opened on an empty dock. I should have been quiet.\nI called out.", "Then the lights went out.\nI ran, and got a door between us. It locked itself when the power died."])
+
+[sub_resource type="Resource" id="ch_surface"]
+script = ExtResource("ch")
+mission = "res://scenes/levels/surface_station/surface_mission.tres"
+title = "The Way Out"
+lose_text = "The relay is silent. So is the station. In the morning they will send somebody to look."
+cards = Array[String](["RELAY STATION NINE  ·  SURFACE LEVEL\nThe lights were on when I went down. They went out with the relay.\nMore of them have come up since.", "Relay Nine is dead, and the emergency channel is free.\nThe helicopter will not return in this storm.\nSomebody has to be told what happened here, before they send the next one to look."])
+
+[resource]
+script = ExtResource("sd")
+id = "story"
+title = "The Story"
+chapters = Array[ExtResource("ch")]([SubResource("ch_arrival"), SubResource("ch_sickbay"), SubResource("ch_night"), SubResource("ch_surface")])
+briefing = false
+menu_note = "RELAY STATION NINE  ·  THIRD DAY WITHOUT CONTACT  ·  ALONE"
+menu_situation = "More than thirty researchers have not answered for three days, yet the relay forwards every signal as it should. Harald, research coordinator and former soldier, is flown in to find out why. The lights are on. The coffee is on the tables."
+menu_primary = "Find out why nobody answers. Go down to Substation 9-B, and get out again."
+difficulty_notes = Array[String](["They notice you more slowly, hear less and hit less hard. One attacks at a time.", "The mode as designed. Two attack at a time.", "They notice sooner, hear further, move faster and hit harder. Three attack at a time. Less ammunition in the caches."])

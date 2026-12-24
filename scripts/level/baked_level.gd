@@ -93,6 +93,7 @@ func build() -> void:
 			k += 1
 		if n is Area3D and n.has_meta(REVERB_BUS):
 			(n as Area3D).reverb_bus_name = n.get_meta(REVERB_BUS)
+			Sfx.open_zone(n)
 		if n is LightFixture:
 			fixtures.append(n)
 		elif n is CoverSource:
@@ -107,7 +108,7 @@ func build() -> void:
 			if not n.data.is_empty():
 				marker_data[n.id] = n.data
 		elif n is AudioBed:
-			bed_table[n.room] = ["", n.stream, n.global_position, n.volume_db]
+			bed_table[n.room] = ["", n.stream, n.global_position, n.volume_db, n]
 		if n.has_meta(COSMETIC_YAW) and not Game.autotest:
 			var cy: Vector2 = n.get_meta(COSMETIC_YAW)
 			var n3: Node3D = n

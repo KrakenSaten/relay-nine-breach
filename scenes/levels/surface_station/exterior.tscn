@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/surface_exterior.glb" id="1"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/snow_ground.tres" id="2"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/mountains.tres" id="3"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/concrete_outside.tres" id="4"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/steel_outside.tres" id="5"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/radome.tres" id="6"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/window_lit.tres" id="7"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/beacon.tres" id="8"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/snow.tres" id="9"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/icicle.tres" id="10"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/sea_ice.tres" id="11"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/aurora_sky.tres" id="12"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/snowflake.tres" id="13"]
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/spindrift.tres" id="14"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(2600, 1400)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2"]
+radius = 3000.0
+height = 6000.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="QuadMesh" id="QuadMesh_3"]
+material = ExtResource("13")
+size = Vector2(0.028, 0.028)
+
+[sub_resource type="Gradient" id="Gradient_4"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.25, 0.7, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_5"]
+gradient = SubResource("Gradient_4")
+
+[sub_resource type="QuadMesh" id="QuadMesh_6"]
+material = ExtResource("14")
+size = Vector2(2.6, 0.7)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_7"]
+emission_shape = 3
+emission_box_extents = Vector3(8.5, 0.1, 4.6)
+direction = Vector3(1, 0.02, 0)
+spread = 6.0
+initial_velocity_min = 3.15
+initial_velocity_max = 5.85
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.6
+color_ramp = SubResource("GradientTexture1D_5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8"]
+emission_shape = 3
+emission_box_extents = Vector3(4.5, 0.1, 5.2)
+direction = Vector3(1, 0.02, 0)
+spread = 6.0
+initial_velocity_min = 2.52
+initial_velocity_max = 4.68
+gravity = Vector3(0, 0, 0)
+scale_min = 0.6
+scale_max = 1.6
+color_ramp = SubResource("GradientTexture1D_5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_9"]
+emission_shape = 3
+emission_box_extents = Vector3(24, 6, 4)
+direction = Vector3(1, -0.22, 0)
+spread = 9.0
+initial_velocity_min = 3.15
+initial_velocity_max = 5.85
+gravity = Vector3(0, -0.35, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.09
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_10"]
+emission_shape = 3
+emission_box_extents = Vector3(40, 12, 12)
+direction = Vector3(1, -0.2, 0)
+spread = 9.0
+initial_velocity_min = 4.2
+initial_velocity_max = 7.8
+gravity = Vector3(0, -0.35, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.09
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_11"]
+emission_shape = 3
+emission_box_extents = Vector3(17, 3.2, 5)
+direction = Vector3(1, -0.2, 0)
+spread = 9.0
+initial_velocity_min = 3.5
+initial_velocity_max = 6.5
+gravity = Vector3(0, -0.35, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.09
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_12"]
+emission_shape = 3
+emission_box_extents = Vector3(7.5, 3.2, 6)
+direction = Vector3(1, -0.25, 0)
+spread = 9.0
+initial_velocity_min = 2.24
+initial_velocity_max = 4.16
+gravity = Vector3(0, -0.35, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.09
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_13"]
+emission_shape = 3
+emission_box_extents = Vector3(0.8, 0.8, 0.1)
+direction = Vector3(0.12, -0.35, 1)
+spread = 9.0
+initial_velocity_min = 0.91
+initial_velocity_max = 1.69
+gravity = Vector3(0, -0.35, 0)
+scale_min = 0.5
+scale_max = 1.5
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_influence_min = 0.02
+turbulence_influence_max = 0.09
+
+[node name="Exterior" type="Node3D"]
+
+[node name="Kit" parent="." instance=ExtResource("1")]
+
+[node name="terrain" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("2")
+
+[node name="mountains" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("3")
+
+[node name="concrete" parent="Kit"]
+material_override = ExtResource("4")
+
+[node name="steel" parent="Kit"]
+material_override = ExtResource("5")
+
+[node name="radome" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("6")
+
+[node name="lit" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("7")
+
+[node name="beacon" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("8")
+
+[node name="snowcaps" parent="Kit"]
+material_override = ExtResource("9")
+
+[node name="icicles" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("10")
+
+[node name="drift" parent="Kit"]
+cast_shadow = 0
+material_override = ExtResource("9")
+
+[node name="Sea" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, -400)
+cast_shadow = 0
+material_override = ExtResource("11")
+mesh = SubResource("PlaneMesh_1")
+
+[node name="Sky" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+material_override = ExtResource("12")
+mesh = SubResource("SphereMesh_2")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.788011, 0.279504, -0.548558, 0, 0.891007, 0.45399, 0.615661, 0.357749, -0.702123, -60, 40, -40)
+light_color = Color(0.56, 0.72, 1, 1)
+light_energy = 0.55
+light_angular_distance = 0.6
+light_volumetric_fog_energy = 1.6
+shadow_enabled = true
+shadow_bias = 0.05
+directional_shadow_mode = 1
+directional_shadow_max_distance = 70.0
+
+[node name="Floodlight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.5, 6.4, -34.5)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 5
+light_volumetric_fog_energy = 0.0
+omni_range = 17
+omni_attenuation = 1.2
+
+[node name="Floodlight_2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36, 11.5, -36)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 4
+light_volumetric_fog_energy = 0.0
+omni_range = 14
+omni_attenuation = 1.2
+
+[node name="Floodlight_3" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47, -4, -24)
+light_color = Color(1, 0.72, 0.42, 1)
+light_energy = 2
+light_volumetric_fog_energy = 0.0
+omni_range = 12
+omni_attenuation = 1.2
+
+[node name="SpindriftRoof" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 5.42, -15.6)
+cast_shadow = 0
+amount = 70
+lifetime = 2.4
+preprocess = 2.4
+visibility_aabb = AABB(-11.5, -2, -7.6, 38.12, 5, 15.2)
+process_material = SubResource("ParticleProcessMaterial_7")
+draw_pass_1 = SubResource("QuadMesh_6")
+
+[node name="SpindriftYard" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0.22, 7)
+cast_shadow = 0
+amount = 50
+lifetime = 2.2
+preprocess = 2.2
+visibility_aabb = AABB(-7.5, -2, -8.2, 26.088, 5, 16.4)
+process_material = SubResource("ParticleProcessMaterial_8")
+draw_pass_1 = SubResource("QuadMesh_6")
+
+[node name="SnowNear" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -27)
+cast_shadow = 0
+amount = 1400
+lifetime = 5
+preprocess = 5
+visibility_aabb = AABB(-46.5, -12, -10, 93, 24, 20)
+process_material = SubResource("ParticleProcessMaterial_9")
+draw_pass_1 = SubResource("QuadMesh_3")
+
+[node name="SnowFar" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 2, -44)
+cast_shadow = 0
+amount = 1600
+lifetime = 6
+preprocess = 6
+visibility_aabb = AABB(-76, -18, -18, 152, 36, 36)
+process_material = SubResource("ParticleProcessMaterial_10")
+draw_pass_1 = SubResource("QuadMesh_3")
+
+[node name="SnowRoof" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 8.5, -15.5)
+cast_shadow = 0
+amount = 700
+lifetime = 3.2
+preprocess = 3.2
+visibility_aabb = AABB(-33, -9.2, -11, 66, 18.4, 22)
+process_material = SubResource("ParticleProcessMaterial_11")
+draw_pass_1 = SubResource("QuadMesh_3")
+
+[node name="SnowYard" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.2, 6.8)
+cast_shadow = 0
+amount = 550
+lifetime = 2
+preprocess = 2
+visibility_aabb = AABB(-13.9, -9.2, -12, 27.8, 18.4, 24)
+process_material = SubResource("ParticleProcessMaterial_12")
+draw_pass_1 = SubResource("QuadMesh_3")
+
+[node name="SnowInside" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 2.4, -19.6)
+cast_shadow = 0
+amount = 70
+lifetime = 3.2
+preprocess = 3.2
+visibility_aabb = AABB(-4.96, -6.8, -6.1, 9.92, 13.6, 12.2)
+process_material = SubResource("ParticleProcessMaterial_13")
+draw_pass_1 = SubResource("QuadMesh_3")
+
+[editable path="Kit"]

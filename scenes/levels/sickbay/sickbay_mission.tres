@@ -1,0 +1,122 @@
+[gd_resource type="Resource" script_class="MissionDef" format=3]
+
+[ext_resource type="Script" path="res://scripts/mission/mission_checkpoint.gd" id="cp"]
+[ext_resource type="Script" path="res://scenes/levels/sickbay/sickbay_mission.gd" id="lg"]
+[ext_resource type="Script" path="res://scripts/mission/mission_def.gd" id="df"]
+[ext_resource type="Script" path="res://scripts/mission/mission_stage.gd" id="st"]
+[ext_resource type="Script" path="res://scripts/mission/mission_trigger.gd" id="tr"]
+
+[sub_resource type="Resource" id="cp_fuse"]
+script = ExtResource("cp")
+name = "the doctor's log"
+on = "stage:fuse"
+delay = 1.0
+only_in_stage = "fuse"
+label = "cp_fuse"
+
+[sub_resource type="Resource" id="cp_plant"]
+script = ExtResource("cp")
+name = "the fuse"
+on = "stage:plant"
+delay = 1.0
+only_in_stage = "plant"
+label = "cp_plant"
+
+[sub_resource type="Resource" id="st_look"]
+script = ExtResource("st")
+id = "look"
+objective = "FIND OUT WHY THE LIFT STOPPED: THE DOCTOR'S OFFICE"
+objective_at = "station:doctor_log"
+goals = Array[String](["log_read"])
+next = "fuse"
+
+[sub_resource type="Resource" id="st_fuse"]
+script = ExtResource("st")
+id = "fuse"
+objective = "TAKE THE LIFT FUSE: SICK BAY, FAR WALL"
+objective_at = "marker:fuse"
+objective_offset = Vector3(0, 0.3, 0)
+goals = Array[String](["fuse_taken"])
+next = "plant"
+
+[sub_resource type="Resource" id="st_plant"]
+script = ExtResource("st")
+id = "plant"
+objective = "PUT THE FUSE BACK: PLANT ROOM"
+objective_at = "station:fuse_box"
+objective_offset = Vector3(0, 1.3, 0)
+goals = Array[String](["fuse_in"])
+next = "lift"
+
+[sub_resource type="Resource" id="st_lift"]
+script = ExtResource("st")
+id = "lift"
+objective = "BACK TO THE LIFT"
+objective_at = "station:lift"
+objective_offset = Vector3(0, 1, 0)
+goals = Array[String](["lift_taken"])
+next = "done"
+
+[sub_resource type="Resource" id="st_done"]
+script = ExtResource("st")
+id = "done"
+game_state = 4
+ends_mission = true
+
+[sub_resource type="Resource" id="tr_log_read"]
+script = ExtResource("tr")
+id = "log_read"
+kind = 4
+stage = "look"
+
+[sub_resource type="Resource" id="tr_fuse_taken"]
+script = ExtResource("tr")
+id = "fuse_taken"
+kind = 4
+stage = "fuse"
+
+[sub_resource type="Resource" id="tr_fuse_in"]
+script = ExtResource("tr")
+id = "fuse_in"
+station = "fuse_box"
+stage = "plant"
+
+[sub_resource type="Resource" id="tr_lift_taken"]
+script = ExtResource("tr")
+id = "lift_taken"
+station = "lift"
+stage = "lift"
+
+[resource]
+script = ExtResource("df")
+id = "story_sickbay"
+title = "The Sick Bay"
+level_scene = "res://scenes/levels/sickbay/sickbay.tscn"
+logic = ExtResource("lg")
+first_stage = "look"
+stages = Array[ExtResource("st")]([SubResource("st_look"), SubResource("st_fuse"), SubResource("st_plant"), SubResource("st_lift"), SubResource("st_done")])
+triggers = Array[ExtResource("tr")]([SubResource("tr_log_read"), SubResource("tr_fuse_taken"), SubResource("tr_fuse_in"), SubResource("tr_lift_taken")])
+checkpoints = Array[ExtResource("cp")]([SubResource("cp_fuse"), SubResource("cp_plant")])
+variables = {
+"current": false,
+"fuse": false,
+"phones": false,
+"population": [],
+"warned": false
+}
+tunables = {
+"start_rounds": 6.0
+}
+restore_min_ammo = Array[int]([0, 4])
+kit = Array[String](["knife", "pistol"])
+variants = {
+"pistol": "pistol_night"
+}
+shields = 0
+torch = true
+loadout_menu = false
+briefing = false
+operation = "RELAY NINE  //  THE SICK BAY"
+win_text = "Freight Lift 2 goes on down."
+lose_text = "The relay sends on, without a fault. One more does not answer."
+difficulty_notes = Array[String](["They notice you more slowly, hear less and hit less hard. One attacks at a time.", "The mode as designed. Two attack at a time.", "They notice sooner, hear further, move faster and hit harder. Three attack at a time. Less ammunition in the caches."])

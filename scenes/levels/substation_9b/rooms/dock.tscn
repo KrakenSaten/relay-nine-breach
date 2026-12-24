@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cdenr7vwoh4jt"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/jerrycan.glb" id="obj_jerrycan"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_lift.tscn" id="pic_poster_lift"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_aadjq"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="2_7857r"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="3_le6i5"]
@@ -85,6 +88,7 @@
 [ext_resource type="Texture2D" uid="uid://rh44wyxjpfsx" path="res://assets/decals/grime_streak_2.png" id="83_0g878"]
 [ext_resource type="Texture2D" uid="uid://c6fpx1w0gmqky" path="res://assets/decals/stencil_9b.png" id="84_cwhpe"]
 [ext_resource type="PackedScene" uid="uid://cyr5snp2n2cf0" path="res://scenes/components/highbay_light.tscn" id="85_ey8nb"]
+[ext_resource type="Script" path="res://scripts/outbreak/arms_locker.gd" id="lk_script"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_dncys"]
 size = Vector3(16, 6.3, 0.29999924)
@@ -286,6 +290,27 @@ size = Vector3(4, 3, 3.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2wbp3"]
 size = Vector3(16, 8, 14)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk0"]
+size = Vector3(1.46, 2.06, 0.03)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk1"]
+size = Vector3(0.03, 2.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk2"]
+size = Vector3(0.31, 2.06, 0.39)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk3"]
+size = Vector3(1.46, 0.1, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk4"]
+size = Vector3(1.46, 0.06, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk5"]
+size = Vector3(1.095, 0.02, 0.27)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lk6"]
+size = Vector3(1.095, 0.02, 0.27)
 
 [node name="dock" type="Node3D" unique_id=473932151]
 script = ExtResource("1_aadjq")
@@ -1681,5 +1706,88 @@ shadow_enabled = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5.7, 10)
 room = "dock"
 
+[node name="Picture_poster_lift" parent="Fixtures" instance=ExtResource("pic_poster_lift")]
+transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.999945, -0.0104718, 6.12323e-17, 15.849, 1.62, 11.3)
+
+[node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 11.4831, 0.786, 5.98521)
+
+[node name="Item_jerrycan" parent="Fixtures" instance=ExtResource("obj_jerrycan")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.589, 0.008, 13.596)
+
+[node name="Item_jerrycan_2" parent="Fixtures" instance=ExtResource("obj_jerrycan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.509, 0.786, 10.516)
+
 [editable path="Fixtures/HighbayLight16"]
 [editable path="Fixtures/HighbayLight17"]
+
+[node name="ArmsLocker" type="Node3D" parent="Dynamic"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.2, 0, 13.59)
+script = ExtResource("lk_script")
+kind = "heavy"
+swing = 90.0
+metadata/level_refs = ["station/locker"]
+
+[node name="Locker" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 1.03, 13.785)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker"]
+shape = SubResource("BoxShape3D_lk0")
+
+[node name="Locker_2" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.985, 1.03, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_2"]
+shape = SubResource("BoxShape3D_lk1")
+
+[node name="Locker_3" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.695, 1.03, 13.575)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_3"]
+shape = SubResource("BoxShape3D_lk2")
+
+[node name="Locker_4" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 0.05, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_4"]
+shape = SubResource("BoxShape3D_lk3")
+
+[node name="Locker_5" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.27, 2.03, 13.59)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_5"]
+shape = SubResource("BoxShape3D_lk4")
+
+[node name="Locker_6" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4175, 0.53, 13.61)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_6"]
+shape = SubResource("BoxShape3D_lk5")
+
+[node name="Locker_7" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4175, 0.99, 13.61)
+collision_mask = 0
+metadata/surface = "metal"
+metadata/no_mantle = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Locker_7"]
+shape = SubResource("BoxShape3D_lk6")
+

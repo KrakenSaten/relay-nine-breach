@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/albedo.jpg" id="1_v2ea6"]
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_efk5o"]
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="3_wyox4"]
+[ext_resource type="Texture2D" path="res://assets/textures/grime_macro/albedo.png" id="9_grime"]
 
 [resource]
 albedo_color = Color(0.6, 0.66, 0.68, 1)
@@ -14,9 +15,16 @@ normal_texture = ExtResource("3_wyox4")
 ao_enabled = true
 ao_light_affect = 0.6
 ao_texture = ExtResource("2_efk5o")
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = ExtResource("9_grime")
 uv1_scale = Vector3(0.35, 0.35, 0.35)
 uv1_triplanar = true
 uv1_triplanar_sharpness = 4.0
 uv1_world_triplanar = true
+uv2_scale = Vector3(0.11, 0.11, 0.11)
+uv2_triplanar = true
+uv2_world_triplanar = true
 texture_filter = 5
 metadata/matlib_key = "pump_floor"

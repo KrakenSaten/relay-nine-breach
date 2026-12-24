@@ -66,7 +66,11 @@ func _ready() -> void:
 	Game.director = null
 	Game.state = Game.State.BRIEFING     # nothing is in play while loading
 	Game.set_meta("load_started_ms", Time.get_ticks_msec())
-	env = world_environment.environment
+	# A private copy for this run. The scene's own Environment is a cached
+	# resource that Settings keeps alive across a restart: what the mission
+	# changes in it (the blackout) would still be there in the next run.
+	env = world_environment.environment.duplicate()
+	world_environment.environment = env
 	Settings.register(env, get_viewport())
 	var args := OS.get_cmdline_user_args()
 	var legacy := ResourceLoader.exists(LEGACY_BUILDER)
@@ -84,7 +88,8 @@ func _ready() -> void:
 	if (_mode == "procedural" or "--bake-level" in args) and not legacy:
 		_fail("The legacy level builder is not part of this build; only the scene-based level can be loaded.")
 		return
-	loading.begin(mission_def.title)
+	var chapter := StoryDef.chapter_line()
+	loading.begin(chapter if chapter != "" else mission_def.title)
 	_t0 = Time.get_ticks_usec()
 	if _mode == "procedural" or baking:
 		# Developer paths: the level built in code, at once.
@@ -170,7 +175,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	mission.name = "Mission"
 	add_child(mission)
 	mission.setup(self, level, mission_def)   # applies checkpoint world state before the bake
-	mission.completed.connect(func(): _end_t = 1.5)
+	mission.completed.connect(func():
+		_end_t = 1.5
+		if Game.story and not more_story():
+			StorySave.clear())         # finished
 	Fx.setup(self)
 	_level_effects()
 	loading.progress("NAVIGATION", LOAD_SHARE + 0.15)
@@ -183,6 +191,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	mission.director = director
 	player = Player.new()
 	player.name = "Player"
+	player.kit = mission_def.kit.duplicate()
+	player.shields_left = mission_def.shields
+	player.has_torch = mission_def.torch
+	player.variants = mission_def.variants
 	add_child(player)
 	player.global_transform = level.player_start
 	hud = preload("res://scripts/ui/hud.gd").new()
@@ -190,6 +202,7 @@ func _start(lvl: Level, baking: bool) -> void:
 	hud.bind(player)
 	menus = preload("res://scripts/ui/menus.gd").new()
 	add_child(menus)
+	menus.def = mission_def
 	menus.player = player
 	menus.deploy.connect(_on_deploy)
 	player.died.connect(func(): _end_t = 2.5)
@@ -227,7 +240,7 @@ func _start(lvl: Level, baking: bool) -> void:
 	menus.warm(false)
 	for w in player.weapons:
 		w._flash.visible = false
-	player.weapons[1].visible = false
+		w.visible = w == player.weapon()
 	Game.state = Game.State.BRIEFING
 	Game.set_meta("ready_ms", Time.get_ticks_msec())
 	# The test harness ships only in validation builds (excluded from release).
@@ -250,6 +263,19 @@ func _start(lvl: Level, baking: bool) -> void:
 		menus.hide_all()
 		loading.finish()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	elif not mission_def.briefing:
+		menus.hide_all()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Prologue.due(mission_def) and not Game.autotest:
+			var opening := Prologue.new()
+			add_child(opening)
+			opening.finished.connect(func():
+				player.hold_fire()
+				_on_deploy())
+			opening.play(mission_def)
+		else:
+			_on_deploy()
+		loading.finish()
 	else:
 		menus.open("briefing")
 		loading.finish()
@@ -307,6 +333,35 @@ func _new_autopilot(path: String) -> Node:
 	return script.new()
 
 
+## Is a story being played that goes on after this mission?
+func more_story() -> bool:
+	return Game.story != null and Game.story.has_chapter(Game.chapter + 1)
+
+
+## Straight into the next chapter. What the player takes along is in Game.carry.
+func next_chapter() -> void:
+	Game.chapter += 1
+	Game.selected_mission = Game.story.chapters[Game.chapter].mission
+	Game.checkpoint = {}
+	StorySave.write()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _fade_to_next() -> void:
+	player.input_enabled = false
+	var c := CanvasLayer.new()
+	c.layer = 30
+	var r := ColorRect.new()
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	r.color = Color(0, 0, 0, 0)
+	c.add_child(r)
+	add_child(c)
+	var tw := create_tween()
+	tw.tween_property(r, "color:a", 1.0, 1.2).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(next_chapter)
+
+
 func _on_deploy() -> void:
 	Game.begin_mission()
 	mission.begin()
@@ -326,4 +381,7 @@ func _process(delta: float) -> void:
 	if _end_t > 0.0:
 		_end_t -= delta
 		if _end_t <= 0.0 and not Game.autotest:
-			menus.open("complete" if Game.state == Game.State.COMPLETE else "failed")
+			if Game.state == Game.State.COMPLETE and more_story():
+				_fade_to_next()
+			else:
+				menus.open("complete" if Game.state == Game.State.COMPLETE else "failed")
