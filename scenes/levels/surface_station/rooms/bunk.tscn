@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_lake.tscn" id="pic_photo_lake"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_dog.tscn" id="pic_photo_dog"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/child_drawing.tscn" id="pic_child_drawing"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/parka.tres" id="parka"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/office_floor.tres" id="2"]
@@ -648,8 +651,21 @@ room = "bunk"
 light_energy = 2.4
 shadow_enabled = false
 
+[node name="Picture_child_drawing" parent="Fixtures" instance=ExtResource("pic_child_drawing")]
+transform = Transform3D(6.12248e-17, 9.61796e-19, 1, -0.0157073, 0.999877, 0, -0.999877, -0.0157073, 6.12323e-17, -11.849, 1.55, -9)
+
+[node name="Picture_photo_dog" parent="Fixtures" instance=ExtResource("pic_photo_dog")]
+transform = Transform3D(0.999986, -0.00523596, 0, 0.00523596, 0.999986, 0, 0, 0, 1, -10.9, 1.55, -9.849)
+
+[node name="Picture_photo_lake" parent="Fixtures" instance=ExtResource("pic_photo_lake")]
+transform = Transform3D(0.999976, 0.00698126, 0, -0.00698126, 0.999976, 0, 0, 0, 1, -10.55, 1.55, -9.849)
+
+[node name="Picture_photo_lake_2" parent="Fixtures" instance=ExtResource("pic_photo_lake")]
+transform = Transform3D(6.12211e-17, -1.1755e-18, -1, 0.0191974, 0.999816, 0, 0.999816, -0.0191974, 6.12323e-17, -6.151, 1.55, -6.8)
+
 [editable path="Fixtures/Furniture"]
 
 [editable path="Fixtures/TrofferLight"]
 
 [editable path="Fixtures/TrofferLight_2"]
+

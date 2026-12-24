@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b5b0312qfjtl3"]
 
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_voltage.tscn" id="pic_poster_voltage"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_core.tscn" id="pic_poster_core"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_mhqet"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_4qgm3"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="3_nn01c"]
@@ -1328,5 +1330,12 @@ metadata/flicker = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.3, -27)
 room = "corridor"
 
+[node name="Picture_poster_core" parent="Fixtures" instance=ExtResource("pic_poster_core")]
+transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.999945, -0.0104718, 6.12323e-17, 8.849, 1.62, -23.9)
+
+[node name="Picture_poster_voltage" parent="Fixtures" instance=ExtResource("pic_poster_voltage")]
+transform = Transform3D(6.12248e-17, 9.61796e-19, 1, -0.0157073, 0.999877, 0, -0.999877, -0.0157073, 6.12323e-17, 6.151, 1.62, -17.8)
+
 [editable path="Fixtures/GlobeLamp7"]
 [editable path="Fixtures/GlobeLamp9"]
+

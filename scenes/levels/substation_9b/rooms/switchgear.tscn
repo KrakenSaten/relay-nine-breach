@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bhco3xe65afnj"]
 
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_voltage.tscn" id="pic_poster_voltage"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_cufut"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_wusm6"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor.tres" id="3_5n8cf"]
@@ -2517,9 +2518,16 @@ light_energy = 1.2
 shadow_enabled = false
 omni_range = 6.0
 
+[node name="Picture_poster_voltage" parent="Fixtures" instance=ExtResource("pic_poster_voltage")]
+transform = Transform3D(6.12308e-17, 4.27479e-19, -1, -0.00698126, 0.999976, 0, 0.999976, 0.00698126, 6.12323e-17, 49.849, 1.62, -20)
+
+[node name="Picture_poster_voltage_2" parent="Fixtures" instance=ExtResource("pic_poster_voltage")]
+transform = Transform3D(-0.999816, 0.0191974, 1.22465e-16, 0.0191974, 0.999816, 0, -1.22442e-16, 2.35101e-18, -1, 44, 1.62, -2.151)
+
 [editable path="Static/AmmoCache"]
 [editable path="Fixtures/HighbayLight7"]
 [editable path="Fixtures/HighbayLight8"]
 [editable path="Fixtures/HighbayLight9"]
 [editable path="Fixtures/HighbayLight10"]
 [editable path="Fixtures/GlobeLamp4"]
+
