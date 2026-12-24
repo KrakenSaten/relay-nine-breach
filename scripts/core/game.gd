@@ -6,6 +6,7 @@ signal mission_state_changed(state: int)
 signal noise(pos: Vector3, radius: float, source: Node)
 signal hack_progress(value: float)
 signal message(text: String, seconds: float)
+signal notice(text: String, seconds: float)
 signal request_loadout
 signal reload_heard(pos: Vector3)
 
@@ -109,6 +110,12 @@ func emit_noise(pos: Vector3, radius: float, source: Node = null) -> void:
 
 func say(text: String, seconds := 3.0) -> void:
 	message.emit(text, seconds)
+
+
+## A word from the game itself (a checkpoint), in a corner: it does not cut short
+## what somebody is saying.
+func note(text: String, seconds := 3.0) -> void:
+	notice.emit(text, seconds)
 
 
 # --- Rooms -----------------------------------------------------------------

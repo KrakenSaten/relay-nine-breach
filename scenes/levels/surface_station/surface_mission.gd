@@ -213,14 +213,14 @@ func on_stage_entered(stage: String) -> void:
 			Game.stats["takedowns"] = 0
 			Game.say("The lights were on when I came through here. Somebody has put them out." if Game.story == null else "Dark up here too. The relay took the lights with it.", 5.0)
 			runner.queue(6.0, func():
-				Game.say("There is an emergency transmitter in the gallery. It needs the station breaker.", 4.5), "hint_power")
+				Game.say("There is an emergency transmitter in the gallery. It needs the station breaker." if Game.story == null else "Nothing holds the channel now. The transmitter only needs current: the breaker in the radio room.", 5.0), "hint_power")
 		ROOF:
 			_dish_frozen()
 		QUARTERS:
 			_open("S6")
 			Game.say("Now they know. But nothing flies in this. There is a snowcat in the yard.", 5.0)
 			runner.queue(6.0, func():
-				Game.say("The quarters have come unsealed. The yard key is in the bunk room, behind the mess.", 5.0), "hint_quarters")
+				Game.say("The quarters have come unsealed. The yard key is in the bunk room, behind the mess." if Game.story == null else "The quarters again. The driver had the yard key, and the driver never left the bunk room.", 5.0), "hint_quarters")
 		YARD:
 			_open("S7")
 			Game.say("The key turns the storm lock too: arrival hall, west side.", 4.5)

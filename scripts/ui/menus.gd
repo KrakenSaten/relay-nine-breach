@@ -390,6 +390,8 @@ func _end(win: bool) -> void:
 	var operation := def.operation if def and def.operation != "" else "OPERATION DEADBAND"
 	var win_text := def.win_text if def and def.win_text != "" else "Relay Nine destroyed. Extraction on Freight Lift 2 confirmed."
 	var lose_text := def.lose_text if def and def.lose_text != "" else "The Teslabots hold Substation 9-B."
+	if StoryDef.lost() != "":
+		lose_text = StoryDef.lost()
 	_kicker((operation if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
 	_title(("MISSION COMPLETE" if win else "OPERATOR DOWN") if Game.story == null else ("YOU GOT OUT" if win else "YOU DID NOT GET OUT"), 76, UIKit.INK if win else UIKit.RED)
 	_rule()

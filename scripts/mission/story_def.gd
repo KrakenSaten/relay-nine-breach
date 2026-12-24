@@ -22,6 +22,12 @@ static func chapter_line() -> String:
 	return "CHAPTER %d  ·  %s" % [Game.chapter + 1, s.chapters[Game.chapter].title.to_upper()]
 
 
+## The words for a death in this chapter, or "".
+static func lost() -> String:
+	var s: StoryDef = Game.story
+	return s.chapters[Game.chapter].lose_text if s and s.has_chapter(Game.chapter) else ""
+
+
 ## The opening cards of a mission as it is being played: the story's, if there
 ## is one with cards of its own for it.
 static func opening(def: MissionDef) -> Array[String]:

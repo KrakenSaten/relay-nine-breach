@@ -3,6 +3,9 @@ extends RefCounted
 ## the level says (markers "<prefix>/<n>"), and remember which are gone. How many the
 ## player carries is the player's own (Player.save_state).
 
+## The hint is given once, not in every chapter of a story.
+static var _told := false
+
 const BottlePickup := preload("res://scripts/outbreak/bottle_pickup.gd")
 
 
@@ -24,5 +27,6 @@ static func install(runner: MissionRunner, prefix: String) -> void:
 static func _taken(runner: MissionRunner, id: String) -> void:
 	var gone: Array = runner.flags.bottles_taken
 	gone.append(id)
-	if gone.size() == 1:
+	if gone.size() == 1 and not _told:
+		_told = true
 		Game.say("An empty bottle. They go to a sound, not to whoever made it. Hold %s to aim, let go to throw." % Settings.prompt("deploy"), 6.0)

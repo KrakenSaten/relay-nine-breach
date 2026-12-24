@@ -451,7 +451,7 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"cut_rooms": _cut_rooms()}
 	Game.telemetry.checkpoint(cp_name)
 	var kept := StorySave.write()        # in a story, also on disk
-	Game.say("CHECKPOINT - " + cp_name.to_upper() + ("  ·  SAVED" if kept else ""), 2.0)
+	Game.note("CHECKPOINT - " + cp_name.to_upper() + ("  ·  SAVED" if kept else ""), 3.0)
 
 
 ## The wall breaker panels of the level (each cuts the power of one room).

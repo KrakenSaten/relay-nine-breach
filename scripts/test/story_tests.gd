@@ -154,6 +154,8 @@ func _arrival() -> void:
 	req("the others get up one after another", horde.living().size() == 3 and horde.living().all(func(b): return b.state != S.SLEEP), str(horde.living().map(func(b): return S.keys()[b.state])))
 	await _hold(m.level.station("transmitter"))
 	req("no channel: the lift is the way", m.stage == "down" and m.logic._lift.active, m.stage)
+	await _until(func(): return Game.checkpoint.get("stage", "") == "down", 4.0)
+	req("the checkpoint does not cut the answer short", main.hud.msg_lbl.text.begins_with("CHANNEL HELD") and main.hud.note_lbl.text.begins_with("CHECKPOINT"), "'%s' / '%s'" % [main.hud.msg_lbl.text, main.hud.note_lbl.text])
 	# What the station should remember: a bottle, a door, and who is dead.
 	var lying := m.level.get_children().filter(func(n): return n.get_script() == BottlePickup)
 	if req("bottles stand about", not lying.is_empty()):

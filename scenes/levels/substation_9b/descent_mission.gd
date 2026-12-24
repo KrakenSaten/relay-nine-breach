@@ -141,6 +141,14 @@ func on_progress(stage: String) -> void:
 
 func on_stage_entered(stage: String) -> void:
 	match stage:
+		POWER:
+			Game.stats["takedowns"] = 0
+			refresh_objective()
+			Game.say("Four at the gate, and more behind them. This is where it began.", 4.5)
+			runner.queue(5.5, func():
+				Game.say("The office door is dead with the power. The other one is not. Both main breakers, in the switchgear hall.", 5.5), "hint_doors")
+			runner.queue(12.5, func():
+				Game.say("There is a log on the desk. And a rifle by the panel, locked in.", 4.5), "hint_log")
 		WING:
 			_power_on()
 			ex.lockdown_panel.active = true

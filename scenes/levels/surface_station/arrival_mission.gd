@@ -272,7 +272,7 @@ func _shut_storm_door(p: Player) -> void:
 	d.speed = 6.0
 	d.set_locked(true, "YARD - STORM LOCK, KEY NEEDED")
 	Sfx.play_3d("door_breach", d.global_position + Vector3.UP, -8.0, 0.05, 8.0)
-	runner.queue(1.5, func():
+	runner.queue(4.0, func():               # what Harald was saying first
 		Game.say("The storm took the door, and the lock has dropped. I will need a key to get out that way.", 4.5), "hint_door")
 
 
