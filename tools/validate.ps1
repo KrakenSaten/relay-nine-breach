@@ -418,6 +418,10 @@ foreach ($r in $runs) {
         # Enough to see why without opening the run's folder.
         Write-Host "---- $name ended $code $verdict, expected $wantCode ${wantVerdict}: $reason"
         $failedChecks | Select-Object -First 8 | ForEach-Object { Write-Host "     failed check: $_" }
+        if (Test-Path $resFile) {
+            $engineErrors = (Get-Content $resFile -Raw | ConvertFrom-Json).engine_errors
+            if ($engineErrors) { $engineErrors.script_samples | ForEach-Object { Write-Host "     script error: $_" } }
+        }
         $so = Join-Path $dir 'stdout.txt'
         if (Test-Path $so) { Get-Content $so -Tail 25 | ForEach-Object { Write-Host "     | $_" } }
     }

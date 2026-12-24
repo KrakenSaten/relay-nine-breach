@@ -58,6 +58,8 @@ class ErrorTap extends Logger:
 	var script_errors := 0
 	var other_errors := 0
 	var samples: PackedStringArray = []
+	## Script errors have a list of their own: harmless messages must not crowd them out.
+	var script_samples: PackedStringArray = []
 
 	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor_notify: bool, error_type: int, _script_backtraces: Array) -> void:
 		if error_type == Logger.ERROR_TYPE_WARNING and not ("cannot be normalized" in code or "cannot be normalized" in rationale):
@@ -68,6 +70,8 @@ class ErrorTap extends Logger:
 			nonfinite += 1
 		elif error_type == Logger.ERROR_TYPE_SCRIPT:
 			script_errors += 1
+			if script_samples.size() < 8:
+				script_samples.append("%s (%s:%d in %s)" % [text, file.get_file(), line, function])
 		else:
 			other_errors += 1
 		if samples.size() < 12:
@@ -285,7 +289,7 @@ func _write(verdict: String, code: int, reason: String) -> void:
 		"checks_total": d.checks.size(),
 		"checks_failed": d.checks.filter(func(c): return not c.ok).size(),
 		"checks": d.checks,
-		"engine_errors": {"non_finite": tap.nonfinite, "script": tap.script_errors, "other": tap.other_errors, "samples": tap.samples},
+		"engine_errors": {"non_finite": tap.nonfinite, "script": tap.script_errors, "other": tap.other_errors, "samples": tap.samples, "script_samples": tap.script_samples},
 		"skipped": d.skipped,
 		"captures_skipped": d.captures_skipped,
 		"environment": environment(),
