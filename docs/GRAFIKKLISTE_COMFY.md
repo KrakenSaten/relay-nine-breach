@@ -73,7 +73,18 @@ Ferdig og satt ut: vedovn, skinnsofa, lenestol, arbeidsbenk.
 | Håndskrevne lapper fra de siste som var friske | Kjelleren og soverommet. Teksten må eieren godkjenne, siden den er en del av historien |
 | Personlige bilder ved hver køye | Soverommet. Oppdiktede personer, sett bakfra eller på avstand |
 
-## 7. Kan ikke avgjøres før spillet er prøvd
+## 7. Den nye etasjen, sykestuen
+
+| Hva | Hvorfor |
+|---|---|
+| Feltseng med tynn madrass | Sengene er bygget av enkle former |
+| Laken på stativ, med folder og flekker | Skjermene mellom sengene er helt plane |
+| Infusjonsstativ, bekken, medisinflasker, termometer | Sykestuen mangler småting |
+| Sikring av porselen | Den spilleren henter, er bygget av sylindre |
+| Vattert teppe spikret til vegg | Teppene i gangen er plane plater |
+| To–tre bilder eller oppslag | Etasjen har ingen bilder ennå. Ingen motiv skal henge to steder |
+
+## 8. Kan ikke avgjøres før spillet er prøvd
 
 Disse krever at noen ser på spillet mens det går, og skal ikke gjettes:
 

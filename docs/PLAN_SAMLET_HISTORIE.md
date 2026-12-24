@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til G er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Alle trinnene, A til H, er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -128,6 +128,14 @@ Det finnes én lagret historie om gangen. De enkelte oppdragene lagres ikke.
 **Trinn G slik det er bygget:** Robotene skyter smittede som er på beina og innenfor synsvidde, og to treff feller en smittet.
 Smittede som får øye på en robot eller blir truffet, klorer løs på den. Én klarer det ikke alene, men flere sammen kan felle en
 robot. Drap de gjør på hverandre, telles ikke som spillerens. Tallene er gjettet.
+
+**Trinn H slik det er bygget:** En ny etasje, sykestuen (`scenes/levels/sickbay/`), ligger mellom stasjonen og kjelleren og er
+kapittel 2. Heisen stopper der fordi legen tok ut sikringen. De første syke ble pleiet her, og de friske hengte tepper på veggene
+for å dempe lyden. Etasjen har heishall, gang, sykestue, laboratorium, legekontor, lager og teknisk rom, med to snarveier. Der er
+tretten smittede, og ni av dem sover. Sikringen ligger innerst i sykestuen, og når den settes inn, høres det. Etasjen skal kunne
+krysses uten et skudd. Den brukes ikke på vei opp ennå.
+
+Kapitlene i spillet er nå: Arrival, The Sick Bay, Night Shift og The Way Out.
 
 ## 8. Det som ikke endres
 

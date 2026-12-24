@@ -318,4 +318,4 @@ func _hand_over() -> void:
 	for w in p.weapons:
 		if w.id == "pistol":
 			StoryMemory.remember(runner, horde)
-			Game.carry = {"to": "silent_outbreak_night_shift", "rounds": w.ammo + w.reserve, "bottles": maxi(p.bottles, 0)}
+			Game.carry = {"to": "story_sickbay", "rounds": w.ammo + w.reserve, "bottles": maxi(p.bottles, 0)}

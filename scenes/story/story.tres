@@ -9,6 +9,12 @@ mission = "res://scenes/levels/surface_station/arrival_mission.tres"
 title = "Arrival"
 cards = Array[String](["RELAY STATION NINE  ·  72 HOURS SINCE LAST CONTACT\nMore than thirty researchers work here, on satellite coverage.\nFor three days, not one of them has answered.", "The relay itself is fine. It forwards every signal, as it always has.\nThe satellite pictures show lights, power, and an ordinary winter.\nNothing is wrong. Except that nobody picks up.", "My name is Harald. I coordinate field research, and I was a soldier before that.\nOut here I always carry a pistol. Some days a rifle, or a shotgun.\nThis was a routine check. I took the pistol."])
 
+[sub_resource type="Resource" id="ch_sickbay"]
+script = ExtResource("ch")
+mission = "res://scenes/levels/sickbay/sickbay_mission.tres"
+title = "The Sick Bay"
+cards = Array[String](["RELAY STATION NINE  ·  LEVEL 1\nThe lift had hardly begun to move when it stopped.\nNot at the bottom. Somewhere in between."])
+
 [sub_resource type="Resource" id="ch_night"]
 script = ExtResource("ch")
 mission = "res://scenes/levels/substation_9b/descent_mission.tres"
@@ -25,7 +31,7 @@ cards = Array[String](["RELAY STATION NINE  ·  SURFACE LEVEL\nThe lights were o
 script = ExtResource("sd")
 id = "story"
 title = "The Story"
-chapters = Array[ExtResource("ch")]([SubResource("ch_arrival"), SubResource("ch_night"), SubResource("ch_surface")])
+chapters = Array[ExtResource("ch")]([SubResource("ch_arrival"), SubResource("ch_sickbay"), SubResource("ch_night"), SubResource("ch_surface")])
 briefing = false
 menu_note = "RELAY STATION NINE  ·  THIRD DAY WITHOUT CONTACT  ·  ALONE"
 menu_situation = "More than thirty researchers have not answered for three days, yet the relay forwards every signal as it should. Harald, research coordinator and former soldier, is flown in to find out why. The lights are on. The coffee is on the tables."

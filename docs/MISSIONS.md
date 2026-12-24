@@ -190,6 +190,8 @@ as CONTINUE in the main menu, removed when the story is finished. What a script 
 
 The first chapter, `arrival_mission.tres`, is the surface level before the lights go
 out: quiet until the one Harald tries to wake in the bunk room gets up. The second,
+`sickbay_mission.tres`, has a level of its own (`scenes/levels/sickbay/`, first written by
+`tools/sickbay/build_level.py`; the scenes are the source). The third,
 `descent_mission.tres`, extends the script of NIGHT SHIFT and borrows the core's set
 pieces from DEADBAND; it is the only mission with both robots and infected.
 

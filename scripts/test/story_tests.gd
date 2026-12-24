@@ -3,13 +3,14 @@ extends RefCounted
 ## Needs no GPU and runs headless in CI:
 ##
 ##   --rv_story   walks the chain of chapters the way the game does it, one
-##                scene load for each. The first two chapters are played through, the
-##                second with a restart from its checkpoint at the core; of the last
+##                scene load for each. The first three chapters are played through, the
+##                third with a restart from its checkpoint at the core; of the last
 ##                the start is checked: what the player brought along, and what the
 ##                station remembers.
 
 const Infected := preload("res://scripts/outbreak/infected.gd")
 const BottlePickup := preload("res://scripts/outbreak/bottle_pickup.gd")
+const FusePickup := preload("res://scripts/outbreak/fuse_pickup.gd")
 const STORY := "res://scenes/story/story.tres"
 const SAVE := "user://story_test.sav"
 const PHASE := "rv_story_phase"
@@ -38,10 +39,12 @@ func story() -> void:
 		1:
 			await _arrival()
 		2:
-			await _night()
+			await _sickbay()
 		3:
-			await _core()
+			await _night()
 		4:
+			await _core()
+		5:
 			_surface()
 
 
@@ -55,7 +58,7 @@ func _go(phase: int, change: Callable) -> void:
 func _definition() -> void:
 	ap.L("STORY: the definition")
 	var s := load(STORY) as StoryDef
-	if not req("the story loads", s != null and s.chapters.size() == 3, "" if s == null else str(s.chapters.size())):
+	if not req("the story loads", s != null and s.chapters.size() == 4, "" if s == null else str(s.chapters.size())):
 		return
 	for c in s.chapters:
 		var def := (load(c.mission) as MissionDef) if ResourceLoader.exists(c.mission) else null
@@ -168,10 +171,52 @@ func _arrival() -> void:
 	_go(2, main.next_chapter)
 
 
-func _night() -> void:
-	ap.L("STORY: chapter 2, down to the relay")
+func _sickbay() -> void:
+	ap.L("STORY: chapter 2")
 	var problems: PackedStringArray = Game.get_meta("mission_problems", PackedStringArray())
-	if not req("chapter 2 is the way down, and fits its level", Game.chapter == 1 and m.def.id == "story_descent" and problems.is_empty(), "%d %s %s" % [Game.chapter, m.def.id, "; ".join(problems)]):
+	if not req("chapter 2 is the sick bay, and fits its level", Game.chapter == 1 and m.def.id == "story_sickbay" and problems.is_empty(), "%d %s %s" % [Game.chapter, m.def.id, "; ".join(problems)]):
+		return
+	_opening(true)
+	var horde = m.logic.horde
+	req("thirteen are on this floor, most of them asleep", horde.living().size() == 13 and horde.living().filter(func(b): return b.state == Infected.S.SLEEP).size() == 9, str(horde.living().size()))
+	req("what was left came along: nine rounds and a bottle", _pistol().ammo + _pistol().reserve == 9 and player.bottles == 1, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
+	await ap._wait(1.0)
+	var fallen: Array = horde.living().filter(func(b): return b.global_position.y < -1.0).map(func(b): return b.spawn_id)
+	req("nobody has fallen through the floor", fallen.is_empty(), str(fallen))
+	# Every room can be walked to from the lift.
+	var map: RID = player.get_world_3d().navigation_map
+	var from: Vector3 = main.director.snap(player.global_position)
+	for id in ["fuse_box", "doctor_log", "lift"]:
+		var to: Vector3 = main.director.snap(m.level.station(id).global_position)
+		var way := NavigationServer3D.map_get_path(map, from, to, true)
+		req("there is a way from the lift to '%s'" % id, way.size() > 0 and way[-1].distance_to(to) < 1.0, "%d points" % way.size())
+	req("the lift is dead", m.stage == "look" and not m.level.station("lift").active)
+	m.level.station("doctor_log").interact(player)
+	await _until(func(): return m.stage == "fuse", 2.0)
+	req("the doctor's log says where the fuse is", m.stage == "fuse", m.stage)
+	var fuse := m.level.get_children().filter(func(n): return n.get_script() == FusePickup)
+	if not req("the fuse lies in the sick bay", fuse.size() == 1 and Game.room_at(fuse[0].global_position) == "ward"):
+		return
+	fuse[0].interact(player)
+	await ap._wait(0.2)
+	req("with the fuse, the box in the plant can be used", m.stage == "plant" and m.level.station("fuse_box").active, m.stage)
+	req("the sick bay is dark until then", not Game.rooms["ward"].lit)
+	await _hold(m.level.station("fuse_box"))
+	req("the fuse is in: light, and the lift answers", m.stage == "lift" and Game.rooms["ward"].lit and m.level.station("lift").active, m.stage)
+	req("the bang rouses the plant and the passage, not the sick bay", horde.by_id["plant/1"]._know_t > 0.0 and horde.living().filter(func(b): return b.spawn_id.begins_with("ward/") and b.room() == "ward").all(func(b): return b._know_t <= 0.0))
+	_pistol().ammo = 7
+	_pistol().reserve = 0
+	player.bottles = 2
+	await _hold(m.level.station("lift"))
+	await _until(func(): return Game.state == Game.State.COMPLETE, 2.0)
+	req("the lift goes on, and there is another chapter", Game.state == Game.State.COMPLETE and main.more_story(), Game.State.keys()[Game.state])
+	_go(3, main.next_chapter)
+
+
+func _night() -> void:
+	ap.L("STORY: chapter 3, down to the relay")
+	var problems: PackedStringArray = Game.get_meta("mission_problems", PackedStringArray())
+	if not req("chapter 3 is the way down, and fits its level", Game.chapter == 2 and m.def.id == "story_descent" and problems.is_empty(), "%d %s %s" % [Game.chapter, m.def.id, "; ".join(problems)]):
 		return
 	_opening(true)
 	var horde = m.logic.horde
@@ -180,7 +225,7 @@ func _night() -> void:
 		and horde.all.size() - horde.living().size() == 5, "%d living, %d dead" % [horde.living().size(), horde.all.size() - horde.living().size()])
 	req("the wing is sealed", ["D4", "D5", "D6", "D7", "D11"].all(func(d): return m.level.door(d).locked))
 	req("the only robot in sight is switched off", m.bots.keys() == ["d1"] and m.bots.d1.is_dormant(), str(m.bots.keys()))
-	req("what was left came along: nine rounds and a bottle", _pistol().ammo + _pistol().reserve == 9 and player.bottles == 1, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
+	req("what was left came along: seven rounds and two bottles", _pistol().ammo + _pistol().reserve == 7 and player.bottles == 2, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
 	req("the rifle is held by the lockdown", is_instance_valid(m.logic._rifle) and m.logic._rifle.locked)
 	for i in 2:
 		m.level.station("breakers/%d" % i).done.emit()
@@ -208,17 +253,17 @@ func _night() -> void:
 		return
 	# As if the game had been closed here: everything has to come back from the file,
 	# in the middle of the alarm.
-	req("the save names the place", StorySave.describe() == "CHAPTER 2  ·  NIGHT SHIFT  ·  RELAY CORE", StorySave.describe())
+	req("the save names the place", StorySave.describe() == "CHAPTER 3  ·  NIGHT SHIFT  ·  RELAY CORE", StorySave.describe())
 	Game.story = null
 	Game.chapter = 0
 	Game.selected_mission = ""
 	Game.carry = {}
 	Game.world = {}
 	Game.checkpoint = {}
-	if not req("the story is read back from disk", StorySave.resume() and Game.chapter == 1 and not Game.world.is_empty() and Game.checkpoint.get("pending", false)):
+	if not req("the story is read back from disk", StorySave.resume() and Game.chapter == 2 and not Game.world.is_empty() and Game.checkpoint.get("pending", false)):
 		return
 	_damaged()
-	_go(3, func(): main.get_tree().reload_current_scene())
+	_go(4, func(): main.get_tree().reload_current_scene())
 
 
 ## Robots and infected, put in front of one another, the player elsewhere.
@@ -255,9 +300,9 @@ func _damaged() -> void:
 
 
 func _core() -> void:
-	ap.L("STORY: chapter 2, from the checkpoint at the core")
+	ap.L("STORY: chapter 3, from the checkpoint at the core")
 	var horde = m.logic.horde
-	req("the same chapter and stage", Game.chapter == 1 and m.def.id == "story_descent" and m.stage == "core", "%s %s" % [m.def.id, m.stage])
+	req("the same chapter and stage", Game.chapter == 2 and m.def.id == "story_descent" and m.stage == "core", "%s %s" % [m.def.id, m.stage])
 	req("the core stands open and D3 is shut", m.logic.ex.blast_door.is_open() and m.level.door("D3").locked)
 	req("the wing is still open", not m.level.door("D4").locked and not m.level.door("D7").locked)
 	req("the rifle is in its slot, with its rounds", player.weapons.size() == 3 and player.weapons[2].id == "rifle" and player.weapons[2].ammo == 30, str(player.weapons.map(func(w): return [w.id, w.ammo, w.reserve])))
@@ -291,12 +336,12 @@ func _core() -> void:
 	player.global_position = m.level.extraction_pos + Vector3.UP * 0.05
 	await _until(func(): return Game.state == Game.State.COMPLETE, 6.0)
 	req("the lift ends the chapter, and there is another", Game.state == Game.State.COMPLETE and main.more_story(), "%s, stage %s" % [Game.State.keys()[Game.state], m.stage])
-	_go(4, main.next_chapter)
+	_go(5, main.next_chapter)
 
 
 func _surface() -> void:
-	ap.L("STORY: chapter 3")
-	if not req("chapter 3 is Surface", Game.chapter == 2 and m.def.id == "silent_outbreak_surface", "%d %s" % [Game.chapter, m.def.id]):
+	ap.L("STORY: chapter 4")
+	if not req("chapter 4 is Surface", Game.chapter == 3 and m.def.id == "silent_outbreak_surface", "%d %s" % [Game.chapter, m.def.id]):
 		return
 	_opening(true)
 	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
@@ -310,7 +355,7 @@ func _surface() -> void:
 	req("the door left open stands open", m.level.door("S1").is_open())
 	req("the ammunition and the bottles came along", _pistol().ammo == 5 and _pistol().reserve == 3 and player.bottles == 2, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
 	req("it is the last chapter", not main.more_story())
-	req("the start of the chapter is saved", StorySave.describe() == "CHAPTER 3  ·  THE WAY OUT", StorySave.describe())
+	req("the start of the chapter is saved", StorySave.describe() == "CHAPTER 4  ·  THE WAY OUT", StorySave.describe())
 	StorySave.clear()
 	req("a finished story leaves no save", StorySave.read().is_empty() and not FileAccess.file_exists(SAVE))
 	StorySave.test_path = ""
