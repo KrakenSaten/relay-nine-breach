@@ -140,7 +140,7 @@ func update(dt: float, speed: float, chasing: bool, attack_t: float, stun: float
 	var before := _phase
 	_phase += speed / (2.0 * step) * TAU * dt
 	if moving > 0.3 and int(before / PI) != int(_phase / PI):
-		_body.on_step()
+		_body.on_step(posmod(int(_phase / PI), 2) == 0, _limp_left)
 	var amp := clampf(0.2 + speed * 0.13, 0.0, 0.62) * moving
 	var good := sin(_phase) * amp
 	var bad := -sin(_phase) * amp * _limp

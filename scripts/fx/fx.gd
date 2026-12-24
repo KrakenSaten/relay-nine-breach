@@ -5,8 +5,10 @@ extends Node
 const SPARK_POOL := 20
 const DUST_POOL := 16
 const DECAL_MAX := 96
+const Footprints := preload("res://scripts/fx/footprints.gd")
 
 var _world: Node3D
+var _footprints: Footprints
 var _sparks: Array[GPUParticles3D] = []
 var _blue_sparks: Array[GPUParticles3D] = []
 var _dust: Array[GPUParticles3D] = []
@@ -27,6 +29,8 @@ var _tracer_mat: StandardMaterial3D
 
 func setup(world: Node3D) -> void:
 	_world = world
+	_footprints = Footprints.new()
+	_world.add_child(_footprints)
 	_sparks.clear(); _blue_sparks.clear(); _dust.clear(); _smoke.clear(); _decals.clear()
 	_soft_tex = _radial([Color(1, 1, 1, 1), Color(1, 1, 1, 0.35), Color(1, 1, 1, 0)], [0.0, 0.35, 1.0], 64)
 	_hole_tex = _radial([Color(0.01, 0.01, 0.01, 1), Color(0.03, 0.03, 0.03, 0.95), Color(0.12, 0.11, 0.1, 0.5), Color(0, 0, 0, 0)], [0.0, 0.18, 0.4, 1.0], 64)
@@ -196,6 +200,13 @@ func decal(pos: Vector3, normal: Vector3, size := 0.09, scorch := false) -> void
 	var x := fwd.cross(up).normalized()
 	d.global_transform.basis = Basis(x, up, x.cross(up)).rotated(up, randf() * TAU)
 	d.modulate = Color(1, 1, 1, 1)
+
+
+## A foot comes down at `at`: a print, and true, if it is snow (see footprints.gd).
+func footstep(who: CollisionObject3D, at: Vector3, ahead: Vector3, left: bool, drag := false, scale_by := 1.0) -> bool:
+	if not is_instance_valid(_footprints) or not _footprints.is_inside_tree():
+		return false
+	return _footprints.step(who, at, ahead, left, drag, scale_by)
 
 
 ## kind: "metal", "concrete", "robot", "weak", "shield"

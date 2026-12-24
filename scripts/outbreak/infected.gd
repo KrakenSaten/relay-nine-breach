@@ -754,8 +754,12 @@ func _speak(dt: float) -> void:
 
 
 ## A foot touches the ground (called by the animation).
-func on_step() -> void:
+func on_step(left: bool, limp_left: bool) -> void:
 	var p: Player = Game.player
+	if p and p.global_position.distance_to(global_position) < 40.0:
+		var out := _face_dir.cross(Vector3.UP) * (-0.12 if left else 0.12)
+		if Fx.footstep(self, global_position + out, _face_dir, left, left == limp_left):
+			Sfx.play_3d("step_snow", global_position, -10.0 if state == S.CHASE else -15.0, 0.12, 3.5)
 	if p and p.global_position.distance_to(global_position) < 18.0:
 		Sfx.play_3d("infected_step", global_position, -9.0 if state == S.CHASE else -14.0, 0.12, 3.5)
 

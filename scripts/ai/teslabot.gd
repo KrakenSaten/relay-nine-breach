@@ -1470,6 +1470,8 @@ func _head_scan() -> float:
 func _footfall(side: String, run: float) -> void:
 	var foot: Node3D = bones.get("ankle_" + side)
 	var pos: Vector3 = foot.global_position if foot else global_position
+	if Fx.footstep(self, Vector3(pos.x, global_position.y, pos.z), -global_transform.basis.z, side == "L", false, 1.35):
+		Sfx.play_3d("step_snow", pos, -6.0, 0.08, 4.0)
 	var heavy := run > 0.4 and ResourceLoader.exists("res://assets/audio/robot_step_heavy_0.wav")
 	Sfx.play_3d("robot_step_heavy" if heavy else "robot_step", pos, -5.0 + run * 3.0, 0.08, 4.0)
 	if run > 0.5 and randf() < 0.6:

@@ -92,6 +92,8 @@ var _aiming := false
 var _look_delta := Vector2.ZERO
 var _look_accum := Vector2.ZERO
 var _step_dist := 0.0
+var _print_dist := 0.0
+var _print_left := false
 var _last_damage_t := -100.0
 var _shake := 0.0
 var _land_dip := 0.0
@@ -536,6 +538,8 @@ func _physics_process(delta: float) -> void:
 		_land_v -= clampf(_fall_speed * 0.3, 0.3, 2.4)
 		_shake = minf(_shake + clampf((_fall_speed - 4.0) * 0.06, 0.0, 0.3), 1.0)
 		_footstep(true)
+		for left: bool in [true, false]:
+			_print_foot(left, -global_transform.basis.z)
 		_fall_speed = 0.0
 	_was_on_floor = is_on_floor()
 	# Landing dip: a damped spring, so the view sinks and comes back up.
@@ -551,6 +555,12 @@ func _physics_process(delta: float) -> void:
 			_step_dist = 0.0
 			_step_side = -_step_side
 			_footstep(false)
+		# The prints follow the feet, which are closer together than the sounds.
+		_print_dist += hs * delta
+		if _print_dist > (1.15 if _sprinting else (0.5 if _crouched else 0.72)):
+			_print_dist = 0.0
+			_print_left = not _print_left
+			_print_foot(_print_left, Vector3(velocity.x, 0.0, velocity.z))
 	# Lean
 	var lean_in := 0.0
 	if _act("lean_left"): lean_in -= 1.0
@@ -832,6 +842,18 @@ func _lean_limit(dir: float) -> float:
 		var d := _lean_ray.global_position.distance_to(_lean_ray.get_collision_point())
 		return clampf((d - 0.22) / 0.38, 0.0, 1.0)
 	return 1.0
+
+
+## The toe points between where the body faces and where it goes; walking
+## backwards leaves prints that face the way one looks.
+func _print_foot(left: bool, way: Vector3) -> void:
+	var facing := -global_transform.basis.z
+	way = way.normalized()
+	if way.dot(facing) < -0.1:
+		way = -way
+	var ahead := (facing + way).normalized()
+	var out := ahead.cross(Vector3.UP) * (-0.11 if left else 0.11)
+	Fx.footstep(self, global_position + out, ahead, left)
 
 
 func _footstep(land: bool) -> void:
