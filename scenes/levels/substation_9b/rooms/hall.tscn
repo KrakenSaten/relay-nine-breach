@@ -4325,7 +4325,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4865, 0.008, -25.5935)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.511, 0.008, -25.582)
 
 [node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.995, 0.008, -25.5095)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.995, 0.008, -25.5095)
 
 [node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.995, 0.487, -25.5095)

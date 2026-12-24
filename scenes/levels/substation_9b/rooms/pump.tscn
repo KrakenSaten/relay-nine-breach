@@ -1941,7 +1941,7 @@ shape = SubResource("BoxShape3D_931")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.78, 0.008, -29.51)
 
 [node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.005, 0.008, -29.5095)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -20.005, 0.008, -29.5095)
 
 [node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.005, 0.487, -29.5095)
