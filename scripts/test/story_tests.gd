@@ -262,6 +262,7 @@ func _night() -> void:
 	Game.checkpoint = {}
 	if not req("the story is read back from disk", StorySave.resume() and Game.chapter == 2 and not Game.world.is_empty() and Game.checkpoint.get("pending", false)):
 		return
+	_moved()
 	_damaged()
 	_go(4, func(): main.get_tree().reload_current_scene())
 
@@ -282,6 +283,24 @@ func _feud(horde) -> void:
 	await _until(func(): return k1.hp < Teslabot.MAX_HP or k1.state == Teslabot.S.DEAD, 15.0)
 	req("two of them claw at a robot beside them", k1.hp < Teslabot.MAX_HP, "%.0f" % k1.hp)
 	req("none of it is counted as the player's", Game.stats.kills == kills, "%d, was %d" % [Game.stats.kills, kills])
+
+
+## A save finds its chapter by the mission, whatever number it had.
+func _moved() -> void:
+	var good := FileAccess.get_file_as_bytes(SAVE)
+	var number := Game.chapter
+	# Written with a number that is wrong by now.
+	var body := {"format": 1, "story": STORY, "chapter": 0, "mission": Game.story.chapters[number].mission, "difficulty": 1, "carry": {}, "world": {}, "checkpoint": {}}
+	var raw := var_to_bytes(body)
+	var f := FileAccess.open(SAVE, FileAccess.WRITE)
+	f.store_buffer(StorySave.MAGIC.to_ascii_buffer())
+	f.store_buffer(StorySave._hash(raw).to_ascii_buffer())
+	f.store_buffer(raw)
+	f.close()
+	req("a chapter that has moved is found again", int(StorySave.read().get("chapter", -1)) == number, str(StorySave.read().get("chapter", -1)))
+	var f2 := FileAccess.open(SAVE, FileAccess.WRITE)
+	f2.store_buffer(good)
+	f2.close()
 
 
 ## A file that has been damaged is no save, and does no harm.

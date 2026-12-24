@@ -34,7 +34,8 @@ static func enabled() -> bool:
 static func write() -> bool:
 	if not enabled() or Game.story == null:
 		return false
-	var data := {"format": FORMAT, "story": Game.story.resource_path, "chapter": Game.chapter, "difficulty": Settings.difficulty,
+	var data := {"format": FORMAT, "story": Game.story.resource_path, "chapter": Game.chapter,
+		"mission": Game.story.chapters[Game.chapter].mission, "difficulty": Settings.difficulty,
 		"carry": Game.carry, "world": Game.world, "checkpoint": Game.checkpoint}
 	var body := var_to_bytes(data)
 	var p := path()
@@ -89,7 +90,19 @@ static func _read(p: String) -> Dictionary:
 	if not (data.get("story") is String) or not (data.get("chapter") is int) or not ResourceLoader.exists(data.story):
 		return {}
 	var s := load(data.story) as StoryDef
-	return data if s and s.has_chapter(data.chapter) else {}
+	if s == null:
+		return {}
+	# The chapter is known by its mission: its number changes when one is put in before it.
+	# A save from before that was written down (24 December 2026) had three chapters, and
+	# the sick bay has come in after the first.
+	if data.get("mission") is String:
+		data.chapter = -1
+		for i in s.chapters.size():
+			if s.chapters[i].mission == data.mission:
+				data.chapter = i
+	elif data.chapter >= 1:
+		data.chapter += 1
+	return data if s.has_chapter(data.chapter) else {}
 
 
 ## "CHAPTER 2  ·  NIGHT SHIFT  ·  RELAY CORE", or "" if there is no story to go on with.
