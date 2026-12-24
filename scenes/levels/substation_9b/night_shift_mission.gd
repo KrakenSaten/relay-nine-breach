@@ -426,7 +426,7 @@ func _tired_lights() -> void:
 	var n := 0
 	for r in Game.rooms:
 		for l in Game.rooms[r].lights:
-			if is_instance_valid(l) and not l in known and not l.has_meta("flicker"):
+			if is_instance_valid(l) and l is Light3D and not l in known and not l.has_meta("flicker"):      # the lit glass of a lamp is in the list as well
 				n += 1
 				if n % 6 == 0:
 					runner.main._flicker.append([l, l.light_energy, 0.0])
