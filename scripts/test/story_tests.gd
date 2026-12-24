@@ -199,6 +199,9 @@ func _sickbay() -> void:
 	var fuse := m.level.get_children().filter(func(n): return n.get_script() == FusePickup)
 	if not req("the fuse lies in the sick bay", fuse.size() == 1 and Game.room_at(fuse[0].global_position) == "ward"):
 		return
+	# As somebody does who goes straight in: the log has not been read when it is taken.
+	m.level.station("doctor_log")._read = false
+	m.enter_stage("look")
 	fuse[0].interact(player)
 	await ap._wait(0.2)
 	req("with the fuse, the box in the plant can be used", m.stage == "plant" and m.level.station("fuse_box").active, m.stage)
@@ -241,6 +244,10 @@ func _night() -> void:
 	if is_instance_valid(m.logic._rifle):
 		m.logic._rifle.interact(player)
 	req("the rifle is taken", player.weapons.any(func(w): return w.id == "rifle" and w.ammo == 30 and w.reserve == 60))
+	var cache = m.logic.ex.caches[2]
+	var before: int = player.weapons[2].reserve
+	cache.take(player)
+	req("the case in relay control has rounds for the rifle, and none for the knife", player.weapons[2].id == "rifle" and player.weapons[2].reserve > before and player.weapons[0].reserve == 0, "%d, was %d" % [player.weapons[2].reserve, before])
 	await ap._wait(1.5)
 	req("both kinds are up in the same level", horde.living().size() >= 10 and m.alive("k1") and m.alive("s1") and m.alive("s2"))
 	await _feud(horde)
@@ -348,6 +355,17 @@ func _core() -> void:
 	req("the wing is still open", not m.level.door("D4").locked and not m.level.door("D7").locked)
 	req("the rifle is in its slot, with its rounds", player.weapons.size() == 3 and player.weapons[2].id == "rifle" and player.weapons[2].ammo == 30, str(player.weapons.map(func(w): return [w.id, w.ammo, w.reserve])))
 	req("both kinds came back", horde.living().size() >= 10 and m.bots.size() >= 4 and horde.all.size() - horde.living().size() == 5, "%d infected, %d robots" % [horde.living().size(), m.bots.size()])
+	# The first one with the knife: nobody is stuck here for want of a round.
+	var stack: Node3D = m.level.station("capacitors/0")
+	var knife = player.weapons[0]
+	player.global_position = main.director.snap(stack.global_position + Vector3(1.6, 0.0, 0.0)) + Vector3.UP * 0.05
+	player.rotation.y = PI * 0.5
+	player._pitch = 0.0
+	await ap._wait(0.4)
+	for i in 14:
+		if not stack.dead:
+			knife._strike()
+	req("a stack can be broken with the knife", stack.dead, "%.0f left, %.2f m away" % [stack.hp, player.global_position.distance_to(stack.global_position)])
 	for i in 3:
 		m.level.station("capacitors/%d" % i).destroy()
 	await _until(func(): return m.level.station("lift_panel").active, 9.0)

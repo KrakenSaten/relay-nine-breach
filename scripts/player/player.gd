@@ -65,6 +65,7 @@ var shields_left := 1
 var bottles := -1
 var _throw_aim := false
 var _throw_was := false
+var _throw_t := 0.0
 var _throw_ring: MeshInstance3D
 ## The weapons carried, in slot order (MissionDef.kit; set before _ready).
 var kit: Array[String] = ["rifle", "pistol"]
@@ -1020,7 +1021,10 @@ func _update_throw() -> void:
 			Game.say("NOTHING TO THROW", 1.5)
 	if _throw_aim:
 		if down:
-			_show_throw()
+			# The line of flight is a few hundred rays: thirty times a second is enough.
+			if not _throw_was or _time - _throw_t > 1.0 / 30.0:
+				_throw_t = _time
+				_show_throw()
 		else:
 			_throw_bottle()
 	_throw_was = down

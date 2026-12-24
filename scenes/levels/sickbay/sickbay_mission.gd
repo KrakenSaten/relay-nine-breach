@@ -85,10 +85,17 @@ func on_spawn() -> void:
 		_equip()
 	if not flags.fuse:
 		var f := FusePickup.new()
-		f.taken.connect(func(): runner.fire("fuse_taken"))
+		f.taken.connect(_take_fuse)
 		level.add_child(f)
 		f.global_transform = level.marker("fuse")
 	BottleKit.install(runner, "bottle")
+
+
+## Also by somebody who went straight in, without asking the doctor first.
+func _take_fuse() -> void:
+	if runner.stage == LOOK:
+		runner.fire("log_read")
+	runner.fire("fuse_taken")
 
 
 ## From ARRIVAL: what was left, but never less than six rounds.
