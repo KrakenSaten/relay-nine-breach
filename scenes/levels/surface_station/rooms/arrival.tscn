@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/parka.tres" id="parka"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="4"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="5"]
@@ -51,7 +52,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/surface_gear.glb" id="51"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/kit_wood.tres" id="52"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/kit_steel.tres" id="53"]
-[ext_resource type="Material" path="res://scenes/levels/surface_station/materials/blanket_red.tres" id="54"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/kit_dark.tres" id="55"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/fur.tres" id="56"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/canvas.tres" id="57"]
@@ -1225,7 +1225,7 @@ material_override = ExtResource("52")
 material_override = ExtResource("53")
 
 [node name="fit_parka" parent="Fixtures/Furniture"]
-material_override = ExtResource("54")
+material_override = ExtResource("parka")
 
 [node name="fit_dark" parent="Fixtures/Furniture"]
 material_override = ExtResource("55")

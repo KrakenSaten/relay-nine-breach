@@ -86,17 +86,17 @@ func unshaded(color: Color, additive := true) -> StandardMaterial3D:
 
 # --- World materials -------------------------------------------------------
 func floor_concrete() -> Material: return pbr("hangar_concrete_floor", 0.25, Color(0.82, 0.84, 0.88), 0.0, 1.0, "floor")
-func floor_painted() -> Material: return pbr("concrete_floor_painted", 0.3, Color(0.7, 0.74, 0.8), 0.0, 1.0, "floor_painted")
+func floor_painted() -> Material: return pbr("floor_hall_worn2", 0.3, Color(0.731, 0.731, 0.731), 0.0, 0.936, "floor_painted")
 func wall_concrete() -> Material: return pbr("concrete_wall_009", 0.25, Color(0.78, 0.79, 0.8), 0.0, 1.0, "wall")
 func wall_block() -> Material: return pbr("concrete_wall_004", 0.45, Color(0.72, 0.74, 0.76), 0.0, 1.0, "wall_block")
-func floor_rubber() -> Material: return pbr("rubber_tiles", 0.6, Color(0.55, 0.57, 0.6), 0.0, 1.0, "floor_rubber")
-func floor_epoxy() -> Material: return pbr("painted_concrete_02", 0.3, Color(0.6, 0.63, 0.66), 0.0, 1.0, "floor_epoxy")
+func floor_rubber() -> Material: return pbr("rubber_mat", 0.8, Color(0.236, 0.236, 0.236), 0.0, 0.969, "floor_rubber")
+func floor_epoxy() -> Material: return pbr("floor_hall_worn2", 0.36, Color(0.657, 0.657, 0.657), 0.0, 0.631, "floor_epoxy")
 func ceiling_tiles() -> Material: return pbr("polystyrene", 0.6, Color(0.7, 0.7, 0.68), 0.0, 1.0, "ceiling_tiles")
 func wall_lower() -> Material: return pbr("green_metal_rust", 0.4, Color(0.55, 0.62, 0.55), 0.4, 1.0, "wall_lower")
 func ceiling() -> Material: return pbr("corrugated_iron_02", 0.35, Color(0.45, 0.45, 0.46), 0.8, 1.0, "ceiling")
 func machinery() -> Material: return pbr("blue_metal_plate", 0.35, Color(0.85, 0.95, 1.1), 0.55, 1.0, "machinery")
-func diamond_plate() -> Material: return pbr("metal_plate", 0.6, Color(0.75, 0.75, 0.75), 0.9, 1.0, "diamond")
-func rust_panel() -> Material: return pbr("rusty_painted_metal", 0.4, Color(0.8, 0.8, 0.8), 0.3, 1.0, "rust_panel")
+func diamond_plate() -> Material: return pbr("diamond_worn", 0.6, Color(0.362, 0.362, 0.362), 1.0, 0.723, "diamond")
+func rust_panel() -> Material: return pbr("rust_heavy", 0.5, Color(0.659, 0.659, 0.659), 0.15, 1.0, "rust_panel")
 func grid_panel() -> Material: return pbr("rusty_metal_grid", 0.3, Color(0.7, 0.75, 0.72), 0.5, 1.0, "grid_panel")
 func steel_door() -> Material: return pbr("painted_metal_shutter", 0.6, Color(0.55, 0.57, 0.58), 0.6, 1.0, "door")
 func corrugated() -> Material: return pbr("factory_wall", 0.35, Color(0.6, 0.65, 0.6), 0.6, 1.0, "corrugated")
@@ -159,9 +159,9 @@ func _build_remap() -> void:
 		"board_white": _finish(Color(0.86, 0.87, 0.86), 0.0, 0.25, 4.0, 0.1),
 		"painted_red": _finish(Color(0.55, 0.06, 0.04), 0.25, 0.5, 2.0, 0.4),
 		# First-person arms
-		"fabric_jacket": pbr("denim_fabric_05", 9.0, Color(0.36, 0.38, 0.33), 0.0, 1.0, "fp_jacket"),
-		"glove": pbr("brown_leather", 7.0, Color(0.2, 0.2, 0.21), 0.0, 1.0, "fp_glove"),
-		"glove_palm": pbr("brown_leather", 9.0, Color(0.11, 0.1, 0.1), 0.0, 0.9, "fp_glove_palm"),
+		"fabric_jacket": pbr("jacket_ripstop", 8.0, Color(0.424, 0.424, 0.424), 0.0, 1.0, "fp_jacket"),
+		"glove": pbr("glove_leather", 6.0, Color(0.190, 0.190, 0.190), 0.0, 0.923, "fp_glove"),
+		"glove_palm": pbr("glove_leather", 8.0, Color(0.085, 0.085, 0.085), 0.0, 0.831, "fp_glove_palm"),
 		"watch": _finish(Color(0.03, 0.03, 0.03), 0.3, 0.35, 8.0, 0.2),
 		"tritium": flat(Color(0.3, 1.0, 0.4), 0.0, 0.4, Color(0.25, 1.0, 0.35), 3.0),
 		"ceramic": _finish(Color(0.78, 0.77, 0.72), 0.0, 0.25, 4.0, 0.15),
