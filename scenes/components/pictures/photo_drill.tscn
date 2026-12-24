@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/pic_photo_drill/albedo.jpg" id="1"]
+[ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_1f1f21ff_0_70_0_50_000000ff_0_00.tres" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.86, 0.86, 0.86, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.42
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("paper")
+size = Vector2(0.5861, 0.4000)
+
+[sub_resource type="BoxMesh" id="rail"]
+material = ExtResource("2")
+size = Vector3(0.6301, 0.022, 0.022)
+
+[sub_resource type="BoxMesh" id="stile"]
+material = ExtResource("2")
+size = Vector3(0.022, 0.4000, 0.022)
+
+[node name="Picture" type="Node3D"]
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+cast_shadow = 0
+mesh = SubResource("quad")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.2110, 0.011)
+mesh = SubResource("rail")
+
+[node name="Bottom" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, -0.2110, 0.011)
+mesh = SubResource("rail")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3041, 0.0000, 0.011)
+mesh = SubResource("stile")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3041, 0.0000, 0.011)
+mesh = SubResource("stile")

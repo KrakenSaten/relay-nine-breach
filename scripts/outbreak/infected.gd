@@ -9,6 +9,7 @@ extends CharacterBody3D
 ##   INVESTIGATE  walks to where a noise came from
 ##   SEARCH       has lost what it came for; looks around, then wanders there
 ##   CHASE        after the player; claws when it reaches them
+##   FEUD         claws at a robot (only where the mission makes them enemies: Horde.feud)
 ##   DEAD
 ##
 ## What it hears is decided in one place, for all of them: Horde
@@ -16,7 +17,7 @@ extends CharacterBody3D
 ## areas on physics layer 4 with the metas "bot" and "zone", and take_damage().
 ## Difficulty changes senses, speed and damage, never health.
 
-enum S { SLEEP, RISE, WANDER, INVESTIGATE, SEARCH, CHASE, DEAD }
+enum S { SLEEP, RISE, WANDER, INVESTIGATE, SEARCH, CHASE, DEAD, FEUD }
 
 const Anim := preload("res://scripts/outbreak/infected_anim.gd")
 const MODEL := "res://assets/models/infected.glb"
@@ -83,6 +84,14 @@ var _stuck_t := 0.0
 var _last_pos := Vector3.ZERO
 var _sees_now := false
 var _dead_t := 0.0
+## Asleep so deeply that only a loud noise, a hurt or get_up() wakes it.
+var deaf := false
+const ROBOT_SIGHT := 6.0
+const ROBOT_LOST := 14.0
+const ROBOT_CLAW := 26.0            # of a unit's 300, before its armour
+const ARC_HURT := 55.0
+var _robot: Node3D = null
+var _robot_t := 0.0
 
 
 ## `look`: 0..3, which of the night shift this was.
@@ -276,6 +285,7 @@ func _make_breath() -> void:
 	_breath.visibility_range_end = 16.0
 	(_joints["head"] as Node3D).add_child(_breath)
 	_breath.position = Vector3(0, 0.06, -0.12)
+	_breath.emitting = state != S.SLEEP      # one that lies still is taken for dead
 
 
 ## `_look` decides the vest and the helmet; the rest is drawn from its id, so that
@@ -386,7 +396,7 @@ func _physics_process(dt: float) -> void:
 		S.RISE:
 			_has_move = false
 			if _state_t >= RISE_LEN:
-				_enter(S.CHASE if _know_t > 0.0 else S.INVESTIGATE)
+				_enter(S.CHASE if _know_t > 0.0 else (S.FEUD if _robot_stands() else S.INVESTIGATE))
 		S.WANDER:
 			_wander(dt)
 		S.INVESTIGATE:
@@ -395,10 +405,12 @@ func _physics_process(dt: float) -> void:
 			_search(dt)
 		S.CHASE:
 			_chase(dt)
+		S.FEUD:
+			_feud(dt)
 	_steer(dt)
 	_speak(dt)
 	var hv := Vector2(velocity.x, velocity.z).length()
-	anim.update(dt, hv, state == S.CHASE, _attack_t, _stun)
+	anim.update(dt, hv, state in [S.CHASE, S.FEUD], _attack_t, _stun)
 
 
 func _enter(s: S) -> void:
@@ -406,11 +418,15 @@ func _enter(s: S) -> void:
 		return
 	var was := state
 	state = s
+	if was == S.FEUD:
+		_attack_t = -1.0
 	_state_t = 0.0
 	_door_work = 0.0
 	match s:
 		S.RISE:
 			anim.lie_down(false)
+			if _breath:
+				_breath.emitting = true
 			Sfx.play_3d("infected_moan", eye_pos(), -4.0, 0.06, 5.0, _pitch)
 		S.WANDER:
 			home = horde.snap(global_position)
@@ -423,6 +439,9 @@ func _enter(s: S) -> void:
 			_looks_left = 3
 			_pause_t = 1.2
 			_has_move = false
+		S.FEUD:
+			_path_t = 0.0
+			Sfx.play_3d("infected_alert", eye_pos(), -4.0, 0.05, 8.0, _pitch)
 		S.CHASE:
 			awareness = 1.0
 			_path_t = 0.0
@@ -486,11 +505,16 @@ func _sense(dt: float) -> void:
 			_enter(S.INVESTIGATE)
 	else:
 		awareness = maxf(0.0, awareness - dt * 0.25)
+	if horde.feud and state in [S.WANDER, S.INVESTIGATE, S.SEARCH]:
+		_robot_t -= dt
+		if _robot_t <= 0.0:
+			_robot_t = 0.5
+			_look_for_robot()
 
 
 ## A noise it can place, roughly. `clarity`: 1 = beside it, 0 = barely heard.
 func hear(pos: Vector3, clarity: float) -> void:
-	if state == S.DEAD:
+	if state == S.DEAD or (deaf and state == S.SLEEP):
 		return
 	var err := lerpf(3.0, 0.4, clarity)
 	var at: Vector3 = horde.snap(pos + Vector3(randf_range(-err, err), 0.0, randf_range(-err, err)))
@@ -507,6 +531,8 @@ func hear(pos: Vector3, clarity: float) -> void:
 				_enter(S.RISE)
 		S.RISE:
 			stimulus = at
+		S.FEUD:
+			pass                       # it has its hands full
 		_:
 			# Steps it is already walking toward do not restart the walk each time.
 			var fresh := state != S.INVESTIGATE or stimulus.distance_to(at) > 1.5
@@ -525,6 +551,42 @@ func rouse(pos: Vector3, secs: float, delay: float) -> void:
 	_know_t = maxf(_know_t, secs + delay)
 	if state != S.CHASE and _rouse_t < 0.0:
 		_rouse_t = delay
+
+
+## One that was killed in an earlier chapter: a body, where it fell.
+func lay_dead() -> void:
+	state = S.DEAD
+	hp = 0.0
+	_has_move = false
+	collision_layer = 0
+	for a in _areas:
+		a.collision_layer = 0
+	anim.lie_down(true)
+	anim.fall(Vector3.BACK, true)
+	if _breath:
+		_breath.emitting = false
+
+
+## Nobody else's blood on this one: it fell ill, and lay down.
+func wash() -> void:
+	for mi in _skins:
+		mi.set_instance_shader_parameter("stain", 0.0)
+
+
+func facing() -> Vector3:
+	return _face_dir
+
+
+func look() -> int:
+	return _look
+
+
+## It gets up by itself, and has nothing in particular in mind.
+func get_up() -> void:
+	deaf = false
+	if state == S.SLEEP:
+		stimulus = global_position
+		_enter(S.RISE)
 
 
 func _answer() -> void:
@@ -631,8 +693,91 @@ func _attack(dt: float, p: Player, flat: float, to: Vector3) -> void:
 		_attack_cd = randf_range(0.35, 0.8)
 
 
+## Clawing at the player (Horde.may_attack counts them).
 func is_attacking() -> bool:
-	return _attack_t >= 0.0
+	return _attack_t >= 0.0 and state != S.FEUD
+
+
+# ------------------------------------------------------------------ robots
+func is_up() -> bool:
+	return not (state in [S.SLEEP, S.DEAD])
+
+
+func _robot_stands() -> bool:
+	return is_instance_valid(_robot) and _robot.state != Teslabot.S.DEAD
+
+
+func _look_for_robot() -> void:
+	var best := ROBOT_SIGHT
+	for b in get_tree().get_nodes_in_group("teslabot"):
+		var d: float = b.global_position.distance_to(global_position)
+		if d >= best or b.state == Teslabot.S.DEAD or b.is_dormant():
+			continue
+		var q := PhysicsRayQueryParameters3D.create(eye_pos(), b.eye_pos(), 1)
+		q.exclude = [get_rid()]
+		if horde.space().intersect_ray(q).is_empty():
+			best = d
+			_robot = b
+	if best < ROBOT_SIGHT:
+		_enter(S.FEUD)
+
+
+func _feud(dt: float) -> void:
+	var to: Vector3 = _robot.global_position - global_position if _robot_stands() else Vector3.INF
+	if not _robot_stands() or to.length() > ROBOT_LOST:
+		_robot = null
+		stimulus = global_position
+		_enter(S.SEARCH)
+		return
+	var flat := Vector2(to.x, to.z).length()
+	if _attack_t >= 0.0:
+		_attack_t += dt
+		if not _struck and _attack_t >= WINDUP:
+			_struck = true
+			if flat < REACH + 0.35 and absf(to.y) < 1.4:
+				var dir := Vector3(to.x, 0.0, to.z).normalized()
+				var kills: int = Game.stats.kills
+				_robot.take_damage(ROBOT_CLAW, "torso", _robot.global_position + Vector3.UP * 1.2 - dir * 0.25, dir, -dir, null)
+				Game.stats.kills = kills          # not the player's work
+				Sfx.play_3d("impact_metal", _robot.global_position + Vector3.UP * 1.2, -5.0, 0.12, 6.0, 0.8)
+				horde.quarrels += 1
+		if _attack_t >= ATTACK_LEN:
+			_attack_t = -1.0
+			_attack_cd = randf_range(0.35, 0.8)
+		return
+	_path_t -= dt
+	if _path_t <= 0.0:
+		_path_t = 0.3
+		_go(_robot.global_position, _chase_speed())
+	if _stun <= 0.0 and flat < REACH and absf(to.y) < 1.4 and _attack_cd <= 0.0:
+		_attack_t = 0.0
+		_struck = false
+		Sfx.play_3d("infected_attack", eye_pos(), -2.0, 0.05, 6.0, _pitch)
+
+
+## Hit by a robot's arc, whoever it was meant for.
+func struck_by_arc(by: Node3D, pos: Vector3, dir: Vector3) -> void:
+	if state == S.DEAD:
+		return
+	horde.quarrels += 1
+	hp -= ARC_HURT
+	_mark(pos, dir, 0.05)
+	horde.blood(pos, -dir, 0.6)
+	if hp <= 0.0:
+		var kills: int = Game.stats.kills
+		_die(dir, false)
+		Game.stats.kills = kills                  # not the player's work
+		return
+	anim.jolt(global_transform.basis.inverse() * dir, 1.4)
+	_stun = maxf(_stun, 0.4)
+	_attack_t = -1.0
+	Sfx.play_3d("infected_hurt", eye_pos(), -3.0, 0.06, 5.0, _pitch)
+	_robot = by
+	deaf = false
+	if state == S.SLEEP:
+		_enter(S.RISE)
+	elif not (state in [S.RISE, S.CHASE, S.FEUD]):
+		_enter(S.FEUD)
 
 
 # ------------------------------------------------------------------ moving
@@ -667,7 +812,9 @@ func _steer(dt: float) -> void:
 	# Facing
 	var face := Vector3.ZERO
 	var p: Player = Game.player
-	if state == S.CHASE and p and (_sees_now or _attack_t >= 0.0):
+	if state == S.FEUD and _robot_stands():
+		face = _robot.global_position - global_position
+	elif state == S.CHASE and p and (_sees_now or _attack_t >= 0.0):
 		face = p.global_position - global_position
 	elif state in [S.INVESTIGATE, S.WANDER] and awareness > 0.2 and _sees_now:
 		face = stimulus - global_position
@@ -754,8 +901,12 @@ func _speak(dt: float) -> void:
 
 
 ## A foot touches the ground (called by the animation).
-func on_step() -> void:
+func on_step(left: bool, limp_left: bool) -> void:
 	var p: Player = Game.player
+	if p and p.global_position.distance_to(global_position) < 40.0:
+		var out := _face_dir.cross(Vector3.UP) * (-0.12 if left else 0.12)
+		if Fx.footstep(self, global_position + out, _face_dir, left, left == limp_left):
+			Sfx.play_3d("step_snow", global_position, -10.0 if state == S.CHASE else -15.0, 0.12, 3.5)
 	if p and p.global_position.distance_to(global_position) < 18.0:
 		Sfx.play_3d("infected_step", global_position, -9.0 if state == S.CHASE else -14.0, 0.12, 3.5)
 

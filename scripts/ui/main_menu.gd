@@ -15,6 +15,8 @@ extends Node3D
 @export_file("*.tscn") var game_scene := "res://scenes/game.tscn"
 ## The missions offered, in order: MissionDef resources.
 @export var missions: Array[String] = ["res://scenes/levels/substation_9b/substation_9b_mission.tres", "res://scenes/levels/substation_9b/night_shift_mission.tres", "res://scenes/levels/surface_station/surface_mission.tres"]
+## The missions told as one: a StoryDef resource, offered above them.
+@export_file("*.tres") var story := "res://scenes/story/story.tres"
 ## A room scene shown behind the menu.
 @export_file("*.tscn") var backdrop_scene := "res://scenes/levels/substation_9b/rooms/core.tscn"
 ## Where the camera rests and what it looks at, in the backdrop's coordinates.
@@ -43,6 +45,7 @@ var _title_box: Control
 var _entries: VBoxContainer
 var _ops: Control
 var _ops_begin: Button
+var _story_row: HBoxContainer    # the story
 var _ops_row: HBoxContainer      # one button per operation
 var _ops_info: VBoxContainer     # what the chosen one is
 var _defs := {}                  # mission path -> MissionDef
@@ -50,6 +53,9 @@ var _diff_row: HBoxContainer
 var _diff_text: Label
 var _confirm: Control
 var _confirm_yes: Button
+var _confirm_title: Label
+var _confirm_do := Callable()
+var _go_on: Button               # the saved story, if there is one
 var _settings: SettingsScreen
 var _credits: CreditsScreen
 var _fade: ColorRect
@@ -282,6 +288,10 @@ func _build_home() -> void:
 	_entries.custom_minimum_size.x = 560
 	_entries.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_child(_entries)
+	var saved := StorySave.describe()
+	if saved != "":
+		_go_on = UIKit.entry("CONTINUE", _continue_story, saved)
+		_entries.add_child(_go_on)
 	_entries.add_child(UIKit.entry("DEPLOY", func(): _show("ops"), "SELECT AN OPERATION"))
 	_entries.add_child(UIKit.entry("SETTINGS", func(): _show("settings"), "DISPLAY  ·  GRAPHICS  ·  AUDIO  ·  CONTROLS"))
 	_entries.add_child(UIKit.entry("CREDITS", func(): _show("credits")))
@@ -326,14 +336,20 @@ func _build_ops() -> void:
 	v.add_theme_constant_override("separation", 10)
 	panel.add_child(v)
 	v.add_child(UIKit.label("OPERATIONS", "mono", 13, UIKit.AMBER))
-	for path in missions:
+	for path in [story] + missions:
 		var def: MissionDef = (load(path) as MissionDef) if ResourceLoader.exists(path) else null
 		if def:
 			_defs[path] = def
 			if _mission == "":
 				_mission = path
-	if Game.selected_mission in _defs:
+	if Game.story:
+		_mission = Game.story.resource_path   # back from the story, whatever its chapter
+	elif Game.selected_mission in _defs:
 		_mission = Game.selected_mission      # back from a mission: that one again
+	_story_row = HBoxContainer.new()
+	v.add_child(_story_row)
+	if story in _defs:
+		v.add_child(UIKit.label("SINGLE OPERATIONS", "mono", 13, UIKit.MUTED))
 	_ops_row = HBoxContainer.new()
 	_ops_row.add_theme_constant_override("separation", 8)
 	_ops_row.visible = _defs.size() > 1
@@ -369,7 +385,7 @@ func _build_ops() -> void:
 
 ## The operation buttons, and what the chosen one is about.
 func _refresh_operation() -> void:
-	for box in [_ops_row, _ops_info]:
+	for box in [_story_row, _ops_row, _ops_info]:
 		for c in box.get_children():
 			box.remove_child(c)
 			c.queue_free()
@@ -378,9 +394,11 @@ func _refresh_operation() -> void:
 		var b := UIKit.button(_defs[p].title.to_upper(), func():
 			_mission = p
 			_refresh_operation()
-			UIKit.focus.call_deferred(_ops_row.get_child(_defs.keys().find(p))), _mission == p, 17)
-		b.custom_minimum_size = Vector2(300 if _defs.size() < 3 else 228, 42)
-		_ops_row.add_child(b)
+			_focus_operation.call_deferred(p), _mission == p, 17)
+		b.set_meta("path", p)
+		var alone: bool = _defs[p] is StoryDef
+		b.custom_minimum_size = Vector2(300 if alone or missions.size() < 3 else 228, 42)
+		(_story_row if alone else _ops_row).add_child(b)
 	_refresh_difficulty()
 	var def: MissionDef = _defs.get(_mission)
 	if def == null:
@@ -396,6 +414,12 @@ func _refresh_operation() -> void:
 	add.call(UIKit.spacer(2))
 	add.call(UIKit.label("PRIMARY OBJECTIVE", "mono", 13, UIKit.MUTED))
 	add.call(UIKit.label(def.menu_primary if def.menu_primary != "" else Briefing.PRIMARY, "title", 18, UIKit.INK, true))
+
+
+func _focus_operation(path: String) -> void:
+	for b in _story_row.get_children() + _ops_row.get_children():
+		if b.get_meta("path") == path:
+			UIKit.focus(b)
 
 
 ## The difficulty buttons of the operations panel, and what the chosen level
@@ -433,14 +457,14 @@ func _build_confirm() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 22)
 	p.add_child(v)
-	var t := UIKit.label("EXIT TO DESKTOP?", "display", 38, UIKit.INK)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(t)
+	_confirm_title = UIKit.label("", "display", 38, UIKit.INK)
+	_confirm_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(_confirm_title)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(row)
-	_confirm_yes = UIKit.button("EXIT", _quit, true, 19)
+	_confirm_yes = UIKit.button("EXIT", func(): _confirm_do.call(), true, 19)
 	_confirm_yes.custom_minimum_size = Vector2(190, 50)
 	row.add_child(_confirm_yes)
 	var no := UIKit.button("STAY", func(): _show("home"), false, 19)
@@ -457,14 +481,16 @@ func _show(s: String) -> void:
 	var overlay := s in ["settings", "credits"]
 	_home.visible = not overlay
 	_ops.visible = s == "ops"
-	_confirm.visible = s == "exit"
+	_confirm.visible = s in ["exit", "over"]
 	for e in _entries.get_children():
 		(e as Button).focus_mode = Control.FOCUS_ALL if s == "home" else Control.FOCUS_NONE
 		(e as Button).mouse_filter = Control.MOUSE_FILTER_STOP if s == "home" else Control.MOUSE_FILTER_IGNORE
 	_entries.modulate.a = 1.0 if s == "home" else 0.35
 	match s:
 		"home":
-			var idx: int = {"ops": 0, "settings": 1, "credits": 2, "exit": 3}.get(from, 0)
+			var idx: int = {"ops": 0, "over": 0, "settings": 1, "credits": 2, "exit": 3}.get(from, 0)
+			if _go_on and from != "home":
+				idx += 1                # the saved story stands first
 			UIKit.focus.call_deferred(_entries.get_child(idx))
 		"ops":
 			_ops.modulate.a = 0.0
@@ -475,6 +501,14 @@ func _show(s: String) -> void:
 		"credits":
 			_credits.open()
 		"exit":
+			_confirm_title.text = "EXIT TO DESKTOP?"
+			_confirm_yes.text = "EXIT"
+			_confirm_do = _quit
+			UIKit.focus.call_deferred(_confirm_yes)
+		"over":
+			_confirm_title.text = "START THE STORY OVER? THE SAVE IS LOST."
+			_confirm_yes.text = "START OVER"
+			_confirm_do = func(): _launch(_mission, true)
 			UIKit.focus.call_deferred(_confirm_yes)
 
 
@@ -512,13 +546,34 @@ func _intro() -> void:
 
 
 ## Start a mission: fade out, then the game scene and its loading screen.
-func _launch(path: String) -> void:
+func _launch(path: String, over := false) -> void:
 	if _busy or path == "":
 		return
+	if _defs.get(path) is StoryDef and _go_on and not over:
+		_show("over")
+		return
 	_busy = true
-	Game.selected_mission = path
+	Game.story = _defs[path] if _defs.get(path) is StoryDef else null
+	Game.chapter = 0
+	Game.world = {}
+	Game.selected_mission = Game.story.chapters[0].mission if Game.story else path
 	Game.checkpoint = {}
 	Game.carry = {}
+	if Game.story:
+		StorySave.write()
+	_leave()
+
+
+## On with the saved story: its last checkpoint, or the start of its chapter.
+func _continue_story() -> void:
+	if _busy or not StorySave.resume():
+		return
+	_busy = true
+	_leave()
+
+
+## Fade out, then the game scene, which loads what Game says.
+func _leave() -> void:
 	Prologue.forget()
 	Settings.flush()
 	Sfx.play("ui_hack_done", -9.0, 0.0)

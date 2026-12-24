@@ -6,6 +6,7 @@ signal mission_state_changed(state: int)
 signal noise(pos: Vector3, radius: float, source: Node)
 signal hack_progress(value: float)
 signal message(text: String, seconds: float)
+signal notice(text: String, seconds: float)
 signal request_loadout
 signal reload_heard(pos: Vector3)
 
@@ -27,6 +28,12 @@ var selected_mission := ""  # MissionDef path chosen in the main menu; "" = the 
 ## id, and whatever its script wrote). Kept across a restart of the second
 ## mission; the main menu clears it.
 var carry := {}
+## The story being played (StoryDef), or null for a mission on its own, and the
+## chapter it has come to. Set by the main menu; kept across a restart.
+var story: Resource = null
+var chapter := 0
+## How each level was left (StoryMemory): level scene -> what is remembered.
+var world := {}
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 ## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the
@@ -103,6 +110,12 @@ func emit_noise(pos: Vector3, radius: float, source: Node = null) -> void:
 
 func say(text: String, seconds := 3.0) -> void:
 	message.emit(text, seconds)
+
+
+## A word from the game itself (a checkpoint), in a corner: it does not cut short
+## what somebody is saying.
+func note(text: String, seconds := 3.0) -> void:
+	notice.emit(text, seconds)
 
 
 # --- Rooms -----------------------------------------------------------------

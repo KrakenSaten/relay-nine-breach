@@ -20,6 +20,8 @@ var bots: Array = []
 var cover_points: Array = []   # {pos, normal, peek, peek2, owner}
 var doors: Array = []          # {node, center, normal, rooms: [a, b]}
 var alert_level := 0.0
+## The infected are enemies too (the story's way down). Off everywhere else.
+var feud := false
 var _shared_pos := Vector3.ZERO
 var _shared_vel := Vector3.ZERO
 var _shared_t := -100.0

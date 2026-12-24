@@ -167,6 +167,34 @@ without a robot. Its places are in `night_shift_overlay.tscn`, which its script
 adds at run time, so the level scenes are unchanged. See
 `docs/concepts/SILENT_OUTBREAK.md`.
 
+The bottles of both SILENT OUTBREAK missions stand at the level's markers
+`night/bottle/<n>` and `bottle/<n>` (numbered from 0 without a gap;
+`scripts/outbreak/bottle_kit.gd`). `--rv_outbreak` plays the start of either
+mission: population, sound, alarm and bottles (`-Only outbreak-*`).
+
+## A story: several missions as one
+
+`scenes/story/story.tres` is a `StoryDef` (`scripts/mission/story_def.gd`): a list
+of chapters, each a mission and, if wanted, opening cards of its own in place of
+the mission's `prologue`. The main menu offers it above the single operations. While
+one is played, `Game.story` holds it and `Game.chapter` the place in it; a chapter
+that is won leads straight into the next one (`GameRoot.next_chapter`), and only the last
+shows the end screen. The missions do not know about it: what the player takes along
+is still `Game.carry`. How a level was left (the dead, the living, bottles, ammunition,
+doors, dark rooms) is `StoryMemory`, kept for each level scene in `Game.world` and written
+when a chapter ends. All of it, and the last checkpoint, is on disk as well (`StorySave`,
+`user://story.sav`): written at the start of a chapter and at every checkpoint, offered
+as CONTINUE in the main menu, removed when the story is finished. What a script keeps in
+`flags`, `Game.carry` or a checkpoint must therefore be plain values, never objects.
+`--rv_story` walks the chain.
+
+The first chapter, `arrival_mission.tres`, is the surface level before the lights go
+out: quiet until the one Harald tries to wake in the bunk room gets up. The second,
+`sickbay_mission.tres`, has a level of its own (`scenes/levels/sickbay/`, first written by
+`tools/sickbay/build_level.py`; the scenes are the source). The third,
+`descent_mission.tres`, extends the script of NIGHT SHIFT and borrows the core's set
+pieces from DEADBAND; it is the only mission with both robots and infected.
+
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played
 to completion by `--rv_mission_fixture`:

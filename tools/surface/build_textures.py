@@ -91,13 +91,4 @@ for x0 in (-.56, .56):                                                    # both
     band = sm(.32, .29, np.abs(X - x0))
     tr = np.maximum(tr, band * (.35 + .65 * sm(-.15, .35, np.sin(Y * np.pi * 14))))
 pressed("cat_tracks_1", tr * (.75 + .25 * unit(broad)), .62)
-st = np.zeros((m, m))
-r = np.random.default_rng(9)
-for i in range(6):                                                        # a man's stride, up the picture
-    cx, cy = (-.2 if i % 2 else .2) + r.uniform(-.05, .05), -.83 + i * .33 + r.uniform(-.03, .03)
-    a0 = r.uniform(-.2, .2)
-    u, v = (X - cx) * np.cos(a0) + (Y - cy) * np.sin(a0), -(X - cx) * np.sin(a0) + (Y - cy) * np.cos(a0)
-    sole = sm(1.08, .86, np.hypot(u / .085, (v + .045) / .1)) + sm(1.08, .86, np.hypot(u / .068, (v - .085) / .062))
-    drag = .4 * sm(1, .3, np.hypot(u / .07, (v + .19) / .09))
-    st = np.maximum(st, np.clip(sole, 0, 1) * (.8 + .2 * np.sin(v * 150)) + drag * (1 - np.clip(sole, 0, 1)))
-pressed("footprints_snow_1", st, .7)
+# the boot prints: tools/surface/build_footprints.py

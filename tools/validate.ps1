@@ -305,6 +305,13 @@ if ($Set -in 'regression', 'logic') {
         $runs += ,@('checkpoint-fidelity', @('--mission=res://scenes/test/mission_fixture/fixture_checkpoint_mission.tres', '--rv_cpfidelity'), 0, 'PASS')
     }
     $runs += ,@('telemetry', @('--rv_telemetry'), 0, 'PASS')
+    # SILENT OUTBREAK: both missions load, and sound, alarm and bottles behave.
+    if ($Level -eq 'baked') {
+        $runs += ,@('outbreak-night', @('--mission=res://scenes/levels/substation_9b/night_shift_mission.tres', '--rv_outbreak'), 0, 'PASS')
+        $runs += ,@('outbreak-surface', @('--mission=res://scenes/levels/surface_station/surface_mission.tres', '--rv_outbreak'), 0, 'PASS')
+        # The story: its chapters follow one another, one scene load for each.
+        $runs += ,@('story', @('--rv_story'), 0, 'PASS')
+    }
 }
 if ($Set -eq 'logic') {
     $runs = @($runs | Where-Object { $_.Count -lt 5 -or $_[4] -eq 'logic' })
@@ -411,6 +418,10 @@ foreach ($r in $runs) {
         # Enough to see why without opening the run's folder.
         Write-Host "---- $name ended $code $verdict, expected $wantCode ${wantVerdict}: $reason"
         $failedChecks | Select-Object -First 8 | ForEach-Object { Write-Host "     failed check: $_" }
+        if (Test-Path $resFile) {
+            $engineErrors = (Get-Content $resFile -Raw | ConvertFrom-Json).engine_errors
+            if ($engineErrors) { $engineErrors.script_samples | ForEach-Object { Write-Host "     script error: $_" } }
+        }
         $so = Join-Path $dir 'stdout.txt'
         if (Test-Path $so) { Get-Content $so -Tail 25 | ForEach-Object { Write-Host "     | $_" } }
     }

@@ -26,6 +26,7 @@ extends MissionScript
 ## own (OVERLAY); what belongs to the robots is taken out or switched off in
 ## setup(), at run time.
 
+const ID := "silent_outbreak_night_shift"
 const POWER := "power"
 const CALL := "call"
 const HOLD := "hold"
@@ -36,6 +37,7 @@ const OVERLAY := preload("res://scenes/levels/substation_9b/night_shift_overlay.
 const Horde := preload("res://scripts/outbreak/horde.gd")
 const Grade := preload("res://scripts/outbreak/night_grade.gdshader")
 const LockerKit := preload("res://scripts/outbreak/locker_kit.gd")
+const BottleKit := preload("res://scripts/outbreak/bottle_kit.gd")
 const SuppressorPickup := preload("res://scripts/outbreak/suppressor_pickup.gd")
 ## Between the office and the corridor: opens with main power.
 const OFFICE_DOOR := "D2"
@@ -111,10 +113,7 @@ func _retire_robots() -> void:
 	var parked := level.find_child("teslabot", true, false)
 	if parked:
 		parked.free()               # the unit on display in its charge bay
-	level.console.powered = false
-	level.console.unpowered_text = "RELAY CONSOLE - FORWARDING, NO OPERATOR"
-	ex.lockdown_panel.active = false
-	ex.set_lockdown_released()
+	_close_wing()
 	var case := level.find_child("ArmoryCase", true, false)
 	if case:
 		case.enabled = false
@@ -128,6 +127,14 @@ func _retire_robots() -> void:
 		c.refresh()
 
 
+## The control wing stands open here, and its console has nothing to say.
+func _close_wing() -> void:
+	level.console.powered = false
+	level.console.unpowered_text = "RELAY CONSOLE - FORWARDING, NO OPERATOR"
+	ex.lockdown_panel.active = false
+	ex.set_lockdown_released()
+
+
 func _write_logs() -> void:
 	var hint: String = level.marker_info("night/suppressor/%d" % int(flags.suppressor_at)).get("hint", "")
 	var logs := {
@@ -139,7 +146,7 @@ func _write_logs() -> void:
 			"DAY 2 - Freight Lift 2 needs main power. It is not a quiet machine. Leave it."],
 		"RELAY 9": ["RELAY 9: NOMINAL. Traffic forwarded, last 72 h: 100 %.", "Calls TO this station: 41. Answered: 0.", "Maintenance units withdrawn for service, 14 days ago."],
 		"PUMP LOG": ["PUMP 2-B, DAY 2: They lie down when it is quiet. They look dead. Check twice.",
-			"The steam valve blinds them as well as it blinds us.", "Walk. Do not run."],
+			"The steam valve blinds them as well as it blinds us.", "They go to a sound, not to a face. An empty bottle down the hall bought me the door.", "Walk. Do not run."],
 		"GRID LOG": ["TODAY: Both main breakers opened, BY HAND, two minutes after the lift came down. The relay has its own supply.",
 			"Breaker A by the south wall, the code for the weapons locker in the dock beside it. B up on the east gallery.", "With the lights back on they will see you further off."],
 	}
@@ -181,8 +188,13 @@ func on_spawn() -> void:
 			b.grace(3.0)                    # a moment to look round after the restart
 	var gun := _pistol()
 	if not runner.restoring:
-		gun.ammo = int(runner.def.tunable("start_rounds", 6.0))
-		gun.reserve = 0
+		# In the story: what was left on the surface, but never less than six.
+		var from: Dictionary = Game.carry if Game.carry.get("to", "") == ID else {}
+		var rounds := maxi(int(runner.def.tunable("start_rounds", 6.0)), int(from.get("rounds", 0)))
+		gun.ammo = mini(rounds, int(gun.stats.mag))
+		gun.reserve = rounds - gun.ammo
+		if from.has("bottles"):
+			Game.player.bottles = int(from.bottles)
 	if flags.suppressor:
 		gun.fit_extra("muzzle", "suppressor")
 	else:
@@ -194,6 +206,7 @@ func on_spawn() -> void:
 	level.station("locker").belts = int(runner.def.tunable("locker_belts", 50.0))
 	level.station("locker").rounds = int(runner.def.tunable("locker_rounds", 12.0))
 	LockerKit.install(runner, "in the dock, by the freight lift")
+	BottleKit.install(runner, "night/bottle")
 
 
 func on_save() -> void:
@@ -235,6 +248,7 @@ func on_stage_entered(stage: String) -> void:
 				Game.say("Somebody kept a log on the desk. I should read it.", 4.0), "hint_log")
 		CALL:
 			_power_on()
+			ex.lift_panel.active = true
 		HOLD:
 			_lift_t = runner.def.tunable("lift_time", 40.0)
 		BOARD:
@@ -246,9 +260,10 @@ func on_stage_entered(stage: String) -> void:
 
 ## What goes up in the lift with the player, for the mission that follows.
 func _hand_over() -> void:
+	StoryMemory.remember(runner, horde)
 	var gun := _pistol()
 	Game.carry = {"to": "silent_outbreak_surface", "ammo": gun.ammo, "reserve": gun.reserve,
-		"suppressor": flags.suppressor, "health": Game.player.health}
+		"suppressor": flags.suppressor, "health": Game.player.health, "bottles": Game.player.bottles}
 	for w in Game.player.weapons:
 		if w.id == "support_gun":
 			Game.carry["support_gun"] = [w.ammo, w.reserve]
@@ -312,7 +327,6 @@ func _power_on() -> void:
 	if not flags.support_gun:
 		runner.queue(6.0, func():
 			Game.say("There is a locker with heavy weapons in the dock. Its code hangs by breaker A.", 5.0), "hint_locker")
-	ex.lift_panel.active = true
 
 
 func _call_lift() -> void:
@@ -412,7 +426,7 @@ func _tired_lights() -> void:
 	var n := 0
 	for r in Game.rooms:
 		for l in Game.rooms[r].lights:
-			if is_instance_valid(l) and not l in known and not l.has_meta("flicker"):
+			if is_instance_valid(l) and l is Light3D and not l in known and not l.has_meta("flicker"):      # the lit glass of a lamp is in the list as well
 				n += 1
 				if n % 6 == 0:
 					runner.main._flicker.append([l, l.light_energy, 0.0])

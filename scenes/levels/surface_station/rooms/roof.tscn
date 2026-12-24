@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/concrete_outside.tres" id="2"]
 [ext_resource type="PackedScene" path="res://assets/models/surface_grounds.glb" id="3"]
@@ -8,8 +9,6 @@
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/radome.tres" id="6"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/beacon.tres" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/components/steam_valve.tscn" id="8"]
-[ext_resource type="Texture2D" path="res://assets/decals/footprints_snow_1.png" id="9"]
-[ext_resource type="Texture2D" path="res://assets/decals/footprints_snow_1_normal.png" id="10"]
 [ext_resource type="Texture2D" path="res://assets/decals/frost_1.png" id="11"]
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_crate_body.res" id="12"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_12.tres" id="13"]
@@ -272,84 +271,6 @@ hold_time = 5.0
 active = false
 metadata/level_refs = ["station/crank"]
 
-[node name="Decal_footprints_snow_1" type="Decal" parent="Fixtures"]
-transform = Transform3D(0.034899, 0, 0.999391, 0, 1, 0, -0.999391, 0, 0.034899, 17.6, 5.26, -11.6)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_2" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, -0.173648, 15.4, 5.26, -11.9)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_3" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, -0.374607, 13.3, 5.26, -12.6)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_4" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, -0.173648, 11.4, 5.26, -13.9)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_5" type="Decal" parent="Fixtures"]
-transform = Transform3D(0.104528, 0, 0.994522, 0, 1, 0, -0.994522, 0, 0.104528, 4.4, 5.26, -13)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_6" type="Decal" parent="Fixtures"]
-transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, 2.4, 5.26, -12.6)
-size = Vector3(2.2, 0.5, 2.2)
-texture_albedo = ExtResource("9")
-texture_normal = ExtResource("10")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
 [node name="Decal_frost_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 2, 6.2, -14.09)
 size = Vector3(2.2, 0.2, 2)
@@ -465,6 +386,15 @@ modulate = Color(0.86, 0.87, 0.84, 1)
 text = "ROOF STAIR"
 font_size = 40
 outline_size = 0
+
+[node name="MastWireSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 9, -15)
+script = ExtResource("placed_sound")
+stream = "rope_mast"
+volume_db = -9.0
+unit = 6.0
+reach = 45.0
+gap = 9.0
 
 [editable path="Fixtures/Kit"]
 

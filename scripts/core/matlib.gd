@@ -86,17 +86,17 @@ func unshaded(color: Color, additive := true) -> StandardMaterial3D:
 
 # --- World materials -------------------------------------------------------
 func floor_concrete() -> Material: return pbr("hangar_concrete_floor", 0.25, Color(0.82, 0.84, 0.88), 0.0, 1.0, "floor")
-func floor_painted() -> Material: return pbr("concrete_floor_painted", 0.3, Color(0.7, 0.74, 0.8), 0.0, 1.0, "floor_painted")
+func floor_painted() -> Material: return pbr("floor_hall_worn2", 0.3, Color(0.731, 0.731, 0.731), 0.0, 0.936, "floor_painted")
 func wall_concrete() -> Material: return pbr("concrete_wall_009", 0.25, Color(0.78, 0.79, 0.8), 0.0, 1.0, "wall")
 func wall_block() -> Material: return pbr("concrete_wall_004", 0.45, Color(0.72, 0.74, 0.76), 0.0, 1.0, "wall_block")
-func floor_rubber() -> Material: return pbr("rubber_tiles", 0.6, Color(0.55, 0.57, 0.6), 0.0, 1.0, "floor_rubber")
-func floor_epoxy() -> Material: return pbr("painted_concrete_02", 0.3, Color(0.6, 0.63, 0.66), 0.0, 1.0, "floor_epoxy")
+func floor_rubber() -> Material: return pbr("rubber_mat", 0.8, Color(0.236, 0.236, 0.236), 0.0, 0.969, "floor_rubber")
+func floor_epoxy() -> Material: return pbr("floor_hall_worn2", 0.36, Color(0.657, 0.657, 0.657), 0.0, 0.631, "floor_epoxy")
 func ceiling_tiles() -> Material: return pbr("polystyrene", 0.6, Color(0.7, 0.7, 0.68), 0.0, 1.0, "ceiling_tiles")
 func wall_lower() -> Material: return pbr("green_metal_rust", 0.4, Color(0.55, 0.62, 0.55), 0.4, 1.0, "wall_lower")
 func ceiling() -> Material: return pbr("corrugated_iron_02", 0.35, Color(0.45, 0.45, 0.46), 0.8, 1.0, "ceiling")
 func machinery() -> Material: return pbr("blue_metal_plate", 0.35, Color(0.85, 0.95, 1.1), 0.55, 1.0, "machinery")
-func diamond_plate() -> Material: return pbr("metal_plate", 0.6, Color(0.75, 0.75, 0.75), 0.9, 1.0, "diamond")
-func rust_panel() -> Material: return pbr("rusty_painted_metal", 0.4, Color(0.8, 0.8, 0.8), 0.3, 1.0, "rust_panel")
+func diamond_plate() -> Material: return pbr("diamond_worn", 0.6, Color(0.362, 0.362, 0.362), 1.0, 0.723, "diamond")
+func rust_panel() -> Material: return pbr("rust_heavy", 0.5, Color(0.659, 0.659, 0.659), 0.15, 1.0, "rust_panel")
 func grid_panel() -> Material: return pbr("rusty_metal_grid", 0.3, Color(0.7, 0.75, 0.72), 0.5, 1.0, "grid_panel")
 func steel_door() -> Material: return pbr("painted_metal_shutter", 0.6, Color(0.55, 0.57, 0.58), 0.6, 1.0, "door")
 func corrugated() -> Material: return pbr("factory_wall", 0.35, Color(0.6, 0.65, 0.6), 0.6, 1.0, "corrugated")
@@ -133,17 +133,17 @@ var _remap := {}
 
 func _build_remap() -> void:
 	_remap = {
-		# Weapons: clean finishes; only micro roughness/normal variation.
-		"gunmetal": _finish(Color(0.075, 0.077, 0.08), 0.9, 0.36, 7.0, 0.25),
-		"anodized": _finish(Color(0.055, 0.057, 0.06), 0.7, 0.46, 7.0, 0.2),
-		"polymer": _finish(Color(0.045, 0.045, 0.043), 0.0, 0.72, 9.0, 0.35),
-		"polymer_tan": _finish(Color(0.34, 0.29, 0.21), 0.0, 0.68, 9.0, 0.35),
+		# Weapons: phosphated steel and stippled polymer, tinted to the colour of each part.
+		"gunmetal": _worked("gunmetal_park", Color(0.301, 0.311, 0.328), 0.9, 0.5, 4.0, 1.4),
+		"anodized": _worked("gunmetal_park", Color(0.247, 0.256, 0.271), 0.7, 0.63, 5.0, 1.0),
+		"polymer": _worked("polymer_stipple", Color(0.235, 0.229, 0.224), 0.0, 1.0, 11.0, 1.5),
+		"polymer_tan": _worked("polymer_stipple", Color(1.0, 0.86, 0.65), 0.0, 0.98, 11.0, 1.5),
 		"rubber": _finish(Color(0.02, 0.02, 0.02), 0.0, 0.9, 9.0, 0.3),
 		"steel": _finish(Color(0.6, 0.6, 0.61), 1.0, 0.3, 5.0, 0.15),
 		"glass_lens": _glass(),
-		"gun_slate": _finish(Color(0.125, 0.135, 0.148), 0.9, 0.33, 7.0, 0.2),
+		"gun_slate": _worked("gunmetal_park", Color(0.438, 0.472, 0.521), 0.9, 0.45, 4.0, 1.0),
 		"gun_bronze": _finish(Color(0.56, 0.32, 0.13), 1.0, 0.24, 6.0, 0.12),
-		"gun_olive": _finish(Color(0.115, 0.13, 0.08), 0.0, 0.55, 6.0, 0.35),
+		"gun_olive": _worked("polymer_stipple", Color(0.437, 0.471, 0.329), 0.0, 0.8, 9.0, 1.0),
 		"gun_ink": flat(Color(0.62, 0.62, 0.58), 0.0, 0.6),
 		"shell_red": _finish(Color(0.46, 0.03, 0.02), 0.0, 0.36, 9.0, 0.15),
 		"locker_foam": flat(Color(0.022, 0.022, 0.024), 0.0, 0.95),
@@ -159,9 +159,9 @@ func _build_remap() -> void:
 		"board_white": _finish(Color(0.86, 0.87, 0.86), 0.0, 0.25, 4.0, 0.1),
 		"painted_red": _finish(Color(0.55, 0.06, 0.04), 0.25, 0.5, 2.0, 0.4),
 		# First-person arms
-		"fabric_jacket": pbr("denim_fabric_05", 9.0, Color(0.36, 0.38, 0.33), 0.0, 1.0, "fp_jacket"),
-		"glove": pbr("brown_leather", 7.0, Color(0.2, 0.2, 0.21), 0.0, 1.0, "fp_glove"),
-		"glove_palm": pbr("brown_leather", 9.0, Color(0.11, 0.1, 0.1), 0.0, 0.9, "fp_glove_palm"),
+		"fabric_jacket": pbr("jacket_ripstop", 8.0, Color(0.424, 0.424, 0.424), 0.0, 1.0, "fp_jacket"),
+		"glove": pbr("glove_leather", 6.0, Color(0.190, 0.190, 0.190), 0.0, 0.923, "fp_glove"),
+		"glove_palm": pbr("glove_leather", 8.0, Color(0.085, 0.085, 0.085), 0.0, 0.831, "fp_glove_palm"),
 		"watch": _finish(Color(0.03, 0.03, 0.03), 0.3, 0.35, 8.0, 0.2),
 		"tritium": flat(Color(0.3, 1.0, 0.4), 0.0, 0.4, Color(0.25, 1.0, 0.35), 3.0),
 		"ceramic": _finish(Color(0.78, 0.77, 0.72), 0.0, 0.25, 4.0, 0.15),
@@ -173,7 +173,7 @@ func _build_remap() -> void:
 		"screen": flat(Color(0.03, 0.06, 0.06), 0.0, 0.15, Color(0.25, 0.65, 0.55), 0.9),
 		"lamp_warm": flat(Color(1.0, 0.85, 0.65), 0.0, 0.4, Color(1.0, 0.8, 0.55), 4.0),
 		"painted_dark": _detail(Color(0.13, 0.14, 0.15), 0.4, 0.55, "metal_plate_02", 1.0),
-		"galvanized": _detail(Color(0.55, 0.56, 0.57), 0.9, 0.42, "rusty_metal_sheet", 0.6),
+		"galvanized": _worked("galvanized_aged", Color(0.89, 0.89, 0.89), 0.9, 0.55, 0.6, 1.2),
 		"cable_black": _finish(Color(0.02, 0.02, 0.02), 0.0, 0.7, 6.0, 0.2),
 		"lamp_cool": flat(Color(0.95, 0.97, 1.0), 0.0, 0.3, Color(0.85, 0.92, 1.0), 5.0),
 		"led_green": flat(Color(0.2, 1.0, 0.4), 0.0, 0.4, Color(0.15, 1.0, 0.35), 4.0),
@@ -182,7 +182,7 @@ func _build_remap() -> void:
 		# Props
 		"crate_green": _detail(Color(0.17, 0.21, 0.15), 0.3, 0.62, "green_metal_rust", 0.8),
 		"painted_grey": _detail(Color(0.36, 0.37, 0.37), 0.3, 0.58, "painted_metal_shutter", 0.8),
-		"door_steel": _detail(Color(0.27, 0.29, 0.29), 0.7, 0.5, "painted_metal_shutter", 0.8),
+		"door_steel": _worked("door_steel_worn", Color(0.9, 0.9, 0.88), 0.35, 0.72, 0.8, 1.5),
 		"concrete": pbr("concrete_wall_008", 0.6, Color(0.75, 0.74, 0.7), 0.0, 1.0, "barrier_concrete"),
 	}
 
@@ -203,6 +203,27 @@ func _finish(color: Color, metallic: float, rough: float, scale: float, normal_s
 	m.normal_scale = normal_strength
 	m.uv1_triplanar = true
 	m.uv1_scale = Vector3.ONE * scale
+	return m
+
+
+## A finish with its own surface scan. The tint is chosen so that the mean colour of scan times
+## tint is the colour of the part.
+func _worked(set_name: String, tint: Color, metallic: float, rough: float, scale: float, normal_strength: float) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = tint
+	m.albedo_texture = _tex(set_name, "albedo")
+	m.metallic = metallic
+	m.roughness = rough
+	var arm := _tex(set_name, "arm")
+	if arm:
+		m.roughness_texture = arm
+		m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+	m.normal_enabled = true
+	m.normal_texture = _tex(set_name, "normal")
+	m.normal_scale = normal_strength
+	m.uv1_triplanar = true
+	m.uv1_scale = Vector3.ONE * scale
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	return m
 
 
@@ -263,7 +284,7 @@ func remap_scene(root: Node) -> void:
 
 
 ## Worn industrial paint over steel. Object-space triplanar sampling of the
-## CC0 "container_side" scan drives luminance variation, scratches and
+## "robot_paint_worn" scan drives luminance variation, scratches and
 ## chipped-to-metal patches; the paint colour is a tint so any faction
 ## colour works. Cheap: 3 texture fetches per projection, no extra passes.
 func worn_paint(tint: Color) -> ShaderMaterial:
@@ -278,7 +299,7 @@ uniform vec4 tint : source_color = vec4(0.5, 0.3, 0.1, 1.0);
 uniform sampler2D alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D arm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform float scale = 2.2;
+uniform float scale = 1.6;
 varying vec3 op;
 varying vec3 on;
 void vertex() { op = VERTEX * scale; on = abs(NORMAL); }
@@ -289,27 +310,26 @@ vec4 tri(sampler2D t) {
 void fragment() {
 	vec3 a = tri(alb).rgb;
 	float lum = dot(a, vec3(0.299, 0.587, 0.114));
-	float sat = length(a - vec3(lum));
-	// Chips: where the scan departs from its dominant paint (rust/bare spots)
-	float chip = smoothstep(0.30, 0.42, lum);
-	vec3 paint = tint.rgb * (0.8 + 0.9 * (lum - 0.2));
-	vec3 metal = vec3(0.32, 0.3, 0.28) * (0.6 + lum);
+	// Chips: the dark spots of the pale scan, down to primer and steel
+	float chip = 1.0 - smoothstep(0.12, 0.26, lum);
+	vec3 paint = tint.rgb * 0.7 * clamp(lum / 0.42, 0.45, 1.15);
+	vec3 metal = vec3(0.22, 0.21, 0.2) * (0.6 + lum);
 	ALBEDO = mix(paint, metal, chip * 0.75);
 	vec4 r = tri(arm);
-	ROUGHNESS = mix(clamp(r.g * 0.9 + 0.15, 0.35, 0.85), 0.38, chip);
+	ROUGHNESS = mix(clamp(r.g * 0.9 + 0.03, 0.35, 0.85), 0.38, chip);
 	METALLIC = mix(0.15, 0.85, chip * 0.75);
 	AO = r.r;
 	AO_LIGHT_AFFECT = 0.5;
 	NORMAL_MAP = tri(nrm).rgb;
-	NORMAL_MAP_DEPTH = 0.7;
+	NORMAL_MAP_DEPTH = 1.4;
 }
 """
 		_cache["_worn_shader"] = sh
 	var m := ShaderMaterial.new()
 	m.shader = _cache["_worn_shader"]
 	m.set_shader_parameter("tint", tint)
-	m.set_shader_parameter("alb", _tex("concrete_floor_painted", "albedo"))
-	m.set_shader_parameter("arm", _tex("concrete_floor_painted", "arm"))
-	m.set_shader_parameter("nrm", _tex("concrete_floor_painted", "normal"))
+	m.set_shader_parameter("alb", _tex("robot_paint_worn", "albedo"))
+	m.set_shader_parameter("arm", _tex("robot_paint_worn", "arm"))
+	m.set_shader_parameter("nrm", _tex("robot_paint_worn", "normal"))
 	_cache[k] = m
 	return m

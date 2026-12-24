@@ -67,6 +67,12 @@ const BED_OUTSIDE_DB := -6.0        # a bed heard from another room
 const BED_OUTSIDE_CUTOFF := 500.0   # ... through a wall: the machinery thump, not the air
 const BED_XFADE := 0.6
 const BED_UNPOWERED_DB := -13.0     # a bed of machines whose breaker is off
+const HUSH_DB := -22.0             # every bed, once the whole place has gone quiet
+const HUSH_TIME := 5.0
+## The machines of the whole level have stopped: every room falls silent (a mission's
+## script sets it).
+var hushed := false
+var _hush := 0.0
 var _beds: Array = []               # [AudioStreamPlayer3D, room, base volume_db, outside 0..1 (-1 = unset), powered, off 0..1]
 
 
@@ -285,7 +291,8 @@ func _process(delta: float) -> void:
 	if cam == null:
 		return
 	var here := Game.room_at(cam.global_position)
-	var gain := Settings.ambience_db() + Sfx.duck_db()
+	_hush = move_toward(_hush, 1.0 if hushed else 0.0, delta / HUSH_TIME)
+	var gain := Settings.ambience_db() + Sfx.duck_db() + HUSH_DB * _hush
 	for b in _beds:
 		var tgt := 0.0 if b[1] == here else 1.0
 		var k: float = tgt if b[3] < 0.0 else move_toward(b[3], tgt, delta / BED_XFADE)

@@ -237,7 +237,8 @@ func _deploy() -> void:
 
 
 func _pause() -> void:
-	_kicker("OPERATION SUSPENDED   //   DIFFICULTY  " + Difficulty.level_name())
+	var chapter := StoryDef.chapter_line()
+	_kicker(("OPERATION SUSPENDED" if chapter == "" else chapter) + "   //   DIFFICULTY  " + Difficulty.level_name())
 	_title("PAUSED", 76)
 	_rule()
 	_spacer(6)
@@ -252,7 +253,7 @@ func _pause() -> void:
 	_entry("SETTINGS", func(): open("settings"))
 	if _has_checkpoint():
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
-	_entry("RESTART MISSION", func(): _ask("restart"))
+	_entry("RESTART MISSION" if chapter == "" else "RESTART CHAPTER", func(): _ask("restart"))
 	_entry("MAIN MENU", func(): _ask("menu"))
 	_entry("QUIT TO DESKTOP", func(): _ask("quit"))
 
@@ -272,12 +273,17 @@ func _ask(what: String) -> void:
 
 
 func _confirm() -> void:
-	var titles := {"restart": "RESTART THE MISSION?", "menu": "RETURN TO THE MAIN MENU?", "quit": "QUIT TO DESKTOP?"}
+	var titles := {"restart": "RESTART THE MISSION?" if Game.story == null else "RESTART THE CHAPTER?", "menu": "RETURN TO THE MAIN MENU?", "quit": "QUIT TO DESKTOP?"}
 	_kicker("CONFIRM")
 	_title(titles.get(_pending, "CONFIRM?"), 52)
 	_rule()
 	_spacer(6)
-	_text("The operation ends here. Progress in this mission, checkpoints included, is not kept.", 18)
+	if Game.story == null:
+		_text("The operation ends here. Progress in this mission, checkpoints included, is not kept.", 18)
+	elif _pending == "restart":
+		_text("The chapter begins again. The save is kept until its next checkpoint.", 18)
+	else:
+		_text("The story is saved at the start of a chapter and at every checkpoint. What has happened since the last one is not kept.", 18)
 	_spacer(18)
 	_entry("NO, GO BACK", _back)
 	_entry("YES", _confirmed)
@@ -384,8 +390,10 @@ func _end(win: bool) -> void:
 	var operation := def.operation if def and def.operation != "" else "OPERATION DEADBAND"
 	var win_text := def.win_text if def and def.win_text != "" else "Relay Nine destroyed. Extraction on Freight Lift 2 confirmed."
 	var lose_text := def.lose_text if def and def.lose_text != "" else "The Teslabots hold Substation 9-B."
+	if StoryDef.lost() != "":
+		lose_text = StoryDef.lost()
 	_kicker((operation if win else "SIGNAL LOST") + "   //   " + Difficulty.level_name(), ACCENT if win else UIKit.RED)
-	_title("MISSION COMPLETE" if win else "OPERATOR DOWN", 76, UIKit.INK if win else UIKit.RED)
+	_title(("MISSION COMPLETE" if win else "OPERATOR DOWN") if Game.story == null else ("YOU GOT OUT" if win else "YOU DID NOT GET OUT"), 76, UIKit.INK if win else UIKit.RED)
 	_rule()
 	_spacer(6)
 	_text(win_text if win else lose_text, 19, UIKit.INK)
@@ -417,7 +425,7 @@ func _end(win: bool) -> void:
 		_entry("RESTART FROM CHECKPOINT - " + String(Game.checkpoint.name).to_upper(), _restart_checkpoint)
 	if win and def and def.next_mission != "" and ResourceLoader.exists(def.next_mission):
 		_entry("CONTINUE - " + (load(def.next_mission) as MissionDef).title.to_upper(), _continue)
-	_entry("RESTART MISSION", _restart)
+	_entry("RESTART MISSION" if Game.story == null else "RESTART CHAPTER", _restart)
 	_entry("MAIN MENU", _to_menu)
 	_entry("QUIT TO DESKTOP", func():
 		Settings.flush()

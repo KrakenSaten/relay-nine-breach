@@ -1,20 +1,23 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/albedo.jpg" id="1_ctmuf"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/arm.jpg" id="2_52rtf"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_floor_painted/normal.jpg" id="3_v6u8m"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_hall_worn2/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_hall_worn2/arm.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/floor_hall_worn2/normal.jpg" id="3"]
 [ext_resource type="Texture2D" path="res://assets/textures/grime_macro/albedo.png" id="9_grime"]
 
 [resource]
-albedo_color = Color(0.7, 0.74, 0.8, 1)
-albedo_texture = ExtResource("1_ctmuf")
-roughness_texture = ExtResource("2_52rtf")
+albedo_color = Color(0.731, 0.731, 0.731, 1)
+albedo_texture = ExtResource("1")
+metallic = 0.0
+roughness = 0.936
+roughness_texture = ExtResource("2")
 roughness_texture_channel = 1
 normal_enabled = true
-normal_texture = ExtResource("3_v6u8m")
+normal_scale = 1.2
+normal_texture = ExtResource("3")
 ao_enabled = true
 ao_light_affect = 0.6
-ao_texture = ExtResource("2_52rtf")
+ao_texture = ExtResource("2")
 detail_enabled = true
 detail_blend_mode = 3
 detail_uv_layer = 1

@@ -8,6 +8,8 @@ signal done
 @export var locked_text := ""         # shown instead of the prompt when blocked
 @export var blocked := false
 @export var once := true
+## Not a machine: using it makes none of the interface's sounds.
+@export var silent := false
 var _progress := 0.0
 var _tick := 0.0
 var _done := false
@@ -32,13 +34,14 @@ func hold(_p: Node, delta: float) -> float:
 		return 0.0
 	_progress += delta
 	_tick -= delta
-	if _tick <= 0.0:
+	if _tick <= 0.0 and not silent:
 		_tick = 0.25
 		Sfx.play("ui_hack_tick", -9.0)
 	if _progress >= hold_time:
 		_progress = 0.0
 		_done = true
-		Sfx.play("ui_hack_done", -4.0)
+		if not silent:
+			Sfx.play("ui_hack_done", -4.0)
 		done.emit()
 		return 1.0
 	return _progress / hold_time

@@ -4,7 +4,8 @@ Made by `tools/audio/build_premium.py` (first-party synthesis, deterministic; no
 of the script. Some sounds have a recording in the mix that was already in the game. Those recordings are CC0 1.0; their
 authors and pages are in `SOURCES_AUDIO_M3.md`, `SOURCES_AUDIO_M4.md` and `SOURCES_AUDIO_M43.md`.
 
-`infected_moan_*`, `infected_attack_*`, `life_creak_*`, `air_vent_loop` and `pistol_hush_*` have been replaced since: see
+`infected_moan_*`, `infected_attack_*`, `life_creak_*`, `air_vent_loop`, `pistol_hush_*`, `shell_hull_*`,
+`tesla_shot_*`, `robot_death_*`, `knife_draw_*`, `snowcat_start` and more have been replaced since: see
 `SOURCES_AUDIO_GENERATED.md`.
 
 | Sound | Built from |

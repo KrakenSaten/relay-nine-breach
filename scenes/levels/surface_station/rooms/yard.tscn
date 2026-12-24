@@ -30,8 +30,6 @@
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/material_standardmaterial3d_15.tres" id="28"]
 [ext_resource type="ArrayMesh" path="res://assets/models/meshes/props/props_crate_body.res" id="29"]
 [ext_resource type="PackedScene" path="res://scenes/components/wall_lamp.tscn" id="30"]
-[ext_resource type="Texture2D" path="res://assets/decals/footprints_snow_1.png" id="31"]
-[ext_resource type="Texture2D" path="res://assets/decals/footprints_snow_1_normal.png" id="32"]
 [ext_resource type="Texture2D" path="res://assets/decals/cat_tracks_1.png" id="33"]
 [ext_resource type="Texture2D" path="res://assets/decals/cat_tracks_1_normal.png" id="34"]
 [ext_resource type="Texture2D" path="res://assets/decals/grime_streak_1.png" id="35"]
@@ -579,97 +577,6 @@ light_energy = 9.0
 light_volumetric_fog_energy = 2.5
 spot_range = 26.0
 spot_angle = 26.0
-
-[node name="Decal_footprints_snow_1" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.087156, 0, 0.996195, 0, 1, 0, -0.996195, 0, -0.087156, -1.6, 0.08, 1.8)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_2" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.374607, 0, 0.927184, 0, 1, 0, -0.927184, 0, -0.374607, -3.6, 0.08, 2.4)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_3" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.559193, 0, 0.829038, 0, 1, 0, -0.829038, 0, -0.559193, -5.4, 0.08, 3.4)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_4" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.469472, 0, 0.882948, 0, 1, 0, -0.882948, 0, -0.469472, -7.3, 0.08, 4.7)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_5" type="Decal" parent="Fixtures"]
-transform = Transform3D(-0.034899, 0, 0.999391, 0, 1, 0, -0.999391, 0, -0.034899, -9.2, 0.08, 5.3)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_6" type="Decal" parent="Fixtures"]
-transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -4.2, 0.08, 8.6)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
-
-[node name="Decal_footprints_snow_1_7" type="Decal" parent="Fixtures"]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -5.2, 0.08, 10.6)
-size = Vector3(2.2, 0.6, 2.2)
-texture_albedo = ExtResource("31")
-texture_normal = ExtResource("32")
-modulate = Color(1, 1, 1, 1)
-upper_fade = 0.1
-lower_fade = 0.1
-distance_fade_enabled = true
-distance_fade_begin = 30.0
-distance_fade_length = 8.0
-cull_mask = 1
 
 [node name="Decal_cat_tracks_1" type="Decal" parent="Fixtures"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -17.4, 0.08, 7.4)

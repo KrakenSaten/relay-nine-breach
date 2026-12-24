@@ -43,9 +43,19 @@ func load_state(s: Dictionary) -> void:
 func wants(p: Node) -> Vector2i:
 	if p == null or not is_instance_valid(p) or p.weapons.size() < 2:
 		return Vector2i.ZERO
-	var rw = p.weapons[0]
-	var pw = p.weapons[1]
-	return Vector2i(mini(rifle, maxi(0, int(rw.def.reserve) - rw.reserve)), mini(pistol, maxi(0, int(pw.def.reserve) - pw.reserve)))
+	return Vector2i(mini(rifle, _room_for(_gun(p, "rifle"))), mini(pistol, _room_for(_gun(p, "pistol"))))
+
+
+## By name: the first slot is not the carbine in every mission.
+func _gun(p: Node, id: String) -> Node:
+	for w in p.weapons:
+		if w.id == id:
+			return w
+	return null
+
+
+func _room_for(gun: Node) -> int:
+	return maxi(0, int(gun.def.reserve) - int(gun.reserve)) if gun else 0
 
 func stock_text() -> String:
 	if rifle_max <= 0:
@@ -53,6 +63,8 @@ func stock_text() -> String:
 	return "RIFLE %d  |  PISTOL %d" % [rifle, pistol]
 
 func get_prompt(p: Node) -> String:
+	if not active:
+		return ""
 	if rifle <= 0 and pistol <= 0:
 		return cache_name + " - EMPTY"
 	var w := wants(p)
@@ -71,12 +83,13 @@ func take(p: Node) -> Vector2i:
 	var w := wants(p)
 	if w.x <= 0 and w.y <= 0:
 		return w
-	p.weapons[0].reserve += w.x
-	p.weapons[1].reserve += w.y
+	for give in [["rifle", w.x], ["pistol", w.y]]:
+		var gun := _gun(p, give[0])
+		if gun:
+			gun.reserve += give[1]
+			gun.ammo_changed.emit()
 	rifle -= w.x
 	pistol -= w.y
-	p.weapons[0].ammo_changed.emit()
-	p.weapons[1].ammo_changed.emit()
 	refresh()
 	var parts := []
 	if w.x > 0:

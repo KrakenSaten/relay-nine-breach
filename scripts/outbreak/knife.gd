@@ -11,6 +11,8 @@ const REACH := 1.9
 const LUNGE := 0.13            # s from the press to the blade arriving
 const SWING := 0.46
 const RECOVER := 0.12
+## What a stab does to a capacitor stack (420): slow, but it can be done without a round left.
+const STACK_DAMAGE := 45.0
 const HANDLE := Vector3(0.0, -0.066, -0.004)
 const REST_TILT := Vector3(-0.95, 0.25, 0.12)
 const LEFT_REST := Vector3(-0.3, -0.52, -0.06)
@@ -84,6 +86,8 @@ func _strike() -> void:
 	if t.has("bot"):
 		player.on_hit_confirmed(t.bot.knife_hit(player, t.pos, t.dir))
 	elif t.has("wall"):
+		if t.what.has_method("destroy") and t.what.has_method("take_hit"):
+			t.what.take_hit(STACK_DAMAGE, t.wall, t.dir, t.normal)
 		Sfx.play_3d("knife_steel" if t.metal else "knife_stone", t.wall, -7.0, 0.07, 4.0)
 		Game.emit_noise(t.wall, 4.0, player)
 
@@ -109,7 +113,7 @@ func _probe() -> Dictionary:
 			if is_instance_valid(bot) and bot.has_method("knife_hit"):
 				return {"bot": bot, "pos": hit.position, "dir": dir}
 		elif i == 0 and from.distance_to(hit.position) < 1.35:
-			out = {"wall": hit.position, "metal": c.get_meta("surface", "") == "metal"}
+			out = {"wall": hit.position, "what": c, "dir": dir, "normal": hit.normal, "metal": c.get_meta("surface", "") == "metal"}
 	return out
 
 
@@ -120,7 +124,7 @@ func update_view(delta: float, _aim: bool, sprinting: bool, move_speed: float, l
 	if _probe_t <= 0.0:
 		_probe_t = 0.1
 		var t := _probe()
-		takedown_ready = t.has("bot") and t.bot.can_takedown(player)
+		takedown_ready = t.has("bot") and t.bot.can_takedown(player) and not player.at_ease
 	var tilt := REST_TILT
 	var move := Vector3.ZERO
 	if _swing_t >= 0.0:

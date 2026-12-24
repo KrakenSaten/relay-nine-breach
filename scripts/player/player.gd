@@ -47,6 +47,8 @@ const LEAN_SHIFT := 0.2
 const KNIFE := preload("res://scripts/outbreak/knife.gd")
 const SHOTGUN := preload("res://scripts/outbreak/shotgun.gd")
 const SUPPORT_GUN := preload("res://scripts/outbreak/support_gun.gd")
+const BOTTLE := preload("res://scripts/outbreak/bottle.gd")
+const MAX_BOTTLES := 3
 
 var health := 100.0
 var alive := true
@@ -58,6 +60,13 @@ var weapons: Array[Weapon] = []
 var current := 0
 var loadout := WeaponDefs.DEFAULT_LOADOUT.duplicate()
 var shields_left := 1
+## Empty bottles to throw, on the deploy key in place of the shield. -1: the
+## mission has none (BottleKit).
+var bottles := -1
+var _throw_aim := false
+var _throw_was := false
+var _throw_t := 0.0
+var _throw_ring: MeshInstance3D
 ## The weapons carried, in slot order (MissionDef.kit; set before _ready).
 var kit: Array[String] = ["rifle", "pistol"]
 ## Other makes of the weapons carried: weapon id -> WeaponDefs.VARIANTS key
@@ -65,6 +74,9 @@ var kit: Array[String] = ["rifle", "pistol"]
 var variants := {}
 ## A flashlight takes the place of the goggles (MissionDef.torch).
 var has_torch := false
+## Nothing is known to be hostile yet: the HUD says nothing of quiet kills and
+## loud shots, and the knife does not point anybody out (ARRIVAL).
+var at_ease := false
 var torch_on := false
 var _torch: SpotLight3D
 ## Night vision: image intensifier with a battery (drains on, recharges off).
@@ -92,6 +104,8 @@ var _aiming := false
 var _look_delta := Vector2.ZERO
 var _look_accum := Vector2.ZERO
 var _step_dist := 0.0
+var _print_dist := 0.0
+var _print_left := false
 var _last_damage_t := -100.0
 var _shake := 0.0
 var _land_dip := 0.0
@@ -347,6 +361,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_request_switch(2)
 	elif event.is_action_pressed("weapon_4"):
 		_request_switch(3)
+	elif event.is_action_pressed("weapon_5"):
+		_request_switch(4)
 	elif event.is_action_pressed("weapon_next"):
 		_request_switch((current + 1) % weapons.size())
 	elif event.is_action_pressed("weapon_prev"):
@@ -359,8 +375,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_toggle_crouch()
 	elif event.is_action_pressed("kick"):
 		_kick()
-	elif event.is_action_pressed("deploy"):
-		_deploy_shield()
+	elif event.is_action_pressed("deploy") and bottles < 0:
+		_deploy_shield()        # with bottles, the key is held: _update_throw
 	elif event.is_action_pressed("night_vision"):
 		toggle_nv()
 
@@ -536,6 +552,8 @@ func _physics_process(delta: float) -> void:
 		_land_v -= clampf(_fall_speed * 0.3, 0.3, 2.4)
 		_shake = minf(_shake + clampf((_fall_speed - 4.0) * 0.06, 0.0, 0.3), 1.0)
 		_footstep(true)
+		for left: bool in [true, false]:
+			_print_foot(left, -global_transform.basis.z)
 		_fall_speed = 0.0
 	_was_on_floor = is_on_floor()
 	# Landing dip: a damped spring, so the view sinks and comes back up.
@@ -551,6 +569,12 @@ func _physics_process(delta: float) -> void:
 			_step_dist = 0.0
 			_step_side = -_step_side
 			_footstep(false)
+		# The prints follow the feet, which are closer together than the sounds.
+		_print_dist += hs * delta
+		if _print_dist > (1.15 if _sprinting else (0.5 if _crouched else 0.72)):
+			_print_dist = 0.0
+			_print_left = not _print_left
+			_print_foot(_print_left, Vector3(velocity.x, 0.0, velocity.z))
 	# Lean
 	var lean_in := 0.0
 	if _act("lean_left"): lean_in -= 1.0
@@ -596,6 +620,7 @@ func _physics_process(delta: float) -> void:
 	_present_tick(delta, w, hs)
 	# Interaction
 	_update_interact(delta)
+	_update_throw()
 	# Night vision battery
 	if nv_on:
 		nv_battery = maxf(0.0, nv_battery - NV_DRAIN * delta)
@@ -834,6 +859,18 @@ func _lean_limit(dir: float) -> float:
 	return 1.0
 
 
+## The toe points between where the body faces and where it goes; walking
+## backwards leaves prints that face the way one looks.
+func _print_foot(left: bool, way: Vector3) -> void:
+	var facing := -global_transform.basis.z
+	way = way.normalized()
+	if way.dot(facing) < -0.1:
+		way = -way
+	var ahead := (facing + way).normalized()
+	var out := ahead.cross(Vector3.UP) * (-0.11 if left else 0.11)
+	Fx.footstep(self, global_position + out, ahead, left)
+
+
 func _footstep(land: bool) -> void:
 	var on_metal := false
 	var col := get_last_slide_collision()
@@ -972,6 +1009,83 @@ func _deploy_shield() -> void:
 	Game.emit_noise(pos, 6.0, self)
 
 
+## The deploy key, held: a ring where the bottle would break. Let go: it is thrown.
+func _update_throw() -> void:
+	if bottles < 0:
+		return
+	var down := _act("deploy")
+	if down and not _throw_was:
+		if bottles > 0:
+			_throw_aim = true
+		else:
+			Game.say("NOTHING TO THROW", 1.5)
+	if _throw_aim:
+		if down:
+			# The line of flight is a few hundred rays: thirty times a second is enough.
+			if not _throw_was or _time - _throw_t > 1.0 / 30.0:
+				_throw_t = _time
+				_show_throw()
+		else:
+			_throw_bottle()
+	_throw_was = down
+
+
+func _throw_start() -> Vector3:
+	# From beside the head, but never from the far side of a wall.
+	var from := camera.global_position
+	var to := from + camera.global_transform.basis * Vector3(-0.22, -0.08, -0.3)
+	var q := PhysicsRayQueryParameters3D.create(from, to, 1)
+	q.exclude = [get_rid()]
+	return to if get_world_3d().direct_space_state.intersect_ray(q).is_empty() else from
+
+
+func _show_throw() -> void:
+	if _throw_ring == null:
+		var t := TorusMesh.new()
+		t.inner_radius = 0.17
+		t.outer_radius = 0.2
+		t.rings = 24
+		t.ring_segments = 6
+		_throw_ring = MeshInstance3D.new()
+		_throw_ring.mesh = t
+		_throw_ring.material_override = MatLib.unshaded(Color(0.92, 0.72, 0.32, 0.55))
+		_throw_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_throw_ring.top_level = true
+		add_child(_throw_ring)
+	var vel: Vector3 = BOTTLE.launch(-camera.global_transform.basis.z, velocity)
+	var me: Array[RID] = [get_rid()]
+	var hit: Dictionary = BOTTLE.path(get_world_3d().direct_space_state, _throw_start(), vel, me).hit
+	_throw_ring.visible = not hit.is_empty()
+	if hit.is_empty():
+		return
+	var n: Vector3 = hit.normal
+	var side := n.cross(Vector3.RIGHT if absf(n.x) < 0.9 else Vector3.FORWARD).normalized()
+	_throw_ring.global_transform = Transform3D(Basis(side, n, side.cross(n)), hit.position + n * 0.02)
+
+
+func _throw_bottle() -> void:
+	_end_throw()
+	bottles -= 1
+	var me: Array[RID] = [get_rid()]
+	var b := BOTTLE.new()
+	get_tree().current_scene.add_child(b)
+	b.throw_from(_throw_start(), BOTTLE.launch(-camera.global_transform.basis.z, velocity), me)
+	Sfx.play_local("knife_swing", -9.0, 0.08)
+	_shake = minf(_shake + 0.12, 1.0)
+
+
+func _end_throw() -> void:
+	_throw_aim = false
+	if _throw_ring:
+		_throw_ring.visible = false
+
+
+## A menu opened while aiming: the bottle stays in the hand.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and _throw_aim:
+		_end_throw()
+
+
 func toggle_nv() -> void:
 	if has_torch:
 		torch_on = not torch_on
@@ -999,7 +1113,7 @@ func save_state() -> Dictionary:
 	for s in get_tree().get_nodes_in_group("deployed_shield"):
 		if not s.is_queued_for_deletion():
 			out_shields += 1
-	return {"health": health, "shields": out_shields, "nv_battery": nv_battery}
+	return {"health": health, "shields": out_shields, "nv_battery": nv_battery, "bottles": bottles}
 
 
 ## A restart returns what was saved, with one allowance: health never below
@@ -1010,6 +1124,7 @@ func load_state(s: Dictionary) -> void:
 		return
 	health = clampf(maxf(float(s.get("health", health)), float(Difficulty.cur().health_floor)), 1.0, 100.0)
 	shields_left = maxi(0, int(s.get("shields", shields_left)))
+	bottles = clampi(int(s.get("bottles", bottles)), -1, MAX_BOTTLES)
 	nv_battery = clampf(float(s.get("nv_battery", nv_battery)), 0.0, 1.0)
 	_last_damage_t = _time
 
@@ -1033,6 +1148,7 @@ func take_damage(amount: float, from_pos: Vector3) -> void:
 	if health <= 0.0:
 		health = 0.0
 		alive = false
+		_end_throw()
 		if _torch:
 			_torch.visible = false
 		weapon().visible = false

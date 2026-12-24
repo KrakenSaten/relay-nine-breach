@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://eqvawu0n8ewf"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_q0uso"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_7h6x7"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/diamond.tres" id="3_6yib7"]
@@ -392,6 +393,9 @@ room = "tunnel"
 light_energy = 1.4
 shadow_enabled = false
 omni_range = 5.0
+
+[node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -1.48724, 0.786, -29.2881)
 
 [editable path="Fixtures/GlobeLamp2"]
 [editable path="Fixtures/GlobeLamp3"]

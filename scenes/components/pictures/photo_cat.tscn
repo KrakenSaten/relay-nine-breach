@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/pic_photo_cat/albedo.jpg" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.86, 0.86, 0.86, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.42
+texture_filter = 5
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("paper")
+size = Vector2(0.2198, 0.1500)
+
+[node name="Picture" type="Node3D"]
+
+[node name="Paper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.004)
+cast_shadow = 0
+mesh = SubResource("quad")

@@ -33,6 +33,7 @@ const DONE := "done"
 
 const Horde := preload("res://scripts/outbreak/horde.gd")
 const Grade := preload("res://scripts/outbreak/night_grade.gdshader")
+const BottleKit := preload("res://scripts/outbreak/bottle_kit.gd")
 const SuppressorPickup := preload("res://scripts/outbreak/suppressor_pickup.gd")
 const KeyPickup := preload("res://scripts/outbreak/key_pickup.gd")
 const LockerKit := preload("res://scripts/outbreak/locker_kit.gd")
@@ -56,6 +57,7 @@ var _dish := {}          # part of the dish -> how it stands in the scene
 
 
 func setup() -> void:
+	StoryMemory.restore_level(runner)
 	for d in LOCKS:
 		level.nav_block_door(d)
 	for p in level.find_children("dish_*", "MeshInstance3D", true, false):
@@ -98,10 +100,21 @@ func on_spawn() -> void:
 		for e in flags.population:
 			known[e.id] = e
 	var back: Vector3 = Game.checkpoint.respawn.origin if runner.restoring else Vector3.ZERO
+	# In the story: who was met here before, on the way down.
+	var bodies := StoryMemory.lay_bodies(runner, horde, runner.main)
+	var before := StoryMemory.living(runner)
 	for i in posts.size():
 		var post: SpawnPoint = posts[i]
+		if post.id in bodies:
+			continue
 		var pos := post.global_position
 		var asleep := post.group == "sleeper"
+		var look := i % 4
+		if before.has(post.id):
+			look = before[post.id].look
+			asleep = false
+			if before[post.id].pos.distance_to(level.player_start.origin) > 10.0:
+				pos = before[post.id].pos
 		if runner.restoring:
 			if not known.has(post.id):
 				continue                    # it was dead
@@ -111,7 +124,7 @@ func on_spawn() -> void:
 			var was: Vector3 = known[post.id].pos
 			if was.distance_to(back) > 12.0 or was.distance_to(back) > pos.distance_to(back):
 				pos = was
-		var b := horde.add(post.id, pos, post.facing, asleep, i % 4, runner.main)
+		var b := horde.add(post.id, pos, post.facing, asleep, look, runner.main)
 		if runner.restoring:
 			b.grace(3.0)
 	_equip()
@@ -133,7 +146,8 @@ func _equip() -> void:
 			gun.ammo = int(from.ammo)
 			gun.reserve = int(from.reserve)
 			flags.suppressor = bool(from.suppressor)
-			_carry_up(from.get("support_gun", []))
+			_carry_up(from)
+			Game.player.bottles = int(from.get("bottles", 0))
 			Game.player.health = maxf(float(from.health), runner.def.tunable("least_health", 40.0))
 	if flags.suppressor:
 		gun.fit_extra("muzzle", "suppressor")
@@ -150,16 +164,18 @@ func _equip() -> void:
 		k.global_transform = level.marker("key")
 	gun.ammo_changed.emit()
 	LockerKit.install(runner, "in the arrival hall")
+	BottleKit.install(runner, "bottle")
 
 
-## The support gun from the dock below, with the rounds it has left: [ammo, reserve].
-func _carry_up(rounds: Array) -> void:
-	if rounds.is_empty():
-		return
-	flags.support_gun = true
-	var heavy: Weapon = Game.player.give("support_gun")
-	heavy.ammo = int(rounds[0])
-	heavy.reserve = int(rounds[1])
+## The guns from below, with the rounds they have left: id -> [ammo, reserve]. In
+## the order LockerKit.give_back() hands them out again after a restart.
+func _carry_up(from: Dictionary) -> void:
+	for id in LockerKit.GUNS:
+		if from.has(id):
+			flags[id] = true
+			var gun: Weapon = Game.player.give(id)
+			gun.ammo = int(from[id][0])
+			gun.reserve = int(from[id][1])
 
 
 func on_save() -> void:
@@ -195,16 +211,16 @@ func on_stage_entered(stage: String) -> void:
 	match stage:
 		POWER:
 			Game.stats["takedowns"] = 0
-			Game.say("The lights were on when I came through here. Somebody has put them out.", 5.0)
+			Game.say("The lights were on when I came through here. Somebody has put them out." if Game.story == null else "Dark up here too. The relay took the lights with it.", 5.0)
 			runner.queue(6.0, func():
-				Game.say("There is an emergency transmitter in the gallery. It needs the station breaker.", 4.5), "hint_power")
+				Game.say("There is an emergency transmitter in the gallery. It needs the station breaker." if Game.story == null else "Nothing holds the channel now. The transmitter only needs current: the breaker in the radio room.", 5.0), "hint_power")
 		ROOF:
 			_dish_frozen()
 		QUARTERS:
 			_open("S6")
 			Game.say("Now they know. But nothing flies in this. There is a snowcat in the yard.", 5.0)
 			runner.queue(6.0, func():
-				Game.say("The quarters have come unsealed. The yard key is in the bunk room, behind the mess.", 5.0), "hint_quarters")
+				Game.say("The quarters have come unsealed. The yard key is in the bunk room, behind the mess." if Game.story == null else "The quarters again. The driver had the yard key, and the driver never left the bunk room.", 5.0), "hint_quarters")
 		YARD:
 			_open("S7")
 			Game.say("The key turns the storm lock too: arrival hall, west side.", 4.5)
@@ -386,9 +402,12 @@ func _lighting() -> void:
 	var cut: Array = runner._cut_rooms()
 	for r in Game.rooms:
 		Game.set_room_lit(r, not (r in cut) and (power or r in LIT_ON_BATTERY))
-	var e: Environment = runner.main.env
-	if e == null:
-		return
+	if runner.main.env:
+		air(runner.main.env, power)
+
+
+## The fill light and the fog of the surface, with the station lit or dark.
+static func air(e: Environment, power: bool) -> void:
 	e.background_color = Color(0.13, 0.21, 0.24)          # only where the sky sphere is not drawn
 	e.background_mode = Environment.BG_COLOR
 	e.ambient_light_energy = 0.30 if power else 0.20

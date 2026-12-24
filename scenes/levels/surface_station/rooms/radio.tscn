@@ -1,5 +1,15 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/dead_plant.glb" id="obj_dead_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/typewriter.glb" id="obj_typewriter"]
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/radio_set.glb" id="obj_radio_set"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_aurora.tscn" id="pic_photo_aurora"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/map_arctic.tscn" id="pic_map_arctic"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_listen.tscn" id="pic_poster_listen"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor_epoxy.tres" id="2"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/ceiling_tiles.tres" id="3"]
@@ -777,8 +787,44 @@ text = "STATION POWER"
 font_size = 40
 outline_size = 0
 
+[node name="Picture_poster_listen" parent="Fixtures" instance=ExtResource("pic_poster_listen")]
+transform = Transform3D(0.999976, 0.00698126, 0, -0.00698126, 0.999976, 0, 0, 0, 1, 8.6, 1.62, -9.849)
+
+[node name="Picture_map_arctic" parent="Fixtures" instance=ExtResource("pic_map_arctic")]
+transform = Transform3D(0.999994, -0.00349065, 0, 0.00349065, 0.999994, 0, 0, 0, 1, 13.1, 1.62, -9.849)
+
+[node name="Picture_photo_aurora" parent="Fixtures" instance=ExtResource("pic_photo_aurora")]
+transform = Transform3D(-0.999986, -0.00523596, 1.22465e-16, -0.00523596, 0.999986, 0, -1.22463e-16, -6.41221e-19, -1, 13.3, 1.55, -0.151)
+
+[node name="Item_radio_set" parent="Fixtures" instance=ExtResource("obj_radio_set")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.402, 0.7835, -0.7045)
+
+[node name="Item_tape_recorder" parent="Fixtures" instance=ExtResource("obj_tape_recorder")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.9915, 0.7835, -0.887)
+
+[node name="Item_desk_lamp" parent="Fixtures" instance=ExtResource("obj_desk_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.684, 0.7835, -1.153)
+
+[node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.311, -0.004, -9.712)
+
+[node name="RadioSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0.95, -0.75)
+script = ExtResource("placed_sound")
+stream = "radio_static_loop"
+volume_db = -13.0
+unit = 1.1
+reach = 9.0
+
+[node name="Item_typewriter" parent="Fixtures" instance=ExtResource("obj_typewriter")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, 0.7835, -1.04)
+
+[node name="Item_dead_plant" parent="Fixtures" instance=ExtResource("obj_dead_plant")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 13.367, 0.7835, -1.07692)
+
 [editable path="Fixtures/TrofferLight"]
 
 [editable path="Fixtures/TrofferLight_2"]
 
 [editable path="Fixtures/TrofferLight_3"]
+
