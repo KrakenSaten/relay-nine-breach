@@ -278,6 +278,7 @@ func _make_breath() -> void:
 	_breath.visibility_range_end = 16.0
 	(_joints["head"] as Node3D).add_child(_breath)
 	_breath.position = Vector3(0, 0.06, -0.12)
+	_breath.emitting = state != S.SLEEP      # one that lies still is taken for dead
 
 
 ## `_look` decides the vest and the helmet; the rest is drawn from its id, so that
@@ -413,6 +414,8 @@ func _enter(s: S) -> void:
 	match s:
 		S.RISE:
 			anim.lie_down(false)
+			if _breath:
+				_breath.emitting = true
 			Sfx.play_3d("infected_moan", eye_pos(), -4.0, 0.06, 5.0, _pitch)
 		S.WANDER:
 			home = horde.snap(global_position)
@@ -541,6 +544,12 @@ func lay_dead() -> void:
 	anim.fall(Vector3.BACK, true)
 	if _breath:
 		_breath.emitting = false
+
+
+## Nobody else's blood on this one: it fell ill, and lay down.
+func wash() -> void:
+	for mi in _skins:
+		mi.set_instance_shader_parameter("stain", 0.0)
 
 
 func facing() -> Vector3:

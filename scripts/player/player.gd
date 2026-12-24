@@ -73,6 +73,9 @@ var kit: Array[String] = ["rifle", "pistol"]
 var variants := {}
 ## A flashlight takes the place of the goggles (MissionDef.torch).
 var has_torch := false
+## Nothing is known to be hostile yet: the HUD says nothing of quiet kills and
+## loud shots, and the knife does not point anybody out (ARRIVAL).
+var at_ease := false
 var torch_on := false
 var _torch: SpotLight3D
 ## Night vision: image intensifier with a battery (drains on, recharges off).

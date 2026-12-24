@@ -701,7 +701,7 @@ metadata/surface = "concrete"
 shape = SubResource("BoxShape3D_901")
 
 [node name="HeaterSound" type="Marker3D" parent="Fixtures"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.39, 0.3, -4.61)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.39, 0.3, -7)
 script = ExtResource("placed_sound")
 stream = "heater_loop"
 volume_db = -12.0
@@ -709,10 +709,10 @@ unit = 1.1
 reach = 8.0
 
 [node name="Item_fan_heater" parent="Fixtures" instance=ExtResource("obj_fan_heater")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, -0.004, -4.614)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, -0.004, -7)
 
 [node name="Item_fan_heater_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, 0.26, -4.614)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.3925, 0.26, -7)
 collision_mask = 0
 metadata/surface = "metal"
 

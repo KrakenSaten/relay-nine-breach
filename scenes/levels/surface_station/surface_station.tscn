@@ -123,6 +123,11 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.14, 1.15, -6)
 script = ExtResource("12")
 id = "story/knock"
 
+[node name="StoryBunk" type="Marker3D" parent="Markers"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.05, -5)
+script = ExtResource("12")
+id = "story/bunk"
+
 [node name="StoryLift" type="Marker3D" parent="Markers"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.2, 8.06)
 script = ExtResource("12")

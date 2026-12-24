@@ -143,6 +143,7 @@ func _break(hit: Dictionary) -> void:
 	var at: Vector3 = hit.position + hit.normal * 0.05
 	Sfx.play_3d("glass_hit", at, 2.0, 0.06, 9.0, 1.35)
 	_shards(at, hit.normal)
+	_litter(at)
 	# The one it strikes knows well enough where it came from.
 	if hit.collider is Area3D:
 		var body = hit.collider.get_meta("bot")
@@ -150,6 +151,37 @@ func _break(hit: Dictionary) -> void:
 			body.rouse(_from, 3.0, 0.1)
 	Game.emit_noise(at, NOISE, self)
 	get_tree().create_timer(1.6, false).timeout.connect(queue_free)
+
+
+## What is left of it on the floor, for the rest of the mission.
+func _litter(at: Vector3) -> void:
+	var space := get_world_3d().direct_space_state
+	var lying: Array[Transform3D] = []
+	for i in 14:
+		var from := at + Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * randf_range(0.03, 0.55) + Vector3.UP * 0.1
+		var q := PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 4.0, 1)
+		var f := space.intersect_ray(q)
+		if f.is_empty() or f.normal.y < 0.8:
+			continue
+		var turn := Basis(Vector3.UP, randf() * TAU) * Basis(Vector3.RIGHT, PI * 0.5 + randf_range(-0.12, 0.12))
+		lying.append(Transform3D(turn.scaled(Vector3.ONE * randf_range(0.6, 2.2)), f.position + Vector3.UP * 0.004))
+	if lying.is_empty():
+		return
+	var shard := PrismMesh.new()
+	shard.size = Vector3(0.018, 0.024, 0.003)
+	shard.material = _glass
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = shard
+	mm.instance_count = lying.size()
+	for i in lying.size():
+		mm.set_instance_transform(i, lying[i])
+	var mi := MultiMeshInstance3D.new()
+	mi.multimesh = mm
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.visibility_range_end = 14.0
+	get_parent().add_child(mi)
+	mi.global_transform = Transform3D.IDENTITY
 
 
 func _shards(at: Vector3, normal: Vector3) -> void:

@@ -140,8 +140,10 @@ func on_spawn() -> void:
 				pos = was
 		var b := horde.add(id, pos, at.face, asleep, i, runner.main)
 		b.deaf = asleep
+		b.wash()
 		if not asleep:
 			b.grace(3.0)
+	Game.player.at_ease = not flags.met
 	if flags.met:
 		BottleKit.install(runner, "bottle")
 	_touch = _spot("[HOLD F] SHAKE THE SHOULDER", 0.8, Vector3(1.9, 0.9, 1.9), Transform3D(Basis.IDENTITY, level.spawn_point(LYING[0]).pos + Vector3.UP * 0.35), "found")
@@ -293,6 +295,7 @@ func _answer_door() -> void:
 # ------------------------------------------------------------------ those in the quarters
 func _wake_first() -> void:
 	flags.met = true
+	Game.player.at_ease = false
 	_first_t = 0.0
 	BottleKit.install(runner, "bottle")
 	if _alive(LYING[0]):

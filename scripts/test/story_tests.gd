@@ -108,6 +108,8 @@ func _arrival() -> void:
 	var S := Infected.S
 	req("four lie still behind a locked door, and nobody else is there", horde.living().size() == 4 and horde.living().all(func(b): return b.state == S.SLEEP and b.room() in ["mess", "bunk"])
 		and m.level.door("S6").locked and player.get_tree().get_nodes_in_group("teslabot").is_empty(), str(horde.living().map(func(b): return [b.spawn_id, b.room(), b.state])))
+	req("nothing points them out as enemies", player.at_ease)
+	req("the chapter has its name", StoryDef.chapter_line() == "CHAPTER 1  ·  ARRIVAL", StoryDef.chapter_line())
 	req("twelve rounds", _pistol().ammo + _pistol().reserve == 12, "%d + %d" % [_pistol().ammo, _pistol().reserve])
 	req("the storm door can be opened", not m.level.door("S7").locked)
 	req("the lift waits until the station has been looked at", not m.logic._lift.active and m.logic._lift.collision_layer == 0)
@@ -133,7 +135,7 @@ func _arrival() -> void:
 	await _hold(m.logic._touch)
 	await _until(func(): return first.state != S.SLEEP, 3.0)
 	req("the one that is touched gets up", m.stage == "first" and first.state in [S.RISE, S.CHASE], "stage %s, state %s" % [m.stage, S.keys()[first.state]])
-	req("now there are bottles to throw", player.bottles == 0)
+	req("now there are bottles to throw, and the player knows", player.bottles == 0 and not player.at_ease)
 	first.take_damage(500.0, "head", first.eye_pos(), Vector3.FORWARD, Vector3.BACK, player)
 	await _until(func(): return m.stage == "send", 3.0)
 	req("the first one down: send the signal", first.is_dead() and m.stage == "send", m.stage)

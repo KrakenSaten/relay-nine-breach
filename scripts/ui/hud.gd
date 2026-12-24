@@ -325,6 +325,8 @@ func _process(delta: float) -> void:
 	elif w.id in ["pistol", "shotgun", "support_gun"] and player.has_torch and not w.is_reloading():
 		# Where a shot decides who comes, say how loud it is.
 		mode_lbl.text = "SUPPRESSED" if w.stats.suppressed else "LOUD"
+	if player.at_ease and not w.is_reloading():
+		mode_lbl.text = ""
 	ammo_lbl.visible = not melee
 	reserve_lbl.visible = not melee
 	# Anchored to the bottom right corner: the offsets are distances from it.

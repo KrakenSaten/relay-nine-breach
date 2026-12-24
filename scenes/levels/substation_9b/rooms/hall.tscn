@@ -4340,10 +4340,10 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_941")
 
 [node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.182, 0.008, -25.5095)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 0.008, -25.5095)
 
 [node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
-transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 13.1977, 0.008, -25.6016)
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 11.6, 0.008, -25.6016)
 
 [node name="Item_workbench" parent="Fixtures" instance=ExtResource("obj_workbench")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.01, 0.008, -25.41)

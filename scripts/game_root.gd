@@ -88,7 +88,8 @@ func _ready() -> void:
 	if (_mode == "procedural" or "--bake-level" in args) and not legacy:
 		_fail("The legacy level builder is not part of this build; only the scene-based level can be loaded.")
 		return
-	loading.begin(mission_def.title)
+	var chapter := StoryDef.chapter_line()
+	loading.begin(chapter if chapter != "" else mission_def.title)
 	_t0 = Time.get_ticks_usec()
 	if _mode == "procedural" or baking:
 		# Developer paths: the level built in code, at once.

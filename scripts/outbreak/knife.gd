@@ -120,7 +120,7 @@ func update_view(delta: float, _aim: bool, sprinting: bool, move_speed: float, l
 	if _probe_t <= 0.0:
 		_probe_t = 0.1
 		var t := _probe()
-		takedown_ready = t.has("bot") and t.bot.can_takedown(player)
+		takedown_ready = t.has("bot") and t.bot.can_takedown(player) and not player.at_ease
 	var tilt := REST_TILT
 	var move := Vector3.ZERO
 	if _swing_t >= 0.0:
