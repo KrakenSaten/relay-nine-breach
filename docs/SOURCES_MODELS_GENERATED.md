@@ -1,0 +1,21 @@
+# Generated 3D models: sources
+
+Made in ComfyUI on the project's own computer: a picture with FLUX 3 Image Klein (FLUX Kommunity License v1.0), then a
+textured mesh with Pixal3D and TRELLIS.2 (both MIT). Set upright, scaled to real size and given 1024 px maps in Blender.
+Licence notes: `docs/LICENSING.md`.
+
+| Model in `assets/models/generated/` | Description given to the picture model |
+|---|---|
+| `radio_set.glb` | Old military shortwave radio transceiver, dark grey steel case, large tuning dial, toggle switches, round speaker grille, carrying handles. |
+| `tape_recorder.glb` | 1970s reel-to-reel tape recorder with two reels, brushed aluminium front, worn wooden side panels. |
+| `field_phone.glb` | Old green field telephone in an open metal case with a black handset and crank. |
+| `desk_lamp.glb` | Old articulated industrial desk lamp, dark green enamelled shade, steel arm and heavy round base. |
+| `toolbox.glb` | Worn red steel cantilever toolbox, closed, dents, chipped paint, folding handle. |
+| `jerrycan.glb` | Dented olive green steel twenty litre jerrycan with three handles and a cam cap. |
+| `extinguisher.glb` | Old red fire extinguisher with a black hose and brass valve, scratched paint. |
+| `aid_kit.glb` | Battered white enamelled metal first aid box with a plain green cross and two steel latches. |
+| `microscope.glb` | Old laboratory microscope, black enamel and brass, single eyepiece. |
+| `backpack.glb` | Worn orange canvas expedition backpack with leather straps and a rolled mat. |
+| `sled.glb` | Traditional wooden expedition sledge with lashings and steel runners, weathered. |
+| `toy_bear.glb` | Small old knitted teddy bear with one button eye, sitting, worn wool. |
+| `crt_terminal.glb` | Old beige computer terminal with curved dark green screen and built-in keyboard, yellowed plastic, dust. |

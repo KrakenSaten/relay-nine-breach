@@ -48,6 +48,11 @@ project, not for sale (stated 2026-12-23): **read the FLUX licence again before 
 
 Made the same way on 2026-12-24, under the same terms: the sets listed in `docs/SOURCES_TEXTURES_GENERATED.md`.
 
+**Generated 3D models** (2026-12-24, `assets/models/generated/`, listed in `docs/SOURCES_MODELS_GENERATED.md`): picture
+with FLUX 3 Image Klein, mesh and maps with Pixal3D and TRELLIS.2 (both MIT). Those build on DINOv3 (DINOv3 License, which
+says nothing about outputs) and MoGe 2 (weights CC BY-NC-SA 4.0, non-commercial). Fine for a hobby project; **clear both
+before any sale.** None of the models are part of this repository.
+
 ## Open decisions (owner)
 
 Nothing below has been decided or assumed in M5.1, nor in M6.0.

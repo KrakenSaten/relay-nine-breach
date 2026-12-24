@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toy_bear.glb" id="obj_toy_bear"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_lake.tscn" id="pic_photo_lake"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_dog.tscn" id="pic_photo_dog"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/child_drawing.tscn" id="pic_child_drawing"]
@@ -140,6 +143,9 @@ size = Vector3(0.5, 1.9, 0.525)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_32"]
 size = Vector3(0.387, 0.3418, 0.5159)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_901"]
+size = Vector3(0.5, 0.55, 0.5)
 
 [node name="bunk" type="Node3D"]
 script = ExtResource("1")
@@ -662,6 +668,23 @@ transform = Transform3D(0.999976, 0.00698126, 0, -0.00698126, 0.999976, 0, 0, 0,
 
 [node name="Picture_photo_lake_2" parent="Fixtures" instance=ExtResource("pic_photo_lake")]
 transform = Transform3D(6.12211e-17, -1.1755e-18, -1, 0.0191974, 0.999816, 0, 0.999816, -0.0191974, 6.12323e-17, -6.151, 1.55, -6.8)
+
+[node name="Item_desk_lamp" parent="Fixtures" instance=ExtResource("obj_desk_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.996, 0.756, -0.693)
+
+[node name="Item_toy_bear" parent="Fixtures" instance=ExtResource("obj_toy_bear")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.4785, 0.570547, -7.8045)
+
+[node name="Item_backpack" parent="Fixtures" instance=ExtResource("obj_backpack")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8995, -0.004, -9.4945)
+
+[node name="Item_backpack_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8995, 0.275, -9.4945)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_backpack_Collider"]
+shape = SubResource("BoxShape3D_901")
 
 [editable path="Fixtures/Furniture"]
 

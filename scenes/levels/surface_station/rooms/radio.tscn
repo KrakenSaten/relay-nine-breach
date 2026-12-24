@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/radio_set.glb" id="obj_radio_set"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_aurora.tscn" id="pic_photo_aurora"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/map_arctic.tscn" id="pic_map_arctic"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_listen.tscn" id="pic_poster_listen"]
@@ -788,6 +792,18 @@ transform = Transform3D(0.999994, -0.00349065, 0, 0.00349065, 0.999994, 0, 0, 0,
 
 [node name="Picture_photo_aurora" parent="Fixtures" instance=ExtResource("pic_photo_aurora")]
 transform = Transform3D(-0.999986, -0.00523596, 1.22465e-16, -0.00523596, 0.999986, 0, -1.22463e-16, -6.41221e-19, -1, 13.3, 1.55, -0.151)
+
+[node name="Item_radio_set" parent="Fixtures" instance=ExtResource("obj_radio_set")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.402, 0.7835, -0.7045)
+
+[node name="Item_tape_recorder" parent="Fixtures" instance=ExtResource("obj_tape_recorder")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.9915, 0.7835, -0.887)
+
+[node name="Item_desk_lamp" parent="Fixtures" instance=ExtResource("obj_desk_lamp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.684, 0.7835, -1.153)
+
+[node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.311, -0.004, -9.712)
 
 [editable path="Fixtures/TrofferLight"]
 

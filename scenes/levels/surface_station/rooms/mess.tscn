@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/aid_kit.glb" id="obj_aid_kit"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_cold.tscn" id="pic_poster_cold"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_station.tscn" id="pic_photo_station"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/notice_mess.tscn" id="pic_notice_mess"]
@@ -144,6 +147,9 @@ size = Vector3(0.3, 0.8, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_35"]
 size = Vector3(0.3, 0.8, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_901"]
+size = Vector3(0.5, 0.55, 0.5)
 
 [node name="mess" type="Node3D"]
 script = ExtResource("1")
@@ -781,6 +787,23 @@ transform = Transform3D(6.12315e-17, 3.2061e-19, 1, -0.00523596, 0.999986, 0, -0
 
 [node name="Picture_poster_cold" parent="Fixtures" instance=ExtResource("pic_poster_cold")]
 transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.999945, -0.0104718, 6.12323e-17, 1.849, 1.62, -7.9)
+
+[node name="Item_aid_kit" parent="Fixtures" instance=ExtResource("obj_aid_kit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.387, 0.896, -9.5135)
+
+[node name="Item_backpack" parent="Fixtures" instance=ExtResource("obj_backpack")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4945, -0.004, -9.3395)
+
+[node name="Item_backpack_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.4945, 0.275, -9.3395)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_backpack_Collider"]
+shape = SubResource("BoxShape3D_901")
+
+[node name="Item_tape_recorder" parent="Fixtures" instance=ExtResource("obj_tape_recorder")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -4.12766, 0.746, -3.38907)
 
 [editable path="Fixtures/Furniture"]
 

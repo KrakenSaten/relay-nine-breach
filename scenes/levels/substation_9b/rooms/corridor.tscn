@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b5b0312qfjtl3"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_voltage.tscn" id="pic_poster_voltage"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_core.tscn" id="pic_poster_core"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_mhqet"]
@@ -1335,6 +1336,9 @@ transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.
 
 [node name="Picture_poster_voltage" parent="Fixtures" instance=ExtResource("pic_poster_voltage")]
 transform = Transform3D(6.12248e-17, 9.61796e-19, 1, -0.0157073, 0.999877, 0, -0.999877, -0.0157073, 6.12323e-17, 6.151, 1.62, -17.8)
+
+[node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.338, 0.008, -20.489)
 
 [editable path="Fixtures/GlobeLamp7"]
 [editable path="Fixtures/GlobeLamp9"]

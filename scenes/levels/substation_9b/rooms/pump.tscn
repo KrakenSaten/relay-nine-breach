@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cphnbyg8enhmn"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/jerrycan.glb" id="obj_jerrycan"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_twcu7"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_t6ruv"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor.tres" id="3_y7xth"]
@@ -1907,6 +1909,12 @@ mesh = SubResource("BoxMesh_0ag30")
 [node name="Bracket_2" parent="Fixtures/WallLamp6" index="3" unique_id=1224025446]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12999964, -0.22999954)
 mesh = SubResource("BoxMesh_lvgos")
+
+[node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.9935, 0.008, -29.5935)
+
+[node name="Item_jerrycan" parent="Fixtures" instance=ExtResource("obj_jerrycan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.011, 0.008, -29.614)
 
 [editable path="Fixtures/HighbayLight"]
 [editable path="Fixtures/HighbayLight2"]
