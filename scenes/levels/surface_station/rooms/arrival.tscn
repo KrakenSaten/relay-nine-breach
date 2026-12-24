@@ -222,7 +222,10 @@ size = Vector3(0.5933, 1.4025, 0.6925)
 size = Vector3(0.58, 0.876, 0.58)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_48"]
-size = Vector3(1.608, 1.2003, 0.808)
+size = Vector3(1.608, 0.76, 0.808)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_monitor"]
+size = Vector3(0.6, 0.44, 0.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_49"]
 size = Vector3(0.6252, 1.0973, 0.6189)
@@ -938,12 +941,16 @@ mesh = ExtResource("39")
 surface_material_override/0 = ExtResource("40")
 
 [node name="desk_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.1, 0.599867, 3.1)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.1, 0.38, 3.1)
 collision_mask = 0
 metadata/surface = "metal"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/desk_Collider"]
 shape = SubResource("BoxShape3D_48")
+
+[node name="Monitor" type="CollisionShape3D" parent="Static/desk_Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.6, -0.2)
+shape = SubResource("BoxShape3D_monitor")
 
 [node name="office_chair" type="Node3D" parent="Static"]
 transform = Transform3D(0.913545, 0, 0.406737, 0, 1, 0, -0.406737, 0, 0.913545, 8.2, 0, 2.2)
@@ -1490,7 +1497,7 @@ transform = Transform3D(-0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, -0.965926
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.9165, 0.796, 5.2065)
 
 [node name="Item_field_phone" parent="Fixtures" instance=ExtResource("obj_field_phone")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.5805, 0.756, 2.9675)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.76, 0.756, 2.93)
 
 [node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.338, -0.004, 7.991)

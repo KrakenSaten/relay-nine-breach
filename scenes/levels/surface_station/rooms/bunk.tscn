@@ -133,7 +133,10 @@ size = Vector3(2.04, 1.85, 0.98)
 size = Vector3(0.4, 0.42, 0.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_29"]
-size = Vector3(1.608, 1.2003, 0.808)
+size = Vector3(1.608, 0.76, 0.808)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_monitor"]
+size = Vector3(0.6, 0.44, 0.16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_30"]
 size = Vector3(0.5659, 1.006, 0.6753)
@@ -506,7 +509,7 @@ distance_fade_length = 8.0
 cull_mask = 1
 
 [node name="desk" type="Node3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0, -0.75)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.6, 0, -0.75)
 
 [node name="desk_body" type="MeshInstance3D" parent="Static/desk"]
 mesh = ExtResource("24")
@@ -523,12 +526,16 @@ mesh = ExtResource("32")
 surface_material_override/0 = ExtResource("33")
 
 [node name="desk_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 0.599867, -0.75)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -7.6, 0.38, -0.75)
 collision_mask = 0
 metadata/surface = "metal"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/desk_Collider"]
 shape = SubResource("BoxShape3D_29")
+
+[node name="Monitor" type="CollisionShape3D" parent="Static/desk_Collider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.6, -0.2)
+shape = SubResource("BoxShape3D_monitor")
 
 [node name="SchoolChair_" type="Node3D" parent="Static"]
 transform = Transform3D(0.422618, 0, 0.906308, 0, 1, 0, -0.906308, 0, 0.422618, -8.9, 0, -2.1)
@@ -670,7 +677,7 @@ transform = Transform3D(0.999976, 0.00698126, 0, -0.00698126, 0.999976, 0, 0, 0,
 transform = Transform3D(6.12211e-17, -1.1755e-18, -1, 0.0191974, 0.999816, 0, 0.999816, -0.0191974, 6.12323e-17, -6.151, 1.55, -6.8)
 
 [node name="Item_desk_lamp" parent="Fixtures" instance=ExtResource("obj_desk_lamp")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -6.996, 0.756, -0.693)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -8.204, 0.756, -0.807)
 
 [node name="Item_toy_bear" parent="Fixtures" instance=ExtResource("obj_toy_bear")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -11.4785, 0.570547, -7.8045)
