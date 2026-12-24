@@ -450,7 +450,8 @@ func save_checkpoint(cp_name: String, respawn: Transform3D) -> void:
 		"player": p.save_state(),
 		"cut_rooms": _cut_rooms()}
 	Game.telemetry.checkpoint(cp_name)
-	Game.say("CHECKPOINT - " + cp_name.to_upper(), 2.0)
+	var kept := StorySave.write()        # in a story, also on disk
+	Game.say("CHECKPOINT - " + cp_name.to_upper() + ("  ·  SAVED" if kept else ""), 2.0)
 
 
 ## The wall breaker panels of the level (each cuts the power of one room).
@@ -477,7 +478,8 @@ func _cut_rooms() -> Array:
 ## (Level.load_components). What belongs to no single object (navigation
 ## blockers, lighting states) is the mission logic's to put back.
 func _apply_world(cp: Dictionary) -> void:
-	flags = cp.flags.duplicate(true)
+	# Over the variables of the definition: a save from an older version may lack some.
+	flags.merge(cp.flags.duplicate(true), true)
 	_met.clear()
 	for g in cp.get("goals", []):
 		_met[g] = true

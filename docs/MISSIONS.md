@@ -182,7 +182,11 @@ that is won leads straight into the next one (`GameRoot.next_chapter`), and only
 shows the end screen. The missions do not know about it: what the player takes along
 is still `Game.carry`. How a level was left (the dead, the living, bottles, ammunition,
 doors, dark rooms) is `StoryMemory`, kept for each level scene in `Game.world` and written
-when a chapter ends. `--rv_story` walks the chain.
+when a chapter ends. All of it, and the last checkpoint, is on disk as well (`StorySave`,
+`user://story.sav`): written at the start of a chapter and at every checkpoint, offered
+as CONTINUE in the main menu, removed when the story is finished. What a script keeps in
+`flags`, `Game.carry` or a checkpoint must therefore be plain values, never objects.
+`--rv_story` walks the chain.
 
 The first chapter, `arrival_mission.tres`, is the surface level before the lights go
 out: quiet until the one Harald tries to wake in the bunk room gets up. The second,

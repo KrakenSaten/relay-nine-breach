@@ -175,7 +175,10 @@ func _start(lvl: Level, baking: bool) -> void:
 	mission.name = "Mission"
 	add_child(mission)
 	mission.setup(self, level, mission_def)   # applies checkpoint world state before the bake
-	mission.completed.connect(func(): _end_t = 1.5)
+	mission.completed.connect(func():
+		_end_t = 1.5
+		if Game.story and not more_story():
+			StorySave.clear())         # finished
 	Fx.setup(self)
 	_level_effects()
 	loading.progress("NAVIGATION", LOAD_SHARE + 0.15)
@@ -340,6 +343,7 @@ func next_chapter() -> void:
 	Game.chapter += 1
 	Game.selected_mission = Game.story.chapters[Game.chapter].mission
 	Game.checkpoint = {}
+	StorySave.write()
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 

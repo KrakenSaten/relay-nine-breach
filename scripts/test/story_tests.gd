@@ -11,6 +11,7 @@ extends RefCounted
 const Infected := preload("res://scripts/outbreak/infected.gd")
 const BottlePickup := preload("res://scripts/outbreak/bottle_pickup.gd")
 const STORY := "res://scenes/story/story.tres"
+const SAVE := "user://story_test.sav"
 const PHASE := "rv_story_phase"
 
 var ap
@@ -60,6 +61,10 @@ func _definition() -> void:
 		var def := (load(c.mission) as MissionDef) if ResourceLoader.exists(c.mission) else null
 		if req("chapter %s loads" % c.mission.get_file(), def != null):
 			req("chapter '%s' has no problems" % def.id, def.problems().is_empty(), ", ".join(def.problems()))
+	# This run writes a file of its own.
+	StorySave.test_path = SAVE
+	StorySave.clear()
+	req("nothing is saved to begin with", StorySave.read().is_empty())
 	Game.story = s
 	Game.chapter = 0
 	Game.selected_mission = s.chapters[0].mission
@@ -200,9 +205,34 @@ func _night() -> void:
 	await _until(func(): return Game.checkpoint.get("stage", "") == "core", 12.0)
 	if not req("a checkpoint is kept there", Game.checkpoint.get("stage", "") == "core"):
 		return
-	# Die here, in effect: everything has to come back in the middle of the alarm.
-	Game.checkpoint.pending = true
+	# As if the game had been closed here: everything has to come back from the file,
+	# in the middle of the alarm.
+	req("the save names the place", StorySave.describe() == "CHAPTER 2  ·  NIGHT SHIFT  ·  RELAY CORE", StorySave.describe())
+	Game.story = null
+	Game.chapter = 0
+	Game.selected_mission = ""
+	Game.carry = {}
+	Game.world = {}
+	Game.checkpoint = {}
+	if not req("the story is read back from disk", StorySave.resume() and Game.chapter == 1 and not Game.world.is_empty() and Game.checkpoint.get("pending", false)):
+		return
+	_damaged()
 	_go(3, func(): main.get_tree().reload_current_scene())
+
+
+## A file that has been damaged is no save, and does no harm.
+func _damaged() -> void:
+	var good := FileAccess.get_file_as_bytes(SAVE)
+	var bad := good.duplicate()
+	bad[bad.size() / 2] = bad[bad.size() / 2] ^ 0xFF
+	for wrong in [bad, good.slice(0, 40), PackedByteArray([1, 2, 3])]:
+		var f := FileAccess.open(SAVE, FileAccess.WRITE)
+		f.store_buffer(wrong)
+		f.close()
+		req("a damaged save of %d bytes is not read" % wrong.size(), StorySave.read().is_empty() and StorySave.describe() == "")
+	var f2 := FileAccess.open(SAVE, FileAccess.WRITE)
+	f2.store_buffer(good)
+	f2.close()
 
 
 func _core() -> void:
@@ -261,6 +291,10 @@ func _surface() -> void:
 	req("the door left open stands open", m.level.door("S1").is_open())
 	req("the ammunition and the bottles came along", _pistol().ammo == 5 and _pistol().reserve == 3 and player.bottles == 2, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
 	req("it is the last chapter", not main.more_story())
+	req("the start of the chapter is saved", StorySave.describe() == "CHAPTER 3  ·  THE WAY OUT", StorySave.describe())
+	StorySave.clear()
+	req("a finished story leaves no save", StorySave.read().is_empty() and not FileAccess.file_exists(SAVE))
+	StorySave.test_path = ""
 	Game.story = null
 	Game.selected_mission = ""
 	Game.world = {}

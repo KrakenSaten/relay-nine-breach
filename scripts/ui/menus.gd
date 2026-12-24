@@ -278,7 +278,12 @@ func _confirm() -> void:
 	_title(titles.get(_pending, "CONFIRM?"), 52)
 	_rule()
 	_spacer(6)
-	_text("The operation ends here. Progress in this mission, checkpoints included, is not kept.", 18)
+	if Game.story == null:
+		_text("The operation ends here. Progress in this mission, checkpoints included, is not kept.", 18)
+	elif _pending == "restart":
+		_text("The chapter begins again. The save is kept until its next checkpoint.", 18)
+	else:
+		_text("The story is saved at the start of a chapter and at every checkpoint. What has happened since the last one is not kept.", 18)
 	_spacer(18)
 	_entry("NO, GO BACK", _back)
 	_entry("YES", _confirmed)

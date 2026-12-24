@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til E er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til F er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -120,6 +120,10 @@ som er igjen, våkner, og heisen kan tilkalles. Geværet blir med opp. Night Shi
 stille og mørkt, og ingenting skjuler skrittene lenger. Dørlåser på strøm slipper, så korridoren er åpen igjen. De smittede i
 rommene ved fløyen reiser seg først, og resten når heisen tilkalles. Robotene som er igjen, leter etter Harald, og én til kommer.
 Harald kommenterer hvem som ble spart og hvem som ikke ble det. Deretter følger Surface, som husker det samme (trinn C).
+
+**Trinn F slik det er bygget:** Historien lagres på disk ved starten av hvert kapittel og ved hvert lagringspunkt. Hovedmenyen
+viser «Continue» øverst når det finnes en lagret historie. Å starte på nytt spør først. Filen fjernes når historien er fullført.
+Det finnes én lagret historie om gangen. De enkelte oppdragene lagres ikke.
 
 ## 8. Det som ikke endres
 
