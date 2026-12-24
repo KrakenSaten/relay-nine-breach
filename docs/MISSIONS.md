@@ -185,7 +185,9 @@ doors, dark rooms) is `StoryMemory`, kept for each level scene in `Game.world` a
 when a chapter ends. `--rv_story` walks the chain.
 
 The first chapter, `arrival_mission.tres`, is the surface level before the lights go
-out: quiet until the one Harald tries to wake in the bunk room gets up.
+out: quiet until the one Harald tries to wake in the bunk room gets up. The second,
+`descent_mission.tres`, extends the script of NIGHT SHIFT and borrows the core's set
+pieces from DEADBAND; it is the only mission with both robots and infected.
 
 `scenes/test/mission_fixture/` is a test fixture: one room, one door, one
 panel, one spawn point, and a two-stage mission with no script. It is played

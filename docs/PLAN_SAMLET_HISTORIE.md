@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A, B og C er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til D er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -110,6 +110,11 @@ det er grunnen til å ta heisen ned. Skudd og flasker som er igjen, blir med. Se
 **Trinn C slik det er bygget:** Når et kapittel er ferdig, huskes hvem som er død og hvor de ligger, hvor de levende var sist,
 hvilke flasker og hvor mye ammunisjon som er tatt, hvilke dører som står åpne, og hvilke rom som er mørke. Surface bruker
 dette i dag. Kjelleren lagrer det samme, men bruker det først når veien opp kommer i trinn E.
+
+**Trinn D slik det er bygget:** Kapittel 2 er nå Night Shift med fortsettelse. Når strømmen er tilbake, åpner Harald den avsperrede
+fløyen fra panelet i vaktrommet, og panelet slipper også løs et gevær. Tre roboter er i fløyen, og de smittede som var der, er
+skutt. Ved konsollen kommer to til. Relay Nine nekter, kjernen åpnes, og de tre kondensatorene må ødelegges. Da går lyset, alle
+som er igjen, våkner, og heisen kan tilkalles. Geværet blir med opp. Night Shift alene er uendret.
 
 ## 8. Det som ikke endres
 
