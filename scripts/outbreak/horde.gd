@@ -109,6 +109,14 @@ func add(id: String, pos: Vector3, face: Vector3, asleep: bool, look: int, paren
 	return b
 
 
+## Somebody who died in an earlier chapter (StoryMemory).
+func add_body(id: String, pos: Vector3, face: Vector3, look: int, parent: Node) -> Infected:
+	var b := add(id, pos, face, false, look, parent)
+	b.lay_dead()
+	gore.pool(b.global_position)
+	return b
+
+
 func living() -> Array:
 	return all.filter(func(b): return is_instance_valid(b) and not b.is_dead())
 

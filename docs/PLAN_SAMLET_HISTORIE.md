@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A og B er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A, B og C er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -106,6 +106,10 @@ med før trinn D.
 innsiden, men ingen står der. To ligger stille i messa og to på soverommet. Den Harald prøver å vekke, reiser seg, og de tre
 andre følger etter en om gangen. Først nå finnes det flasker. Nødsenderen i galleriet svarer at kanalen holdes av Relay Nine, og
 det er grunnen til å ta heisen ned. Skudd og flasker som er igjen, blir med. Seks skudd er minstemålet.
+
+**Trinn C slik det er bygget:** Når et kapittel er ferdig, huskes hvem som er død og hvor de ligger, hvor de levende var sist,
+hvilke flasker og hvor mye ammunisjon som er tatt, hvilke dører som står åpne, og hvilke rom som er mørke. Surface bruker
+dette i dag. Kjelleren lagrer det samme, men bruker det først når veien opp kommer i trinn E.
 
 ## 8. Det som ikke endres
 

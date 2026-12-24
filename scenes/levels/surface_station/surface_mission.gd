@@ -57,6 +57,7 @@ var _dish := {}          # part of the dish -> how it stands in the scene
 
 
 func setup() -> void:
+	StoryMemory.restore_level(runner)
 	for d in LOCKS:
 		level.nav_block_door(d)
 	for p in level.find_children("dish_*", "MeshInstance3D", true, false):
@@ -99,10 +100,21 @@ func on_spawn() -> void:
 		for e in flags.population:
 			known[e.id] = e
 	var back: Vector3 = Game.checkpoint.respawn.origin if runner.restoring else Vector3.ZERO
+	# In the story: who was met here before, on the way down.
+	var bodies := StoryMemory.lay_bodies(runner, horde, runner.main)
+	var before := StoryMemory.living(runner)
 	for i in posts.size():
 		var post: SpawnPoint = posts[i]
+		if post.id in bodies:
+			continue
 		var pos := post.global_position
 		var asleep := post.group == "sleeper"
+		var look := i % 4
+		if before.has(post.id):
+			look = before[post.id].look
+			asleep = false
+			if before[post.id].pos.distance_to(level.player_start.origin) > 10.0:
+				pos = before[post.id].pos
 		if runner.restoring:
 			if not known.has(post.id):
 				continue                    # it was dead
@@ -112,7 +124,7 @@ func on_spawn() -> void:
 			var was: Vector3 = known[post.id].pos
 			if was.distance_to(back) > 12.0 or was.distance_to(back) > pos.distance_to(back):
 				pos = was
-		var b := horde.add(post.id, pos, post.facing, asleep, i % 4, runner.main)
+		var b := horde.add(post.id, pos, post.facing, asleep, look, runner.main)
 		if runner.restoring:
 			b.grace(3.0)
 	_equip()

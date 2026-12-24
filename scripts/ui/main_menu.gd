@@ -535,6 +535,7 @@ func _launch(path: String) -> void:
 	_busy = true
 	Game.story = _defs[path] if _defs.get(path) is StoryDef else null
 	Game.chapter = 0
+	Game.world = {}
 	Game.selected_mission = Game.story.chapters[0].mission if Game.story else path
 	Game.checkpoint = {}
 	Game.carry = {}

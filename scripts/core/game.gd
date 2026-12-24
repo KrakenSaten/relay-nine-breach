@@ -31,6 +31,8 @@ var carry := {}
 ## chapter it has come to. Set by the main menu; kept across a restart.
 var story: Resource = null
 var chapter := 0
+## How each level was left (StoryMemory): level scene -> what is remembered.
+var world := {}
 var _obscured := {}        # room -> time (s) until which it is filled with steam
 var _clock := 100.0        # simulated seconds; see now(). Starts well above zero: "never" is a negative time in several timers
 ## Local gameplay telemetry (docs/TELEMETRY.md): records nothing unless the

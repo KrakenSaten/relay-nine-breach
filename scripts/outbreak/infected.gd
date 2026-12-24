@@ -529,6 +529,28 @@ func rouse(pos: Vector3, secs: float, delay: float) -> void:
 		_rouse_t = delay
 
 
+## One that was killed in an earlier chapter: a body, where it fell.
+func lay_dead() -> void:
+	state = S.DEAD
+	hp = 0.0
+	_has_move = false
+	collision_layer = 0
+	for a in _areas:
+		a.collision_layer = 0
+	anim.lie_down(true)
+	anim.fall(Vector3.BACK, true)
+	if _breath:
+		_breath.emitting = false
+
+
+func facing() -> Vector3:
+	return _face_dir
+
+
+func look() -> int:
+	return _look
+
+
 ## It gets up by itself, and has nothing in particular in mind.
 func get_up() -> void:
 	deaf = false

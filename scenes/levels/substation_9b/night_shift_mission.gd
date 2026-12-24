@@ -254,6 +254,7 @@ func on_stage_entered(stage: String) -> void:
 
 ## What goes up in the lift with the player, for the mission that follows.
 func _hand_over() -> void:
+	StoryMemory.remember(runner, horde)
 	var gun := _pistol()
 	Game.carry = {"to": "silent_outbreak_surface", "ammo": gun.ammo, "reserve": gun.reserve,
 		"suppressor": flags.suppressor, "health": Game.player.health, "bottles": Game.player.bottles}

@@ -8,6 +8,7 @@ extends RefCounted
 ##                its population, and what the player brought along.
 
 const Infected := preload("res://scripts/outbreak/infected.gd")
+const BottlePickup := preload("res://scripts/outbreak/bottle_pickup.gd")
 const STORY := "res://scenes/story/story.tres"
 const PHASE := "rv_story_phase"
 
@@ -140,6 +141,14 @@ func _arrival() -> void:
 	req("the others get up one after another", horde.living().size() == 3 and horde.living().all(func(b): return b.state != S.SLEEP), str(horde.living().map(func(b): return S.keys()[b.state])))
 	await _hold(m.level.station("transmitter"))
 	req("no channel: the lift is the way", m.stage == "down" and m.logic._lift.active, m.stage)
+	# What the station should remember: a bottle, a door, and who is dead.
+	var lying := m.level.get_children().filter(func(n): return n.get_script() == BottlePickup)
+	if req("bottles stand about", not lying.is_empty()):
+		lying[0].interact(player)
+	Game.set_meta("rv_story_bottle", m.flags.bottles_taken.duplicate())
+	Game.set_meta("rv_story_body", first.global_position)
+	if not m.level.door("S1").is_open():
+		m.level.door("S1").interact(player)
 	_pistol().ammo = 9
 	_pistol().reserve = 0
 	player.bottles = 1
@@ -171,7 +180,15 @@ func _surface() -> void:
 		return
 	_opening(true)
 	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
+	var horde = m.logic.horde
+	var body = horde.by_id.get("bunk/2")
+	req("the one killed on the way down lies where it fell", body != null and body.is_dead() and body.global_position.distance_to(Game.get_meta("rv_story_body")) < 1.0
+		and horde.living().size() == horde.all.size() - 1, "%d of %d living" % [horde.living().size(), horde.all.size()])
+	req("the three left alive are there still, and up", ["bunk/1", "mess/1", "mess/2"].all(func(id): return horde.by_id.has(id) and not horde.by_id[id].is_dead() and horde.by_id[id].state != Infected.S.SLEEP))
+	req("the bottle that was taken is gone", Game.get_meta("rv_story_bottle") == m.flags.bottles_taken and m.level.get_children().filter(func(n): return n.get_script() == BottlePickup).size() == m.level.marker_series("bottle").size() - 1, str(m.flags.bottles_taken))
+	req("the door left open stands open", m.level.door("S1").is_open())
 	req("the ammunition and the bottles came along", _pistol().ammo == 5 and _pistol().reserve == 3 and player.bottles == 2, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
 	req("it is the last chapter", not main.more_story())
 	Game.story = null
 	Game.selected_mission = ""
+	Game.world = {}

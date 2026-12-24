@@ -180,7 +180,9 @@ the mission's `prologue`. The main menu offers it above the single operations. W
 one is played, `Game.story` holds it and `Game.chapter` the place in it; a chapter
 that is won leads straight into the next one (`GameRoot.next_chapter`), and only the last
 shows the end screen. The missions do not know about it: what the player takes along
-is still `Game.carry`. `--rv_story` walks the chain.
+is still `Game.carry`. How a level was left (the dead, the living, bottles, ammunition,
+doors, dark rooms) is `StoryMemory`, kept for each level scene in `Game.world` and written
+when a chapter ends. `--rv_story` walks the chain.
 
 The first chapter, `arrival_mission.tres`, is the surface level before the lights go
 out: quiet until the one Harald tries to wake in the bunk room gets up.
