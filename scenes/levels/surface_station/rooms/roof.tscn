@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/surface_station/materials/concrete_outside.tres" id="2"]
 [ext_resource type="PackedScene" path="res://assets/models/surface_grounds.glb" id="3"]
@@ -385,6 +386,15 @@ modulate = Color(0.86, 0.87, 0.84, 1)
 text = "ROOF STAIR"
 font_size = 40
 outline_size = 0
+
+[node name="MastWireSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 9, -15)
+script = ExtResource("placed_sound")
+stream = "rope_mast"
+volume_db = -9.0
+unit = 6.0
+reach = 45.0
+gap = 9.0
 
 [editable path="Fixtures/Kit"]
 

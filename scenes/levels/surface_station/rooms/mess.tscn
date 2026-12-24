@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/aid_kit.glb" id="obj_aid_kit"]
@@ -804,6 +805,22 @@ shape = SubResource("BoxShape3D_901")
 
 [node name="Item_tape_recorder" parent="Fixtures" instance=ExtResource("obj_tape_recorder")]
 transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -4.12766, 0.746, -3.38907)
+
+[node name="FridgeSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.5, -9.4)
+script = ExtResource("placed_sound")
+stream = "fridge_loop"
+volume_db = -9.0
+unit = 1.4
+reach = 10.0
+
+[node name="TapeSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.128, 0.85, -3.389)
+script = ExtResource("placed_sound")
+stream = "tape_end_loop"
+volume_db = -12.0
+unit = 1.0
+reach = 8.0
 
 [editable path="Fixtures/Furniture"]
 

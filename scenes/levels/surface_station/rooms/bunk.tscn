@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toy_bear.glb" id="obj_toy_bear"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
@@ -693,6 +694,14 @@ metadata/surface = "concrete"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_backpack_Collider"]
 shape = SubResource("BoxShape3D_901")
+
+[node name="HeaterSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0.3, -4.6)
+script = ExtResource("placed_sound")
+stream = "heater_loop"
+volume_db = -12.0
+unit = 1.1
+reach = 8.0
 
 [editable path="Fixtures/Furniture"]
 

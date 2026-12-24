@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/desk_lamp.glb" id="obj_desk_lamp"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
@@ -804,6 +805,14 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 13.684, 0.7835, -1.153)
 
 [node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.311, -0.004, -9.712)
+
+[node name="RadioSound" type="Marker3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0.95, -0.75)
+script = ExtResource("placed_sound")
+stream = "radio_static_loop"
+volume_db = -13.0
+unit = 1.1
+reach = 9.0
 
 [editable path="Fixtures/TrofferLight"]
 

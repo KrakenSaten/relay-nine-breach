@@ -114,7 +114,11 @@ def loud(x, sr=SR):
 
 
 # Chosen by ear from a generative model since (docs/SOURCES_AUDIO_GENERATED.md): not written over here.
-GENERATED = ("infected_moan_", "infected_attack_", "life_creak_", "air_vent_loop", "pistol_hush_")
+GENERATED = ("infected_moan_", "infected_attack_", "life_creak_", "air_vent_loop", "pistol_hush_",
+             "robot_step_heavy", "robot_servo", "robot_death", "robot_alert", "tesla_shot",
+             "door_open", "blast_door_open", "glass_hit", "locker_open", "mag_in",
+             "shell_hull", "knife_draw", "step_metal", "step_concrete", "snowcat_start",
+             "shotgun_close", "infected_death")
 
 
 def save(name, x, level, top=.89, fade=.03, sr=SR):
