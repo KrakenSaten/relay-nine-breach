@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til D er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til E er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -115,6 +115,11 @@ dette i dag. Kjelleren lagrer det samme, men bruker det først når veien opp ko
 fløyen fra panelet i vaktrommet, og panelet slipper også løs et gevær. Tre roboter er i fløyen, og de smittede som var der, er
 skutt. Ved konsollen kommer to til. Relay Nine nekter, kjernen åpnes, og de tre kondensatorene må ødelegges. Da går lyset, alle
 som er igjen, våkner, og heisen kan tilkalles. Geværet blir med opp. Night Shift alene er uendret.
+
+**Trinn E slik det er bygget:** Så lenge maskinene går, dekker duren en del av de lave lydene. Når kjernen er ute, blir det
+stille og mørkt, og ingenting skjuler skrittene lenger. Dørlåser på strøm slipper, så korridoren er åpen igjen. De smittede i
+rommene ved fløyen reiser seg først, og resten når heisen tilkalles. Robotene som er igjen, leter etter Harald, og én til kommer.
+Harald kommenterer hvem som ble spart og hvem som ikke ble det. Deretter følger Surface, som husker det samme (trinn C).
 
 ## 8. Det som ikke endres
 

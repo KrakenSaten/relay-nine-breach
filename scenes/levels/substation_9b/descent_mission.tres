@@ -57,7 +57,7 @@ next = "extract"
 [sub_resource type="Resource" id="st_extract"]
 script = ExtResource("st")
 id = "extract"
-objective = "CALL FREIGHT LIFT 2 (DOCK)"
+objective = "GET BACK UP: CALL FREIGHT LIFT 2 (DOCK)"
 objective_at = "station:lift_panel"
 objective_offset = Vector3(0, 1, 0)
 objective_on_entry = false
@@ -255,6 +255,19 @@ order = 1
 order_at = "station:console"
 only_in_game_state = 2
 
+[sub_resource type="Resource" id="ro_x2"]
+script = ExtResource("sp")
+id = "x2"
+hunt = true
+
+[sub_resource type="Resource" id="wv_out"]
+script = ExtResource("wv")
+on = "blackout"
+delay = 4.0
+units = Array[String](["x2"])
+order = 2
+order_at = "player"
+
 [sub_resource type="Resource" id="wv_core"]
 script = ExtResource("wv")
 on = "stage:core"
@@ -269,8 +282,8 @@ logic = ExtResource("lg")
 first_stage = "power"
 stages = Array[ExtResource("st")]([SubResource("st_power"), SubResource("st_wing"), SubResource("st_control"), SubResource("st_core"), SubResource("st_extract"), SubResource("st_hold"), SubResource("st_board"), SubResource("st_done")])
 triggers = Array[ExtResource("tr")]([SubResource("tr_suppressor"), SubResource("tr_breaker_0"), SubResource("tr_breaker_1"), SubResource("tr_lift_called"), SubResource("tr_lift_arrived"), SubResource("tr_boarded"), SubResource("tr_lockdown"), SubResource("tr_console_connected"), SubResource("tr_console_completed"), SubResource("tr_capacitor_0"), SubResource("tr_capacitor_1"), SubResource("tr_capacitor_2"), SubResource("tr_blackout")])
-roster = Array[ExtResource("sp")]([SubResource("ro_d1"), SubResource("ro_k1"), SubResource("ro_s1"), SubResource("ro_s2"), SubResource("ro_u1"), SubResource("ro_u2"), SubResource("ro_k2"), SubResource("ro_k3")])
-waves = Array[ExtResource("wv")]([SubResource("wv_wing"), SubResource("wv_ask_1"), SubResource("wv_ask_2"), SubResource("wv_core")])
+roster = Array[ExtResource("sp")]([SubResource("ro_d1"), SubResource("ro_k1"), SubResource("ro_s1"), SubResource("ro_s2"), SubResource("ro_u1"), SubResource("ro_u2"), SubResource("ro_k2"), SubResource("ro_k3"), SubResource("ro_x2")])
+waves = Array[ExtResource("wv")]([SubResource("wv_wing"), SubResource("wv_ask_1"), SubResource("wv_ask_2"), SubResource("wv_core"), SubResource("wv_out")])
 checkpoints = Array[ExtResource("cp")]([SubResource("cp_suppressor"), SubResource("cp_power"), SubResource("cp_control"), SubResource("cp_core"), SubResource("cp_extract")])
 variables = {
 "caps": [false, false, false],
@@ -278,6 +291,7 @@ variables = {
 "core": false,
 "guns": [],
 "lockdown": false,
+"looked_back": [],
 "upload": false,
 "lift": false,
 "population": [],

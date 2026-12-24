@@ -8,11 +8,16 @@ extends "res://scenes/levels/substation_9b/night_shift_mission.gd"
 ##            it lets go of a rifle too
 ##   CONTROL  past the robots to the relay console, and ask for the channel
 ##   CORE     Relay Nine refuses. The core opens: three capacitor stacks
-##   EXTRACT  the core goes, and all the light with it: the freight lift
+##   EXTRACT  the core goes, and with it all the light and the hum: back up, past
+##            everybody who was left alive on the way down
 ##   HOLD     stay alive until it is down
 ##   BOARD    board it
 ##
 ## The set pieces of the core are DEADBAND's own (Ops, below), told by Harald.
+## While the machines run they cover a part of every quiet noise (HUM). When the core
+## is out nothing does, the locks on current let go, and the robots that are left
+## come looking.
+##
 ## Robots and infected do not see one another. But a robot's shot is a noise
 ## like any other, and those who hear it come (Horde).
 
@@ -28,10 +33,15 @@ const WING_DOORS := ["D4", "D5", "D6", "D7", "D11"]
 const WING_ROOMS := ["servers", "control", "antechamber", "core"]
 ## The ammunition cache in relay control.
 const WING_CACHE := 2
+## Share of a quiet noise that is left beside running machines.
+const HUM := {"hall": 0.65, "pump": 0.65, "switchgear": 0.7, "servers": 0.6, "control": 0.75}
+## Those who are the first to notice that it has gone quiet.
+const NEAR_WING := ["hall", "passage", "corridor", "switchgear"]
 
 var _ops: Ops
 var _shot: Array = []          # posts in the wing: the robots got to them first
 var _rifle: Node
+var _room := ""
 
 
 func setup() -> void:
@@ -70,6 +80,7 @@ func on_spawn() -> void:
 	super.on_spawn()
 	if not flags.lockdown:
 		horde.sealed.append_array(WING_ROOMS)
+	_hum()
 	for i in _shot.size():
 		var at := level.spawn_point(_shot[i][0])
 		horde.add_body(_shot[i][0], at.pos, at.face, i % 4, runner.main)
@@ -111,6 +122,9 @@ func on_trigger(id: String) -> void:
 			_ask_for_channel()
 		"console_completed", "capacitor_0", "capacitor_1", "capacitor_2":
 			_ops.on_trigger(id)
+		"lift_called":
+			super.on_trigger(id)
+			_get_up([])                    # nobody sleeps through that
 		_:
 			super.on_trigger(id)
 
@@ -127,6 +141,9 @@ func on_stage_entered(stage: String) -> void:
 		WING:
 			_power_on()
 			ex.lockdown_panel.active = true
+			_hum()
+			runner.queue(18.0, func():
+				Game.say("The machines are running again. They cover a quiet step, close by.", 4.5), "hint_hum")
 			runner.queue(11.5, func():
 				Game.say("The channel is let go of from Relay Control, and that wing is sealed. The panel is back in the security office.", 5.5), "hint_wing")
 		CONTROL:
@@ -165,6 +182,11 @@ func process_active(delta: float) -> void:
 	super.process_active(delta)
 	if runner.stage == CORE:
 		_ops.process_active(delta)
+	elif flags.core and Game.player:
+		var r := Game.room_at(Game.player.global_position + Vector3.UP * 0.5)
+		if r != "" and r != _room:
+			_room = r
+			_look_back(r)
 
 
 # ------------------------------------------------------------------ the wing
@@ -245,19 +267,69 @@ func _overload() -> void:
 	runner.queue(5.0, _silence, "silence")
 
 
-## No light, no hum. For the first time in three days it is quiet down here, and
-## whoever is left gets up.
+## No light, no hum. For the first time in three days it is quiet down here.
 func _silence() -> void:
 	_lighting()
+	_go_quiet()
+	_let_go()
+	level.rebake()
 	if Game.player == null or not Game.player.alive:
 		return
 	Game.set_state(Game.State.EXTRACT)
 	ex.lift_panel.active = true
 	Game.say("Quiet. ... Nothing hums any more. Whoever is left down here can hear me breathe. The lift has its own supply.", 6.0)
+	runner.queue(6.5, func():
+		Game.say("The locks on current have let go. The corridor is open again, and what is left of the machines is looking for me.", 5.5), "hint_back")
 	runner.show_objective()
 	runner.fire("blackout")
+	_get_up(NEAR_WING)
+	var at: Vector3 = Game.player.global_position
+	for id in runner.bots:
+		if runner.alive(id) and not runner.bots[id].is_dormant():
+			runner.hunt(runner.bots[id], at)
+
+
+## Those in `rooms` who still lie down get up; no rooms: all of them.
+func _get_up(rooms: Array) -> void:
 	for b in horde.living():
-		b.get_up()
+		if rooms.is_empty() or b.room() in rooms:
+			b.get_up()
+
+
+## What the machines cover, as long as they run.
+func _hum() -> void:
+	horde.masking = HUM.duplicate() if int(flags.power) >= 2 and not flags.core else {}
+
+
+func _go_quiet() -> void:
+	_hum()
+	_ops._alarm(false)
+	level.hushed = true
+	var bed: AudioStreamPlayer = runner.main._ambience
+	if is_instance_valid(bed):
+		bed.create_tween().tween_property(bed, "volume_db", -50.0, 5.0)
+
+
+## The door the relay had slammed is held by a magnet, and there is no current.
+func _let_go() -> void:
+	level.door(Ops.COUNTERMEASURE_DOOR).set_locked(false)
+	level.nav_unblock_door(Ops.COUNTERMEASURE_DOOR)
+
+
+## On the way back: what became of those who were in this room on the way down.
+## Each of the three things is said once.
+func _look_back(room: String) -> void:
+	var here := _posts.filter(func(p): return p[0].get_slice("/", 1) == room).map(func(p): return p[0])
+	if here.is_empty():
+		return
+	var left := horde.living().filter(func(b): return b.spawn_id in here).size()
+	var what := "all" if left == here.size() else ("none" if left == 0 else "some")
+	if what in flags.looked_back:
+		return
+	flags.looked_back.append(what)
+	Game.say({"all": "I went round them in here. They are awake now, all of them.",
+		"none": "Nobody in here to hear me. I saw to that on the way down.",
+		"some": "Not all of them. There were more in here, and they are up."}[what], 4.5)
 
 
 func _lighting() -> void:
@@ -280,10 +352,14 @@ func on_restore_world(cp: Dictionary) -> void:
 		for id in WING_DOORS:
 			level.nav_unblock_door(id)
 	_ops.on_restore_world(cp)
+	if flags.core:
+		_let_go()
 
 
 func on_resume(cp: Dictionary) -> void:
 	_ops.on_resume(cp)
+	if flags.core:
+		_go_quiet()
 
 
 func _hand_over() -> void:
