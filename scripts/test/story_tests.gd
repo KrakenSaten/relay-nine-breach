@@ -267,6 +267,17 @@ func _night() -> void:
 	_go(4, func(): main.get_tree().reload_current_scene())
 
 
+## Floor three to five metres ahead of a robot with nothing in between, or INF.
+func _in_sight(bot: Teslabot) -> Vector3:
+	for far in [5.0, 4.0, 3.0]:
+		for deg in [0.0, 20.0, -20.0, 40.0, -40.0]:
+			var want: Vector3 = bot.global_position + bot.head_forward().rotated(Vector3.UP, deg_to_rad(deg)) * far
+			var at: Vector3 = main.director.snap(want) + Vector3.UP * 0.05
+			if at.distance_to(want) < 0.6 and bot._los(bot.eye_pos(), at + Vector3.UP * 1.6) and bot._los(bot.eye_pos(), at + Vector3.UP * 1.1):
+				return at
+	return Vector3.INF
+
+
 ## Robots and infected, put in front of one another, the player elsewhere.
 func _feud(horde) -> void:
 	var up: Array = horde.living().filter(func(b): return b.is_up())
@@ -275,7 +286,16 @@ func _feud(horde) -> void:
 	var kills: int = Game.stats.kills
 	var s1: Teslabot = m.bots.s1
 	var k1: Teslabot = m.bots.k1
-	up[0].place(main.director.snap(s1.global_position + s1.head_forward() * 5.0) + Vector3.UP * 0.05, Vector3.ZERO)
+	# The data centre is full of racks: a place the robot has in sight has to be looked for.
+	var spot := Vector3.INF
+	for i in 50:
+		spot = _in_sight(s1)
+		if spot != Vector3.INF:
+			break
+		await ap._wait(0.1)
+	if not req("there is a place in front of the robot that it can see", spot != Vector3.INF):
+		return
+	up[0].place(spot, Vector3.ZERO)
 	await _until(func(): return up[0].hp < 100.0, 15.0)
 	req("a robot shoots one it can see", up[0].hp < 100.0, "%.0f, quarrels %d" % [up[0].hp, horde.quarrels])
 	for i in [1, 2]:
