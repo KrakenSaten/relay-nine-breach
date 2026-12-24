@@ -360,6 +360,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		_request_switch(2)
 	elif event.is_action_pressed("weapon_4"):
 		_request_switch(3)
+	elif event.is_action_pressed("weapon_5"):
+		_request_switch(4)
 	elif event.is_action_pressed("weapon_next"):
 		_request_switch((current + 1) % weapons.size())
 	elif event.is_action_pressed("weapon_prev"):

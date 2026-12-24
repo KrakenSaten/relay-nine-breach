@@ -113,10 +113,7 @@ func _retire_robots() -> void:
 	var parked := level.find_child("teslabot", true, false)
 	if parked:
 		parked.free()               # the unit on display in its charge bay
-	level.console.powered = false
-	level.console.unpowered_text = "RELAY CONSOLE - FORWARDING, NO OPERATOR"
-	ex.lockdown_panel.active = false
-	ex.set_lockdown_released()
+	_close_wing()
 	var case := level.find_child("ArmoryCase", true, false)
 	if case:
 		case.enabled = false
@@ -128,6 +125,14 @@ func _retire_robots() -> void:
 		c.pistol = int(round(rounds * float(Difficulty.cur().cache)))
 		c.pistol_max = c.pistol
 		c.refresh()
+
+
+## The control wing stands open here, and its console has nothing to say.
+func _close_wing() -> void:
+	level.console.powered = false
+	level.console.unpowered_text = "RELAY CONSOLE - FORWARDING, NO OPERATOR"
+	ex.lockdown_panel.active = false
+	ex.set_lockdown_released()
 
 
 func _write_logs() -> void:
@@ -243,6 +248,7 @@ func on_stage_entered(stage: String) -> void:
 				Game.say("Somebody kept a log on the desk. I should read it.", 4.0), "hint_log")
 		CALL:
 			_power_on()
+			ex.lift_panel.active = true
 		HOLD:
 			_lift_t = runner.def.tunable("lift_time", 40.0)
 		BOARD:
@@ -321,7 +327,6 @@ func _power_on() -> void:
 	if not flags.support_gun:
 		runner.queue(6.0, func():
 			Game.say("There is a locker with heavy weapons in the dock. Its code hangs by breaker A.", 5.0), "hint_locker")
-	ex.lift_panel.active = true
 
 
 func _call_lift() -> void:

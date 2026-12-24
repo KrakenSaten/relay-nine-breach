@@ -9,7 +9,7 @@ extends RefCounted
 
 const CodeNote := preload("res://scripts/outbreak/code_note.gd")
 ## In the order they can be found, which is the order of the weapon slots.
-const GUNS := ["support_gun", "shotgun"]
+const GUNS := ["rifle", "support_gun", "shotgun"]
 const TAKEN := {
 	"shotgun": "HK-12 shotgun, six in the tube. It stops what is close, and wakes everything else.",
 	"support_gun": "RN-60 support gun, a hundred on the belt. Short bursts, on one knee. It is heavy, and it is heard everywhere.",

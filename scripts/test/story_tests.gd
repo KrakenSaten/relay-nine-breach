@@ -3,9 +3,10 @@ extends RefCounted
 ## Needs no GPU and runs headless in CI:
 ##
 ##   --rv_story   walks the chain of chapters the way the game does it, one
-##                scene load for each. ARRIVAL is played through; of the other
-##                chapters the start is checked: the right mission, its opening,
-##                its population, and what the player brought along.
+##                scene load for each. The first two chapters are played through, the
+##                second with a restart from its checkpoint at the core; of the last
+##                the start is checked: what the player brought along, and what the
+##                station remembers.
 
 const Infected := preload("res://scripts/outbreak/infected.gd")
 const BottlePickup := preload("res://scripts/outbreak/bottle_pickup.gd")
@@ -36,8 +37,10 @@ func story() -> void:
 		1:
 			await _arrival()
 		2:
-			_night()
+			await _night()
 		3:
+			await _core()
+		4:
 			_surface()
 
 
@@ -161,19 +164,74 @@ func _arrival() -> void:
 
 
 func _night() -> void:
-	ap.L("STORY: chapter 2")
-	if not req("chapter 2 is Night Shift", Game.chapter == 1 and m.def.id == "silent_outbreak_night_shift", "%d %s" % [Game.chapter, m.def.id]):
+	ap.L("STORY: chapter 2, down to the relay")
+	var problems: PackedStringArray = Game.get_meta("mission_problems", PackedStringArray())
+	if not req("chapter 2 is the way down, and fits its level", Game.chapter == 1 and m.def.id == "story_descent" and problems.is_empty(), "%d %s %s" % [Game.chapter, m.def.id, "; ".join(problems)]):
 		return
 	_opening(true)
-	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
-	req("what was left came along: nine rounds and a bottle", _pistol().ammo + _pistol().reserve == 9 and player.bottles == 1, "%d + %d" % [_pistol().ammo, _pistol().reserve])
-	# What the lift takes up.
+	var horde = m.logic.horde
+	var wing := ["servers", "control", "antechamber", "core"]
+	req("the infected are outside the wing, and those inside were shot", horde.living().size() >= 10 and horde.living().all(func(b): return not (b.room() in wing))
+		and horde.all.size() - horde.living().size() == 5, "%d living, %d dead" % [horde.living().size(), horde.all.size() - horde.living().size()])
+	req("the wing is sealed", ["D4", "D5", "D6", "D7", "D11"].all(func(d): return m.level.door(d).locked))
+	req("the only robot in sight is switched off", m.bots.keys() == ["d1"] and m.bots.d1.is_dormant(), str(m.bots.keys()))
+	req("what was left came along: nine rounds and a bottle", _pistol().ammo + _pistol().reserve == 9 and player.bottles == 1, "%d + %d, %d bottles" % [_pistol().ammo, _pistol().reserve, player.bottles])
+	req("the rifle is held by the lockdown", is_instance_valid(m.logic._rifle) and m.logic._rifle.locked)
+	for i in 2:
+		m.level.station("breakers/%d" % i).done.emit()
+		await ap._wait(0.2)
+	req("power: now the wing", m.stage == "wing" and m.level.station("lockdown_panel").active and not m.level.door("D2").locked, m.stage)
+	req("the lift does not answer yet", not m.level.station("lift_panel").active)
+	m.level.station("lockdown_panel").done.emit()
+	await _until(func(): return m.bots.size() >= 4, 5.0)
+	req("the wing opens, and three robots are in it", m.stage == "control" and m.bots.size() == 4 and not m.level.door("D4").locked and not m.level.door("D7").locked, "%s, %s" % [m.stage, m.bots.keys()])
+	if is_instance_valid(m.logic._rifle):
+		m.logic._rifle.interact(player)
+	req("the rifle is taken", player.weapons.any(func(w): return w.id == "rifle" and w.ammo == 30 and w.reserve == 60))
+	await ap._wait(1.5)
+	req("both kinds are up in the same level", horde.living().size() >= 10 and m.alive("k1") and m.alive("s1") and m.alive("s2"))
+	m.level.console.connected.emit()
+	await ap._wait(0.2)
+	m.level.console.done = true
+	m.level.console.completed.emit()
+	await ap._wait(0.2)
+	req("the relay refuses: the core", m.stage == "core" and Game.state == Game.State.CORE, m.stage)
+	await _until(func(): return Game.checkpoint.get("stage", "") == "core", 12.0)
+	if not req("a checkpoint is kept there", Game.checkpoint.get("stage", "") == "core"):
+		return
+	# Die here, in effect: everything has to come back in the middle of the alarm.
+	Game.checkpoint.pending = true
+	_go(3, func(): main.get_tree().reload_current_scene())
+
+
+func _core() -> void:
+	ap.L("STORY: chapter 2, from the checkpoint at the core")
+	var horde = m.logic.horde
+	req("the same chapter and stage", Game.chapter == 1 and m.def.id == "story_descent" and m.stage == "core", "%s %s" % [m.def.id, m.stage])
+	req("the core stands open and D3 is shut", m.logic.ex.blast_door.is_open() and m.level.door("D3").locked)
+	req("the wing is still open", not m.level.door("D4").locked and not m.level.door("D7").locked)
+	req("the rifle is in its slot, with its rounds", player.weapons.size() == 3 and player.weapons[2].id == "rifle" and player.weapons[2].ammo == 30, str(player.weapons.map(func(w): return [w.id, w.ammo, w.reserve])))
+	req("both kinds came back", horde.living().size() >= 10 and m.bots.size() >= 4 and horde.all.size() - horde.living().size() == 5, "%d infected, %d robots" % [horde.living().size(), m.bots.size()])
+	for i in 3:
+		m.level.station("capacitors/%d" % i).destroy()
+	await _until(func(): return m.level.station("lift_panel").active, 9.0)
+	req("the core is out: dark, and the lift answers", m.stage == "extract" and m.level.station("lift_panel").active and not Game.rooms["hall"].lit and Game.rooms["dock"].lit, m.stage)
+	await ap._wait(2.5)
+	req("nobody sleeps through the silence", horde.living().all(func(b): return b.state != Infected.S.SLEEP))
+	m.level.station("lift_panel").done.emit()
+	await ap._wait(0.3)
+	req("the lift is on its way", m.stage == "hold", m.stage)
+	m.logic._lift_t = 0.2
+	await _until(func(): return m.stage == "board", 3.0)
 	_pistol().ammo = 5
 	_pistol().reserve = 3
 	player.bottles = 2
-	m.logic._hand_over()
-	req("there is another chapter", main.more_story())
-	_go(3, main.next_chapter)
+	player.weapons[2].ammo = 21
+	player.weapons[2].reserve = 30
+	player.global_position = m.level.extraction_pos + Vector3.UP * 0.05
+	await _until(func(): return Game.state == Game.State.COMPLETE, 6.0)
+	req("the lift ends the chapter, and there is another", Game.state == Game.State.COMPLETE and main.more_story(), "%s, stage %s" % [Game.State.keys()[Game.state], m.stage])
+	_go(4, main.next_chapter)
 
 
 func _surface() -> void:
@@ -182,6 +240,7 @@ func _surface() -> void:
 		return
 	_opening(true)
 	req("it has its population", m.logic.horde.living().size() >= 10, str(m.logic.horde.living().size()))
+	req("and the rifle, with what was left in it", player.weapons.any(func(w): return w.id == "rifle" and w.ammo == 21 and w.reserve == 30), str(player.weapons.map(func(w): return [w.id, w.ammo, w.reserve])))
 	var horde = m.logic.horde
 	var body = horde.by_id.get("bunk/2")
 	req("the one killed on the way down lies where it fell", body != null and body.is_dead() and body.global_position.distance_to(Game.get_meta("rv_story_body")) < 1.0

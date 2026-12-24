@@ -34,6 +34,11 @@ data = {
 "hint": "in the service tunnel, behind the crate"
 }
 
+[node name="StoryRifle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.75, 0.01, -12.72)
+script = ExtResource("2")
+id = "story/rifle"
+
 [node name="Bottle0" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.788, -12.08)
 script = ExtResource("2")

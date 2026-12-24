@@ -146,7 +146,7 @@ func _equip() -> void:
 			gun.ammo = int(from.ammo)
 			gun.reserve = int(from.reserve)
 			flags.suppressor = bool(from.suppressor)
-			_carry_up(from.get("support_gun", []))
+			_carry_up(from)
 			Game.player.bottles = int(from.get("bottles", 0))
 			Game.player.health = maxf(float(from.health), runner.def.tunable("least_health", 40.0))
 	if flags.suppressor:
@@ -167,14 +167,15 @@ func _equip() -> void:
 	BottleKit.install(runner, "bottle")
 
 
-## The support gun from the dock below, with the rounds it has left: [ammo, reserve].
-func _carry_up(rounds: Array) -> void:
-	if rounds.is_empty():
-		return
-	flags.support_gun = true
-	var heavy: Weapon = Game.player.give("support_gun")
-	heavy.ammo = int(rounds[0])
-	heavy.reserve = int(rounds[1])
+## The guns from below, with the rounds they have left: id -> [ammo, reserve]. In
+## the order LockerKit.give_back() hands them out again after a restart.
+func _carry_up(from: Dictionary) -> void:
+	for id in LockerKit.GUNS:
+		if from.has(id):
+			flags[id] = true
+			var gun: Weapon = Game.player.give(id)
+			gun.ammo = int(from[id][0])
+			gun.reserve = int(from[id][1])
 
 
 func on_save() -> void:
@@ -210,7 +211,7 @@ func on_stage_entered(stage: String) -> void:
 	match stage:
 		POWER:
 			Game.stats["takedowns"] = 0
-			Game.say("The lights were on when I came through here. Somebody has put them out.", 5.0)
+			Game.say("The lights were on when I came through here. Somebody has put them out." if Game.story == null else "Dark up here too. The relay took the lights with it.", 5.0)
 			runner.queue(6.0, func():
 				Game.say("There is an emergency transmitter in the gallery. It needs the station breaker.", 4.5), "hint_power")
 		ROOF:
