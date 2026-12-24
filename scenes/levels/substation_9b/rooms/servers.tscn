@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1moyi37ntwbx"]
 
 [ext_resource type="PackedScene" path="res://assets/models/generated/aid_kit.glb" id="obj_aid_kit"]
-[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_listen.tscn" id="pic_poster_listen"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_cooling.tscn" id="pic_poster_cooling"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_f57it"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/hazard_stripes.tres" id="2_fpr8o"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="3_d2g47"]
@@ -1812,7 +1812,7 @@ shadow_enabled = false
 spot_range = 5.0
 spot_angle = 80.0
 
-[node name="Picture_poster_listen" parent="Fixtures" instance=ExtResource("pic_poster_listen")]
+[node name="Picture_poster_cooling" parent="Fixtures" instance=ExtResource("pic_poster_cooling")]
 transform = Transform3D(-0.999877, -0.0157073, 1.22465e-16, -0.0157073, 0.999877, 0, -1.2245e-16, -1.92359e-18, -1, 18, 1.62, -26.151)
 
 [node name="Item_aid_kit" parent="Fixtures" instance=ExtResource("obj_aid_kit")]

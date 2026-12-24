@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/generated/jerrycan.glb" id="obj_jerrycan"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
-[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_hearing.tscn" id="pic_poster_hearing"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_lift.tscn" id="pic_poster_lift"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_aadjq"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="2_7857r"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall_lower.tres" id="3_le6i5"]
@@ -1706,7 +1706,7 @@ shadow_enabled = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 5.7, 10)
 room = "dock"
 
-[node name="Picture_poster_hearing" parent="Fixtures" instance=ExtResource("pic_poster_hearing")]
+[node name="Picture_poster_lift" parent="Fixtures" instance=ExtResource("pic_poster_lift")]
 transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.999945, -0.0104718, 6.12323e-17, 15.849, 1.62, 11.3)
 
 [node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]

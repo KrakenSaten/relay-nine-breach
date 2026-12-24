@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/backpack.glb" id="obj_backpack"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/aid_kit.glb" id="obj_aid_kit"]
-[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_cold.tscn" id="pic_poster_cold"]
-[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_station.tscn" id="pic_photo_station"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_soup.tscn" id="pic_poster_soup"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_winter_team.tscn" id="pic_photo_winter_team"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/notice_mess.tscn" id="pic_notice_mess"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/office_floor.tres" id="2"]
@@ -782,10 +782,10 @@ mesh = SubResource("BoxMesh_33")
 [node name="Picture_notice_mess" parent="Fixtures" instance=ExtResource("pic_notice_mess")]
 transform = Transform3D(6.12308e-17, 4.27479e-19, 1, -0.00698126, 0.999976, 0, -0.999976, -0.00698126, 6.12323e-17, -5.849, 1.55, -8.3)
 
-[node name="Picture_photo_station" parent="Fixtures" instance=ExtResource("pic_photo_station")]
+[node name="Picture_photo_winter_team" parent="Fixtures" instance=ExtResource("pic_photo_winter_team")]
 transform = Transform3D(6.12315e-17, 3.2061e-19, 1, -0.00523596, 0.999986, 0, -0.999986, -0.00523596, 6.12323e-17, -5.849, 1.55, -2.9)
 
-[node name="Picture_poster_cold" parent="Fixtures" instance=ExtResource("pic_poster_cold")]
+[node name="Picture_poster_soup" parent="Fixtures" instance=ExtResource("pic_poster_soup")]
 transform = Transform3D(6.1229e-17, -6.41212e-19, -1, 0.0104718, 0.999945, 0, 0.999945, -0.0104718, 6.12323e-17, 1.849, 1.62, -7.9)
 
 [node name="Item_aid_kit" parent="Fixtures" instance=ExtResource("obj_aid_kit")]

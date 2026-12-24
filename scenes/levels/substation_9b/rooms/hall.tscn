@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_hearing.tscn" id="pic_poster_hearing"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/chart_turbine.tscn" id="pic_chart_turbine"]
 [ext_resource type="Script" uid="uid://p081ksaehi68" path="res://scripts/level/room_volume.gd" id="1_4pja0"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor.tres" id="2_wg65x"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/wall.tres" id="3_lfkyq"]
@@ -4308,7 +4309,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47000027, 0)
 [node name="Picture_poster_hearing" parent="Fixtures" instance=ExtResource("pic_poster_hearing")]
 transform = Transform3D(0.999877, 0.0157073, 0, -0.0157073, 0.999877, 0, 0, 0, 1, 11.2, 1.62, -25.849)
 
-[node name="Picture_poster_hearing_2" parent="Fixtures" instance=ExtResource("pic_poster_hearing")]
+[node name="Picture_chart_turbine" parent="Fixtures" instance=ExtResource("pic_chart_turbine")]
 transform = Transform3D(-0.999986, 0.00523596, 1.22465e-16, 0.00523596, 0.999986, 0, -1.22463e-16, 6.41221e-19, -1, 16.8, 1.62, -2.151)
 
 [node name="Item_toolbox" parent="Fixtures" instance=ExtResource("obj_toolbox")]

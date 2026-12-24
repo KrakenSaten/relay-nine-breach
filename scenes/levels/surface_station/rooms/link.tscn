@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_drill.tscn" id="pic_photo_drill"]
+[ext_resource type="PackedScene" path="res://scenes/components/pictures/photo_helicopter.tscn" id="pic_photo_helicopter"]
 [ext_resource type="Script" path="res://scripts/level/room_volume.gd" id="1"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/floor_rubber.tres" id="2"]
 [ext_resource type="Material" path="res://scenes/levels/substation_9b/materials/flat_141617ff_0_80_0_40_000000ff_0_00.tres" id="6"]
@@ -442,7 +442,7 @@ text = "GALLERY  >"
 font_size = 40
 outline_size = 0
 
-[node name="Picture_photo_drill" parent="Fixtures" instance=ExtResource("pic_photo_drill")]
+[node name="Picture_photo_helicopter" parent="Fixtures" instance=ExtResource("pic_photo_helicopter")]
 transform = Transform3D(6.12315e-17, 3.2061e-19, -1, -0.00523596, 0.999986, 0, 0.999986, 0.00523596, 6.12323e-17, 4.849, 1.55, -5)
 
 [editable path="Fixtures/GlobeLamp"]
