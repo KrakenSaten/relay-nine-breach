@@ -40,6 +40,9 @@ var masking := {}
 ## Rooms behind a locked door: nothing in them hears the rest of the level, and
 ## the other way round. The mission takes a room out when its door opens.
 var sealed := []
+## Robots are enemies too (Director.feud says it to the robots).
+var feud := false
+var quarrels := 0         # blows and shots that have fallen between them
 var _director: Director
 var _blood: Array[CPUParticles3D] = []
 var _mist: Array[CPUParticles3D] = []
@@ -136,6 +139,12 @@ func _on_noise(pos: Vector3, radius: float, source: Node) -> void:
 	if source != null and source.is_in_group("infected"):
 		return
 	var here := room_of(pos)
+	if feud and source is Teslabot and radius >= LOUD:
+		# One of theirs going up: heard as far as a shot, but it says nothing of the player.
+		for b in living():
+			if b.room() == here or (b.room() in neighbours(here) and not (b.room() in sealed or here in sealed)):
+				b.hear(pos, 0.8)
+		return
 	if radius >= LOUD:
 		raise_alarm(pos, here)
 		return

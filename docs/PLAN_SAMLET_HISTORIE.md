@@ -1,6 +1,6 @@
 # Plan: én samlet historie
 
-Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til F er bygget, men ikke spilt.**
+Skrevet 24. desember 2026 på eierens forespørsel. **Godkjent av eieren samme dag. Trinn A til G er bygget, men ikke spilt.**
 Eierens idé er merket **[EIER]**. Resten er forslag.
 
 ## 1. Kort fortalt
@@ -65,8 +65,8 @@ Punkt 5 gir veien opp en grunn: Støyen fra maskinene har skjult mye lyd på vei
 **Forslag: De er fiender av hverandre.** Robotene skyter smittede de ser. Skuddene lokker flere smittede. Spilleren kan kaste en
 flaske og la dem ordne opp selv.
 
-I koden ser robotene bare etter spilleren i dag, omtrent ti steder i `scripts/ai/teslabot.gd`. Dette er derfor et eget
-byggetrinn, og historien fungerer også uten det.
+Dette gjelder bare i historiens kapittel 2 (`Director.feud` og `Horde.feud`). Spilleren går alltid foran: En robot som ser
+Harald, skyter på Harald, med mindre en smittet er helt inntil.
 
 ## 6. Våpen og ammunisjon
 
@@ -124,6 +124,10 @@ Harald kommenterer hvem som ble spart og hvem som ikke ble det. Deretter følger
 **Trinn F slik det er bygget:** Historien lagres på disk ved starten av hvert kapittel og ved hvert lagringspunkt. Hovedmenyen
 viser «Continue» øverst når det finnes en lagret historie. Å starte på nytt spør først. Filen fjernes når historien er fullført.
 Det finnes én lagret historie om gangen. De enkelte oppdragene lagres ikke.
+
+**Trinn G slik det er bygget:** Robotene skyter smittede som er på beina og innenfor synsvidde, og to treff feller en smittet.
+Smittede som får øye på en robot eller blir truffet, klorer løs på den. Én klarer det ikke alene, men flere sammen kan felle en
+robot. Drap de gjør på hverandre, telles ikke som spillerens. Tallene er gjettet.
 
 ## 8. Det som ikke endres
 

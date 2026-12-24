@@ -292,6 +292,7 @@ variables = {
 "guns": [],
 "lockdown": false,
 "looked_back": [],
+"quarrel": false,
 "upload": false,
 "lift": false,
 "population": [],

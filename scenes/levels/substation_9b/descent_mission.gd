@@ -18,8 +18,9 @@ extends "res://scenes/levels/substation_9b/night_shift_mission.gd"
 ## is out nothing does, the locks on current let go, and the robots that are left
 ## come looking.
 ##
-## Robots and infected do not see one another. But a robot's shot is a noise
-## like any other, and those who hear it come (Horde).
+## Robots and infected are enemies of one another here (Director.feud, Horde.feud).
+## A robot's shot is a noise like any other, and those who hear it come: a bottle
+## in the right place sets the one upon the other.
 
 const WING := "wing"
 const CONTROL := "control"
@@ -81,6 +82,8 @@ func on_spawn() -> void:
 	if not flags.lockdown:
 		horde.sealed.append_array(WING_ROOMS)
 	_hum()
+	horde.feud = true
+	runner.director.feud = true
 	for i in _shot.size():
 		var at := level.spawn_point(_shot[i][0])
 		horde.add_body(_shot[i][0], at.pos, at.face, i % 4, runner.main)
@@ -180,6 +183,9 @@ func process_always(delta: float) -> void:
 
 func process_active(delta: float) -> void:
 	super.process_active(delta)
+	if horde.quarrels > 0 and not flags.quarrel:
+		flags.quarrel = true
+		Game.say("They are at each other's throats, the sick and the machines. Good. Let them.", 4.5)
 	if runner.stage == CORE:
 		_ops.process_active(delta)
 	elif flags.core and Game.player:

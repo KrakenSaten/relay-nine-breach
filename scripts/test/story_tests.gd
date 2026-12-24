@@ -196,6 +196,7 @@ func _night() -> void:
 	req("the rifle is taken", player.weapons.any(func(w): return w.id == "rifle" and w.ammo == 30 and w.reserve == 60))
 	await ap._wait(1.5)
 	req("both kinds are up in the same level", horde.living().size() >= 10 and m.alive("k1") and m.alive("s1") and m.alive("s2"))
+	await _feud(horde)
 	m.level.console.connected.emit()
 	await ap._wait(0.2)
 	m.level.console.done = true
@@ -218,6 +219,24 @@ func _night() -> void:
 		return
 	_damaged()
 	_go(3, func(): main.get_tree().reload_current_scene())
+
+
+## Robots and infected, put in front of one another, the player elsewhere.
+func _feud(horde) -> void:
+	var up: Array = horde.living().filter(func(b): return b.is_up())
+	if not req("three are up to be set against the robots", up.size() >= 3, str(up.size())):
+		return
+	var kills: int = Game.stats.kills
+	var s1: Teslabot = m.bots.s1
+	var k1: Teslabot = m.bots.k1
+	up[0].place(main.director.snap(s1.global_position + s1.head_forward() * 5.0) + Vector3.UP * 0.05, Vector3.ZERO)
+	await _until(func(): return up[0].hp < 100.0, 15.0)
+	req("a robot shoots one it can see", up[0].hp < 100.0, "%.0f, quarrels %d" % [up[0].hp, horde.quarrels])
+	for i in [1, 2]:
+		up[i].place(main.director.snap(k1.global_position + Vector3(1.6 if i == 1 else -1.6, 0.0, 0.8)) + Vector3.UP * 0.05, Vector3.ZERO)
+	await _until(func(): return k1.hp < Teslabot.MAX_HP or k1.state == Teslabot.S.DEAD, 15.0)
+	req("two of them claw at a robot beside them", k1.hp < Teslabot.MAX_HP, "%.0f" % k1.hp)
+	req("none of it is counted as the player's", Game.stats.kills == kills, "%d, was %d" % [Game.stats.kills, kills])
 
 
 ## A file that has been damaged is no save, and does no harm.
