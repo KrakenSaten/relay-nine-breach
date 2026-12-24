@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cxeufb0mp1r2r"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/workbench.glb" id="obj_workbench"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/gas_cylinder.glb" id="obj_gas_cylinder"]
@@ -610,6 +611,9 @@ size = Vector3(23, 11, 24)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_941"]
 size = Vector3(0.36, 0.95, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_957"]
+size = Vector3(1.04, 0.92, 0.7)
 
 [node name="hall" type="Node3D" unique_id=446390131]
 script = ExtResource("1_4pja0")
@@ -4340,6 +4344,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.182, 0.008, -25.5095)
 
 [node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 13.1977, 0.008, -25.6016)
+
+[node name="Item_workbench" parent="Fixtures" instance=ExtResource("obj_workbench")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.01, 0.008, -25.41)
+
+[node name="Item_workbench_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.01, 0.472, -25.41)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_workbench_Collider"]
+shape = SubResource("BoxShape3D_957")
 
 [editable path="Fixtures/HighbayLight19"]
 [editable path="Fixtures/HighbayLight20"]

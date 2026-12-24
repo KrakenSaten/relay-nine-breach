@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/armchair.glb" id="obj_armchair"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/old_sofa.glb" id="obj_old_sofa"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/ice_axe_rope.glb" id="obj_ice_axe_rope"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
@@ -273,6 +275,12 @@ size = Vector3(0.77, 0.62, 1.4)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_921"]
 size = Vector3(0.62, 0.86, 0.67)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_953"]
+size = Vector3(1.56, 0.6, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_955"]
+size = Vector3(0.74, 0.6, 0.74)
 
 [node name="gallery" type="Node3D"]
 script = ExtResource("1")
@@ -2229,6 +2237,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8895, -0.004, -11.109)
 
 [node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.282, -0.004, -19.4995)
+
+[node name="Item_old_sofa" parent="Fixtures" instance=ExtResource("obj_old_sofa")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.39, -0.004, -10.65)
+
+[node name="Item_old_sofa_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 7.39, 0.3, -10.65)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_old_sofa_Collider"]
+shape = SubResource("BoxShape3D_953")
+
+[node name="Item_armchair" parent="Fixtures" instance=ExtResource("obj_armchair")]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 9.01708, -0.004, -10.9047)
+
+[node name="Item_armchair_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 9.01708, 0.3, -10.9047)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_armchair_Collider"]
+shape = SubResource("BoxShape3D_955")
 
 [editable path="Dynamic/Transmitter"]
 

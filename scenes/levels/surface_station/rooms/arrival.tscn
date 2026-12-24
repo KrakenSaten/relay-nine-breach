@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/workbench.glb" id="obj_workbench"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/snow_shovel.glb" id="obj_snow_shovel"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
@@ -257,6 +258,9 @@ size = Vector3(0.95, 0.02, 0.27)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57"]
 size = Vector3(1.6, 0.44, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_957"]
+size = Vector3(1.04, 0.92, 0.7)
 
 [node name="arrival" type="Node3D"]
 script = ExtResource("1")
@@ -1517,6 +1521,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, -0.004, 10.5465)
 
 [node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
 transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 3.87766, -0.004, 11.5884)
+
+[node name="Item_workbench" parent="Fixtures" instance=ExtResource("obj_workbench")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.4, -0.004, 8.57)
+
+[node name="Item_workbench_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 13.4, 0.46, 8.57)
+collision_mask = 0
+metadata/surface = "concrete"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_workbench_Collider"]
+shape = SubResource("BoxShape3D_957")
 
 [editable path="Fixtures/HighbayLight"]
 

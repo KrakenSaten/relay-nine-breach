@@ -33,3 +33,7 @@ Licence notes: `docs/LICENSING.md`.
 | `oil_can.glb` | Old steel workshop oil can with a long thin curved spout and thumb lever, greasy, dented. |
 | `gas_cylinder.glb` | Tall old steel gas cylinder with worn dark green paint, brass valve and pressure gauge on top, standing upright. |
 | `work_lamp.glb` | Old portable work floodlight, square yellow steel housing with wire guard on a low black tube stand, switched off. |
+| `wood_stove.glb` | Old black cast iron wood stove on short legs with a small glass door, closed, ash and rust, short stub of flue pipe on top. |
+| `old_sofa.glb` | Worn brown leather two-seat sofa from the 1970s, cracked leather, sagging cushions, low wooden legs. |
+| `armchair.glb` | Worn 1970s armchair with faded dark green wool upholstery and wooden armrests. |
+| `workbench.glb` | Heavy old wooden workbench with thick scarred top, one shelf below and two drawers, a few oil stains, empty top. |

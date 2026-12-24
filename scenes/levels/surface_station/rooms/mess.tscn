@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/wood_stove.glb" id="obj_wood_stove"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/dead_plant.glb" id="obj_dead_plant"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/record_player.glb" id="obj_record_player"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/kettle.glb" id="obj_kettle"]
@@ -154,6 +155,16 @@ size = Vector3(0.3, 0.8, 1.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_901"]
 size = Vector3(0.5, 0.55, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_951"]
+size = Vector3(0.8, 0.95, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_flue"]
+top_radius = 0.062
+bottom_radius = 0.062
+height = 2.18
+radial_segments = 24
+rings = 1
 
 [node name="mess" type="Node3D"]
 script = ExtResource("1")
@@ -833,6 +844,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.083, 0.746, -2.3845)
 
 [node name="Item_dead_plant" parent="Fixtures" instance=ExtResource("obj_dead_plant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3545, 0.746, -6.788)
+
+[node name="Item_wood_stove" parent="Fixtures" instance=ExtResource("obj_wood_stove")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.42, -0.004, -2.71)
+
+[node name="Item_wood_stove_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -5.42, 0.471, -2.71)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_wood_stove_Collider"]
+shape = SubResource("BoxShape3D_951")
+
+[node name="StoveFlue" type="MeshInstance3D" parent="Fixtures"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.507, 2.02, -2.702)
+material_override = ExtResource("11")
+mesh = SubResource("CylinderMesh_flue")
 
 [editable path="Fixtures/Furniture"]
 
