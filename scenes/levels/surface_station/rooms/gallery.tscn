@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/ice_axe_rope.glb" id="obj_ice_axe_rope"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/old_fridge.glb" id="obj_old_fridge"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
@@ -2221,6 +2223,12 @@ shape = SubResource("BoxShape3D_921")
 
 [node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("obj_storm_lantern")]
 transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, -7.03183, 0.796, -13.5918)
+
+[node name="Item_ice_axe_rope" parent="Fixtures" instance=ExtResource("obj_ice_axe_rope")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8895, -0.004, -11.109)
+
+[node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.282, -0.004, -19.4995)
 
 [editable path="Dynamic/Transmitter"]
 

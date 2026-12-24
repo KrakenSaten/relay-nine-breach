@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/dead_plant.glb" id="obj_dead_plant"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/typewriter.glb" id="obj_typewriter"]
 [ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
@@ -817,6 +818,9 @@ reach = 9.0
 
 [node name="Item_typewriter" parent="Fixtures" instance=ExtResource("obj_typewriter")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, 0.7835, -1.04)
+
+[node name="Item_dead_plant" parent="Fixtures" instance=ExtResource("obj_dead_plant")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 13.367, 0.7835, -1.07692)
 
 [editable path="Fixtures/TrofferLight"]
 

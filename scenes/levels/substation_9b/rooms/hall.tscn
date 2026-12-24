@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://cxeufb0mp1r2r"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/work_lamp.glb" id="obj_work_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/gas_cylinder.glb" id="obj_gas_cylinder"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/extinguisher.glb" id="obj_extinguisher"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/toolbox.glb" id="obj_toolbox"]
 [ext_resource type="PackedScene" path="res://scenes/components/pictures/poster_hearing.tscn" id="pic_poster_hearing"]
@@ -604,6 +607,9 @@ fill_to = Vector2(1, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_13hlq"]
 size = Vector3(23, 11, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_941"]
+size = Vector3(0.36, 0.95, 0.36)
 
 [node name="hall" type="Node3D" unique_id=446390131]
 script = ExtResource("1_4pja0")
@@ -4317,6 +4323,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4865, 0.008, -25.5935)
 
 [node name="Item_extinguisher" parent="Fixtures" instance=ExtResource("obj_extinguisher")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.511, 0.008, -25.582)
+
+[node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.995, 0.008, -25.5095)
+
+[node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.995, 0.487, -25.5095)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_gas_cylinder_Collider"]
+shape = SubResource("BoxShape3D_941")
+
+[node name="Item_work_lamp" parent="Fixtures" instance=ExtResource("obj_work_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.182, 0.008, -25.5095)
+
+[node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 13.1977, 0.008, -25.6016)
 
 [editable path="Fixtures/HighbayLight19"]
 [editable path="Fixtures/HighbayLight20"]

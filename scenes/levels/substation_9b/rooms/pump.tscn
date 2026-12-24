@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cphnbyg8enhmn"]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/gas_cylinder.glb" id="obj_gas_cylinder"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/fan_heater.glb" id="obj_fan_heater"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/jerrycan.glb" id="obj_jerrycan"]
@@ -361,6 +363,9 @@ size = Vector3(0.12000036, 0.17999983, 0.020000458)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_931"]
 size = Vector3(0.45, 0.52, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_941"]
+size = Vector3(0.36, 0.95, 0.36)
 
 [node name="pump" type="Node3D" unique_id=281659681]
 script = ExtResource("1_twcu7")
@@ -1934,6 +1939,20 @@ shape = SubResource("BoxShape3D_931")
 
 [node name="Item_storm_lantern" parent="Fixtures" instance=ExtResource("obj_storm_lantern")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.78, 0.008, -29.51)
+
+[node name="Item_gas_cylinder" parent="Fixtures" instance=ExtResource("obj_gas_cylinder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.005, 0.008, -29.5095)
+
+[node name="Item_gas_cylinder_Collider" type="StaticBody3D" parent="Static"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.005, 0.487, -29.5095)
+collision_mask = 0
+metadata/surface = "metal"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Static/Item_gas_cylinder_Collider"]
+shape = SubResource("BoxShape3D_941")
+
+[node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, -13.4023, 0.008, -29.6016)
 
 [editable path="Fixtures/HighbayLight"]
 [editable path="Fixtures/HighbayLight2"]

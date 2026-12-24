@@ -26,3 +26,10 @@ Licence notes: `docs/LICENSING.md`.
 | `snow_shovel.glb` | Worn aluminium snow shovel with a short wooden handle. |
 | `fan_heater.glb` | Old industrial fan heater, grey steel cylinder housing on a tube frame, round front guard. |
 | `old_fridge.glb` | Old small white enamel refrigerator with rounded corners and a chrome handle, closed door, slightly yellowed, scratched, a little rust at the feet. |
+| `record_player.glb` | Old portable suitcase record player with open lid, worn cream and brown vinyl covering, a black record with a plain label on the turntable, tone arm. |
+| `dead_plant.glb` | Dried-out brown potted plant with a few drooping leaves in a chipped terracotta pot, dry cracked soil. |
+| `ice_axe_rope.glb` | Old wooden-handled ice axe lying on top of a neatly coiled thick orange climbing rope. |
+| `bench_vise.glb` | Heavy old cast iron bench vise, worn blue paint, bare steel jaws, screw handle, bolted to a short thick wooden board. |
+| `oil_can.glb` | Old steel workshop oil can with a long thin curved spout and thumb lever, greasy, dented. |
+| `gas_cylinder.glb` | Tall old steel gas cylinder with worn dark green paint, brass valve and pressure gauge on top, standing upright. |
+| `work_lamp.glb` | Old portable work floodlight, square yellow steel housing with wire guard on a low black tube stand, switched off. |

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/oil_can.glb" id="obj_oil_can"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/snow_shovel.glb" id="obj_snow_shovel"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/storm_lantern.glb" id="obj_storm_lantern"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/winter_boots.glb" id="obj_winter_boots"]
@@ -1513,6 +1514,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.14, 0.796, 6.5)
 
 [node name="Item_snow_shovel" parent="Fixtures" instance=ExtResource("obj_snow_shovel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.355, -0.004, 10.5465)
+
+[node name="Item_oil_can" parent="Fixtures" instance=ExtResource("obj_oil_can")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 3.87766, -0.004, 11.5884)
 
 [editable path="Fixtures/HighbayLight"]
 

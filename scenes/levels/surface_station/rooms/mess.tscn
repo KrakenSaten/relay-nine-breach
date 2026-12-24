@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/generated/dead_plant.glb" id="obj_dead_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/generated/record_player.glb" id="obj_record_player"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/kettle.glb" id="obj_kettle"]
 [ext_resource type="Script" path="res://scripts/level/components/placed_sound.gd" id="placed_sound"]
 [ext_resource type="PackedScene" path="res://assets/models/generated/tape_recorder.glb" id="obj_tape_recorder"]
@@ -825,6 +827,12 @@ reach = 8.0
 
 [node name="Item_kettle" parent="Fixtures" instance=ExtResource("obj_kettle")]
 transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -1.58066, 0.896, -9.49066)
+
+[node name="Item_record_player" parent="Fixtures" instance=ExtResource("obj_record_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.083, 0.746, -2.3845)
+
+[node name="Item_dead_plant" parent="Fixtures" instance=ExtResource("obj_dead_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3545, 0.746, -6.788)
 
 [editable path="Fixtures/Furniture"]
 
