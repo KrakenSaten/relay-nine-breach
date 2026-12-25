@@ -50,10 +50,10 @@
 .PARAMETER Level
   baked (default)   the facility as the game ships it: the scenes under
                     scenes/levels/ and scenes/components/. Compared with its
-                    own references (validation/baseline/substation_9b/scene_level)
-                    and, as a lineage check, with the frozen stage 0 references.
-                    From the editor it is also compared directly with the
-                    level built in code.
+                    own references (validation/baseline/substation_9b/scene_level).
+                    (Until 2026-12-25 it was also compared, as a lineage check,
+                    with the frozen stage 0 references and the level built in
+                    code; see validation/README.md.)
   procedural        the level built in code by tools/legacy_level/ (legacy
                     tooling; editor only, it is not part of an export),
                     against the frozen stage 0 references.
@@ -178,6 +178,8 @@ if ($Set -in 'regression', 'logic') {
     #           ships (validation/baseline/substation_9b/scene_level).
     $ref0 = (Join-Path $root 'validation/baseline/substation_9b').Replace([char]92, [char]47)
     $ref = "$ref0/scene_level"
+    # Used by the -Level procedural runs below (legacy tooling, editor only),
+    # and until 2026-12-25 by the lineage runs of the baked level.
     # Node-count lines of the census that differ between the two levels for
     # structural reasons, with the exact difference each must show, and the one
     # state line that differs by design (docs/REPORT_M52_STAGE2.md, section 4).
@@ -200,15 +202,6 @@ if ($Set -in 'regression', 'logic') {
         'hold_station.gd|StaticBody3D|0.150,0.000,8.600|signal done', 'hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done',
         'relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed', 'relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected'
     ) | ForEach-Object { "--fp_ignore=state:$_" }
-    # The approved door-frame correction (commit 7a376c3, 2026-12-12) changed 12
-    # mesh lines on purpose. Against references recorded before it, exactly
-    # those lines must have changed exactly as listed; nothing else is excused.
-    # The same edit moves five uniform-shadow captures past the limits (measured
-    # against a pre-correction set on the same adapter and driver): reported,
-    # not judged, against the stage 0 captures and the level built in code.
-    # See validation/lineage_exceptions/README.md.
-    $frameFix = '--fp_changed=' + (Join-Path $root 'validation/lineage_exceptions/2026-12-12_door_frames.txt').Replace([char]92, [char]47)
-    $frameFixPoses = '--golden_known=g01_dock,g03_corridor,g04_office,g10_pump_floor,g11_tunnel'
     $runs += ,@('fingerprint-comparer', @('--rv_fingerprint_selftest'), 0, 'PASS')
     if ($Level -eq 'baked') {
         $fp = @('--rv_fingerprint', "--baseline=$ref/fingerprint.txt")
@@ -225,35 +218,15 @@ if ($Set -in 'regression', 'logic') {
         # The captures must not depend on how long the game took to start: the
         # same comparison with 60 more frames drawn before the capture profile.
         $runs += ,@('golden-late-start', ($gold + '--golden_pre_frames=60'), 0, 'PASS', 'rendering')
-        # Against the stage 0 references: the fingerprint must hold every stage 0
-        # line apart from the structural ones; the captures must match in all 18
-        # poses, with every light given the same-sized shadow slot on both sides
-        # (the reference set recorded that way by the stage 0 code; see
-        # validation/README.md and docs/REPORT_M52_STAGE3.md, section 4a).
-        $runs += ,@('fingerprint-lineage', (@('--rv_fingerprint', "--baseline=$ref0/fingerprint.txt") + $lineage + $frameFix), 0, 'PASS')
-        $runs += ,@('golden-lineage', @('--rv_golden', '--golden_shadows=uniform', "--golden=$ref0/golden_uniform", $frameFixPoses), 0, 'PASS', 'rendering')
-        if (-not $Exe) {
-            # The legacy builder is not in an export, so these run from the
-            # editor only: the scene-based level against the level built in
-            # code, in the same session. Captures with equal shadow slots for
-            # every light (all 18 poses judged); component state line by line.
-            $xdir = ((Join-Path $Out 'cross-procedural') -replace [regex]::Escape([string][char]92), '/')
-            # Made here, not by the first run that writes into it: headless, the
-            # golden run that used to create it is not started.
-            New-Item -ItemType Directory -Force $xdir | Out-Null
-            $runs += ,@('cross-procedural-golden', @('--level=procedural', '--rv_golden', '--golden_shadows=uniform', "--write_golden=$xdir/golden"), 0, 'NO_CHECKS', 'rendering')
-            $runs += ,@('cross-golden', @('--rv_golden', '--golden_shadows=uniform', "--golden=$xdir/golden", $frameFixPoses), 0, 'PASS', 'rendering')
-            $runs += ,@('cross-procedural-state', @('--level=procedural', '--rv_state', "--write_baseline=$xdir/component_state.txt"), 0, 'NO_CHECKS')
-            $runs += ,@('cross-state', (@('--rv_state', "--baseline=$xdir/component_state.txt") + $lineage), 0, 'PASS')
-            # The level built in code fills its MultiMesh through the renderer,
-            # which alone keeps the instances: headless (dummy renderer) its
-            # bounds cannot be read back (the same reason tools/legacy_level's
-            # baker refuses --headless). So this pair needs a renderer.
-            $runs += ,@('cross-procedural-fingerprint', @('--level=procedural', '--rv_fingerprint', "--write_baseline=$xdir/fingerprint.txt"), 0, 'NO_CHECKS', 'rendering')
-            $runs += ,@('cross-fingerprint', (@('--rv_fingerprint', "--baseline=$xdir/fingerprint.txt") + $lineage[1..2] + $frameFix), 0, 'PASS', 'rendering')
-        }
+        # The lineage runs against the frozen stage 0 and 0.5.1 references
+        # (fingerprint-lineage, golden-lineage, the cross-* runs against the
+        # level built in code, and the 0.5.1 half of checkpoint-state-*) were
+        # retired on 2026-12-25: the furniture, light and sound pass of 23-24
+        # December is the first intended edit they cannot describe. The frozen
+        # files stay in validation/baseline/substation_9b/ as history; see
+        # validation/README.md, "When the level is edited on purpose".
         foreach ($cp in 'objectives', 'relay core', 'extraction') {
-            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", (@("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint", "--lineage_dir=$ref0/checkpoint_0_5_1") + $lineage[1..4] + $rewired + $frameFix), 0, 'PASS')
+            $runs += ,@("checkpoint-state-$($cp.Replace(' ', '_'))", @("--rv_cpstate=$cp", "--baseline_dir=$ref/checkpoint"), 0, 'PASS')
         }
     } else {
         # The level built in code (legacy tooling, editor only), against the

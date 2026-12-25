@@ -1,5 +1,11 @@
 # Approved level changes against older references
 
+**History.** The lineage these exceptions served was ended on 2026-12-25
+(see `validation/README.md`, "When the level is edited on purpose"): the baked
+level is no longer compared with the frozen references, and
+`tools/validate.ps1` no longer passes this file to any run. It is kept as the
+record of the door-frame decision.
+
 The frozen references in `baseline/substation_9b/` (stage 0, and the 0.5.1
 checkpoint dumps) and, from the editor, the level built in code describe the
 level as it was before any intended edit. `validation/README.md` says the

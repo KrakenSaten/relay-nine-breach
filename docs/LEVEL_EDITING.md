@@ -140,10 +140,10 @@ shadow-map slots depends on the whole set of lights
 (`docs/REPORT_M52_STAGE2.md`, section 5).
 
 This writes `validation/baseline/substation_9b/scene_level/`. The stage 0
-references next to it are frozen and are never written; after an intended
-edit the lineage runs against them (`fingerprint-lineage`, `golden-lineage`,
-`cross-*`) will fail by design, because the scenes no longer match what the
-old code builds. `validation/README.md` says how to retire them.
+references next to it are frozen and are never written. The lineage runs
+against them were retired on 2026-12-25 (`validation/README.md`), so an
+intended edit now only needs the recorded references in the same pull
+request.
 
 ## The legacy builder and bake tool
 
