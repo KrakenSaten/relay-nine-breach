@@ -55,13 +55,23 @@ func setup(m: Node, lvl: Level, definition: MissionDef) -> void:
 	logic.runner = self
 	add_child(logic)
 	logic.setup()
+	# One connection for each station signal, carrying every trigger on it.
+	# Godot takes the same method bound to other arguments for the same
+	# connection, so a second connect for a second trigger on one signal (the
+	# snowcat: "engine", then "boarded") would be refused.
+	var wired := {}
 	for t in def.triggers:
 		if t.kind == MissionTrigger.Kind.STATION_SIGNAL:
 			var st := level.station(t.station)
 			if st == null or not st.has_signal(t.signal_name):
 				push_error("mission '%s': trigger '%s' needs signal '%s' of station '%s', which the level does not have" % [def.id, t.id, t.signal_name, t.station])
 				continue
-			st.connect(t.signal_name, _on_station_signal.bind(t.id))
+			var key := [t.station, t.signal_name]
+			if wired.has(key):
+				wired[key].append(t.id)
+				continue
+			wired[key] = [t.id]
+			st.connect(t.signal_name, _on_station_signal.bind(wired[key]))
 	# A definition that does not fit its level is reported when the mission
 	# loads, not when the broken part is reached (audit BR-43, KNOWN_ISSUES D7).
 	# Reported, never fatal: an error in a development build, a warning in a
@@ -305,8 +315,11 @@ func fire(id: String) -> void:
 		enter_stage(s.next)
 
 
+## A station signal: every trigger on it, in the order of the definition. Each
+## checks its own stage, so only the one meant for the current stage goes on.
 func _on_station_signal(...args: Array) -> void:
-	fire(String(args[-1]))
+	for id in args[-1]:
+		fire(String(id))
 
 
 ## Queue the waves and checkpoints that follow `on`.
