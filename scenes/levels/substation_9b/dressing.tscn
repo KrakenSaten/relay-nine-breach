@@ -1192,3 +1192,27 @@ distance_fade_enabled = true
 distance_fade_begin = 24.0
 distance_fade_length = 8.0
 cull_mask = 1
+
+[editable path="dock"]
+
+[editable path="corridor"]
+
+[editable path="hall"]
+
+[editable path="servers"]
+
+[editable path="control"]
+
+[editable path="pump"]
+
+[editable path="tunnel"]
+
+[editable path="switchgear"]
+
+[editable path="core"]
+
+[editable path="office"]
+
+[editable path="antechamber"]
+
+[editable path="passage"]
