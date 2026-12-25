@@ -141,7 +141,8 @@ func run() -> void:
 			var box := BoxShape3D.new()
 			box.size = Vector3(r[2] - r[0], 0.9, r[3] - r[1])
 			q.shape = box
-			q.collision_mask = 1
+			q.collision_mask = 0xFFFFFFFF
+			q.collide_with_areas = false
 			q.transform = Transform3D(Basis(), Vector3((r[0] + r[2]) * 0.5, 0.55, (r[1] + r[3]) * 0.5))
 			for h in player.get_world_3d().direct_space_state.intersect_shape(q, 64):
 				var c: CollisionObject3D = h.collider
@@ -155,7 +156,7 @@ func run() -> void:
 						var wb: AABB = t * lb
 						bb = wb if first else bb.merge(wb)
 						first = false
-				L("COLLIDER %-34s x %.2f..%.2f  z %.2f..%.2f  y %.2f..%.2f" % [str(c.get_path()).get_file(), bb.position.x, bb.end.x, bb.position.z, bb.end.z, bb.position.y, bb.end.y])
+				L("COLLIDER %-34s layer %d  x %.2f..%.2f  z %.2f..%.2f  y %.2f..%.2f" % [str(c.get_path()).get_file(), c.collision_layer, bb.position.x, bb.end.x, bb.position.z, bb.end.z, bb.position.y, bb.end.y])
 			return
 	if "--pt_islands" in OS.get_cmdline_user_args():
 		await ap._wait(2.0)
@@ -671,6 +672,29 @@ func _blocker(to: Vector3) -> String:
 	return "; ".join(out)
 
 
+## Everything within a hand of the player's body, on any layer.
+func _touching() -> String:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.45
+	cap.height = 1.8
+	q.shape = cap
+	q.collision_mask = 0xFFFFFFFF
+	q.transform = Transform3D(Basis(), player.global_position + Vector3.UP * 0.9)
+	q.exclude = [player.get_rid()]
+	var out := []
+	for h in player.get_world_3d().direct_space_state.intersect_shape(q, 12):
+		var c: Object = h.collider
+		var nm := str(c.get_path()).get_file() if c is Node else str(c)
+		if c is Node and (c as Node).get_parent() != null:
+			nm = (c as Node).get_parent().name + "/" + nm
+		var extra := ""
+		if c is Teslabot:
+			extra = " (robot %s, %s)" % [c.spawn_id, Teslabot.S.keys()[c.state]]
+		out.append("%s layer %s%s at %s" % [nm, c.get("collision_layer"), extra, _v((c as Node3D).global_position) if c is Node3D else "?"])
+	return ", ".join(out)
+
+
 ## Not moving: a closed door in the way, a corner, something low.
 var _blocked_logged := {}
 
@@ -679,7 +703,7 @@ func _unstick(n: int, wp: Vector3) -> void:
 	var cell := "%d,%d" % [roundi(player.global_position.x), roundi(player.global_position.z)]
 	_blocked_logged[cell] = int(_blocked_logged.get(cell, 0)) + 1
 	if _blocked_logged[cell] == 3:
-		finding("stuck again and again here, walking to %s. In front: %s" % [_v(wp), _blocker(wp)])
+		finding("stuck again and again here, walking to %s. In front: %s. Touching: %s" % [_v(wp), _blocker(wp), _touching()])
 	var door := _door_near(2.6)
 	if door != null and door.is_open() and n >= 2 and _blocker(wp).contains(str(door.name)):
 		L("open leaf of %s in the way (target %.2f rad, player on the %s side, leaf at %.2f rad): closing and opening it again" % [
