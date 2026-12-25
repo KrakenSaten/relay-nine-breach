@@ -986,12 +986,58 @@ func scene_lint() -> void:
 					for p in (v as Script).get_script_property_list():
 						if (p.usage & PROPERTY_USAGE_STORAGE) and (p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE) and _is_packed(p.type):
 							bad.append("%s: stored variable '%s' is a packed array (used in %s)" % [v.resource_path.get_file(), p.name, f.get_file()])
-	for b in bad:
+	# A node of an instanced scene changed in the scene that instances it is
+	# kept by the export only if that instance is marked [editable]: the
+	# editor, which does the export, drops the changes of an instance it does
+	# not show as editable. Running from the project they still apply, so
+	# nothing but the exported game shows it (2026-12-25: the 144 material
+	# overrides of dressing.tscn).
+	var unmarked: Array = []
+	for f in files:
+		for m in _unmarked_instances(f):
+			unmarked.append("%s: instance '%s' has changed children but no [editable]" % [f.get_file(), m])
+	for b in bad + unmarked:
 		L("  " + b)
 	req("every level and component scene loads", unloadable.is_empty(), ", ".join(PackedStringArray(unloadable)))
+	req("every instance whose children a scene changes is marked editable", unmarked.is_empty(), "%d found" % unmarked.size())
 	req("no packed array is stored on a node in the level and component scenes", bad.is_empty(), "%d found in %d scenes, %d nodes, %d scripts" % [bad.size(), files.size(), nodes, checked_scripts.size()])
 	ap.validation.metric("scene_lint", {"scenes": files.size(), "nodes": nodes, "scripts": checked_scripts.size(), "packed_arrays": bad.size()})
 	L("SCENE LINT done")
+
+
+## Instances in a text scene that have children changed by it (override nodes:
+## no type, no instance of their own) but no [editable path] line.
+func _unmarked_instances(f: String) -> Array:
+	var text := FileAccess.get_file_as_string(f)
+	var editable := {}
+	var instances := {}
+	var overrides: Array = []
+	var re := RegEx.create_from_string("^\\[node name=\"([^\"]+)\"([^\\]]*)\\]")
+	for line in text.split("\n"):
+		if line.begins_with("[editable path=\""):
+			editable[line.get_slice("\"", 1)] = true
+			continue
+		var m := re.search(line)
+		if m == null:
+			continue
+		var rest := m.get_string(2)
+		if not rest.contains("parent=\""):
+			continue                      # the root
+		var parent := rest.get_slice("parent=\"", 1).get_slice("\"", 0)
+		var path := m.get_string(1) if parent == "." else parent + "/" + m.get_string(1)
+		if rest.contains("instance="):
+			instances[path] = true
+		elif not rest.contains("type=\""):
+			overrides.append(parent)
+	var missing := {}
+	for parent in overrides:
+		var best := ""
+		for inst in instances:
+			if (parent == inst or parent.begins_with(inst + "/")) and inst.length() > best.length():
+				best = inst
+		if best != "" and not editable.has(best):
+			missing[best] = true
+	return missing.keys()
 
 
 func _is_packed(t: int) -> bool:
