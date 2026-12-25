@@ -181,7 +181,7 @@ func _build_remap() -> void:
 		"led_amber": flat(Color(1.0, 0.6, 0.1), 0.0, 0.4, Color(1.0, 0.55, 0.1), 4.0),
 		# Props
 		"crate_green": _detail(Color(0.17, 0.21, 0.15), 0.3, 0.62, "green_metal_rust", 0.8),
-		"painted_grey": _detail(Color(0.36, 0.37, 0.37), 0.3, 0.58, "painted_metal_shutter", 0.8),
+		"painted_grey": _detail(Color(0.36, 0.37, 0.37), 0.3, 0.58, "robot_paint_worn", 0.8),   # not the shutter scan: its slats made stripes on lockers and desks
 		"door_steel": _worked("door_steel_worn", Color(0.9, 0.9, 0.88), 0.35, 0.72, 0.8, 1.5),
 		"concrete": pbr("concrete_wall_008", 0.6, Color(0.75, 0.74, 0.7), 0.0, 1.0, "barrier_concrete"),
 	}
