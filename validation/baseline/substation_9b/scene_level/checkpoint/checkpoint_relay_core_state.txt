@@ -1,6 +1,6 @@
 # Relay Nine: BREACH component state (scripted level nodes after load)
 
-## state (819)
+## state (1001)
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|signal done	StaticBody3D.<anonymous lambda>
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _done	false
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _progress	0.000
@@ -20,6 +20,7 @@ ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var prompt	"[HOLD F] TAKE AMMUNIT
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var readout	<Label3D at 1.700,1.120,-12.400>
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var rifle	37
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var rifle_max	60
+ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var silent	false
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|signal done	StaticBody3D.<anonymous lambda>
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var _done	false
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var _progress	0.000
@@ -39,6 +40,7 @@ ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var prompt	"[HOLD F] TAKE AMMUNI
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var readout	<Label3D at 23.200,1.120,-26.600>
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var rifle	0
 ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var rifle_max	90
+ammo_cache.gd|StaticBody3D|23.200,0.000,-26.600|var silent	false
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|signal done	StaticBody3D.<anonymous lambda>
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var _done	false
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var _progress	0.000
@@ -58,30 +60,131 @@ ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var prompt	"[HOLD F] TAKE AMMUNIT
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var readout	<Label3D at 36.200,1.120,-2.599>
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var rifle	60
 ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var rifle_max	60
+ammo_cache.gd|StaticBody3D|36.200,0.000,-2.600|var silent	false
+armory.gd|StaticBody3D|10.500,0.400,10.500|var enabled	true
+arms_locker.gd|Node3D|8.200,0.000,13.590|signal opened	
+arms_locker.gd|Node3D|8.200,0.000,13.590|signal taken	GDScript.<anonymous lambda>
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _cracks	[]
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _door	<Node3D at 8.965,0.000,13.370>
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _door_body	<StaticBody3D at 8.425,1.045,13.370>
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _lamp	<MeshInstance3D at 8.200,0.000,13.590>
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _locked_t	0.000
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _parts	{belts: [<MeshInstance3D at 8.200,0.000,13.590>, <StaticBody3D at 8.580,0.240,13.610>], medkit: [<MeshInstance3D at 8.200,0.000,13.590>, <StaticBody3D at 8.020,0.640,13.595>], rounds: [<MeshInstance3D at 8.200,0.000,13.590>, <StaticBody3D at 8.690,0.620,13.610>], support_gun: [<Node3D at 8.185,1.470,13.645>, <StaticBody3D at 8.430,1.400,13.600>]}
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _screen	<Label3D at 7.694,1.570,13.364>
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _shown	-1
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _typed	""
+arms_locker.gd|Node3D|8.200,0.000,13.590|var _wrong	0
+arms_locker.gd|Node3D|8.200,0.000,13.590|var belts	100
+arms_locker.gd|Node3D|8.200,0.000,13.590|var gone	[]
+arms_locker.gd|Node3D|8.200,0.000,13.590|var heals	60.000
+arms_locker.gd|Node3D|8.200,0.000,13.590|var kind	"heavy"
+arms_locker.gd|Node3D|8.200,0.000,13.590|var known	false
+arms_locker.gd|Node3D|8.200,0.000,13.590|var open	false
+arms_locker.gd|Node3D|8.200,0.000,13.590|var rifle_rounds	60
+arms_locker.gd|Node3D|8.200,0.000,13.590|var rounds	18
+arms_locker.gd|Node3D|8.200,0.000,13.590|var shells	14
+arms_locker.gd|Node3D|8.200,0.000,13.590|var swing	90.000
+audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var detail	"air_wet_loop"
+audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var detail_db	-12.000
+audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var life	"drip,pipe,drip,creak,rumble"
+audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var life_gap	8.000
+audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var powered	false
 audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var room	"pump"
 audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var stream	"ambience_pump"
 audio_bed.gd|Marker3D|-15.000,3.000,-16.000|var volume_db	-8.000
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var detail	""
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var detail_db	-14.000
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var life	"vent,creak"
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var life_gap	12.000
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var powered	false
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var room	"crawl"
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var stream	"air_vent_loop"
+audio_bed.gd|Marker3D|-5.600,0.500,0.100|var volume_db	-11.000
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var detail	""
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var detail_db	-14.000
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var life	"drip,drip,pipe,grit"
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var life_gap	7.000
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var powered	false
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var room	"tunnel"
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var stream	"air_wet_loop"
+audio_bed.gd|Marker3D|0.000,2.000,-28.500|var volume_db	-14.000
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var detail	"air_office_loop"
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var detail_db	-15.000
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var life	"vent,relay,creak"
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var life_gap	20.000
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var powered	true
 audio_bed.gd|Marker3D|0.500,3.200,-8.000|var room	"office"
 audio_bed.gd|Marker3D|0.500,3.200,-8.000|var stream	"electric_buzz_loop"
-audio_bed.gd|Marker3D|0.500,3.200,-8.000|var volume_db	-20.500
+audio_bed.gd|Marker3D|0.500,3.200,-8.000|var volume_db	-26.000
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var detail	""
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var detail_db	-14.000
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var life	"pipe,vent"
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var life_gap	18.000
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var powered	false
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var room	"passage"
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var stream	"air_vent_loop"
+audio_bed.gd|Marker3D|13.200,2.000,-1.000|var volume_db	-15.000
+audio_bed.gd|Marker3D|15.000,1.500,-32.000|var detail	"air_racks_loop"
+audio_bed.gd|Marker3D|15.000,1.500,-32.000|var detail_db	-15.000
+audio_bed.gd|Marker3D|15.000,1.500,-32.000|var life	"disk,relay,disk,vent"
+audio_bed.gd|Marker3D|15.000,1.500,-32.000|var life_gap	10.000
+audio_bed.gd|Marker3D|15.000,1.500,-32.000|var powered	true
 audio_bed.gd|Marker3D|15.000,1.500,-32.000|var room	"servers"
 audio_bed.gd|Marker3D|15.000,1.500,-32.000|var stream	"ambience_servers"
 audio_bed.gd|Marker3D|15.000,1.500,-32.000|var volume_db	-17.500
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var detail	""
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var detail_db	-14.000
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var life	"relay,rumble"
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var life_gap	14.000
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var powered	false
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var room	"antechamber"
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var stream	"air_core_loop"
+audio_bed.gd|Marker3D|17.000,2.000,-40.000|var volume_db	-16.000
+audio_bed.gd|Marker3D|20.000,4.000,-14.000|var detail	"air_hall_loop"
+audio_bed.gd|Marker3D|20.000,4.000,-14.000|var detail_db	-13.000
+audio_bed.gd|Marker3D|20.000,4.000,-14.000|var life	"creak,rumble,pipe,relay,grit"
+audio_bed.gd|Marker3D|20.000,4.000,-14.000|var life_gap	11.000
+audio_bed.gd|Marker3D|20.000,4.000,-14.000|var powered	false
 audio_bed.gd|Marker3D|20.000,4.000,-14.000|var room	"hall"
 audio_bed.gd|Marker3D|20.000,4.000,-14.000|var stream	"ambience_hall"
 audio_bed.gd|Marker3D|20.000,4.000,-14.000|var volume_db	-11.000
+audio_bed.gd|Marker3D|22.000,5.000,-52.000|var detail	"air_core_loop"
+audio_bed.gd|Marker3D|22.000,5.000,-52.000|var detail_db	-10.000
+audio_bed.gd|Marker3D|22.000,5.000,-52.000|var life	"relay,rumble,creak"
+audio_bed.gd|Marker3D|22.000,5.000,-52.000|var life_gap	12.000
+audio_bed.gd|Marker3D|22.000,5.000,-52.000|var powered	false
 audio_bed.gd|Marker3D|22.000,5.000,-52.000|var room	"core"
 audio_bed.gd|Marker3D|22.000,5.000,-52.000|var stream	"ambience_core"
 audio_bed.gd|Marker3D|22.000,5.000,-52.000|var volume_db	-7.500
+audio_bed.gd|Marker3D|27.000,3.000,-33.000|var detail	"air_office_loop"
+audio_bed.gd|Marker3D|27.000,3.000,-33.000|var detail_db	-15.000
+audio_bed.gd|Marker3D|27.000,3.000,-33.000|var life	"relay,disk,vent"
+audio_bed.gd|Marker3D|27.000,3.000,-33.000|var life_gap	14.000
+audio_bed.gd|Marker3D|27.000,3.000,-33.000|var powered	true
 audio_bed.gd|Marker3D|27.000,3.000,-33.000|var room	"control"
 audio_bed.gd|Marker3D|27.000,3.000,-33.000|var stream	"ambience_control"
 audio_bed.gd|Marker3D|27.000,3.000,-33.000|var volume_db	-15.500
+audio_bed.gd|Marker3D|41.000,4.000,-16.000|var detail	"air_hall_loop"
+audio_bed.gd|Marker3D|41.000,4.000,-16.000|var detail_db	-13.000
+audio_bed.gd|Marker3D|41.000,4.000,-16.000|var life	"relay,creak,relay,rumble"
+audio_bed.gd|Marker3D|41.000,4.000,-16.000|var life_gap	11.000
+audio_bed.gd|Marker3D|41.000,4.000,-16.000|var powered	true
 audio_bed.gd|Marker3D|41.000,4.000,-16.000|var room	"switchgear"
 audio_bed.gd|Marker3D|41.000,4.000,-16.000|var stream	"ambience_switchgear"
 audio_bed.gd|Marker3D|41.000,4.000,-16.000|var volume_db	-9.500
+audio_bed.gd|Marker3D|7.500,2.500,-15.000|var detail	"air_vent_loop"
+audio_bed.gd|Marker3D|7.500,2.500,-15.000|var detail_db	-15.000
+audio_bed.gd|Marker3D|7.500,2.500,-15.000|var life	"pipe,vent,relay,creak,grit"
+audio_bed.gd|Marker3D|7.500,2.500,-15.000|var life_gap	15.000
+audio_bed.gd|Marker3D|7.500,2.500,-15.000|var powered	false
 audio_bed.gd|Marker3D|7.500,2.500,-15.000|var room	"corridor"
 audio_bed.gd|Marker3D|7.500,2.500,-15.000|var stream	"ambience_facility"
 audio_bed.gd|Marker3D|7.500,2.500,-15.000|var volume_db	-20.000
+audio_bed.gd|Marker3D|8.000,3.000,7.000|var detail	"air_hall_loop"
+audio_bed.gd|Marker3D|8.000,3.000,7.000|var detail_db	-16.000
+audio_bed.gd|Marker3D|8.000,3.000,7.000|var life	"creak,pipe,vent,rumble,ice"
+audio_bed.gd|Marker3D|8.000,3.000,7.000|var life_gap	13.000
+audio_bed.gd|Marker3D|8.000,3.000,7.000|var powered	false
 audio_bed.gd|Marker3D|8.000,3.000,7.000|var room	"dock"
 audio_bed.gd|Marker3D|8.000,3.000,7.000|var stream	"ambience_dock"
 audio_bed.gd|Marker3D|8.000,3.000,7.000|var volume_db	-19.000
@@ -141,6 +244,7 @@ breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var locked_text	""
 breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var once	true
 breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var plate	<Label3D at 41.000,2.050,-2.200>
 breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var prompt	"[HOLD F] CLOSE MAIN BREAKER A"
+breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var silent	false
 breaker_lever.gd|StaticBody3D|41.000,0.000,-2.150|var thrown	true
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|signal done	Node._on_station_signal
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var _a	1.000
@@ -158,6 +262,7 @@ breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var locked_text	""
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var once	true
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var plate	<Label3D at 49.800,6.250,-20.000>
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var prompt	"[HOLD F] CLOSE MAIN BREAKER B"
+breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var silent	false
 breaker_lever.gd|StaticBody3D|49.850,4.200,-20.000|var thrown	true
 capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|signal destroyed	Node._on_station_signal
 capacitor_stack.gd|StaticBody3D|15.500,0.000,-47.500|var broken	<Node3D at 15.500,0.000,-47.500>
@@ -177,6 +282,9 @@ capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var dead	false
 capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var glow	<OmniLight3D at 28.500,1.800,-47.500>
 capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var hp	420.000
 capacitor_stack.gd|StaticBody3D|28.500,0.000,-47.500|var intact	<Node3D at 28.500,0.000,-47.500>
+code_note.gd|StaticBody3D|42.050,1.550,-2.170|signal read	GDScript.<anonymous lambda>
+code_note.gd|StaticBody3D|42.050,1.550,-2.170|var known	false
+code_note.gd|StaticBody3D|42.050,1.550,-2.170|var title	"HEAVY WEAPONS"
 cover_source.gd|Node3D|-12.150,-0.120,-19.253|var _preview	null
 cover_source.gd|Node3D|-12.150,-0.120,-19.253|var size	(1.401,2.472,4.623)
 cover_source.gd|Node3D|-12.500,0.000,-24.800|var _preview	null
@@ -481,6 +589,7 @@ hold_station.gd|StaticBody3D|0.150,0.000,8.600|var hold_time	2.000
 hold_station.gd|StaticBody3D|0.150,0.000,8.600|var locked_text	""
 hold_station.gd|StaticBody3D|0.150,0.000,8.600|var once	true
 hold_station.gd|StaticBody3D|0.150,0.000,8.600|var prompt	"[HOLD F] CALL FREIGHT LIFT 2"
+hold_station.gd|StaticBody3D|0.150,0.000,8.600|var silent	false
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|signal done	Node._on_station_signal
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var _done	true
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var _progress	0.000
@@ -491,6 +600,7 @@ hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var hold_time	2.500
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var locked_text	""
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var once	true
 hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var prompt	"[HOLD F] RELEASE CONTROL-WING LOCKDOWN"
+hold_station.gd|StaticBody3D|3.600,0.000,-12.850|var silent	false
 level_marker.gd|Marker3D|-15.000,4.500,-16.500|var data	{amount: 160, size: (17.000,8.000,25.000)}
 level_marker.gd|Marker3D|-15.000,4.500,-16.500|var id	"dust/2"
 level_marker.gd|Marker3D|-15.000,6.000,-16.000|var data	{}
@@ -535,6 +645,8 @@ level_marker.gd|Marker3D|41.000,5.000,-16.000|var data	{amount: 160, size: (17.0
 level_marker.gd|Marker3D|41.000,5.000,-16.000|var id	"dust/3"
 level_marker.gd|Marker3D|41.000,7.000,-16.000|var data	{}
 level_marker.gd|Marker3D|41.000,7.000,-16.000|var id	"alarm/3"
+level_marker.gd|Marker3D|42.050,1.550,-2.170|var data	{}
+level_marker.gd|Marker3D|42.050,1.550,-2.170|var id	"code_note"
 level_marker.gd|Marker3D|44.200,4.300,-27.600|var data	{}
 level_marker.gd|Marker3D|44.200,4.300,-27.600|var id	"arc/transformer/1"
 level_marker.gd|Marker3D|7.000,0.000,8.800|var data	{}
@@ -555,12 +667,13 @@ level_marker.gd|Marker3D|8.000,5.200,0.450|var data	{mount: 0.300}
 level_marker.gd|Marker3D|8.000,5.200,0.450|var id	"beacon/0"
 level_marker.gd|Marker3D|9.500,6.000,-10.000|var data	{mount: 0.350}
 level_marker.gd|Marker3D|9.500,6.000,-10.000|var id	"beacon/4"
+level|Node3D|0.000,0.000,0.000|var _hush	0.000
 level|Node3D|0.000,0.000,0.000|var _nav_blocks	{blast_parked: <StaticBody3D at 18.250,1.200,-37.700>, door_D3: <StaticBody3D at 9.000,1.100,-11.000>}
 level|Node3D|0.000,0.000,0.000|var ambience_db	-11.000
 level|Node3D|0.000,0.000,0.000|var ambience_loop	"ambience_facility"
 level|Node3D|0.000,0.000,0.000|var areas	{}
 level|Node3D|0.000,0.000,0.000|var beacon	<OmniLight3D at 0.900,3.000,9.700>
-level|Node3D|0.000,0.000,0.000|var bed_table	{control: ["", "ambience_control", (27.000,3.000,-33.000), -15.500], core: ["", "ambience_core", (22.000,5.000,-52.000), -7.500], corridor: ["", "ambience_facility", (7.500,2.500,-15.000), -20.000], dock: ["", "ambience_dock", (8.000,3.000,7.000), -19.000], hall: ["", "ambience_hall", (20.000,4.000,-14.000), -11.000], office: ["", "electric_buzz_loop", (0.500,3.200,-8.000), -20.500], pump: ["", "ambience_pump", (-15.000,3.000,-16.000), -8.000], servers: ["", "ambience_servers", (15.000,1.500,-32.000), -17.500], switchgear: ["", "ambience_switchgear", (41.000,4.000,-16.000), -9.500]}
+level|Node3D|0.000,0.000,0.000|var bed_table	{antechamber: ["", "air_core_loop", (17.000,2.000,-40.000), -16.000, <Marker3D at 17.000,2.000,-40.000>], control: ["", "ambience_control", (27.000,3.000,-33.000), -15.500, <Marker3D at 27.000,3.000,-33.000>], core: ["", "ambience_core", (22.000,5.000,-52.000), -7.500, <Marker3D at 22.000,5.000,-52.000>], corridor: ["", "ambience_facility", (7.500,2.500,-15.000), -20.000, <Marker3D at 7.500,2.500,-15.000>], crawl: ["", "air_vent_loop", (-5.600,0.500,0.100), -11.000, <Marker3D at -5.600,0.500,0.100>], dock: ["", "ambience_dock", (8.000,3.000,7.000), -19.000, <Marker3D at 8.000,3.000,7.000>], hall: ["", "ambience_hall", (20.000,4.000,-14.000), -11.000, <Marker3D at 20.000,4.000,-14.000>], office: ["", "electric_buzz_loop", (0.500,3.200,-8.000), -26.000, <Marker3D at 0.500,3.200,-8.000>], passage: ["", "air_vent_loop", (13.200,2.000,-1.000), -15.000, <Marker3D at 13.200,2.000,-1.000>], pump: ["", "ambience_pump", (-15.000,3.000,-16.000), -8.000, <Marker3D at -15.000,3.000,-16.000>], servers: ["", "ambience_servers", (15.000,1.500,-32.000), -17.500, <Marker3D at 15.000,1.500,-32.000>], switchgear: ["", "ambience_switchgear", (41.000,4.000,-16.000), -9.500, <Marker3D at 41.000,4.000,-16.000>], tunnel: ["", "air_wet_loop", (0.000,2.000,-28.500), -14.000, <Marker3D at 0.000,2.000,-28.500>]}
 level|Node3D|0.000,0.000,0.000|var console	<Node3D at 27.000,0.000,-37.000>
 level|Node3D|0.000,0.000,0.000|var cover_props	[AABB(3.396, 0, 4.593, 1.2080002, 0.8, 0.8130002), AABB(11.093, 0, 5.396, 0.8129997, 0.8, 1.2080002), AABB(7, 0, 3.2, 2, 1.0539999, 0.5999999), AABB(14.31, 0.0020000003, 1.71, 0.5799999, 0.87600005, 0.5799999), AABB(1.9100001, 0.0020000003, 0.51, 0.5799999, 0.87600005, 0.58000004), AABB(10.093, 0, 9.896, 0.8129997, 0.8, 1.2080002), AABB(8.325001, 0, -14.75, 0.5249996, 1.9000001, 0.5), AABB(6.443, 0, -20.104, 0.8130002, 0.8, 1.2080002), AABB(6.15, 0, -25.75, 0.5250001, 1.9000001, 0.5), AABB(-3.304, -0.00026606786, -10.404, 1.6079999, 1.200266, 0.80800056), AABB(0.696, -0.00026606786, -10.404, 1.6079999, 1.200266, 0.80800056), AABB(-3.304, -0.00026606786, -6.404, 1.6079999, 1.200266, 0.8079996), AABB(4.781, 0, -12.503, 1.019, 2, 0.6060009), AABB(15, 0, -9.6, 8, 3.2, 3.2), AABB(15, 0, -16.6, 8, 3.2, 3.2), AABB(26, 0, -24.5, 4, 3.5, 4), AABB(11.5, 0, -5.8, 2, 1.0539999, 0.6000004), AABB(27.7, 0, -6, 0.5999985, 1.0539999, 2), AABB(11.7, 0, -20.5, 0.6000004, 1.0539999, 2), AABB(24.896, 0, -12.407, 1.2080002, 0.8, 0.8129997), AABB(18.593, 0, -23.104, 0.8129997, 0.8, 1.2080002), AABB(30.509998, 0.0020000003, -16.29, 0.58000183, 0.87600005, 0.5800009), AABB(10.6, 0, -30, 4, 2, 1), AABB(15.9, 0, -30, 3.3, 2, 1), AABB(10.6, 0, -33, 4, 2, 1), AABB(15.9, 0, -33, 3.3, 2, 1), AABB(10.6, 0, -36, 4, 2, 1), AABB(15.9, 0, -36, 3.3, 2, 1), AABB(26.25, 0, -37.4, 1.5, 1, 0.8), AABB(23.096, -0.00026606786, -32.804, 0.80799866, 1.200266, 1.6080017), AABB(30.096, -0.00026606786, -32.804, 0.80799866, 1.200266, 1.6080017), AABB(26, 0, -29.3, 2, 1.0539999, 0.5999985), AABB(-17.15, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-14.65, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-12.15, -0.12, -19.25261, 1.4013147, 2.472, 4.622609), AABB(-20, 0, -5.36, 8, 2.87, 0.94000006), AABB(-6.7304997, -0.1, -22.43, 0.5204997, 2.04, 0.8600006), AABB(-7.554, 4.2, -29.607, 1.2080002, 0.8000002, 0.8129997), AABB(-21.188759, 0, -11.5494585, 1.3772583, 0.8, 1.0979509), AABB(-12.5, 0, -24.8, 2, 1.0539999, 0.5999985), AABB(-7.29, 0.0020000003, -12.79, 0.5799999, 0.87600005, 0.5799999), AABB(-2.104, 0, -29.706999, 1.2080002, 0.8, 0.8129997), AABB(37.7072, -0.1, -28.509998, 3.872799, 4.2999997, 2.4199982), AABB(42.3072, -0.1, -28.509998, 3.872799, 4.2999997, 2.4199982), AABB(34.5, 0, -15.6, 4, 2.36, 1.2320004), AABB(34.5, 0, -10.632, 4, 2.36, 1.2320004), AABB(38.5, 0, -15.6, 4, 2.36, 1.2320004), AABB(38.5, 0, -10.632, 4, 2.36, 1.2320004), AABB(44.2, 0, -20, 0.5999985, 1.0539999, 2), AABB(35.396, 0, -5.407, 1.2080002, 0.8, 0.8130002), AABB(43.273422, 0, -7.1544724, 1.4526558, 0.8, 1.3080788), AABB(48.692997, 4.2, -26.104, 0.8129997, 0.8000002, 1.2080002), AABB(19, 0, -55, 6, 2, 6), AABB(14.9, 0, -48.1, 1.2, 2.6, 1.2), AABB(27.9, 0, -48.1, 1.2, 2.6, 1.2), AABB(21.4, 0, -60.1, 1.2, 2.6, 1.2), AABB(18.5, 0, -45.899998, 2, 1.0539999, 0.5999985), AABB(24.5, 0, -45.899998, 2, 1.0539999, 0.5999985), AABB(15.900001, 0, -55.5, 0.5999994, 1.0539999, 2), AABB(27.5, 0, -55.5, 0.5999985, 1.0539999, 2), AABB(12.996, 0, -60.807003, 1.2080002, 0.8, 0.8129997), AABB(29.993, 0, -44.204, 0.8129997, 0.8, 1.2080002), AABB(1.096, 0, -12.806999, 1.2080002, 0.8, 0.8129997), AABB(35.596, 0, -3.0059998, 1.2080002, 0.8, 0.81299996), AABB(22.596, 0, -27.006, 1.2080002, 0.8, 0.8129997), AABB(13.483028, -1.1793933e-07, 2.2807004, 0.63394356, 0.9304736, 0.63859963), AABB(15.2, -4.7838355e-10, 10.74, 0.6000004, 1.9, 0.9154167), AABB(-2.000001, 0, -12.569111, 2.0000005, 0.7875, 0.9472141), AABB(23.28405, 0.00080904365, -6.2097306, 0.68538666, 0.65183556, 0.40715313), AABB(13.127501, -0.0015, 4.56, 2.4449997, 2.593, 6.1060004), AABB(4.8163137, -1.3969839e-09, 0.76303506, 1.9920788, 2.16, 2.7630758), AABB(5.934778, 0, 12.434795, 1.3256297, 0.864, 0.9455395), AABB(4.84253, 0, 6.0144615, 1.3146095, 0.993, 0.97103024), AABB(25.138138, 0, -33.229786, 3.7237244, 1.22, 1.1528206)]
 level|Node3D|0.000,0.000,0.000|var doors	{D1: <Node3D at 6.790,0.000,0.000>, D10: <Node3D at 32.000,0.000,-18.710>, D11: <Node3D at 33.000,0.000,-28.710>, D2: <Node3D at 6.000,0.000,-9.210>, D3: <Node3D at 9.000,0.000,-11.710>, D4: <Node3D at 13.290,0.000,-26.000>, D5: <Node3D at 21.000,0.000,-32.710>, D6: <Node3D at 27.290,0.000,-26.000>, D7: <Node3D at 9.000,0.000,-29.710>, D8: <Node3D at -6.000,0.000,-7.710>, D9: <Node3D at 6.000,0.000,-29.210>, D9b: <Node3D at -6.000,0.000,-29.210>}
@@ -568,18 +681,21 @@ level|Node3D|0.000,0.000,0.000|var dyn	<Node3D at 0.000,0.000,0.000>
 level|Node3D|0.000,0.000,0.000|var expansion	<object RefCounted>
 level|Node3D|0.000,0.000,0.000|var extraction_area	<Area3D at 3.000,1.500,11.800>
 level|Node3D|0.000,0.000,0.000|var extraction_pos	(3.000,0.000,11.800)
+level|Node3D|0.000,0.000,0.000|var hushed	false
 level|Node3D|0.000,0.000,0.000|var marker_data	{beacon/0: {mount: 0.300}, beacon/1: {omni: true}, beacon/2: {omni: true}, beacon/3: {mount: 0.300}, beacon/4: {mount: 0.350}, beacon/6: {mount: 0.250}, beacon/7: {mount: 0.350}, beacon/8: {mount: 0.350}, dust/0: {amount: 260, size: (22.000,8.500,23.000)}, dust/1: {amount: 140, size: (15.000,5.500,13.000)}, dust/2: {amount: 160, size: (17.000,8.000,25.000)}, dust/3: {amount: 160, size: (17.000,9.000,27.000)}, dust/4: {amount: 180, size: (19.000,11.000,19.000)}, fx/debris_field: {size: (78.000,14.000,80.000)}}
-level|Node3D|0.000,0.000,0.000|var markers	{alarm/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -14), alarm/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15), alarm/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, -32), alarm/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 7, -16), alarm/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -16), alarm/5: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7), arc/transformer/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 4.3, -27.6), arc/transformer/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6), beacon/0: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 5.2, 0.45), beacon/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -10), beacon/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -24), beacon/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -3.45), beacon/4: Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6, -10), beacon/5: Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 6, -20), beacon/6: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 7, -25.6), beacon/7: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.3, -26.5), beacon/8: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.1, -26.5), core_center: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52), dispatch/dock: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8.8), dispatch/switchgear: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -16), dust/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 4.5, -14), dust/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 7), dust/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4.5, -16.5), dust/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 5, -16), dust/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6, -52), extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11.8), fx/debris_field: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -24), lift/arrive: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12), lift/motor: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 12), player_start: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11), respawn/extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.05, -40.6), respawn/relay_core: Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 25, 0.05, -29)}
+level|Node3D|0.000,0.000,0.000|var markers	{alarm/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 6, -14), alarm/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3, -15), alarm/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3, -32), alarm/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 7, -16), alarm/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 6, -16), alarm/5: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 4.5, 7), arc/transformer/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 4.3, -27.6), arc/transformer/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.2, 4.3, -27.6), beacon/0: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 5.2, 0.45), beacon/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -10), beacon/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.25, -24), beacon/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -3.45), beacon/4: Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 9.5, 6, -10), beacon/5: Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 31.5, 6, -20), beacon/6: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20, 7, -25.6), beacon/7: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.3, -26.5), beacon/8: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 4.1, -26.5), code_note: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 42.05, 1.55, -2.17), core_center: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 0, -52), dispatch/dock: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 8.8), dispatch/switchgear: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -16), dust/0: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 4.5, -14), dust/1: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 3, 7), dust/2: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 4.5, -16.5), dust/3: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 5, -16), dust/4: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 6, -52), extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 11.8), fx/debris_field: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5, -24), lift/arrive: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1.5, 12), lift/motor: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 4.5, 12), player_start: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11), respawn/extraction: Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.05, -40.6), respawn/relay_core: Transform3D(0.6, 0, 0.8, 0, 1, 0, -0.8, 0, 0.6, 25, 0.05, -29)}
 level|Node3D|0.000,0.000,0.000|var nav	<NavigationRegion3D at 0.000,0.000,0.000>
 level|Node3D|0.000,0.000,0.000|var player_start	Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0.05, 11)
 level|Node3D|0.000,0.000,0.000|var room_lights	{}
 level|Node3D|0.000,0.000,0.000|var spawn_points	{c1: {face: (0.000,0.000,0.000), patrol: [(7.500,0.000,-27.000), (7.500,0.000,-12.000)], pos: (7.500,0.000,-22.000)}, d1: {face: (-1.000,0.000,0.000), patrol: [], pos: (30.550,0.000,-6.000)}, d2: {face: (-1.000,0.000,0.000), patrol: [], pos: (30.550,0.000,-12.400)}, g1: {face: (0.000,0.000,-1.000), patrol: [], pos: (41.000,0.000,-5.200)}, g2: {face: (-1.000,0.000,0.000), patrol: [], pos: (38.500,0.000,-12.500)}, g3: {face: (-1.000,0.000,-0.200), patrol: [], pos: (49.000,4.200,-17.000)}, h1: {face: (0.000,0.000,0.000), patrol: [(13.000,0.000,-11.500), (24.500,0.000,-11.500), (24.500,0.000,-4.500), (13.000,0.000,-4.500)], pos: (13.000,0.000,-11.500)}, h2: {face: (0.000,0.000,0.000), patrol: [(25.000,0.000,-18.000), (12.500,0.000,-18.500), (12.500,0.000,-23.500), (24.000,0.000,-23.500)], pos: (25.000,0.000,-18.000)}, h3: {face: (-1.000,0.000,0.000), patrol: [], pos: (28.600,0.000,-9.200)}, h4: {face: (0.000,0.000,0.000), patrol: [(15.500,0.000,-24.000), (22.000,0.000,-24.500)], pos: (15.500,0.000,-24.000)}, k1: {face: (0.000,0.000,0.000), patrol: [(29.000,0.000,-35.000), (24.000,0.000,-35.000), (24.000,0.000,-28.500), (30.000,0.000,-28.500)], pos: (29.000,0.000,-35.000)}, k2: {face: (0.000,0.000,1.000), patrol: [], pos: (17.000,0.000,-51.000)}, k3: {face: (-0.300,0.000,1.000), patrol: [], pos: (27.000,0.000,-51.000)}, k4: {face: (0.000,0.000,1.000), patrol: [], pos: (22.000,0.000,-57.200)}, l1: {face: (0.000,0.000,0.000), patrol: [], pos: (7.500,0.000,-9.000)}, l2: {face: (0.000,0.000,0.000), patrol: [], pos: (7.500,0.000,-16.000)}, o1: {face: (0.000,0.000,0.000), patrol: [(-3.000,0.000,-8.000), (3.500,0.000,-8.000), (3.500,0.000,-11.300), (-4.000,0.000,-11.300)], pos: (-3.000,0.000,-8.000)}, o2: {face: (-1.000,0.000,-0.300), patrol: [], pos: (4.200,0.000,-4.200)}, p1: {face: (0.000,0.000,1.000), patrol: [], pos: (-12.000,4.200,-28.800)}, p2: {face: (0.000,0.000,0.000), patrol: [(-20.000,0.000,-12.000), (-8.400,0.000,-12.000), (-8.400,0.000,-23.000), (-20.000,0.000,-23.000)], pos: (-20.000,0.000,-12.000)}, s1: {face: (0.000,0.000,0.000), patrol: [(15.300,0.000,-31.000), (15.300,0.000,-36.600), (10.000,0.000,-36.600), (10.000,0.000,-27.500), (20.000,0.000,-27.500)], pos: (15.300,0.000,-31.000)}, s2: {face: (0.000,0.000,0.000), patrol: [(19.800,0.000,-34.000), (10.200,0.000,-34.000)], pos: (19.800,0.000,-34.000)}, u1: {face: (0.000,0.000,0.000), patrol: [], pos: (10.500,0.000,-36.800)}, u2: {face: (0.000,0.000,0.000), patrol: [], pos: (35.000,0.000,-27.800)}, u3: {face: (0.000,0.000,0.000), patrol: [], pos: (30.000,0.000,-20.000)}, x1: {face: (0.000,0.000,0.000), patrol: [], pos: (44.000,0.000,-17.000)}, x2: {face: (0.000,0.000,0.000), patrol: [], pos: (7.500,0.000,-6.000)}, x3: {face: (-1.000,0.000,0.000), patrol: [], pos: (12.500,0.000,8.000)}}
 level|Node3D|0.000,0.000,0.000|var spawns	[{group: "office", patrol: [(-3.000,0.000,-8.000), (3.500,0.000,-8.000), (3.500,0.000,-11.500), (-4.000,0.000,-11.500)], pos: (-3.000,0.000,-8.000)}, {group: "office", patrol: [], pos: (4.200,0.000,-4.200)}, {group: "corridor", patrol: [(7.500,0.000,-27.000), (7.500,0.000,-12.000)], pos: (7.500,0.000,-22.000)}, {group: "hall", patrol: [(13.000,0.000,-11.500), (24.500,0.000,-11.500), (24.500,0.000,-4.500), (13.000,0.000,-4.500)], pos: (13.000,0.000,-11.500)}, {group: "hall", patrol: [(25.000,0.000,-18.000), (12.500,0.000,-18.500), (12.500,0.000,-23.500), (24.000,0.000,-23.500)], pos: (25.000,0.000,-18.000)}, {group: "hall", patrol: [], pos: (29.000,0.000,-8.000)}, {group: "hall", patrol: [(15.500,0.000,-24.000), (22.000,0.000,-24.500)], pos: (15.500,0.000,-24.000)}, {group: "servers", patrol: [(15.300,0.000,-31.000), (15.300,0.000,-37.000), (10.000,0.000,-37.000), (10.000,0.000,-27.500), (20.000,0.000,-27.500)], pos: (15.300,0.000,-31.000)}, {group: "servers", patrol: [(19.800,0.000,-34.000), (10.200,0.000,-34.000)], pos: (19.800,0.000,-34.000)}, {group: "control", patrol: [(29.000,0.000,-35.000), (24.000,0.000,-35.000), (24.000,0.000,-28.500), (30.000,0.000,-28.500)], pos: (29.000,0.000,-35.000)}]
-level|Node3D|0.000,0.000,0.000|var stations	{}
+level|Node3D|0.000,0.000,0.000|var stations	{locker: <Node3D at 8.200,0.000,13.590>}
 light_fixture.gd|Node3D|-11.000,8.400,-16.000|var room	"pump"
 light_fixture.gd|Node3D|-11.000,8.400,-23.000|var room	"pump"
 light_fixture.gd|Node3D|-11.000,8.400,-8.000|var room	"pump"
+light_fixture.gd|Node3D|-11.200,2.950,-29.600|var room	"pump"
 light_fixture.gd|Node3D|-14.000,6.600,-29.610|var room	"pump"
+light_fixture.gd|Node3D|-17.200,2.950,-29.600|var room	"pump"
 light_fixture.gd|Node3D|-19.000,8.400,-16.000|var room	"pump"
 light_fixture.gd|Node3D|-19.000,8.400,-23.000|var room	"pump"
 light_fixture.gd|Node3D|-19.000,8.400,-8.000|var room	"pump"
@@ -588,41 +704,106 @@ light_fixture.gd|Node3D|-20.000,6.600,-29.610|var room	"pump"
 light_fixture.gd|Node3D|-23.500,3.200,-8.000|var room	"pump"
 light_fixture.gd|Node3D|-23.610,3.200,-16.800|var room	"pump"
 light_fixture.gd|Node3D|-3.000,2.950,-28.500|var room	"tunnel"
+light_fixture.gd|Node3D|-5.200,2.620,-29.600|var room	"tunnel"
 light_fixture.gd|Node3D|-6.390,3.200,-16.800|var room	"pump"
 light_fixture.gd|Node3D|-6.390,3.200,-24.500|var room	"pump"
+light_fixture.gd|Node3D|-6.400,2.950,-5.050|var room	"pump"
 light_fixture.gd|Node3D|-8.000,6.600,-29.610|var room	"pump"
+light_fixture.gd|Node3D|0.400,2.950,4.800|var room	"dock"
+light_fixture.gd|Node3D|11.400,2.950,-25.600|var room	"hall"
 light_fixture.gd|Node3D|12.000,5.700,10.000|var room	"dock"
 light_fixture.gd|Node3D|12.000,5.700,4.000|var room	"dock"
 light_fixture.gd|Node3D|12.000,8.400,-17.000|var room	"hall"
 light_fixture.gd|Node3D|12.000,8.400,-5.000|var room	"hall"
 light_fixture.gd|Node3D|13.250,2.800,-0.400|var room	"passage"
+light_fixture.gd|Node3D|14.800,2.950,-61.600|var room	"core"
 light_fixture.gd|Node3D|15.000,11.400,-45.000|var room	"core"
 light_fixture.gd|Node3D|15.000,11.400,-59.000|var room	"core"
 light_fixture.gd|Node3D|15.000,3.500,-28.000|var room	"servers"
 light_fixture.gd|Node3D|15.000,3.500,-31.000|var room	"servers"
 light_fixture.gd|Node3D|15.000,3.500,-34.000|var room	"servers"
 light_fixture.gd|Node3D|15.000,3.500,-36.600|var room	"servers"
+light_fixture.gd|Node3D|15.600,2.950,3.600|var room	"dock"
+light_fixture.gd|Node3D|16.800,2.950,-2.400|var room	"hall"
 light_fixture.gd|Node3D|17.000,3.400,-40.000|var room	"antechamber"
+light_fixture.gd|Node3D|18.350,2.950,-25.600|var room	"hall"
 light_fixture.gd|Node3D|19.000,8.400,-4.000|var room	"hall"
 light_fixture.gd|Node3D|2.500,2.950,-28.500|var room	"tunnel"
+light_fixture.gd|Node3D|22.800,2.950,-42.400|var room	"core"
 light_fixture.gd|Node3D|23.000,8.400,-19.000|var room	"hall"
 light_fixture.gd|Node3D|27.000,8.400,-9.000|var room	"hall"
 light_fixture.gd|Node3D|29.000,11.400,-45.000|var room	"core"
 light_fixture.gd|Node3D|29.000,11.400,-59.000|var room	"core"
 light_fixture.gd|Node3D|29.000,8.400,-23.000|var room	"hall"
 light_fixture.gd|Node3D|3.000,3.500,-8.000|var room	"office"
+light_fixture.gd|Node3D|31.200,2.950,-42.400|var room	"core"
+light_fixture.gd|Node3D|37.000,2.950,-29.600|var room	"switchgear"
 light_fixture.gd|Node3D|37.000,9.400,-19.000|var room	"switchgear"
 light_fixture.gd|Node3D|37.000,9.400,-8.000|var room	"switchgear"
 light_fixture.gd|Node3D|4.000,5.700,4.000|var room	"dock"
+light_fixture.gd|Node3D|42.400,2.950,-2.400|var room	"switchgear"
 light_fixture.gd|Node3D|44.000,9.400,-19.000|var room	"switchgear"
 light_fixture.gd|Node3D|44.000,9.400,-8.000|var room	"switchgear"
 light_fixture.gd|Node3D|49.000,6.700,-16.000|var room	"switchgear"
+light_fixture.gd|Node3D|49.600,2.950,-22.000|var room	"switchgear"
 light_fixture.gd|Node3D|6.600,5.700,11.500|var room	"dock"
 light_fixture.gd|Node3D|7.500,3.300,-15.000|var room	"corridor"
 light_fixture.gd|Node3D|7.500,3.300,-21.000|var room	"corridor"
 light_fixture.gd|Node3D|7.500,3.300,-27.000|var room	"corridor"
 light_fixture.gd|Node3D|7.500,3.300,-3.000|var room	"corridor"
 light_fixture.gd|Node3D|7.500,3.300,-9.000|var room	"corridor"
+light_fixture.gd|Node3D|8.600,2.620,-0.800|var room	"corridor"
+locker_part.gd|StaticBody3D|7.628,1.154,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.628,1.154,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.628,1.154,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.628,1.252,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.628,1.252,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.628,1.252,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.628,1.350,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.628,1.350,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.628,1.350,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.628,1.448,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.628,1.448,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.628,1.448,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.694,1.154,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.694,1.154,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.694,1.154,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.694,1.252,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.694,1.252,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.694,1.252,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.694,1.350,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.694,1.350,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.694,1.350,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.694,1.448,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.694,1.448,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.694,1.448,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.760,1.154,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.760,1.154,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.760,1.154,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.760,1.252,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.760,1.252,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.760,1.252,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.760,1.350,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.760,1.350,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.760,1.350,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|7.760,1.448,13.358|var does	Callable()
+locker_part.gd|StaticBody3D|7.760,1.448,13.358|var says	Callable()
+locker_part.gd|StaticBody3D|7.760,1.448,13.358|var struck	Callable()
+locker_part.gd|StaticBody3D|8.020,0.640,13.595|var does	Callable()
+locker_part.gd|StaticBody3D|8.020,0.640,13.595|var says	Callable()
+locker_part.gd|StaticBody3D|8.020,0.640,13.595|var struck	Callable()
+locker_part.gd|StaticBody3D|8.425,1.045,13.370|var does	Callable()
+locker_part.gd|StaticBody3D|8.425,1.045,13.370|var says	Callable()
+locker_part.gd|StaticBody3D|8.425,1.045,13.370|var struck	Callable()
+locker_part.gd|StaticBody3D|8.430,1.400,13.600|var does	Callable()
+locker_part.gd|StaticBody3D|8.430,1.400,13.600|var says	Callable()
+locker_part.gd|StaticBody3D|8.430,1.400,13.600|var struck	Callable()
+locker_part.gd|StaticBody3D|8.580,0.240,13.610|var does	Callable()
+locker_part.gd|StaticBody3D|8.580,0.240,13.610|var says	Callable()
+locker_part.gd|StaticBody3D|8.580,0.240,13.610|var struck	Callable()
+locker_part.gd|StaticBody3D|8.690,0.620,13.610|var does	Callable()
+locker_part.gd|StaticBody3D|8.690,0.620,13.610|var says	Callable()
+locker_part.gd|StaticBody3D|8.690,0.620,13.610|var struck	Callable()
 relay_console.gd|Node3D|27.000,0.000,-37.000|signal completed	Node._on_station_signal
 relay_console.gd|Node3D|27.000,0.000,-37.000|signal connected	Node._on_station_signal
 relay_console.gd|Node3D|27.000,0.000,-37.000|var _tick	0.000
@@ -799,6 +980,7 @@ steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var locked_text	""
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var once	false
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var prompt	"[HOLD F] STEAM PURGE - BLINDS UNITS IN THE PUMP HALL"
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var room	"pump"
+steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var silent	false
 steam_valve.gd|StaticBody3D|-6.150,0.000,-18.500|var volume	<FogVolume at -15.000,3.500,-16.500>
 terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var _read	false
 terminal.gd|StaticBody3D|-21.000,5.500,-29.810|var label	<Label3D at -21.000,5.720,-29.775>
