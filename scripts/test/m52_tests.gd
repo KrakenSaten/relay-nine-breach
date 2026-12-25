@@ -868,6 +868,8 @@ func _state_text() -> String:
 				continue   # builder-only or baked-only fields, run-time ambience players, the navigation source rule (different by design)
 			if p.name == "_breach_t":
 				continue   # a running timer
+			if p.name == "code" and sc.resource_path.get_file() in ["arms_locker.gd", "code_note.gd"]:
+				continue   # the arms locker draws a new code at every start, by design; the note shows it
 			lines.append("%s|var %s\t%s" % [head, p.name, _describe(n.get(p.name))])
 		for sig in sc.get_script_signal_list():
 			var targets := PackedStringArray()
