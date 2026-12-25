@@ -24,6 +24,10 @@ var _breach_t := 0.0
 ## a leaf never swings into a wall or a prop (fit_swing).
 var max_open := {1: deg_to_rad(100.0), -1: deg_to_rad(100.0)}
 var _push_t := -100.0   # last time a robot changed the swing (rate limit)
+## Open to one side only (+1 or -1, as _swing counts them; 0: either side).
+## For a door whose leaf, opened to the other side, would close a way past
+## it that the navigation still takes (the server room doors D5 and D7).
+@export var swing_side := 0
 
 
 func _ready() -> void:
@@ -119,6 +123,8 @@ func fit_swing(space: PhysicsDirectSpaceState3D) -> void:
 
 
 func _swing(side: float, limit_deg := 100.0) -> float:
+	if swing_side != 0:
+		side = float(swing_side)
 	return side * minf(deg_to_rad(limit_deg), max_open[int(side)])
 
 

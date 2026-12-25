@@ -1414,6 +1414,7 @@ metadata/level_refs = ["000003|level/doors/D4"]
 [node name="Door_D7" parent="Dynamic" unique_id=29698884 instance=ExtResource("23_oek4c")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9, 0, -29.71)
 width = 1.42
+swing_side = -1
 metadata/level_refs = ["000006|level/doors/D7"]
 
 [node name="RoomBreaker" parent="Dynamic" unique_id=2036707509 instance=ExtResource("24_j40hi")]
