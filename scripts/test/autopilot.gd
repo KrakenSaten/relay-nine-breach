@@ -8,6 +8,7 @@ extends Node
 ##   --rv_cpfidelity / --rv_telemetry  (see m60_tests.gd)
 ##   --rv_outbreak  (see outbreak_tests.gd)
 ##   --rv_story  (see story_tests.gd)
+##   --rv_playstory  (see playtest_story.gd: a bot plays The Story; a developer tool)
 ## Teleports and time skips used here are listed in the log so captures are not
 ## mistaken for uninterrupted play.
 ##
@@ -129,6 +130,11 @@ func run(m: Node) -> void:
 			return   # scene is reloading; the next phase continues in the new autopilot
 	elif "--rv_outbreak" in args:
 		await load("res://scripts/test/outbreak_tests.gd").new(self).outbreak()
+	elif "--rv_playstory" in args:
+		await load("res://scripts/test/playtest_story.gd").new(self).run()
+		if Game.get_meta("rv_reload_pending", false):
+			Game.set_meta("rv_reload_pending", false)
+			return
 	elif "--rv_story" in args:
 		await load("res://scripts/test/story_tests.gd").new(self).story()
 		if Game.get_meta("rv_reload_pending", false):
