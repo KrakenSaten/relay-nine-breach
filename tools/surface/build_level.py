@@ -697,7 +697,7 @@ e.node("Moon", "DirectionalLight3D", ".", "transform = " + xf((-60, 40, -40), 21
        "light_volumetric_fog_energy = 1.6", "shadow_enabled = true", "shadow_bias = 0.05", "directional_shadow_mode = 1", "directional_shadow_max_distance = 70.0")
 for at, energy, reach in (((-26.5, 6.4, -34.5), 5.0, 17.0), ((-36, 11.5, -36), 4.0, 14.0), ((47, -4, -24), 2.0, 12.0)):      # lamps on the antenna hill and the mast
     e.node("Floodlight", "OmniLight3D", ".", "transform = " + xf(at), "light_color = Color(1, 0.72, 0.42, 1)", "light_energy = %g" % energy, "light_volumetric_fog_energy = 0.0", "omni_range = %g" % reach, "omni_attenuation = 1.2")
-flake = e.subres("QuadMesh", "material = " + e.res("Material", OWN + "snowflake.tres"), "size = Vector2(0.028, 0.028)")
+flake = e.subres("QuadMesh", "material = " + e.res("Material", OWN + "snowflake.tres"), "size = Vector2(0.04, 0.04)")
 
 
 fade = e.subres("Gradient", "colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)", "offsets = PackedFloat32Array(0, 0.25, 0.7, 1)")
