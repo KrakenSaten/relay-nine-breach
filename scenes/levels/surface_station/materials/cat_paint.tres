@@ -1,14 +1,14 @@
 [gd_resource type="StandardMaterial3D" format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/rusty_painted_metal/albedo.jpg" id="1"]
-[ext_resource type="Texture2D" path="res://assets/textures/rusty_painted_metal/arm.jpg" id="2"]
-[ext_resource type="Texture2D" path="res://assets/textures/rusty_painted_metal/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/robot_paint_worn/albedo.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/robot_paint_worn/arm.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/robot_paint_worn/normal.jpg" id="3"]
 
 [resource]
-albedo_color = Color(1, 0.6, 0.2, 1)
+albedo_color = Color(0.78, 0.33, 0.09, 1)
 albedo_texture = ExtResource("1")
 metallic = 0.15
-roughness = 0.9
+roughness = 0.75
 roughness_texture = ExtResource("2")
 roughness_texture_channel = 1
 normal_enabled = true
