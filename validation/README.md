@@ -22,16 +22,22 @@ compares with, and what `-RecordBaseline` writes.
 ## `baseline/substation_9b/`: frozen history
 
 Recorded from the level as the old code built it. Nothing writes here any
-more. A regression run still compares with these files, as a lineage check:
-it shows that the scenes hold what the code built.
+more. Until 2026-12-25 a regression run compared with these files as a lineage
+check, to show that the scenes held what the code built. That lineage ended
+with the furniture, light and sound pass of 23-24 December 2026 (see "When the
+level is edited on purpose" below): the baked level is no longer compared with
+`fingerprint.txt`, `golden/` or `checkpoint_0_5_1/`, and the `cross-*` runs
+against the level built in code are gone. The files stay as history; only
+`doors_audit.txt` is still compared, and `-Level procedural` (legacy tooling)
+still uses the rest.
 
 | File | Recorded | Used for |
 | --- | --- | --- |
-| `fingerprint.txt` | stage 0 | `fingerprint-lineage`: every line must still be present; two node-count lines must differ by exactly the documented amounts |
-| `golden/` | stage 0 | `golden-lineage`: 15 poses judged with the unchanged thresholds, 3 reported and not judged (below) |
+| `fingerprint.txt` | stage 0 | until 2026-12-25 `fingerprint-lineage`: every line must still be present; two node-count lines must differ by exactly the documented amounts. Now only with `-Level procedural` |
+| `golden/` | stage 0 | until 2026-12-25 `golden-lineage`: 15 poses judged with the unchanged thresholds, 3 reported and not judged (below). Now only with `-Level procedural` |
 | `doors_audit.txt` | stage 0 | `doors`: exact text match (the scene-based level produces the same audit) |
 | `component_state.txt` | stage 1 | only with `-Level procedural` |
-| `checkpoint_0_5_1/` | stage 2, with the stage 1 code, before any stage 2 change | `checkpoint-state-*`: every line of what 0.5.1 restored must be present in what is restored now |
+| `checkpoint_0_5_1/` | stage 2, with the stage 1 code, before any stage 2 change | until 2026-12-25 the 0.5.1 half of `checkpoint-state-*`: every line of what 0.5.1 restored must be present in what is restored now. Now only with `-Level procedural` |
 
 The three poses that are reported and not judged against the stage 0 captures
 are `g05_passage_to_hall`, `g06_hall_deep` and `g09_pump_from_gallery`. In
@@ -42,10 +48,11 @@ content with a different shadow resolution on a few lights. The inspection is
 in `docs/REPORT_M52_STAGE2.md`; the cause was established in
 `docs/REPORT_M52_STAGE1.md`.
 
-From the editor, three more comparisons run against the level built in code
-in the same session (`cross-*`): the captures with every light given an equal
-shadow slot (all 18 poses judged), and the component state line by line. They
-need the legacy builder, which is not in an export.
+Until 2026-12-25, three more comparisons ran from the editor against the level
+built in code in the same session (`cross-*`): the captures with every light
+given an equal shadow slot (all 18 poses judged), and the component state line
+by line. They needed the legacy builder, which is not in an export, and were
+retired with the lineage.
 
 The fingerprint, the state dumps and the door audit do not depend on the
 machine. The golden captures do: they are only comparable on the graphics
@@ -220,4 +227,19 @@ Until then they stay, because they are what proves the conversion.
 
 Alternatively an approved edit can be excused exactly, so the lineage keeps
 judging everything else: see [lineage_exceptions/](lineage_exceptions/README.md).
-The door-frame correction of 12 December 2026 is handled that way.
+The door-frame correction of 12 December 2026 was handled that way.
+
+**Done on 2026-12-25.** The furniture, light and sound pass of 23-24 December
+2026 (decals, lights, sound emitters, colliders and new materials in every
+room of Substation 9-B) changed hundreds of lines the stage 0 and 0.5.1
+references hold. The owner chose to end the lineage rather than excuse the
+pass line by line. `fingerprint-lineage`, `golden-lineage`, the `cross-*` runs
+and the 0.5.1 half of `checkpoint-state-*` were removed from the regression
+set, the frozen files were kept, and the references of the scene-based level
+were recorded again on the Intel Arc B580 (driver 1.4.359), which also replaced
+that driver's captures from before the door-frame correction. From now on an
+intended edit only needs `-RecordBaseline` in the same pull request.
+
+The arms locker in the level draws a new four-digit code at every start, and
+a note shows it. The state dump leaves both `code` variables out, and the
+fingerprint writes the note's text as `<code>`, so the references repeat.

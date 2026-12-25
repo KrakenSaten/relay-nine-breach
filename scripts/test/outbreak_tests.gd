@@ -9,7 +9,9 @@ extends RefCounted
 ##   * a quiet noise is gone to look at, and gives nobody away;
 ##   * the bottles: there, picked up, no more than three, aimed and thrown with
 ##     the key, broken where the aiming line ended, heard there and not at the
-##     player, and kept by a checkpoint.
+##     player, and kept by a checkpoint;
+##   * every trigger on a station signal is connected, and on Surface holding
+##     DRIVE in the snowcat ends the mission.
 
 const Infected := preload("res://scripts/outbreak/infected.gd")
 const Bottle := preload("res://scripts/outbreak/bottle.gd")
@@ -43,9 +45,48 @@ func outbreak() -> void:
 	await ap._wait(1.0)
 	var fallen: Array = horde.living().filter(func(b): return b.global_position.y < -1.5).map(func(b): return b.spawn_id)
 	req("nobody has fallen through the floor", fallen.is_empty(), str(fallen))
+	_wired()
 	await _bottles()
 	await _quiet(horde)
 	_loud(horde)
+	if m.def.id == "silent_outbreak_surface":
+		await _snowcat()
+
+
+# ------------------------------------------------------------------ the stations
+## Every trigger on a station signal is carried by a connection, also where
+## two share one signal (the snowcat: "engine", then "boarded").
+func _wired() -> void:
+	var want := {}
+	for t in m.def.triggers:
+		if t.kind == MissionTrigger.Kind.STATION_SIGNAL:
+			var key := [t.station, t.signal_name]   # station ids contain "/"
+			if not want.has(key):
+				want[key] = []
+			want[key].append(t.id)
+	for key in want:
+		var st: Node = m.level.station(key[0])
+		var carried := []
+		if st != null:
+			for c in st.get_signal_connection_list(key[1]):
+				if c.callable.get_object() == m:
+					for a in c.callable.get_bound_arguments():
+						carried.append_array(a if a is Array else [a])
+		req("signal '%s' of '%s' fires %s" % [key[1], key[0], want[key]], want[key].all(func(id): return id in carried), "carries %s" % [carried])
+
+
+## The last step of the mission: get in, and the snowcat drives off.
+func _snowcat() -> void:
+	m.enter_stage("leave")
+	await ap._wait(0.2)
+	var cat = m.level.station("snowcat")
+	var got := 0.0
+	for i in 40:
+		got = cat.hold(player, 0.1)
+		if got >= 1.0:
+			break
+	await ap._wait(0.3)
+	req("holding DRIVE in the snowcat ends the mission", Game.state == Game.State.COMPLETE and m.stage == "done", "held %.2f, stage %s, %s" % [got, m.stage, Game.State.keys()[Game.state]])
 
 
 # ------------------------------------------------------------------ bottles

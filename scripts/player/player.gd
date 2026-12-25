@@ -936,7 +936,8 @@ func _update_interact(delta: float) -> void:
 			_focus.hold(self, -1.0)
 		interact_prompt.emit(prompt, _hold_progress)
 	else:
-		if (holding and not _interact_was) or (bot_input.get("interact_tap", false)):
+		# Some things only say what they are (a capacitor stack, a steam valve).
+		if _focus.has_method("interact") and ((holding and not _interact_was) or bot_input.get("interact_tap", false)):
 			_focus.interact(self)
 		interact_prompt.emit(prompt, 0.0)
 	_interact_was = holding

@@ -291,7 +291,11 @@ func _node(n: Node, scope: String) -> void:
 			v3(p.global_position) + v3(p.size) + v3(p.origin_offset) + [p.intensity, p.max_distance])
 	elif n is Label3D and in_level:
 		var lb: Label3D = n
-		_add("labels", "%s|%s|size%d|%s|bb%d|vis=%s" % [scope, lb.text.c_escape(), lb.font_size, _col(lb.modulate), lb.billboard, lb.is_visible_in_tree()],
+		var text := lb.text
+		var note := lb.get_parent()
+		if note and note.get_script() and note.get_script().resource_path.get_file() == "code_note.gd" and text == str(note.get("code")):
+			text = "<code>"   # the arms locker draws a new code at every start, by design
+		_add("labels", "%s|%s|size%d|%s|bb%d|vis=%s" % [scope, text.c_escape(), lb.font_size, _col(lb.modulate), lb.billboard, lb.is_visible_in_tree()],
 			v3(lb.global_position) + quat4(lb.global_transform.basis) + [lb.pixel_size])
 	elif n is Decal and in_level:
 		var d: Decal = n
