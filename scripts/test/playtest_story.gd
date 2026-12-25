@@ -158,6 +158,10 @@ func run() -> void:
 						first = false
 				L("COLLIDER %-34s layer %d  x %.2f..%.2f  z %.2f..%.2f  y %.2f..%.2f" % [str(c.get_path()).get_file(), c.collision_layer, bb.position.x, bb.end.x, bb.position.z, bb.end.z, bb.position.y, bb.end.y])
 			return
+	if "--pt_leaves" in OS.get_cmdline_user_args():
+		await ap._wait(1.0)
+		await _leaves()
+		return
 	if "--pt_islands" in OS.get_cmdline_user_args():
 		await ap._wait(2.0)
 		_islands()
@@ -244,6 +248,55 @@ func _chase_probe(spec: String) -> void:
 				b._reaches(player), str(hit.collider.get_path()).get_file() + "@%.2f" % (b.global_position + Vector3.UP * 1.25).distance_to(hit.position) if hit else "-", h.may_attack(b), b._attack_cd, b._know_t, b._sees_now, player.global_position.y - b.global_position.y])
 	var hits := float(Game.stats.get("god_absorbed", 0.0)) - hit0
 	ap.require("the infected gets to the player and strikes", hits > 0.0, "closest %.2f m, damage %.0f" % [closest, hits], false)
+
+
+## Every door opened fully to each side in turn: how much room is left round the
+## tip of its leaf, and what is there. A leaf that comes to rest a hand from a
+## rack or a desk shuts the way past it, and the navigation does not know.
+func _leaves() -> void:
+	var doors: Array = m.level.doors.values()
+	for side: float in [1.0, -1.0]:
+		for d in doors:
+			var a: float = d._swing(side)
+			d.target = a
+			d.open_angle = a
+			d.body.rotation.y = a
+		for i in 4:
+			await player.get_tree().physics_frame
+		for d in doors:
+			var cs: CollisionShape3D = null
+			for c in d.body.get_children():
+				if c is CollisionShape3D:
+					cs = c
+			if cs == null or not (cs.shape is BoxShape3D):
+				continue
+			var half: Vector3 = (cs.shape as BoxShape3D).size * 0.5
+			var t: Transform3D = cs.global_transform
+			var e1: Vector3 = t * Vector3(half.x, 0, 0)
+			var e2: Vector3 = t * Vector3(-half.x, 0, 0)
+			var hinge: Vector3 = d.global_position
+			var tip: Vector3 = e1 if e1.distance_to(hinge) > e2.distance_to(hinge) else e2
+			tip.y = d.global_position.y + 1.0
+			var q := PhysicsShapeQueryParameters3D.new()
+			var sph := SphereShape3D.new()
+			q.shape = sph
+			q.collision_mask = 1
+			q.exclude = [d.body.get_rid()]
+			var free := 1.5
+			var what := "-"
+			var r := 0.05
+			while r <= 1.5:
+				sph.radius = r
+				q.transform = Transform3D(Basis(), tip)
+				var hits := player.get_world_3d().direct_space_state.intersect_shape(q, 4)
+				if not hits.is_empty():
+					free = r
+					what = str((hits[0].collider as Node).get_path()).get_file()
+					break
+				r += 0.05
+			L("LEAF %-8s side %+d  %.0f deg  tip %s  free %.2f m  (%s)%s" % [d.name, int(side), rad_to_deg(absf(d.target)), _v(tip), free, what, "   <-- PINCH" if free < 0.7 else ""])
+	for d in doors:
+		d.target = 0.0
 
 
 ## The pieces of the navigation mesh that no way leads out of: polygons joined

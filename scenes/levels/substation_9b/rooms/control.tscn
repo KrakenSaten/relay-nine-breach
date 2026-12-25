@@ -660,6 +660,7 @@ shape = SubResource("BoxShape3D_661q6")
 [node name="Door_D5" parent="Dynamic" unique_id=1665078721 instance=ExtResource("45_rhba4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 21, 0, -32.71)
 width = 1.42
+swing_side = 1
 metadata/level_refs = ["000004|level/doors/D5"]
 
 [node name="Door_D6" parent="Dynamic" unique_id=1707298184 instance=ExtResource("45_rhba4")]

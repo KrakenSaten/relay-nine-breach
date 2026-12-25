@@ -1,6 +1,6 @@
 # Relay Nine: BREACH component state (scripted level nodes after load)
 
-## state (1001)
+## state (1013)
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|signal done	StaticBody3D.<anonymous lambda>
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _done	false
 ammo_cache.gd|StaticBody3D|1.700,0.000,-12.400|var _progress	0.000
@@ -442,6 +442,7 @@ door.gd|Node3D|-6.000,0.000,-29.210|var locked	false
 door.gd|Node3D|-6.000,0.000,-29.210|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|-6.000,0.000,-29.210|var open_angle	0.000
 door.gd|Node3D|-6.000,0.000,-29.210|var speed	2.200
+door.gd|Node3D|-6.000,0.000,-29.210|var swing_side	0
 door.gd|Node3D|-6.000,0.000,-29.210|var target	0.000
 door.gd|Node3D|-6.000,0.000,-29.210|var width	1.420
 door.gd|Node3D|-6.000,0.000,-7.710|var _push_t	-100.000
@@ -453,6 +454,7 @@ door.gd|Node3D|-6.000,0.000,-7.710|var locked	false
 door.gd|Node3D|-6.000,0.000,-7.710|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|-6.000,0.000,-7.710|var open_angle	0.000
 door.gd|Node3D|-6.000,0.000,-7.710|var speed	2.200
+door.gd|Node3D|-6.000,0.000,-7.710|var swing_side	0
 door.gd|Node3D|-6.000,0.000,-7.710|var target	0.000
 door.gd|Node3D|-6.000,0.000,-7.710|var width	1.420
 door.gd|Node3D|13.290,0.000,-26.000|var _push_t	-100.000
@@ -464,6 +466,7 @@ door.gd|Node3D|13.290,0.000,-26.000|var locked	false
 door.gd|Node3D|13.290,0.000,-26.000|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|13.290,0.000,-26.000|var open_angle	0.000
 door.gd|Node3D|13.290,0.000,-26.000|var speed	2.200
+door.gd|Node3D|13.290,0.000,-26.000|var swing_side	0
 door.gd|Node3D|13.290,0.000,-26.000|var target	0.000
 door.gd|Node3D|13.290,0.000,-26.000|var width	1.420
 door.gd|Node3D|21.000,0.000,-32.710|var _push_t	-100.000
@@ -475,6 +478,7 @@ door.gd|Node3D|21.000,0.000,-32.710|var locked	true
 door.gd|Node3D|21.000,0.000,-32.710|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|21.000,0.000,-32.710|var open_angle	0.000
 door.gd|Node3D|21.000,0.000,-32.710|var speed	2.200
+door.gd|Node3D|21.000,0.000,-32.710|var swing_side	1
 door.gd|Node3D|21.000,0.000,-32.710|var target	0.000
 door.gd|Node3D|21.000,0.000,-32.710|var width	1.420
 door.gd|Node3D|27.290,0.000,-26.000|var _push_t	-100.000
@@ -486,6 +490,7 @@ door.gd|Node3D|27.290,0.000,-26.000|var locked	true
 door.gd|Node3D|27.290,0.000,-26.000|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|27.290,0.000,-26.000|var open_angle	0.000
 door.gd|Node3D|27.290,0.000,-26.000|var speed	2.200
+door.gd|Node3D|27.290,0.000,-26.000|var swing_side	0
 door.gd|Node3D|27.290,0.000,-26.000|var target	0.000
 door.gd|Node3D|27.290,0.000,-26.000|var width	1.420
 door.gd|Node3D|32.000,0.000,-18.710|var _push_t	-100.000
@@ -497,6 +502,7 @@ door.gd|Node3D|32.000,0.000,-18.710|var locked	false
 door.gd|Node3D|32.000,0.000,-18.710|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|32.000,0.000,-18.710|var open_angle	0.000
 door.gd|Node3D|32.000,0.000,-18.710|var speed	2.200
+door.gd|Node3D|32.000,0.000,-18.710|var swing_side	0
 door.gd|Node3D|32.000,0.000,-18.710|var target	0.000
 door.gd|Node3D|32.000,0.000,-18.710|var width	1.420
 door.gd|Node3D|33.000,0.000,-28.710|var _push_t	-100.000
@@ -508,6 +514,7 @@ door.gd|Node3D|33.000,0.000,-28.710|var locked	true
 door.gd|Node3D|33.000,0.000,-28.710|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|33.000,0.000,-28.710|var open_angle	0.000
 door.gd|Node3D|33.000,0.000,-28.710|var speed	2.200
+door.gd|Node3D|33.000,0.000,-28.710|var swing_side	0
 door.gd|Node3D|33.000,0.000,-28.710|var target	0.000
 door.gd|Node3D|33.000,0.000,-28.710|var width	1.420
 door.gd|Node3D|6.000,0.000,-29.210|var _push_t	-100.000
@@ -519,6 +526,7 @@ door.gd|Node3D|6.000,0.000,-29.210|var locked	false
 door.gd|Node3D|6.000,0.000,-29.210|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|6.000,0.000,-29.210|var open_angle	0.000
 door.gd|Node3D|6.000,0.000,-29.210|var speed	2.200
+door.gd|Node3D|6.000,0.000,-29.210|var swing_side	0
 door.gd|Node3D|6.000,0.000,-29.210|var target	0.000
 door.gd|Node3D|6.000,0.000,-29.210|var width	1.420
 door.gd|Node3D|6.000,0.000,-9.210|var _push_t	-100.000
@@ -530,6 +538,7 @@ door.gd|Node3D|6.000,0.000,-9.210|var locked	false
 door.gd|Node3D|6.000,0.000,-9.210|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|6.000,0.000,-9.210|var open_angle	0.000
 door.gd|Node3D|6.000,0.000,-9.210|var speed	2.200
+door.gd|Node3D|6.000,0.000,-9.210|var swing_side	0
 door.gd|Node3D|6.000,0.000,-9.210|var target	0.000
 door.gd|Node3D|6.000,0.000,-9.210|var width	1.420
 door.gd|Node3D|6.790,0.000,0.000|var _push_t	-100.000
@@ -541,6 +550,7 @@ door.gd|Node3D|6.790,0.000,0.000|var locked	false
 door.gd|Node3D|6.790,0.000,0.000|var max_open	{-1: 1.484, 1: 1.745}
 door.gd|Node3D|6.790,0.000,0.000|var open_angle	0.000
 door.gd|Node3D|6.790,0.000,0.000|var speed	2.200
+door.gd|Node3D|6.790,0.000,0.000|var swing_side	0
 door.gd|Node3D|6.790,0.000,0.000|var target	0.000
 door.gd|Node3D|6.790,0.000,0.000|var width	1.420
 door.gd|Node3D|9.000,0.000,-11.710|var _push_t	-100.000
@@ -552,6 +562,7 @@ door.gd|Node3D|9.000,0.000,-11.710|var locked	false
 door.gd|Node3D|9.000,0.000,-11.710|var max_open	{-1: 1.745, 1: 1.745}
 door.gd|Node3D|9.000,0.000,-11.710|var open_angle	0.000
 door.gd|Node3D|9.000,0.000,-11.710|var speed	2.200
+door.gd|Node3D|9.000,0.000,-11.710|var swing_side	0
 door.gd|Node3D|9.000,0.000,-11.710|var target	0.000
 door.gd|Node3D|9.000,0.000,-11.710|var width	1.420
 door.gd|Node3D|9.000,0.000,-29.710|var _push_t	-100.000
@@ -563,6 +574,7 @@ door.gd|Node3D|9.000,0.000,-29.710|var locked	false
 door.gd|Node3D|9.000,0.000,-29.710|var max_open	{-1: 1.571, 1: 1.745}
 door.gd|Node3D|9.000,0.000,-29.710|var open_angle	0.000
 door.gd|Node3D|9.000,0.000,-29.710|var speed	2.200
+door.gd|Node3D|9.000,0.000,-29.710|var swing_side	-1
 door.gd|Node3D|9.000,0.000,-29.710|var target	0.000
 door.gd|Node3D|9.000,0.000,-29.710|var width	1.420
 expansion|var alarm_points	[(20.000,6.000,-14.000), (7.500,3.000,-15.000), (15.000,3.000,-32.000), (41.000,7.000,-16.000), (-15.000,6.000,-16.000), (8.000,4.500,7.000)]
