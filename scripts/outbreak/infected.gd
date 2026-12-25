@@ -673,11 +673,25 @@ func _chase(dt: float) -> void:
 		_enter(S.SEARCH)
 
 
-## No wall, door or grating between its shoulders and the player.
+## No wall, closed door or grating between its shoulders and the player. The
+## leaf of an open door does not count: within reach it gets an arm round its
+## edge. (The navigation does not know leaves, so a player standing behind one
+## would otherwise be out of reach for good, with the infected at arm's length.)
 func _reaches(p: Player) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3.UP * 1.25, p.get_chest_point(), 1)
-	q.exclude = [get_rid()]
-	return horde.space().intersect_ray(q).is_empty()
+	var skip: Array[RID] = [get_rid()]
+	for i in 3:
+		q.exclude = skip
+		var hit: Dictionary = horde.space().intersect_ray(q)
+		if hit.is_empty():
+			return true
+		var n: Node = hit.collider
+		while n != null and not (n is Door):
+			n = n.get_parent()
+		if n == null or not (n as Door).is_open():
+			return false
+		skip.append(hit.rid)
+	return false
 
 
 func _attack(dt: float, p: Player, flat: float, to: Vector3) -> void:

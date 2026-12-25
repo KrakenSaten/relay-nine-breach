@@ -11,7 +11,10 @@ extends RefCounted
 ##     the key, broken where the aiming line ended, heard there and not at the
 ##     player, and kept by a checkpoint;
 ##   * every trigger on a station signal is connected, and on Surface holding
-##     DRIVE in the snowcat ends the mission.
+##     DRIVE in the snowcat ends the mission;
+##   * nobody starts on a piece of the navigation mesh that furniture has shut
+##     off, and (Night Shift) one that chases the player reaches him behind the
+##     open leaf of a door.
 
 const Infected := preload("res://scripts/outbreak/infected.gd")
 const Bottle := preload("res://scripts/outbreak/bottle.gd")
@@ -46,11 +49,14 @@ func outbreak() -> void:
 	var fallen: Array = horde.living().filter(func(b): return b.global_position.y < -1.5).map(func(b): return b.spawn_id)
 	req("nobody has fallen through the floor", fallen.is_empty(), str(fallen))
 	_wired()
+	_pockets(horde)
 	await _bottles()
 	await _quiet(horde)
 	_loud(horde)
 	if m.def.id == "silent_outbreak_surface":
 		await _snowcat()
+	else:
+		await _behind_leaf(horde)
 
 
 # ------------------------------------------------------------------ the stations
@@ -73,6 +79,96 @@ func _wired() -> void:
 					for a in c.callable.get_bound_arguments():
 						carried.append_array(a if a is Array else [a])
 		req("signal '%s' of '%s' fires %s" % [key[1], key[0], want[key]], want[key].all(func(id): return id in carried), "carries %s" % [carried])
+
+
+## The navigation mesh in pieces (polygons joined by an edge), and the piece each
+## infected stands on. A small piece is a pocket that furniture shuts off: one
+## that starts there can never leave it, and one outside can never get in.
+func _pockets(horde) -> void:
+	var nm: NavigationMesh = m.level.nav.navigation_mesh
+	var verts := nm.get_vertices()
+	var n := nm.get_polygon_count()
+	var parent := range(n)
+	var find := func(x: int) -> int:
+		while parent[x] != x:
+			parent[x] = parent[parent[x]]
+			x = parent[x]
+		return x
+	var key := func(i: int) -> String:
+		var v: Vector3 = verts[i]
+		return "%d,%d,%d" % [roundi(v.x * 20.0), roundi(v.y * 5.0), roundi(v.z * 20.0)]
+	var edges := {}
+	for pi in n:
+		var poly := nm.get_polygon(pi)
+		for k in poly.size():
+			var a: String = key.call(poly[k])
+			var b: String = key.call(poly[(k + 1) % poly.size()])
+			var e := a + "|" + b if a < b else b + "|" + a
+			if edges.has(e):
+				parent[find.call(pi)] = find.call(edges[e])
+			else:
+				edges[e] = pi
+	var area := {}
+	for pi in n:
+		var poly := nm.get_polygon(pi)
+		var r: int = find.call(pi)
+		for k in range(1, poly.size() - 1):
+			area[r] = area.get(r, 0.0) + 0.5 * ((verts[poly[k]] - verts[poly[0]]).cross(verts[poly[k + 1]] - verts[poly[0]])).length()
+	var bad := []
+	for b in horde.living():
+		var at: Vector3 = b.global_position
+		var on := -1
+		for pi in n:
+			var poly := nm.get_polygon(pi)
+			var pts := PackedVector2Array()
+			var y := 0.0
+			for k in poly.size():
+				pts.append(Vector2(verts[poly[k]].x, verts[poly[k]].z))
+				y += verts[poly[k]].y / poly.size()
+			if absf(y - at.y) < 0.6 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), pts):
+				on = pi
+				break
+		if on < 0 or area[find.call(on)] < 20.0:
+			bad.append("%s at %s: %s" % [b.spawn_id, at, "not on the mesh" if on < 0 else "a piece of %.1f m2" % area[find.call(on)]])
+	req("every infected starts where the navigation leads out", bad.is_empty(), "; ".join(bad))
+
+
+## Night Shift, the tunnel door: the player stands just beyond its open leaf,
+## out of the navigation's sight. One that chases him gets to him and strikes.
+func _behind_leaf(horde) -> void:
+	var door: Door = m.level.door("D9b")
+	if not req("the tunnel door is there", door != null):
+		return
+	var at := Vector3(-6.5, 0.05, -29.4)
+	var opener := Node3D.new()
+	m.level.add_child(opener)
+	opener.global_position = Vector3(-6.0, 0.0, -27.5)
+	door.set_locked(false)
+	if not door.is_open():
+		door.interact(opener)
+	await ap._wait(1.5)
+	opener.queue_free()
+	var b = null
+	for x in horde.living():
+		if x.state != Infected.S.SLEEP and (b == null or x.global_position.distance_to(at) < b.global_position.distance_to(at)):
+			b = x
+	if not req("there is one up to chase", b != null):
+		return
+	for x in horde.living():
+		if x != b:
+			x.place(Vector3(80, -50, 80), Vector3.FORWARD)
+			x.set_physics_process(false)
+	b.place(horde.snap(Vector3(-5.3, 0.0, -27.9)), Vector3.FORWARD)
+	player.global_position = at
+	player.velocity = Vector3.ZERO
+	var hit0 := float(Game.stats.get("god_absorbed", 0.0))
+	for i in 24:
+		b.rouse(player.global_position, 10.0, 0.0)
+		await ap._wait(0.5)
+		if float(Game.stats.get("god_absorbed", 0.0)) > hit0:
+			break
+	req("behind the open leaf of a door, the player is still within reach", float(Game.stats.get("god_absorbed", 0.0)) > hit0,
+		"%s %.2f m away, state %s" % [b.spawn_id, Vector2(b.global_position.x - at.x, b.global_position.z - at.z).length(), Infected.S.keys()[b.state]])
 
 
 ## The last step of the mission: get in, and the snowcat drives off.

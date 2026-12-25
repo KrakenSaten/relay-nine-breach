@@ -14,6 +14,14 @@ extends RefCounted
 ##       [--pt_snowcat]        only the last step: the snowcat, from YARD to the end
 ##       [--pt_keep_save]      write the story save at the start of the chapter, and
 ##                             leave it (for a look at the main menu's Continue)
+##   Diagnostics at the start of the chapter, instead of playing it:
+##       [--pt_islands]        the pieces of the navigation mesh no way leads out of,
+##                             and which infected stand on a small one
+##       [--pt_probe=ax,az,bx,bz;...]   closest mesh points, the path between, and
+##                             what a capsule of the infected's size hits on the way
+##       [--pt_colliders=x0,z0,x1,z1]   every collider in that floor area, with extents
+##       [--pt_chase=sx,sz,px,pz[,door,ox,oz]]   one infected at s chases the player at
+##                             p (the door opened from o first): does it strike?
 ##
 ## Every place where the bot cannot get on (stuck, no prompt at the marker, no
 ## path, a stage that does not move) is written as a FINDING. Where the bot has to
@@ -93,10 +101,206 @@ func run() -> void:
 		_go(1)
 		return
 	StorySave.test_path = SAVE
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pt_probe="):
+			await ap._wait(2.0)
+			var map: RID = player.get_world_3d().navigation_map
+			for pair in a.get_slice("=", 1).split(";"):
+				var v := pair.split(",")
+				var from := Vector3(float(v[0]), 0.0, float(v[1]))
+				var to := Vector3(float(v[2]), 0.0, float(v[3]))
+				var cf := NavigationServer3D.map_get_closest_point(map, from)
+				var ct := NavigationServer3D.map_get_closest_point(map, to)
+				var path := NavigationServer3D.map_get_path(map, cf, to, true)
+				L("PROBE %s -> %s: closest(from) %s %.2f m off, closest(to) %s %.2f m off, path %d pts ends %s (%.2f m from target)" % [_v(from), _v(to), _v(cf), Vector2(cf.x-from.x, cf.z-from.z).length(), _v(ct), Vector2(ct.x-to.x, ct.z-to.z).length(), path.size(), _v(path[-1]) if path.size() else "-", Vector2(path[-1].x-to.x, path[-1].z-to.z).length() if path.size() else -1.0])
+				var q := PhysicsShapeQueryParameters3D.new()
+				var cap := CapsuleShape3D.new()
+				cap.radius = 0.32
+				cap.height = 1.8
+				q.shape = cap
+				q.collision_mask = 1
+				var hits := []
+				for k in 21:
+					var at: Vector3 = from.lerp(to, k / 20.0) + Vector3.UP * 0.95
+					q.transform = Transform3D(Basis(), at)
+					for h in player.get_world_3d().direct_space_state.intersect_shape(q, 4):
+						var n: String = str(h.collider.get_path()).get_file()
+						if not (n in hits) and h.collider != player:
+							hits.append(n)
+				L("   capsule sweep blocked by: %s" % [hits])
+			return
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pt_chase="):
+			await _chase_probe(a.get_slice("=", 1))
+			return
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--pt_colliders="):
+			await ap._wait(1.0)
+			var r := Array(a.get_slice("=", 1).split(",")).map(func(x): return float(x))
+			var q := PhysicsShapeQueryParameters3D.new()
+			var box := BoxShape3D.new()
+			box.size = Vector3(r[2] - r[0], 0.9, r[3] - r[1])
+			q.shape = box
+			q.collision_mask = 1
+			q.transform = Transform3D(Basis(), Vector3((r[0] + r[2]) * 0.5, 0.55, (r[1] + r[3]) * 0.5))
+			for h in player.get_world_3d().direct_space_state.intersect_shape(q, 64):
+				var c: CollisionObject3D = h.collider
+				var bb := AABB()
+				var first := true
+				for o in c.get_shape_owners():
+					var t: Transform3D = c.global_transform * c.shape_owner_get_transform(o)
+					for k in c.shape_owner_get_shape_count(o):
+						var sh: Shape3D = c.shape_owner_get_shape(o, k)
+						var lb: AABB = sh.get_debug_mesh().get_aabb()
+						var wb: AABB = t * lb
+						bb = wb if first else bb.merge(wb)
+						first = false
+				L("COLLIDER %-34s x %.2f..%.2f  z %.2f..%.2f  y %.2f..%.2f" % [str(c.get_path()).get_file(), bb.position.x, bb.end.x, bb.position.z, bb.end.z, bb.position.y, bb.end.y])
+			return
+	if "--pt_islands" in OS.get_cmdline_user_args():
+		await ap._wait(2.0)
+		_islands()
+		return
 	if "--pt_snowcat" in OS.get_cmdline_user_args():
 		await _snowcat()
 		return
 	await _play_chapter()
+
+
+## --pt_chase=sx,sz,px,pz[,door,ox,oz]: an infected at s chases the player
+## standing at p; the door, if given, was opened from o. Does it get to him?
+func _chase_probe(spec: String) -> void:
+	var v := spec.split(",")
+	var s: Vector3 = main.director.snap(Vector3(float(v[0]), 0.0, float(v[1])))
+	var at := Vector3(float(v[2]), 0.05, float(v[3]))
+	await ap._wait(1.0)
+	var h = _horde()
+	player.bot_input = {"god": true}
+	player.global_position = at
+	player.velocity = Vector3.ZERO
+	if v.size() >= 7:
+		var d = m.level.door(v[4])
+		d.set_locked(false)
+		var opener := Node3D.new()
+		m.level.add_child(opener)
+		opener.global_position = Vector3(float(v[5]), 0.0, float(v[6]))
+		if d.is_open():
+			d.interact(opener)
+			await ap._wait(1.5)
+		d.interact(opener)
+		await ap._wait(1.5)
+		opener.queue_free()
+		L("door %s opened from %s: target %.2f" % [v[4], _v(Vector3(float(v[5]), 0.0, float(v[6]))), d.target])
+	var b = null
+	for x in h.living():
+		if b == null or x.global_position.distance_to(s) < b.global_position.distance_to(s):
+			b = x
+	for x in h.living():
+		if x != b:
+			x.place(Vector3(80, -50, 80), Vector3.FORWARD)   # out of the way
+			x.set_physics_process(false)
+	if b.state == Infected.S.SLEEP:
+		b.get_up()
+		await ap._wait(2.5)
+	b.place(s, (at - s).normalized())
+	player.global_position = at
+	var hit0 := float(Game.stats.get("god_absorbed", 0.0))
+	var closest := INF
+	for i in 30:
+		b.rouse(player.global_position, 10.0, 0.0)
+		await ap._wait(0.5)
+		var flat := Vector2(b.global_position.x - player.global_position.x, b.global_position.z - player.global_position.z).length()
+		closest = minf(closest, flat)
+		if i % 4 == 0:
+			var q := PhysicsRayQueryParameters3D.create(b.global_position + Vector3.UP * 1.25, player.get_chest_point(), 1)
+			q.exclude = [b.get_rid()]
+			var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
+			L("  t=%.1f %s state %s at %s, %.2f m, vel %.2f | reaches %s (ray hits %s) may_attack %s cd %.2f know %.1f sees %s dy %.2f" % [i * 0.5, b.spawn_id, Infected.S.keys()[b.state], _v(b.global_position), flat, Vector3(b.velocity.x, 0, b.velocity.z).length(),
+				b._reaches(player), str(hit.collider.get_path()).get_file() + "@%.2f" % (b.global_position + Vector3.UP * 1.25).distance_to(hit.position) if hit else "-", h.may_attack(b), b._attack_cd, b._know_t, b._sees_now, player.global_position.y - b.global_position.y])
+	var hits := float(Game.stats.get("god_absorbed", 0.0)) - hit0
+	ap.require("the infected gets to the player and strikes", hits > 0.0, "closest %.2f m, damage %.0f" % [closest, hits], false)
+
+
+## The pieces of the navigation mesh that no way leads out of: polygons joined
+## by a shared edge form one piece; every piece but the largest is listed with
+## its room, size and where it is. A piece inside a room means furniture has
+## shut it off; a piece that is a whole room is usually a locked door.
+func _islands() -> void:
+	var nm: NavigationMesh = m.level.nav.navigation_mesh
+	var verts := nm.get_vertices()
+	var n := nm.get_polygon_count()
+	var parent := range(n)
+	var find := func(x: int) -> int:
+		while parent[x] != x:
+			parent[x] = parent[parent[x]]
+			x = parent[x]
+		return x
+	var edge_owner := {}
+	# Vertices are welded by position (rounded to 5 cm), so touching polygons join.
+	var key := func(i: int) -> String:
+		var v: Vector3 = verts[i]
+		return "%d,%d,%d" % [roundi(v.x * 20.0), roundi(v.y * 5.0), roundi(v.z * 20.0)]
+	for pi in n:
+		var poly := nm.get_polygon(pi)
+		for k in poly.size():
+			var a: String = key.call(poly[k])
+			var b: String = key.call(poly[(k + 1) % poly.size()])
+			var e := a + "|" + b if a < b else b + "|" + a
+			if edge_owner.has(e):
+				var ra: int = find.call(pi)
+				var rb: int = find.call(edge_owner[e])
+				if ra != rb:
+					parent[ra] = rb
+			else:
+				edge_owner[e] = pi
+	var groups := {}
+	for pi in n:
+		var r: int = find.call(pi)
+		if not groups.has(r):
+			groups[r] = {"area": 0.0, "lo": Vector3.INF, "hi": -Vector3.INF, "polys": 0}
+		var g: Dictionary = groups[r]
+		var poly := nm.get_polygon(pi)
+		var c := Vector3.ZERO
+		for k in poly.size():
+			var v: Vector3 = verts[poly[k]]
+			c += v
+			g.lo = Vector3(minf(g.lo.x, v.x), minf(g.lo.y, v.y), minf(g.lo.z, v.z))
+			g.hi = Vector3(maxf(g.hi.x, v.x), maxf(g.hi.y, v.y), maxf(g.hi.z, v.z))
+		for k in range(1, poly.size() - 1):
+			g.area += 0.5 * ((verts[poly[k]] - verts[poly[0]]).cross(verts[poly[k + 1]] - verts[poly[0]])).length()
+		g.polys += 1
+	var list := groups.values()
+	list.sort_custom(func(a, b): return a.area > b.area)
+	L("ISLANDS %s: %d polygons, %d pieces; the largest %.1f m2" % [m.def.id, n, list.size(), list[0].area])
+	for g in list.slice(1):
+		var mid: Vector3 = (g.lo + g.hi) * 0.5
+		L("  piece %6.1f m2  %3d polys  room '%s'  x %.1f..%.1f  z %.1f..%.1f  y %.1f" % [g.area, g.polys, Game.room_at(mid + Vector3.UP * 0.5), g.lo.x, g.hi.x, g.lo.z, g.hi.z, g.lo.y])
+	# Which piece each infected stands on at the start.
+	var root_area := {}
+	for r in groups:
+		root_area[r] = groups[r].area
+	var h = _horde()
+	if h == null:
+		return
+	for b in h.all:
+		var at: Vector3 = b.global_position
+		var found := -1
+		var best := INF
+		for pi in n:
+			var poly := nm.get_polygon(pi)
+			var cy := 0.0
+			var pts := PackedVector2Array()
+			for k in poly.size():
+				var v: Vector3 = verts[poly[k]]
+				pts.append(Vector2(v.x, v.z))
+				cy += v.y
+			cy /= poly.size()
+			if absf(cy - at.y) < 1.0 and Geometry2D.is_point_in_polygon(Vector2(at.x, at.z), pts) and absf(cy - at.y) < best:
+				best = absf(cy - at.y)
+				found = pi
+		var area: float = root_area[find.call(found)] if found >= 0 else -1.0
+		if area < 60.0:
+			L("  INFECTED %s at %s (room %s) stands on a piece of %.1f m2%s" % [b.spawn_id, _v(at), b.room(), area, " (not on the mesh)" if found < 0 else ""])
 
 
 ## The last step of the story on its own: the snowcat, from YARD to the end.
