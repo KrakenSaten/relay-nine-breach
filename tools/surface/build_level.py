@@ -581,14 +581,14 @@ window(m, -3.2, 0)
 m.fit("surface_mess", laminate="kit_laminate", dark="kit_dark", steel="kit_steel", ceramic="kit_ceramic", bottle="kit_bottle", paper="kit_paper", enamel="kit_enamel", wood="kit_wood")
 for x, z, yaw in ((-3.6, -3.2, 0), (-3.6, -6.6, 1.5), (-.6, -2.4, -2)):    # long tables
     m.solid((x, .38, z), (2.0, .76, .8), "metal", yaw, name="Table")
-for x, z, yaw in ((-4.1, -2.45, 175), (-3.1, -3.95, 8), (-4.2, -5.85, 200), (-2.95, -7.35, -14), (-.9, -1.65, 160), (.1, -3.25, 30), (-1.75, -4.9, 95)):
+for x, z, yaw in ((-4.1, -2.45, 175), (-3.1, -3.95, 8), (-4.2, -5.85, 200), (-2.95, -7.35, -14), (-.9, -1.9, 160), (.1, -3.25, 30), (-1.75, -4.9, 95)):
     m.prop("SchoolChair_", (x, 0, z), yaw)
 m.solid((-1.2, .46, -9.49), (4.5, .92, .66), "metal", name="Counter")
 m.solid((-1.2, 1.95, -9.68), (3.7, .75, .34), "metal", name="Cupboards")
 m.solid((1.46, .97, -9.48), (.7, 1.92, .72), "metal", name="Refrigerator")
 m.prop("worn_metal_rack", (-5.5, 0, -8.6), 90)
 m.prop("cardboard_bo", (-5.2, 0, -1.0), 30, surface="concrete")
-m.prop("cardboard_bo", (1.2, 0, -.9), 12, surface="concrete")
+m.prop("cardboard_bo", (1.55, 0, -.5), 12, surface="concrete")
 m.comp("TerminalDesk", "terminal_wall", (1.78, 1.35, -3.3), 270, title="MESS NOTICE", lines=lines(
     "Seven in here now. They stopped answering at one.",
     "Whoever opens this door: the driver was the last one in. Bunk room. The yard key is on the desk there.",
