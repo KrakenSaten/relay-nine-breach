@@ -331,7 +331,7 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_24")
 
 [node name="metal_office_desk" type="Node3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 0, -7.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0, -7.4)
 
 [node name="metal_office_desk" type="MeshInstance3D" parent="Static/metal_office_desk"]
 visibility_range_end = 32.0
@@ -370,7 +370,7 @@ visibility_range_end = 32.0
 mesh = ExtResource("22")
 
 [node name="metal_office_desk_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 0.39375, -7.3955)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.6, 0.39375, -7.3955)
 collision_mask = 0
 metadata/surface = "metal"
 
@@ -378,7 +378,7 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_25")
 
 [node name="metal_office_desk_2" type="Node3D" parent="Static"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.6, 0, -8.36)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.6, 0, -8.36)
 
 [node name="metal_office_desk" type="MeshInstance3D" parent="Static/metal_office_desk_2"]
 visibility_range_end = 32.0
@@ -417,7 +417,7 @@ visibility_range_end = 32.0
 mesh = ExtResource("22")
 
 [node name="metal_office_desk_2_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 14.6, 0.39375, -8.3645)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15.6, 0.39375, -8.3645)
 collision_mask = 0
 metadata/surface = "metal"
 
@@ -425,7 +425,7 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_25")
 
 [node name="metal_office_desk_3" type="Node3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0, -7.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 0, -7.4)
 
 [node name="metal_office_desk" type="MeshInstance3D" parent="Static/metal_office_desk_3"]
 visibility_range_end = 32.0
@@ -464,7 +464,7 @@ visibility_range_end = 32.0
 mesh = ExtResource("22")
 
 [node name="metal_office_desk_3_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 0.39375, -7.3955)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.3, 0.39375, -7.3955)
 collision_mask = 0
 metadata/surface = "metal"
 
@@ -472,7 +472,7 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_25")
 
 [node name="metal_office_desk_4" type="Node3D" parent="Static"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.4, 0, -8.36)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.3, 0, -8.36)
 
 [node name="metal_office_desk" type="MeshInstance3D" parent="Static/metal_office_desk_4"]
 visibility_range_end = 32.0
@@ -511,7 +511,7 @@ visibility_range_end = 32.0
 mesh = ExtResource("22")
 
 [node name="metal_office_desk_4_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.4, 0.39375, -8.3645)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.3, 0.39375, -8.3645)
 collision_mask = 0
 metadata/surface = "metal"
 
@@ -519,13 +519,13 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_25")
 
 [node name="Item_microscope" parent="Fixtures" instance=ExtResource("23")]
-transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 14.1, 0.784, -7.4)
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 15.1, 0.784, -7.4)
 
 [node name="Item_tape_recorder" parent="Fixtures" instance=ExtResource("24")]
-transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 18.9, 0.784, -7.3)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 19.8, 0.784, -7.3)
 
 [node name="Item_crt_terminal" parent="Fixtures" instance=ExtResource("25")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18, 0.784, -8.4)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 18.9, 0.784, -8.4)
 
 [node name="Item_old_fridge" parent="Fixtures" instance=ExtResource("26")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.75, -0.004, -4.2)
@@ -655,7 +655,7 @@ surface_material_override/5 = ExtResource("42")
 surface_material_override/6 = ExtResource("43")
 
 [node name="office_chair" type="Node3D" parent="Static"]
-transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 14.7, 0, -6.3)
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 15.7, 0, -6.3)
 
 [node name="office_chair_body" type="MeshInstance3D" parent="Static/office_chair"]
 mesh = ExtResource("44")
@@ -664,7 +664,7 @@ surface_material_override/1 = ExtResource("42")
 surface_material_override/2 = ExtResource("12")
 
 [node name="office_chair_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 14.7106, 0.549631, -6.27101)
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 15.7106, 0.549631, -6.27101)
 collision_mask = 0
 metadata/surface = "metal"
 
@@ -672,7 +672,7 @@ metadata/surface = "metal"
 shape = SubResource("BoxShape3D_30")
 
 [node name="office_chair_2" type="Node3D" parent="Static"]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 18.2, 0, -9.5)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 19.1, 0, -9.5)
 
 [node name="office_chair_body" type="MeshInstance3D" parent="Static/office_chair_2"]
 mesh = ExtResource("44")
@@ -681,7 +681,7 @@ surface_material_override/1 = ExtResource("42")
 surface_material_override/2 = ExtResource("12")
 
 [node name="office_chair_2_Collider" type="StaticBody3D" parent="Static"]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 18.1846, 0.549631, -9.52672)
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 19.0846, 0.549631, -9.52672)
 collision_mask = 0
 metadata/surface = "metal"
 

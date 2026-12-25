@@ -75,7 +75,7 @@ script = ExtResource("9")
 id = "bottle/1"
 
 [node name="Bottle2" type="Marker3D" parent="Markers"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.788, -7.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.9, 0.788, -7.45)
 script = ExtResource("9")
 id = "bottle/2"
 
