@@ -131,7 +131,7 @@ func run() -> void:
 			return
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--pt_chase="):
-			await _chase_probe(a.get_slice("=", 1))
+			await _chase_probe(a.substr(len("--pt_chase=")))
 			return
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--pt_colliders="):
@@ -170,7 +170,16 @@ func run() -> void:
 ## --pt_chase=sx,sz,px,pz[,door,ox,oz]: an infected at s chases the player
 ## standing at p; the door, if given, was opened from o. Does it get to him?
 func _chase_probe(spec: String) -> void:
-	var v := spec.split(",")
+	var count := 1
+	var raw: Array = []                  # "@x:z@x:z": exact places, not snapped to the mesh
+	if spec.contains("@"):
+		for pl in spec.get_slice("@", 1).split("|"):
+			raw.append(Vector3(float(pl.get_slice(":", 0)), 0.0, float(pl.get_slice(":", 1))))
+		spec = spec.get_slice("@", 0).trim_suffix(",")
+	var parts := Array(spec.split(","))
+	if String(parts[-1]).begins_with("n="):
+		count = int(String(parts.pop_back()).get_slice("=", 1))
+	var v := PackedStringArray(parts)
 	var s: Vector3 = main.director.snap(Vector3(float(v[0]), 0.0, float(v[1])))
 	var at := Vector3(float(v[2]), 0.05, float(v[3]))
 	await ap._wait(1.0)
@@ -191,27 +200,42 @@ func _chase_probe(spec: String) -> void:
 		await ap._wait(1.5)
 		opener.queue_free()
 		L("door %s opened from %s: target %.2f" % [v[4], _v(Vector3(float(v[5]), 0.0, float(v[6]))), d.target])
-	var b = null
+	var pool: Array = h.living().duplicate()
+	pool.sort_custom(func(x, y): return x.global_position.distance_to(s) < y.global_position.distance_to(s))
+	var chosen: Array = pool.slice(0, count)
+	var b = chosen[0]
 	for x in h.living():
-		if b == null or x.global_position.distance_to(s) < b.global_position.distance_to(s):
-			b = x
-	for x in h.living():
-		if x != b:
+		if not (x in chosen):
 			x.place(Vector3(80, -50, 80), Vector3.FORWARD)   # out of the way
 			x.set_physics_process(false)
-	if b.state == Infected.S.SLEEP:
-		b.get_up()
-		await ap._wait(2.5)
-	b.place(s, (at - s).normalized())
+	for x in chosen:
+		if x.state == Infected.S.SLEEP:
+			x.get_up()
+	await ap._wait(2.5)
+	for k in chosen.size():
+		var off := Vector3(0.0, 0.0, 0.8 * k) if k % 2 == 1 else Vector3(0.0, 0.0, -0.8 * k)
+		if k < raw.size():
+			chosen[k].place(raw[k], (at - raw[k]).normalized())
+		else:
+			chosen[k].place(main.director.snap(s + off), (at - s).normalized())
 	player.global_position = at
 	var hit0 := float(Game.stats.get("god_absorbed", 0.0))
 	var closest := INF
 	for i in 30:
-		b.rouse(player.global_position, 10.0, 0.0)
+		for x in chosen:
+			x.rouse(player.global_position, 10.0, 0.0)
 		await ap._wait(0.5)
 		var flat := Vector2(b.global_position.x - player.global_position.x, b.global_position.z - player.global_position.z).length()
 		closest = minf(closest, flat)
-		if i % 4 == 0:
+		if i % 4 == 0 and chosen.size() > 1:
+			L("  t=%.1f %s" % [i * 0.5, " | ".join(chosen.map(func(x): return "%s %s at %s %.2f m vel %.2f" % [x.spawn_id, Infected.S.keys()[x.state], _v(x.global_position), Vector2(x.global_position.x - player.global_position.x, x.global_position.z - player.global_position.z).length(), Vector3(x.velocity.x, 0, x.velocity.z).length()]))])
+		if v.size() >= 7 and i % 2 == 0:
+			var dd = m.level.door(v[4])
+			var cols := []
+			for ci in b.get_slide_collision_count():
+				cols.append(str(b.get_slide_collision(ci).get_collider().get_path()).get_file())
+			L("    door %s target %.2f angle %.2f | %s at %s next %s | hits %s" % [v[4], dd.target, dd.open_angle, b.spawn_id, _v(b.global_position), _v(b.agent.get_next_path_position()), cols])
+		if i % 4 == 0 and chosen.size() <= 1:
 			var q := PhysicsRayQueryParameters3D.create(b.global_position + Vector3.UP * 1.25, player.get_chest_point(), 1)
 			q.exclude = [b.get_rid()]
 			var hit := player.get_world_3d().direct_space_state.intersect_ray(q)
@@ -1031,8 +1055,13 @@ func _fight(foe: Node) -> void:
 				foe.get("spawn_id"), foe.room(), Infected.S.keys()[foe.state], foe.global_position.distance_to(player.global_position),
 				_v(foe.global_position), _v(foe.agent.target_position) if foe.get("agent") != null else "?"])
 			if foe.get("agent") != null:
+				var nxt: Vector3 = foe.agent.get_next_path_position()
+				var onmesh: Vector3 = main.director.snap(foe.global_position)
 				L("  infected velocity %.2f, navigation finished %s, target reachable %s, distance to target %.2f" % [
 					Vector3(foe.velocity.x, 0, foe.velocity.z).length(), foe.agent.is_navigation_finished(), foe.agent.is_target_reachable(), foe.agent.distance_to_target()])
+				L("  stun %.2f at_door %s door_work %.2f attack_t %.2f push %s has_move %s speed %.2f next %s (%.2f m) off-mesh %.2f m, path %d pts idx %d, know %.1f sees %s" % [
+					foe._stun, foe._at_door, foe._door_work, foe._attack_t, _v(foe._push), foe._has_move, foe._speed, _v(nxt), Vector2(nxt.x - foe.global_position.x, nxt.z - foe.global_position.z).length(),
+					Vector2(onmesh.x - foe.global_position.x, onmesh.z - foe.global_position.z).length(), foe.agent.get_current_navigation_path().size(), foe.agent.get_current_navigation_path_index(), foe._know_t, foe._sees_now])
 
 
 ## Rifle against robots or far away, pistol otherwise, the knife when close or dry.

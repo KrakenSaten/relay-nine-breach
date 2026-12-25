@@ -81,6 +81,8 @@ var _door_work := 0.0
 var _at_door := false
 var _bang_t := 0.0
 var _stuck_t := 0.0
+var _recover_t := 0.0               # s left of stepping back onto the navigation mesh
+var _recover_to := Vector3.ZERO
 var _last_pos := Vector3.ZERO
 var _sees_now := false
 var _dead_t := 0.0
@@ -813,6 +815,17 @@ func _steer(dt: float) -> void:
 		if _blocked_by_door(dt):
 			_at_door = true
 			desired = Vector3.ZERO
+	# Pushed off the navigation mesh into the margin round a desk or a corner,
+	# the straight line to the next point of the way runs into the obstacle:
+	# back onto the mesh first (see the stuck check below).
+	if _recover_t > 0.0 and desired != Vector3.ZERO:
+		_recover_t -= dt
+		var back := _recover_to - global_position
+		back.y = 0.0
+		if back.length() > 0.05:
+			desired = back.normalized() * maxf(_speed, 1.5)
+		else:
+			_recover_t = 0.0
 	# Nobody stands inside anybody else.
 	if state not in [S.SLEEP, S.RISE]:
 		desired += horde.separation(self)
@@ -823,6 +836,16 @@ func _steer(dt: float) -> void:
 	velocity.y = 0.0 if is_on_floor() else velocity.y - 14.0 * dt
 	if hv.length() > 0.01 or not is_on_floor():
 		move_and_slide()
+		# Walked into the leaf of an open door (the navigation does not know
+		# leaves): push it over to the far side, as the robots do.
+		if desired.length() > 0.4:
+			for i in get_slide_collision_count():
+				var n: Node = get_slide_collision(i).get_collider()
+				while n != null and not (n is Door):
+					n = n.get_parent()
+				if n != null and (n as Door).is_open():
+					(n as Door).bot_open(self)
+					break
 	# Facing
 	var face := Vector3.ZERO
 	var p: Player = Game.player
@@ -843,7 +866,12 @@ func _steer(dt: float) -> void:
 		_stuck_t += dt
 		if _stuck_t >= 0.8:
 			if global_position.distance_to(_last_pos) < desired.length() * 0.8 * 0.2:
-				_push = desired.normalized().cross(Vector3.UP) * (1.6 if randf() < 0.5 else -1.6)
+				var on: Vector3 = horde.snap(global_position)
+				if Vector2(on.x - global_position.x, on.z - global_position.z).length() > 0.1:
+					_recover_to = on          # off the mesh: back onto it, then on
+					_recover_t = 0.6
+				else:
+					_push = desired.normalized().cross(Vector3.UP) * (1.6 if randf() < 0.5 else -1.6)
 				if state == S.WANDER:
 					_has_move = false
 			_stuck_t = 0.0
